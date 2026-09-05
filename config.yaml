@@ -1,5 +1,4 @@
 units:
-  # Standard Kailh Choc V1 spacing
   kx: cx
   ky: cy
   px: kx + 4
@@ -8,44 +7,8 @@ units:
 points:
   zones:
     matrix:
-      # Anchored with a slight natural inward resting tilt
       anchor:
         rotate: 5
-      columns:
-        # Extra outer pinky column (Column 0) - heavily splayed
-        outer:
-          key:
-            splay: -5
-          rows:
-            bottom:
-              stagger: -12
-        # Main pinky column (Column 1) - aggressive pinky drop
-        pinky:
-          rows:
-            bottom:
-              stagger: 5
-        # Ring finger (Column 2) - moderate splay & step up
-        ring:
-          key:
-            splay: -2
-          rows:
-            bottom:
-              stagger: 13
-        # Middle finger (Column 3) - apex of the hand arch
-        middle:
-          rows:
-            bottom:
-              stagger: 5
-        # Index finger (Column 4) - step down
-        index:
-          rows:
-            bottom:
-              stagger: -7
-        # Inner index reaching column (Column 5)
-        inner:
-          rows:
-            bottom:
-              stagger: -3
       rows:
         bottom:
           padding: ky
@@ -55,8 +18,32 @@ points:
           padding: ky
         num:
           padding: ky
+      columns:
+        outer:
+          key:
+            stagger: -12
+            splay: -5
+        pinky:
+          key:
+            stagger: 5
+            splay: 0
+        ring:
+          key:
+            stagger: 13
+            splay: -2
+        middle:
+          key:
+            stagger: 5
+            splay: 0
+        index:
+          key:
+            stagger: -7
+            splay: 0
+        inner:
+          key:
+            stagger: -3
+            splay: 0
 
-    # Extra lateral index slap key anchored to inner_home
     utility:
       anchor:
         ref: matrix_inner_home
@@ -66,7 +53,6 @@ points:
           key:
             name: inner_slap_key
 
-    # 4-key radial thumb fan + upper utility key
     thumbs:
       anchor:
         ref: matrix_index_bottom
@@ -100,18 +86,11 @@ points:
             name: thumb_outer
 
 outlines:
-  plate_raw:
-    - what: rectangle
-      where: true
-      size: [px, py]
-      bound: true
-  switch_holes:
-    - what: rectangle
-      where: true
-      size: 14
   test_plate:
-    - what: outline
-      name: plate_raw
-    - what: outline
-      name: switch_holes
+    - what: rectangle
+      where: true
+      size: [cx, cy]
+    - what: rectangle
+      where: true
+      size: [14, 14]
       operation: subtract
