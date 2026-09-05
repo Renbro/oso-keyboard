@@ -21,33 +21,38 @@ points:
       columns:
         outer:
           key:
-            stagger: -12
             splay: -5
         pinky:
           key:
-            stagger: 5
+            stagger: 6
             splay: 0
         ring:
+          rows:
+            bottom:
+              spread: kx + 2
           key:
-            stagger: 13
-            splay: -2
+            stagger: 15
+            splay: -7
         middle:
+          rows:
+            bottom:
+              spread: kx + 2.25
           key:
-            stagger: 5
-            splay: 0
+            stagger: 10
+            splay: -9
         index:
           key:
             stagger: -7
             splay: 0
         inner:
           key:
-            stagger: -3
+            stagger: -6
             splay: 0
 
     utility:
       anchor:
         ref: matrix_inner_home
-        shift: [1.05 * kx, -0.35 * ky]
+        shift: [1.05 * kx, -0.15 * ky]
       columns:
         c1:
           key:
@@ -56,8 +61,8 @@ points:
     thumbs:
       anchor:
         ref: matrix_index_bottom
-        shift: [-1 * kx, -1.85 * ky]
-        rotate: 21
+        shift: [-1 * kx, -1.7 * ky]
+        rotate: 19
       columns:
         t1:
           key:
@@ -77,7 +82,7 @@ points:
             upper:
               padding: ky
               rotate: -6.4
-              shift: [9.75, -0.2]
+              shift: [10, -0.2]
               name: thumb_mid2_upper
         t4:
           key:
