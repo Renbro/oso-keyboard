@@ -1,0 +1,117 @@
+units:
+  # Standard Kailh Choc V1 spacing
+  kx: cx
+  ky: cy
+  px: kx + 4
+  py: ky + 4
+
+points:
+  zones:
+    matrix:
+      # Anchored with a slight natural inward resting tilt
+      anchor:
+        rotate: 5
+      columns:
+        # Extra outer pinky column (Column 0) - heavily splayed
+        outer:
+          key:
+            splay: -5
+          rows:
+            bottom:
+              stagger: -12
+        # Main pinky column (Column 1) - aggressive pinky drop
+        pinky:
+          rows:
+            bottom:
+              stagger: 5
+        # Ring finger (Column 2) - moderate splay & step up
+        ring:
+          key:
+            splay: -2
+          rows:
+            bottom:
+              stagger: 13
+        # Middle finger (Column 3) - apex of the hand arch
+        middle:
+          rows:
+            bottom:
+              stagger: 5
+        # Index finger (Column 4) - step down
+        index:
+          rows:
+            bottom:
+              stagger: -7
+        # Inner index reaching column (Column 5)
+        inner:
+          rows:
+            bottom:
+              stagger: -3
+      rows:
+        bottom:
+          padding: ky
+        home:
+          padding: ky
+        top:
+          padding: ky
+        num:
+          padding: ky
+
+    # Extra lateral index slap key anchored to inner_home
+    utility:
+      anchor:
+        ref: matrix_inner_home
+        shift: [1.05 * kx, -0.35 * ky]
+      columns:
+        c1:
+          key:
+            name: inner_slap_key
+
+    # 4-key radial thumb fan + upper utility key
+    thumbs:
+      anchor:
+        ref: matrix_index_bottom
+        shift: [-1 * kx, -1.85 * ky]
+        rotate: 21
+      columns:
+        t1:
+          key:
+            name: thumb_inner
+        t2:
+          key:
+            splay: -18
+            shift: [3.25, -2.5]
+            name: thumb_mid1
+        t3:
+          key:
+            splay: -18
+            shift: [7, -4]
+          rows:
+            bottom:
+              name: thumb_mid2
+            upper:
+              padding: ky
+              rotate: -6.4
+              shift: [9.75, -0.2]
+              name: thumb_mid2_upper
+        t4:
+          key:
+            splay: -18
+            shift: [11, -4.25]
+            name: thumb_outer
+
+outlines:
+  plate_raw:
+    - what: rectangle
+      where: true
+      size: [px, py]
+      bound: true
+  switch_holes:
+    - what: rectangle
+      where: true
+      size: 14
+  test_plate:
+    - what: outline
+      name: plate_raw
+    - what: outline
+      name: switch_holes
+      operation: subtract
