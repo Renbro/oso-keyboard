@@ -24,7 +24,6 @@ points:
       columns:
         outer:
           key:
-            splay: -6
         pinky:
           key:
             stagger: 4
@@ -32,16 +31,16 @@ points:
         ring:
           rows:
             bottom:
-              spread: kx + 1.25
+              spread: kx + 1.45
           key:
-            stagger: 15
-            splay: -6
+            stagger: 14
+            splay: -8
         middle:
           rows:
             bottom:
-              spread: kx + 2.2
+              spread: kx + 2
           key:
-            stagger: 8
+            stagger: 6.5
             splay: -6
         index:
           key:
@@ -72,24 +71,6 @@ points:
             height: 12
             name: nav_center
 
-    mcu_standoffs_pair:
-      anchor:
-        ref: nav_center
-        shift: [3, 10]
-      columns:
-        left:
-          key:
-            shift: [-6, 7] 
-            width: 4
-            height: 4
-            name: m2_cover_left
-        right:
-          key:
-            shift: [-15, 7]
-            width: 4
-            height: 4
-            name: m2_cover_right
-
     trrs:
       anchor:
         ref: nav_center
@@ -101,10 +82,52 @@ points:
             height: 6
             name: trrs_jack
 
+    mcu_standoffs_pair:
+      anchor:
+        ref: nav_center
+        shift: [3, 10]
+      columns:
+        left:
+          key:
+            shift: [-6, 7.2] 
+            width: 4
+            height: 4
+            name: m2_cover_left
+        right:
+          key:
+            shift: [-15, 7.2]
+            width: 4
+            height: 4
+            name: m2_cover_right
+
+    # Top-Left Tripod Standoff (Red)
+    mcu_standoffs_top:
+      anchor:
+        ref: nav_center
+        shift: [-12, 53] 
+      columns:
+        tl:
+          key:
+            width: 4
+            height: 4
+            name: m2_cover_top_left
+
+    # 5-Pin Display Header (OLED / nice!view)
+    display:
+      anchor:
+        ref: nav_center
+        shift: [2, 22]
+      columns:
+        c1:
+          key:
+            width: 13
+            height: 2.8
+            name: display_header_5p
+
     mcu:
       anchor:
         ref: nav_center
-        shift: [2, 39]
+        shift: [2, 40]
       columns:
         c1:
           key:
@@ -144,10 +167,32 @@ points:
             shift: [9.2, -5.28]
             name: thumb_outer
 
+    power_switch_zone:
+      anchor:
+        ref: matrix_pinky_num
+        shift: [0, 10.5]
+      columns:
+        c1:
+          key:
+            name: power_switch
+            width: 12
+            height: 4
+
+    reset_switch_zone:
+      anchor:
+        ref: matrix_index_num
+        shift: [0, 10.5]
+      columns:
+        c1:
+          key:
+            name: reset_switch
+            width: 8
+            height: 4
+
 outlines:
   keys_raw:
     - what: rectangle
-      where: /^((?!nav_center|trrs_jack|mcu_board|m2_).)*$/
+      where: /^((?!nav_center|trrs_jack|display_header|mcu_board|m2_).)*$/
       size: [kx + 1, ky + 1]
 
   nav_raw:
@@ -155,13 +200,14 @@ outlines:
       where: [nav_center]
       size: [13, 13]
 
+  # MCU cover area cleanly encompasses TRRS, standoffs, 5-pin display, and MCU
   mcu_section_raw:
     - what: polygon
       points:
-        - ref: m2_cover_left
-          shift: [-4, -3]
-        - ref: m2_cover_right
-          shift: [4, -3]
+        - ref: trrs_jack
+          shift: [-6.5, -4]
+        - ref: trrs_jack
+          shift: [6.5, -4]
         - ref: mcu_board
           shift: [9.5, 17.5]
         - ref: mcu_board
@@ -172,6 +218,8 @@ outlines:
       points:
         - ref: matrix_inner_num
           shift: [0.5 * kx + 1, 0.5 * ky + 1]
+        - ref: m2_cover_top_left
+          shift: [-3, 3]
         - ref: mcu_board
           shift: [-9.5, 17.5]
         - ref: m2_cover_left
@@ -253,7 +301,7 @@ outlines:
 
   switch_holes:
     - what: rectangle
-      where: /^((?!nav_center|trrs_jack|mcu_board|m2_).)*$/
+      where: /^((?!nav_center|trrs_jack|display_header|mcu_board|m2_).)*$/
       size: [13.8, 13.8]
 
   nav_hole:
@@ -261,7 +309,12 @@ outlines:
       where: [nav_center]
       radius: 6
 
-  # Pure test plate: solid deck with switch squares and circular nav hole
+  m2_screw_holes:
+    - what: circle
+      where: /^m2_cover_/
+      radius: 1.1
+
+  # Final test plate with switch cutouts, 5-way hole, and M2 clearance holes
   test_plate:
     - what: outline
       name: plate_smooth
@@ -270,4 +323,25 @@ outlines:
       operation: subtract
     - what: outline
       name: nav_hole
+      operation: subtract
+    - what: outline
+      name: m2_screw_holes
+      operation: subtract
+
+  # Create a raw cover shape that includes the new top-left tab
+  mcu_cover_raw:
+    - what: outline
+      name: mcu_section_raw
+    - what: rectangle
+      where: m2_cover_top_left
+      size: [8, 8]
+      operation: add
+
+  # Elevated FR4 Cover Plate with 3 holes
+  mcu_cover_plate:
+    - what: outline
+      name: mcu_cover_raw
+      fillet: 1.5
+    - what: outline
+      name: m2_screw_holes
       operation: subtract
