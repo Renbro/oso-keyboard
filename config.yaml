@@ -5,6 +5,9 @@ units:
   py: ky + 4
 
 points:
+  key:
+    width: kx
+    height: ky
   zones:
     matrix:
       anchor:
@@ -29,17 +32,17 @@ points:
         ring:
           rows:
             bottom:
-              spread: kx + 2
+              spread: kx + 1.25
           key:
             stagger: 15
             splay: -7
         middle:
           rows:
             bottom:
-              spread: kx + 2.25
+              spread: kx + 1
           key:
-            stagger: 10
-            splay: -9
+            stagger: 8
+            splay: -4
         index:
           key:
             stagger: -7
@@ -49,10 +52,19 @@ points:
             stagger: -6
             splay: 0
 
+    middle_extra:
+      anchor:
+        ref: matrix_middle_bottom
+        shift: [0, -ky]
+      columns:
+        c1:
+          key:
+            name: matrix_middle_extra
+
     utility:
       anchor:
         ref: matrix_inner_home
-        shift: [1.05 * kx, -0.15 * ky]
+        shift: [1.05 * kx, -0.4 * ky]
       columns:
         c1:
           key:
@@ -61,41 +73,108 @@ points:
     thumbs:
       anchor:
         ref: matrix_index_bottom
-        shift: [-1 * kx, -1.7 * ky]
-        rotate: 19
+        shift: [-1 * kx, -1.76 * ky]
+        rotate: 23
       columns:
         t1:
           key:
             name: thumb_inner
         t2:
           key:
-            splay: -18
-            shift: [3.25, -2.5]
+            splay: -21
+            shift: [2.85, -3]
             name: thumb_mid1
         t3:
           key:
             splay: -18
-            shift: [7, -4]
+            shift: [5.8, -4.63]
           rows:
             bottom:
               name: thumb_mid2
             upper:
               padding: ky
-              rotate: -6.4
-              shift: [10, -0.2]
+              rotate: -9
+              shift: [14, -2.5]
               name: thumb_mid2_upper
         t4:
           key:
             splay: -18
-            shift: [11, -4.25]
+            shift: [9.2, -5.28]
             name: thumb_outer
 
 outlines:
+  keys_raw:
+    - what: rectangle
+      where: true
+      size: [kx + 1, ky + 1]
+
+  thumb_underbelly:
+    - what: polygon
+      points:
+        - ref: matrix_pinky_bottom
+          shift: [-0.5 * kx, -0.5 * ky]
+        - ref: matrix_ring_bottom
+          shift: [-0.5 * kx, -0.5 * ky]
+        - ref: matrix_middle_extra
+          shift: [-0.5 * kx, -0.5 * ky]
+        - ref: matrix_middle_extra
+          shift: [0.5 * kx, -0.5 * ky]
+        - ref: matrix_index_bottom
+          shift: [0.5 * kx, -0.5 * ky]
+        - ref: inner_slap_key
+          shift: [0.5 * kx, -0.5 * ky]
+        - ref: thumb_mid2_upper
+          shift: [0.5 * kx, 0.5 * ky]
+        - ref: thumb_outer
+          shift: [0.5 * kx, -0.5 * ky]
+        - ref: thumb_mid2
+          shift: [0, -0.5 * ky]
+        - ref: thumb_inner
+          shift: [-0.5 * kx, -0.5 * ky]
+
+  column_bridges:
+    - what: polygon
+      points:
+        - ref: matrix_outer_bottom
+        - ref: matrix_pinky_bottom
+        - ref: matrix_pinky_num
+        - ref: matrix_outer_num
+    - what: polygon
+      points:
+        - ref: matrix_pinky_bottom
+        - ref: matrix_ring_bottom
+        - ref: matrix_ring_num
+        - ref: matrix_pinky_num
+    - what: polygon
+      points:
+        - ref: matrix_ring_bottom
+        - ref: matrix_middle_extra
+        - ref: matrix_middle_num
+        - ref: matrix_ring_num
+
+  plate_raw:
+    - what: outline
+      name: keys_raw
+    - what: outline
+      name: thumb_underbelly
+      operation: add
+    - what: outline
+      name: column_bridges
+      operation: add
+
+  plate_smooth:
+    - what: outline
+      name: plate_raw
+      fillet: 2
+
+  switch_holes:
+    - what: rectangle
+      where: true
+      size: [13.8, 13.8]
+
   test_plate:
-    - what: rectangle
-      where: true
-      size: [cx, cy]
-    - what: rectangle
-      where: true
-      size: [14, 14]
+    - what: outline
+      name: plate_smooth
+    - what: outline
+      name: switch_holes
       operation: subtract
