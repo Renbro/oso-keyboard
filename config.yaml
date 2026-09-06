@@ -24,10 +24,10 @@ points:
       columns:
         outer:
           key:
-            splay: -5
+            splay: -6
         pinky:
           key:
-            stagger: 6
+            stagger: 4
             splay: 0
         ring:
           rows:
@@ -35,14 +35,14 @@ points:
               spread: kx + 1.25
           key:
             stagger: 15
-            splay: -7
+            splay: -6
         middle:
           rows:
             bottom:
-              spread: kx + 1
+              spread: kx + 2.2
           key:
             stagger: 8
-            splay: -4
+            splay: -6
         index:
           key:
             stagger: -7
@@ -61,14 +61,56 @@ points:
           key:
             name: matrix_middle_extra
 
-    utility:
+    nav:
       anchor:
         ref: matrix_inner_home
-        shift: [1.05 * kx, -0.4 * ky]
+        shift: [20, -6]
       columns:
         c1:
           key:
-            name: inner_slap_key
+            width: 12
+            height: 12
+            name: nav_center
+
+    mcu_standoffs_pair:
+      anchor:
+        ref: nav_center
+        shift: [3, 10]
+      columns:
+        left:
+          key:
+            shift: [-6, 7] 
+            width: 4
+            height: 4
+            name: m2_cover_left
+        right:
+          key:
+            shift: [-15, 7]
+            width: 4
+            height: 4
+            name: m2_cover_right
+
+    trrs:
+      anchor:
+        ref: nav_center
+        shift: [5, 11]
+      columns:
+        c1:
+          key:
+            width: 12
+            height: 6
+            name: trrs_jack
+
+    mcu:
+      anchor:
+        ref: nav_center
+        shift: [2, 39]
+      columns:
+        c1:
+          key:
+            width: 18
+            height: 33
+            name: mcu_board
 
     thumbs:
       anchor:
@@ -105,8 +147,41 @@ points:
 outlines:
   keys_raw:
     - what: rectangle
-      where: true
+      where: /^((?!nav_center|trrs_jack|mcu_board|m2_).)*$/
       size: [kx + 1, ky + 1]
+
+  nav_raw:
+    - what: rectangle
+      where: [nav_center]
+      size: [13, 13]
+
+  mcu_section_raw:
+    - what: polygon
+      points:
+        - ref: m2_cover_left
+          shift: [-4, -3]
+        - ref: m2_cover_right
+          shift: [4, -3]
+        - ref: mcu_board
+          shift: [9.5, 17.5]
+        - ref: mcu_board
+          shift: [-9.5, 17.5]
+
+  mcu_inner_bridge:
+    - what: polygon
+      points:
+        - ref: matrix_inner_num
+          shift: [0.5 * kx + 1, 0.5 * ky + 1]
+        - ref: mcu_board
+          shift: [-9.5, 17.5]
+        - ref: m2_cover_left
+          shift: [-4, -3]
+        - ref: nav_center
+          shift: [0, 6]
+        - ref: matrix_inner_home
+          shift: [0.5 * kx + 1, -0.5 * ky]
+        - ref: matrix_inner_top
+          shift: [0.5 * kx + 1, 0]
 
   thumb_underbelly:
     - what: polygon
@@ -121,8 +196,8 @@ outlines:
           shift: [0.5 * kx, -0.5 * ky]
         - ref: matrix_index_bottom
           shift: [0.5 * kx, -0.5 * ky]
-        - ref: inner_slap_key
-          shift: [0.5 * kx, -0.5 * ky]
+        - ref: nav_center
+          shift: [6, -6]
         - ref: thumb_mid2_upper
           shift: [0.5 * kx, 0.5 * ky]
         - ref: thumb_outer
@@ -156,6 +231,15 @@ outlines:
     - what: outline
       name: keys_raw
     - what: outline
+      name: nav_raw
+      operation: add
+    - what: outline
+      name: mcu_section_raw
+      operation: add
+    - what: outline
+      name: mcu_inner_bridge
+      operation: add
+    - what: outline
       name: thumb_underbelly
       operation: add
     - what: outline
@@ -169,12 +253,21 @@ outlines:
 
   switch_holes:
     - what: rectangle
-      where: true
+      where: /^((?!nav_center|trrs_jack|mcu_board|m2_).)*$/
       size: [13.8, 13.8]
 
+  nav_hole:
+    - what: circle
+      where: [nav_center]
+      radius: 6
+
+  # Pure test plate: solid deck with switch squares and circular nav hole
   test_plate:
     - what: outline
       name: plate_smooth
     - what: outline
       name: switch_holes
+      operation: subtract
+    - what: outline
+      name: nav_hole
       operation: subtract
