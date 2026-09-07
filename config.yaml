@@ -64,7 +64,7 @@ points:
             splay: 0
             column_net: COL5
 
-    middle_extra:
+    extra:
       anchor:
         ref: matrix_middle_bottom
         shift: [0, -ky]
@@ -74,75 +74,6 @@ points:
             name: extra
             column_net: COL0
             row_net: ROW5
-
-    mcu:
-      anchor:
-        ref: matrix_inner_home
-        shift: [27, 26]
-      columns:
-        c1:
-          key:
-            width: 18
-            height: 33
-            name: mcu_board
-
-    mcu_standoffs_top:
-      anchor:
-        ref: mcu_board
-        shift: [0, 19]
-      columns:
-        left:
-          key:
-            shift: [-12, -6.5]
-            width: 4
-            height: 4
-            name: m2_cover_top_left
-        right:
-          key:
-            shift: [-7, -6.5]
-            width: 4
-            height: 4
-            name: m2_cover_top_right
-
-    display:
-      anchor:
-        ref: mcu_board
-        shift: [0, -18.5]
-      columns:
-        c1:
-          key:
-            width: 13
-            height: 2.8
-            name: display_header_5p
-
-    trrs:
-      anchor:
-        ref: mcu_board
-        shift: [10, -25]
-      columns:
-        c1:
-          key:
-            width: 12
-            height: 6
-            name: trrs_jack
-
-    mcu_standoffs_pair:
-      anchor:
-        ref: mcu_board
-        shift: [0, -32]
-      columns:
-        left:
-          key:
-            shift: [-12, 0]
-            width: 4
-            height: 4
-            name: m2_cover_bottom_left
-        right:
-          key:
-            shift: [-7, 0]
-            width: 4
-            height: 4
-            name: m2_cover_bottom_right
 
     thumbs:
       anchor:
@@ -166,11 +97,9 @@ points:
           key:
             splay: -18
             shift: [5.8, -4.63]
-          rows:
-            bottom:
-              name: thumb_t3
-              column_net: COL2
-              row_net: ROW4
+            name: thumb_t3
+            column_net: COL2
+            row_net: ROW4
         t4:
           key:
             splay: -18
@@ -184,9 +113,42 @@ points:
               padding: ky
               rotate: 9
               shift: [-12.8, -2.4]
-              name: thumb_t6
+              name: thumb_t5
               column_net: COL4
               row_net: ROW4
+
+    mcu:
+      anchor:
+        ref: matrix_inner_home
+        shift: [27, 26]
+      columns:
+        c1:
+          key:
+            width: 18
+            height: 33
+            name: mcu_board
+
+    display:
+      anchor:
+        ref: mcu_board
+        shift: [0, -18.5]
+      columns:
+        c1:
+          key:
+            width: 13
+            height: 2.8
+            name: display_header_5p
+
+    trrs:
+      anchor:
+        ref: mcu_board
+        shift: [10, -25]
+      columns:
+        c1:
+          key:
+            width: 12
+            height: 6
+            name: trrs_jack
 
     power_switch_zone:
       anchor:
@@ -209,6 +171,42 @@ points:
             name: reset_switch
             width: 8
             height: 4
+
+    mcu_standoffs_top:
+      anchor:
+        ref: mcu_board
+        shift: [0, 19]
+      columns:
+        left:
+          key:
+            shift: [-12, -6.5]
+            width: 4
+            height: 4
+            name: m2_cover_top_left
+        right:
+          key:
+            shift: [-7, -6.5]
+            width: 4
+            height: 4
+            name: m2_cover_top_right
+
+    mcu_standoffs_pair:
+      anchor:
+        ref: mcu_board
+        shift: [0, -32]
+      columns:
+        left:
+          key:
+            shift: [-12, 0]
+            width: 4
+            height: 4
+            name: m2_cover_bottom_left
+        right:
+          key:
+            shift: [-7, 0]
+            width: 4
+            height: 4
+            name: m2_cover_bottom_right
 
     m2_plate_nw:
       anchor:
@@ -327,7 +325,7 @@ outlines:
           shift: [0.5 * kx, -0.5 * ky]
         - ref: matrix_index_bottom
           shift: [0.5 * kx, -0.5 * ky]
-        - ref: thumb_t6
+        - ref: thumb_t5
           shift: [0.5 * kx, 0.5 * ky]
         - ref: thumb_t4
           shift: [0.5 * kx, -0.5 * ky]
