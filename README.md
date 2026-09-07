@@ -1,8 +1,7 @@
 # oso-keyboard
 
-Split ergo, 30 keys per half. Column stagger, pinky drop, splay, extra
-middle-column key, 5-key thumb cluster. Kailh Choc v1, hotswap, MBK or
-other Choc-spaced caps.
+Split ergo, 30 keys per half. Complete column stagger / finger splay, extra
+middle-column key, 5-key thumb cluster. Kailh Choc v1, hotswap, Choc-spaced caps.
 
 Same PCB for a wireless or wired build.
 - Wireless: ZMK on nice!nano / SuperMini nRF, Seeed XIAO BLE dongle

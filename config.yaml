@@ -144,6 +144,7 @@ points:
             width: 18
             height: 33
             name: mcu_board
+
     thumbs:
       anchor:
         ref: matrix_middle_bottom
@@ -207,6 +208,72 @@ points:
             name: reset_switch
             width: 8
             height: 4
+
+    m2_plate_nw:
+      anchor:
+        ref: matrix_outer_num
+        shift: [-8, 8]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_plate_nw
+
+    m2_plate_sw:
+      anchor:
+        ref: matrix_outer_bottom
+        shift: [-8, -8]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_plate_sw
+
+    m2_plate_ne:
+      anchor:
+        ref: matrix_inner_num
+        shift: [8, 8]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_plate_ne
+
+    m2_plate_se:
+      anchor:
+        ref: matrix_inner_bottom
+        shift: [6, -8]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_plate_se
+
+    m2_plate_thumb:
+      anchor:
+        ref: thumb_mid2
+        shift: [0, -9]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_plate_thumb
+
+    m2_case_nav:
+      anchor:
+        ref: nav_center
+        shift: [10, 8]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_case_nav
 
 outlines:
   keys_raw:
@@ -297,7 +364,6 @@ outlines:
         - ref: matrix_middle_num
         - ref: matrix_ring_num
 
-  # 1. THE FULL PCB OUTLINE (Base Layer)
   pcb_raw:
     - what: outline
       name: keys_raw
@@ -322,7 +388,6 @@ outlines:
       name: pcb_raw
       fillet: 2
 
-  # 2. THE FR4 SWITCH PLATE OUTLINE (Keys Only)
   switch_plate_raw:
     - what: outline
       name: keys_raw
@@ -343,17 +408,29 @@ outlines:
       where: [/matrix_/, /^thumb_/]
       size: [13.8, 13.8]
 
-  m2_screw_holes:
+  m2_cover_holes:
     - what: circle
       where: /^m2_cover_/
       radius: 1.1
 
-  # 3. THE FINAL FR4 PLATE EXPORT
+  m2_plate_holes:
+    - what: circle
+      where: /^m2_plate_/
+      radius: 1.1
+
+  m2_case_nav_hole:
+    - what: circle
+      where: [m2_case_nav]
+      radius: 1.1
+
   fr4_switch_plate:
     - what: outline
       name: switch_plate_smooth
     - what: outline
       name: switch_holes
+      operation: subtract
+    - what: outline
+      name: m2_plate_holes
       operation: subtract
 
   mcu_cover_raw:
@@ -369,7 +446,7 @@ outlines:
       name: mcu_cover_raw
       fillet: 1.5
     - what: outline
-      name: m2_screw_holes
+      name: m2_cover_holes
       operation: subtract
 
 pcbs:
@@ -377,7 +454,6 @@ pcbs:
     template: kicad8
     outlines:
       main:
-        # Ensure the PCB uses the full board outline, not just the switch plate
         outline: pcb_smooth
     footprints:
       choc:
@@ -437,12 +513,30 @@ pcbs:
         params:
           reversible: false
           include_labels: true
-      m2:
+      m2_cover:
         what: ceoloide/mounting_hole_npth
         where: /^m2_cover_/
         params:
           hole_size: 2.2
           hole_drill: 2.2
+      m2_plate:
+        what: ceoloide/mounting_hole_npth
+        where: /^m2_plate_/
+        params:
+          hole_size: 2.2
+          hole_drill: 2.2
+      m2_nav:
+        what: ceoloide/mounting_hole_npth
+        where: m2_case_nav
+        params:
+          hole_size: 2.2
+          hole_drill: 2.2
+      nav_mark:
+        what: ceoloide/mounting_hole_npth
+        where: nav_center
+        params:
+          hole_size: 0.8
+          hole_drill: 0.8
       bat_p:
         what: ceoloide/mounting_hole_plated
         where: mcu_board
