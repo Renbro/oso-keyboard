@@ -71,14 +71,14 @@ points:
       columns:
         c1:
           key:
-            name: matrix_middle_extra
-            column_net: COL3
-            row_net: ROW_EXTRA
+            name: extra
+            column_net: COL0
+            row_net: ROW5
 
     mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [28, 26]
+        shift: [27, 26]
       columns:
         c1:
           key:
@@ -118,7 +118,7 @@ points:
     trrs:
       anchor:
         ref: mcu_board
-        shift: [10, -24]
+        shift: [10, -25]
       columns:
         c1:
           key:
@@ -129,7 +129,7 @@ points:
     mcu_standoffs_pair:
       anchor:
         ref: mcu_board
-        shift: [0, -31]
+        shift: [0, -32]
       columns:
         left:
           key:
@@ -144,17 +144,6 @@ points:
             height: 4
             name: m2_cover_bottom_right
 
-    nav:
-      anchor:
-        ref: mcu_board
-        shift: [-8, -46]
-      columns:
-        c1:
-          key:
-            width: 14
-            height: 14
-            name: nav_center
-
     thumbs:
       anchor:
         ref: matrix_middle_bottom
@@ -163,43 +152,45 @@ points:
       columns:
         t1:
           key:
-            name: thumb_inner
-            column_net: COL_T1
-            row_net: ROW_THUMB
+            name: thumb_t1
+            column_net: COL0
+            row_net: ROW4
         t2:
           key:
             splay: -21
             shift: [2.85, -3]
-            name: thumb_mid1
-            column_net: COL_T2
-            row_net: ROW_THUMB
+            name: thumb_t2
+            column_net: COL1
+            row_net: ROW4
         t3:
           key:
             splay: -18
             shift: [5.8, -4.63]
           rows:
             bottom:
-              name: thumb_mid2
-              column_net: COL_T3
-              row_net: ROW_THUMB
+              name: thumb_t3
+              column_net: COL2
+              row_net: ROW4
         t4:
           key:
             splay: -18
             shift: [9.2, -5.28]
-            name: thumb_mid3
-            column_net: COL_T4
-            row_net: ROW_THUMB
-        t5:
-          key:
-            splay: -21
-            shift: [13.2, -4.7]
-            name: thumb_outer
-            column_net: COL_T5
-            row_net: ROW_THUMB
+          rows:
+            bottom:
+              name: thumb_t4
+              column_net: COL3
+              row_net: ROW4
+            upper:
+              padding: ky
+              rotate: 9
+              shift: [-12.8, -2.4]
+              name: thumb_t6
+              column_net: COL4
+              row_net: ROW4
 
     power_switch_zone:
       anchor:
-        ref: matrix_ring_num
+        ref: matrix_index_num
         shift: [0, 10.5]
       columns:
         c1:
@@ -210,7 +201,7 @@ points:
 
     reset_switch_zone:
       anchor:
-        ref: matrix_index_num
+        ref: matrix_inner_num
         shift: [0, 10.5]
       columns:
         c1:
@@ -265,7 +256,7 @@ points:
 
     m2_plate_thumb:
       anchor:
-        ref: thumb_mid2
+        ref: thumb_t3
         shift: [0, -9]
       columns:
         c1:
@@ -288,13 +279,8 @@ points:
 outlines:
   keys_raw:
     - what: rectangle
-      where: [/matrix_/, /^thumb_/]
+      where: [/matrix_/, /^thumb_/, extra]
       size: [kx + 1, ky + 1]
-
-  nav_raw:
-    - what: rectangle
-      where: [nav_center]
-      size: [14, 14]
 
   mcu_section_raw:
     - what: polygon
@@ -323,8 +309,6 @@ outlines:
           shift: [-9.5, 17.5]
         - ref: m2_cover_bottom_left
           shift: [-4, -3]
-        - ref: nav_center
-          shift: [0, 6]
         - ref: matrix_inner_home
           shift: [0.5 * kx + 1, -0.5 * ky]
         - ref: matrix_inner_top
@@ -337,19 +321,19 @@ outlines:
           shift: [-0.5 * kx, -0.5 * ky]
         - ref: matrix_ring_bottom
           shift: [-0.5 * kx, -0.5 * ky]
-        - ref: matrix_middle_extra
+        - ref: extra
           shift: [-0.5 * kx, -0.5 * ky]
-        - ref: matrix_middle_extra
+        - ref: extra
           shift: [0.5 * kx, -0.5 * ky]
         - ref: matrix_index_bottom
           shift: [0.5 * kx, -0.5 * ky]
-        - ref: thumb_outer
+        - ref: thumb_t6
+          shift: [0.5 * kx, 0.5 * ky]
+        - ref: thumb_t4
           shift: [0.5 * kx, -0.5 * ky]
-        - ref: thumb_mid3
-          shift: [0.5 * kx, -0.5 * ky]
-        - ref: thumb_mid2
+        - ref: thumb_t3
           shift: [0, -0.5 * ky]
-        - ref: thumb_inner
+        - ref: thumb_t1
           shift: [-0.5 * kx, -0.5 * ky]
 
   column_bridges:
@@ -368,16 +352,13 @@ outlines:
     - what: polygon
       points:
         - ref: matrix_ring_bottom
-        - ref: matrix_middle_extra
+        - ref: extra
         - ref: matrix_middle_num
         - ref: matrix_ring_num
 
   pcb_raw:
     - what: outline
       name: keys_raw
-    - what: outline
-      name: nav_raw
-      operation: add
     - what: outline
       name: mcu_section_raw
       operation: add
@@ -413,7 +394,7 @@ outlines:
 
   switch_holes:
     - what: rectangle
-      where: [/matrix_/, /^thumb_/]
+      where: [/matrix_/, /^thumb_/, extra]
       size: [13.8, 13.8]
 
   m2_cover_holes:
@@ -470,7 +451,7 @@ pcbs:
     footprints:
       choc:
         what: ceoloide/switch_choc_v1_v2
-        where: [/matrix_/, /^thumb_/]
+        where: [/matrix_/, /^thumb_/, extra]
         params:
           from: "{{colrow}}"
           to: "{{column_net}}"
@@ -482,7 +463,7 @@ pcbs:
           include_corner_marks: true
       diode:
         what: ceoloide/diode_tht_sod123
-        where: [/matrix_/, /^thumb_/]
+        where: [/matrix_/, /^thumb_/, extra]
         params:
           from: "{{colrow}}"
           to: "{{row_net}}"
@@ -542,12 +523,6 @@ pcbs:
         params:
           hole_size: 2.2
           hole_drill: 2.2
-      nav_mark:
-        what: ceoloide/mounting_hole_npth
-        where: nav_center
-        params:
-          hole_size: 0.8
-          hole_drill: 0.8
       bat_p:
         what: ceoloide/mounting_hole_plated
         where: mcu_board

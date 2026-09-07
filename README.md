@@ -3,11 +3,10 @@
 A functional beast over a minimal beauty. Column stagger and splay kept aggressive on purpose — not flattened to make the outline prettier. Rather extra keys for the odd case than find they are missing when you would like to have them.
 
 - Split ergo
-- 4×6+1 and a 5-key thumb arc per half
+- 4×6+1 and a 5-key thumb cluster per half
 - Choc v1 hotswap only
 - ZMK (wireless) and QMK / Vial (wired) on the same PCB
 - 5-pin header: nice!view or I2C OLED
-- E-Switch JS5208 5-way (Adafruit 4697 cap)
 
 ## Parts
 
@@ -23,8 +22,6 @@ Both builds:
 - 60× 1N4148W SOD-123
 - 2× MCU, Pro Micro footprint
 - 4× 12-pin 2.54 mm female headers
-- 2× E-Switch JS5208
-- 2× Adafruit 4697 cap
 - 2× reset (SKHLLCA010 or equivalent)
 - M2 standoffs and screws
 
