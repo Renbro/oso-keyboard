@@ -78,7 +78,7 @@ points:
     mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [24, 36]
+        shift: [28, 26]
       columns:
         c1:
           key:
@@ -107,7 +107,7 @@ points:
     display:
       anchor:
         ref: mcu_board
-        shift: [0, -18.1]
+        shift: [0, -18.5]
       columns:
         c1:
           key:
@@ -118,7 +118,7 @@ points:
     trrs:
       anchor:
         ref: mcu_board
-        shift: [3, -24]
+        shift: [10, -24]
       columns:
         c1:
           key:
@@ -129,25 +129,25 @@ points:
     mcu_standoffs_pair:
       anchor:
         ref: mcu_board
-        shift: [0, -30.5]
+        shift: [0, -31]
       columns:
         left:
           key:
-            shift: [-5, 0]
+            shift: [-12, 0]
             width: 4
             height: 4
             name: m2_cover_bottom_left
         right:
           key:
-            shift: [-14, 0]
+            shift: [-7, 0]
             width: 4
             height: 4
-            name: m2_cover_bottom_light
+            name: m2_cover_bottom_right
 
     nav:
       anchor:
         ref: mcu_board
-        shift: [0, -51] # White space gap below the standoffs
+        shift: [-8, -46]
       columns:
         c1:
           key:
@@ -273,6 +273,18 @@ points:
             width: 4
             height: 4
             name: m2_plate_thumb
+
+    m2_mcu:
+      anchor:
+        ref: trrs_jack
+        shift: [-15, 0]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_mcu
+
 outlines:
   keys_raw:
     - what: rectangle
@@ -331,9 +343,9 @@ outlines:
           shift: [0.5 * kx, -0.5 * ky]
         - ref: matrix_index_bottom
           shift: [0.5 * kx, -0.5 * ky]
-        - ref: nav_center
-          shift: [6, -6]
         - ref: thumb_outer
+          shift: [0.5 * kx, -0.5 * ky]
+        - ref: thumb_mid3
           shift: [0.5 * kx, -0.5 * ky]
         - ref: thumb_mid2
           shift: [0, -0.5 * ky]
@@ -414,9 +426,9 @@ outlines:
       where: /^m2_plate_/
       radius: 1.1
 
-  m2_case_nav_hole:
+  m2_mcu_hole:
     - what: circle
-      where: [m2_case_nav]
+      where: [m2_mcu]
       radius: 1.1
 
   fr4_switch_plate:
@@ -434,6 +446,10 @@ outlines:
       name: mcu_section_raw
     - what: rectangle
       where: m2_cover_top_left
+      size: [8, 8]
+      operation: add
+    - what: rectangle
+      where: m2_cover_top_right
       size: [8, 8]
       operation: add
 
@@ -479,7 +495,7 @@ pcbs:
           show_instructions: false
       trrs:
         what: ceoloide/trrs_pj320a
-        where: mcu_board
+        where: trrs_jack
         params:
           reversible: false
           SL: GND
@@ -487,7 +503,6 @@ pcbs:
           R1: VCC
           TP: VCC
         adjust:
-          shift: [11, -6]
           rotate: -90
       power:
         what: ceoloide/power_switch_smd_side
@@ -521,9 +536,9 @@ pcbs:
         params:
           hole_size: 2.2
           hole_drill: 2.2
-      m2_nav:
+      m2_mcu:
         what: ceoloide/mounting_hole_npth
-        where: m2_case_nav
+        where: m2_mcu
         params:
           hole_size: 2.2
           hole_drill: 2.2
