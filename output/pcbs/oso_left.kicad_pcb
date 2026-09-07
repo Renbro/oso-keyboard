@@ -11,7 +11,7 @@
   (paper "A3")
   (title_block
     (title "oso_left")
-    (date "2026-09-06")
+    (date "2026-09-07")
     (rev "v1.0.0")
     (company "Unknown")
   )
@@ -753,9 +753,9 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 36.7348828 -21.2826429 -3)
+    (at 36.1869757 -21.2347072 -2)
     (property "Reference" "S9"
-      (at 0 8.8 -3)
+      (at 0 8.8 -2)
       (layer "B.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -764,12 +764,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -3) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 0 -2) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -3) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -3) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5.5 0 -2) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at -5.5 0 -2) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -784,7 +784,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -3) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 -5.95 -2) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -808,14 +808,14 @@
     
     
     
-    (pad "1" smd rect (at -3.275 -5.95 -3) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 14 "ring_bottom"))
+    (pad "1" smd rect (at -3.275 -5.95 -2) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 14 "ring_bottom"))
     
 
     
-    (pad "2" smd rect (at 8.275 -3.75 -3) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 15 "COL2"))
+    (pad "2" smd rect (at 8.275 -3.75 -2) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 15 "COL2"))
 
     
-    (pad "" np_thru_hole circle (at 5 -3.75 192) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5 -3.75 193) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
   )
@@ -823,9 +823,9 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 37.6245941 -38.259344999999996 -3)
+    (at 36.780267099999996 -38.224351299999995 -2)
     (property "Reference" "S10"
-      (at 0 8.8 -3)
+      (at 0 8.8 -2)
       (layer "B.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -834,12 +834,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -3) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 0 -2) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -3) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -3) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5.5 0 -2) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at -5.5 0 -2) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -854,7 +854,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -3) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 -5.95 -2) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -878,14 +878,14 @@
     
     
     
-    (pad "1" smd rect (at -3.275 -5.95 -3) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 16 "ring_home"))
+    (pad "1" smd rect (at -3.275 -5.95 -2) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 16 "ring_home"))
     
 
     
-    (pad "2" smd rect (at 8.275 -3.75 -3) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 15 "COL2"))
+    (pad "2" smd rect (at 8.275 -3.75 -2) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 15 "COL2"))
 
     
-    (pad "" np_thru_hole circle (at 5 -3.75 192) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5 -3.75 193) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
   )
@@ -893,9 +893,9 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 38.514305400000005 -55.23604709999999 -3)
+    (at 37.373558499999994 -55.213995399999995 -2)
     (property "Reference" "S11"
-      (at 0 8.8 -3)
+      (at 0 8.8 -2)
       (layer "B.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -904,12 +904,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -3) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 0 -2) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -3) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -3) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5.5 0 -2) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at -5.5 0 -2) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -924,7 +924,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -3) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 -5.95 -2) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -948,14 +948,14 @@
     
     
     
-    (pad "1" smd rect (at -3.275 -5.95 -3) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 17 "ring_top"))
+    (pad "1" smd rect (at -3.275 -5.95 -2) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 17 "ring_top"))
     
 
     
-    (pad "2" smd rect (at 8.275 -3.75 -3) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 15 "COL2"))
+    (pad "2" smd rect (at 8.275 -3.75 -2) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 15 "COL2"))
 
     
-    (pad "" np_thru_hole circle (at 5 -3.75 192) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5 -3.75 193) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
   )
@@ -963,9 +963,9 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 39.40401670000001 -72.21274919999999 -3)
+    (at 37.96684989999999 -72.2036395 -2)
     (property "Reference" "S12"
-      (at 0 8.8 -3)
+      (at 0 8.8 -2)
       (layer "B.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -974,12 +974,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -3) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 0 -2) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -3) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -3) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5.5 0 -2) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at -5.5 0 -2) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -994,7 +994,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -3) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 -5.95 -2) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1018,14 +1018,14 @@
     
     
     
-    (pad "1" smd rect (at -3.275 -5.95 -3) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 18 "ring_num"))
+    (pad "1" smd rect (at -3.275 -5.95 -2) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 18 "ring_num"))
     
 
     
-    (pad "2" smd rect (at 8.275 -3.75 -3) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 15 "COL2"))
+    (pad "2" smd rect (at 8.275 -3.75 -2) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 15 "COL2"))
 
     
-    (pad "" np_thru_hole circle (at 5 -3.75 192) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5 -3.75 193) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
   )
@@ -1033,7 +1033,7 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 57.0476572 -26.7270158 -9)
+    (at 56.2017608 -27.0397376 -9)
     (property "Reference" "S13"
       (at 0 8.8 -9)
       (layer "B.SilkS")
@@ -1103,7 +1103,7 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 59.70704310000001 -43.5177176 -9)
+    (at 58.861146700000006 -43.8304394 -9)
     (property "Reference" "S14"
       (at 0 8.8 -9)
       (layer "B.SilkS")
@@ -1173,7 +1173,7 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 62.36642900000001 -60.3084194 -9)
+    (at 61.52053260000001 -60.621141200000004 -9)
     (property "Reference" "S15"
       (at 0 8.8 -9)
       (layer "B.SilkS")
@@ -1243,7 +1243,7 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 65.02581490000001 -77.0991212 -9)
+    (at 64.17991850000001 -77.411843 -9)
     (property "Reference" "S16"
       (at 0 8.8 -9)
       (layer "B.SilkS")
@@ -1313,9 +1313,9 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 74.7186944 -16.8409425 -9)
+    (at 73.872798 -17.153664399999997 -13)
     (property "Reference" "S17"
-      (at 0 8.8 -9)
+      (at 0 8.8 -13)
       (layer "B.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -1324,12 +1324,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -9) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 0 -13) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at -5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1344,7 +1344,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -9) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 -5.95 -13) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1368,14 +1368,14 @@
     
     
     
-    (pad "1" smd rect (at -3.275 -5.95 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 24 "index_bottom"))
+    (pad "1" smd rect (at -3.275 -5.95 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 24 "index_bottom"))
     
 
     
-    (pad "2" smd rect (at 8.275 -3.75 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 25 "COL4"))
+    (pad "2" smd rect (at 8.275 -3.75 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 25 "COL4"))
 
     
-    (pad "" np_thru_hole circle (at 5 -3.75 186) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5 -3.75 182) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
   )
@@ -1383,9 +1383,9 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 77.37808030000001 -33.631644300000005 -9)
+    (at 77.69696590000001 -33.717955499999995 -13)
     (property "Reference" "S18"
-      (at 0 8.8 -9)
+      (at 0 8.8 -13)
       (layer "B.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -1394,12 +1394,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -9) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 0 -13) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at -5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1414,7 +1414,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -9) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 -5.95 -13) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1438,14 +1438,14 @@
     
     
     
-    (pad "1" smd rect (at -3.275 -5.95 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 26 "index_home"))
+    (pad "1" smd rect (at -3.275 -5.95 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 26 "index_home"))
     
 
     
-    (pad "2" smd rect (at 8.275 -3.75 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 25 "COL4"))
+    (pad "2" smd rect (at 8.275 -3.75 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 25 "COL4"))
 
     
-    (pad "" np_thru_hole circle (at 5 -3.75 186) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5 -3.75 182) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
   )
@@ -1453,9 +1453,9 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 80.03746620000001 -50.422346100000006 -9)
+    (at 81.52113380000002 -50.28224659999999 -13)
     (property "Reference" "S19"
-      (at 0 8.8 -9)
+      (at 0 8.8 -13)
       (layer "B.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -1464,12 +1464,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -9) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 0 -13) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at -5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1484,7 +1484,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -9) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 -5.95 -13) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1508,14 +1508,14 @@
     
     
     
-    (pad "1" smd rect (at -3.275 -5.95 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 27 "index_top"))
+    (pad "1" smd rect (at -3.275 -5.95 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 27 "index_top"))
     
 
     
-    (pad "2" smd rect (at 8.275 -3.75 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 25 "COL4"))
+    (pad "2" smd rect (at 8.275 -3.75 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 25 "COL4"))
 
     
-    (pad "" np_thru_hole circle (at 5 -3.75 186) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5 -3.75 182) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
   )
@@ -1523,9 +1523,9 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 82.69685210000002 -67.2130479 -9)
+    (at 85.34530170000002 -66.8465377 -13)
     (property "Reference" "S20"
-      (at 0 8.8 -9)
+      (at 0 8.8 -13)
       (layer "B.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -1534,12 +1534,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -9) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 0 -13) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at -5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1554,7 +1554,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -9) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 -5.95 -13) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1578,14 +1578,14 @@
     
     
     
-    (pad "1" smd rect (at -3.275 -5.95 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 28 "index_num"))
+    (pad "1" smd rect (at -3.275 -5.95 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 28 "index_num"))
     
 
     
-    (pad "2" smd rect (at 8.275 -3.75 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 25 "COL4"))
+    (pad "2" smd rect (at 8.275 -3.75 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 25 "COL4"))
 
     
-    (pad "" np_thru_hole circle (at 5 -3.75 186) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5 -3.75 182) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
   )
@@ -1593,9 +1593,9 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 92.5461661 -7.942557600000001 -9)
+    (at 91.03612290000001 -7.033373899999997 -13)
     (property "Reference" "S21"
-      (at 0 8.8 -9)
+      (at 0 8.8 -13)
       (layer "B.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -1604,12 +1604,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -9) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 0 -13) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at -5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1624,7 +1624,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -9) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 -5.95 -13) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1648,14 +1648,14 @@
     
     
     
-    (pad "1" smd rect (at -3.275 -5.95 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 29 "inner_bottom"))
+    (pad "1" smd rect (at -3.275 -5.95 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 29 "inner_bottom"))
     
 
     
-    (pad "2" smd rect (at 8.275 -3.75 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 30 "COL5"))
+    (pad "2" smd rect (at 8.275 -3.75 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 30 "COL5"))
 
     
-    (pad "" np_thru_hole circle (at 5 -3.75 186) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5 -3.75 182) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
   )
@@ -1663,9 +1663,9 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 95.205552 -24.7332594 -9)
+    (at 94.86029080000002 -23.597664999999996 -13)
     (property "Reference" "S22"
-      (at 0 8.8 -9)
+      (at 0 8.8 -13)
       (layer "B.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -1674,12 +1674,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -9) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 0 -13) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at -5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1694,7 +1694,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -9) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 -5.95 -13) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1718,14 +1718,14 @@
     
     
     
-    (pad "1" smd rect (at -3.275 -5.95 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 31 "inner_home"))
+    (pad "1" smd rect (at -3.275 -5.95 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 31 "inner_home"))
     
 
     
-    (pad "2" smd rect (at 8.275 -3.75 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 30 "COL5"))
+    (pad "2" smd rect (at 8.275 -3.75 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 30 "COL5"))
 
     
-    (pad "" np_thru_hole circle (at 5 -3.75 186) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5 -3.75 182) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
   )
@@ -1733,9 +1733,9 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 97.8649379 -41.5239612 -9)
+    (at 98.68445870000002 -40.1619561 -13)
     (property "Reference" "S23"
-      (at 0 8.8 -9)
+      (at 0 8.8 -13)
       (layer "B.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -1744,12 +1744,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -9) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 0 -13) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at -5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1764,7 +1764,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -9) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 -5.95 -13) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1788,14 +1788,14 @@
     
     
     
-    (pad "1" smd rect (at -3.275 -5.95 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 32 "inner_top"))
+    (pad "1" smd rect (at -3.275 -5.95 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 32 "inner_top"))
     
 
     
-    (pad "2" smd rect (at 8.275 -3.75 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 30 "COL5"))
+    (pad "2" smd rect (at 8.275 -3.75 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 30 "COL5"))
 
     
-    (pad "" np_thru_hole circle (at 5 -3.75 186) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5 -3.75 182) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
   )
@@ -1803,9 +1803,9 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 100.5243238 -58.314663 -9)
+    (at 102.50862660000003 -56.726247199999996 -13)
     (property "Reference" "S24"
-      (at 0 8.8 -9)
+      (at 0 8.8 -13)
       (layer "B.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -1814,12 +1814,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -9) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 0 -13) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -9) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at -5.5 0 -13) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1834,7 +1834,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -9) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 -5.95 -13) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1858,14 +1858,14 @@
     
     
     
-    (pad "1" smd rect (at -3.275 -5.95 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 33 "inner_num"))
+    (pad "1" smd rect (at -3.275 -5.95 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 33 "inner_num"))
     
 
     
-    (pad "2" smd rect (at 8.275 -3.75 -9) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 30 "COL5"))
+    (pad "2" smd rect (at 8.275 -3.75 -13) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 30 "COL5"))
 
     
-    (pad "" np_thru_hole circle (at 5 -3.75 186) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 5 -3.75 182) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
     
     
   )
@@ -1873,7 +1873,7 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 54.3882713 -9.936314 -9)
+    (at 53.5423749 -10.249035799999998 -9)
     (property "Reference" "S25"
       (at 0 8.8 -9)
       (layer "B.SilkS")
@@ -1943,7 +1943,7 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 52.2597851 9.8948723 14)
+    (at 51.293219 9.704783299999999 14)
     (property "Reference" "S26"
       (at 0 8.8 14)
       (layer "B.SilkS")
@@ -2013,7 +2013,7 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 73.1585524 8.6233224 -7)
+    (at 72.19198630000001 8.433233399999999 -7)
     (property "Reference" "S27"
       (at 0 8.8 -7)
       (layer "B.SilkS")
@@ -2083,7 +2083,7 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 92.8536434 14.2612648 -25)
+    (at 91.8870773 14.071175799999999 -25)
     (property "Reference" "S28"
       (at 0 8.8 -25)
       (layer "B.SilkS")
@@ -2153,7 +2153,7 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 112.5151538 5.2238419 -34)
+    (at 111.5485877 5.0337529 -34)
     (property "Reference" "S29"
       (at 0 8.8 -34)
       (layer "B.SilkS")
@@ -2223,7 +2223,7 @@
 
   (footprint "ceoloide:switch_choc_v1_v2"
     (layer "B.Cu")
-    (at 109.9011314 25.779553399999998 -43)
+    (at 108.9345653 25.589464399999997 -43)
     (property "Reference" "S30"
       (at 0 8.8 -43)
       (layer "B.SilkS")
@@ -2485,9 +2485,9 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 36.7348828 -21.2826429 -3)
+        (at 36.1869757 -21.2347072 -2)
         (property "Reference" "D9"
-            (at 0 0 -3)
+            (at 0 0 -2)
             (layer "B.SilkS")
             hide
             (effects (font (size 1 1) (thickness 0.15)))
@@ -2501,17 +2501,17 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 -3) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 45 "ROW0"))
-      (pad "2" smd rect (at 1.65 0 -3) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 14 "ring_bottom"))
+      (pad "1" smd rect (at -1.65 0 -2) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 45 "ROW0"))
+      (pad "2" smd rect (at 1.65 0 -2) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 14 "ring_bottom"))
         
     )
         
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 37.6245941 -38.259344999999996 -3)
+        (at 36.780267099999996 -38.224351299999995 -2)
         (property "Reference" "D10"
-            (at 0 0 -3)
+            (at 0 0 -2)
             (layer "B.SilkS")
             hide
             (effects (font (size 1 1) (thickness 0.15)))
@@ -2525,17 +2525,17 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 -3) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 46 "ROW1"))
-      (pad "2" smd rect (at 1.65 0 -3) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 16 "ring_home"))
+      (pad "1" smd rect (at -1.65 0 -2) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 46 "ROW1"))
+      (pad "2" smd rect (at 1.65 0 -2) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 16 "ring_home"))
         
     )
         
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 38.514305400000005 -55.23604709999999 -3)
+        (at 37.373558499999994 -55.213995399999995 -2)
         (property "Reference" "D11"
-            (at 0 0 -3)
+            (at 0 0 -2)
             (layer "B.SilkS")
             hide
             (effects (font (size 1 1) (thickness 0.15)))
@@ -2549,17 +2549,17 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 -3) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 47 "ROW2"))
-      (pad "2" smd rect (at 1.65 0 -3) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 17 "ring_top"))
+      (pad "1" smd rect (at -1.65 0 -2) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 47 "ROW2"))
+      (pad "2" smd rect (at 1.65 0 -2) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 17 "ring_top"))
         
     )
         
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 39.40401670000001 -72.21274919999999 -3)
+        (at 37.96684989999999 -72.2036395 -2)
         (property "Reference" "D12"
-            (at 0 0 -3)
+            (at 0 0 -2)
             (layer "B.SilkS")
             hide
             (effects (font (size 1 1) (thickness 0.15)))
@@ -2573,15 +2573,15 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 -3) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 48 "ROW3"))
-      (pad "2" smd rect (at 1.65 0 -3) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 18 "ring_num"))
+      (pad "1" smd rect (at -1.65 0 -2) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 48 "ROW3"))
+      (pad "2" smd rect (at 1.65 0 -2) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 18 "ring_num"))
         
     )
         
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 57.0476572 -26.7270158 -9)
+        (at 56.2017608 -27.0397376 -9)
         (property "Reference" "D13"
             (at 0 0 -9)
             (layer "B.SilkS")
@@ -2605,7 +2605,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 59.70704310000001 -43.5177176 -9)
+        (at 58.861146700000006 -43.8304394 -9)
         (property "Reference" "D14"
             (at 0 0 -9)
             (layer "B.SilkS")
@@ -2629,7 +2629,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 62.36642900000001 -60.3084194 -9)
+        (at 61.52053260000001 -60.621141200000004 -9)
         (property "Reference" "D15"
             (at 0 0 -9)
             (layer "B.SilkS")
@@ -2653,7 +2653,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 65.02581490000001 -77.0991212 -9)
+        (at 64.17991850000001 -77.411843 -9)
         (property "Reference" "D16"
             (at 0 0 -9)
             (layer "B.SilkS")
@@ -2677,9 +2677,9 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 74.7186944 -16.8409425 -9)
+        (at 73.872798 -17.153664399999997 -13)
         (property "Reference" "D17"
-            (at 0 0 -9)
+            (at 0 0 -13)
             (layer "B.SilkS")
             hide
             (effects (font (size 1 1) (thickness 0.15)))
@@ -2693,17 +2693,17 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 45 "ROW0"))
-      (pad "2" smd rect (at 1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 24 "index_bottom"))
+      (pad "1" smd rect (at -1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 45 "ROW0"))
+      (pad "2" smd rect (at 1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 24 "index_bottom"))
         
     )
         
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 77.37808030000001 -33.631644300000005 -9)
+        (at 77.69696590000001 -33.717955499999995 -13)
         (property "Reference" "D18"
-            (at 0 0 -9)
+            (at 0 0 -13)
             (layer "B.SilkS")
             hide
             (effects (font (size 1 1) (thickness 0.15)))
@@ -2717,17 +2717,17 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 46 "ROW1"))
-      (pad "2" smd rect (at 1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 26 "index_home"))
+      (pad "1" smd rect (at -1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 46 "ROW1"))
+      (pad "2" smd rect (at 1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 26 "index_home"))
         
     )
         
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 80.03746620000001 -50.422346100000006 -9)
+        (at 81.52113380000002 -50.28224659999999 -13)
         (property "Reference" "D19"
-            (at 0 0 -9)
+            (at 0 0 -13)
             (layer "B.SilkS")
             hide
             (effects (font (size 1 1) (thickness 0.15)))
@@ -2741,17 +2741,17 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 47 "ROW2"))
-      (pad "2" smd rect (at 1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 27 "index_top"))
+      (pad "1" smd rect (at -1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 47 "ROW2"))
+      (pad "2" smd rect (at 1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 27 "index_top"))
         
     )
         
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 82.69685210000002 -67.2130479 -9)
+        (at 85.34530170000002 -66.8465377 -13)
         (property "Reference" "D20"
-            (at 0 0 -9)
+            (at 0 0 -13)
             (layer "B.SilkS")
             hide
             (effects (font (size 1 1) (thickness 0.15)))
@@ -2765,17 +2765,17 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 48 "ROW3"))
-      (pad "2" smd rect (at 1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 28 "index_num"))
+      (pad "1" smd rect (at -1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 48 "ROW3"))
+      (pad "2" smd rect (at 1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 28 "index_num"))
         
     )
         
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 92.5461661 -7.942557600000001 -9)
+        (at 91.03612290000001 -7.033373899999997 -13)
         (property "Reference" "D21"
-            (at 0 0 -9)
+            (at 0 0 -13)
             (layer "B.SilkS")
             hide
             (effects (font (size 1 1) (thickness 0.15)))
@@ -2789,17 +2789,17 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 45 "ROW0"))
-      (pad "2" smd rect (at 1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 29 "inner_bottom"))
+      (pad "1" smd rect (at -1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 45 "ROW0"))
+      (pad "2" smd rect (at 1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 29 "inner_bottom"))
         
     )
         
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 95.205552 -24.7332594 -9)
+        (at 94.86029080000002 -23.597664999999996 -13)
         (property "Reference" "D22"
-            (at 0 0 -9)
+            (at 0 0 -13)
             (layer "B.SilkS")
             hide
             (effects (font (size 1 1) (thickness 0.15)))
@@ -2813,17 +2813,17 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 46 "ROW1"))
-      (pad "2" smd rect (at 1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 31 "inner_home"))
+      (pad "1" smd rect (at -1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 46 "ROW1"))
+      (pad "2" smd rect (at 1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 31 "inner_home"))
         
     )
         
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 97.8649379 -41.5239612 -9)
+        (at 98.68445870000002 -40.1619561 -13)
         (property "Reference" "D23"
-            (at 0 0 -9)
+            (at 0 0 -13)
             (layer "B.SilkS")
             hide
             (effects (font (size 1 1) (thickness 0.15)))
@@ -2837,17 +2837,17 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 47 "ROW2"))
-      (pad "2" smd rect (at 1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 32 "inner_top"))
+      (pad "1" smd rect (at -1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 47 "ROW2"))
+      (pad "2" smd rect (at 1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 32 "inner_top"))
         
     )
         
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 100.5243238 -58.314663 -9)
+        (at 102.50862660000003 -56.726247199999996 -13)
         (property "Reference" "D24"
-            (at 0 0 -9)
+            (at 0 0 -13)
             (layer "B.SilkS")
             hide
             (effects (font (size 1 1) (thickness 0.15)))
@@ -2861,15 +2861,15 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 48 "ROW3"))
-      (pad "2" smd rect (at 1.65 0 -9) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 33 "inner_num"))
+      (pad "1" smd rect (at -1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 48 "ROW3"))
+      (pad "2" smd rect (at 1.65 0 -13) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 33 "inner_num"))
         
     )
         
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 54.3882713 -9.936314 -9)
+        (at 53.5423749 -10.249035799999998 -9)
         (property "Reference" "D25"
             (at 0 0 -9)
             (layer "B.SilkS")
@@ -2893,7 +2893,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 52.2597851 9.8948723 14)
+        (at 51.293219 9.704783299999999 14)
         (property "Reference" "D26"
             (at 0 0 14)
             (layer "B.SilkS")
@@ -2917,7 +2917,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 73.1585524 8.6233224 -7)
+        (at 72.19198630000001 8.433233399999999 -7)
         (property "Reference" "D27"
             (at 0 0 -7)
             (layer "B.SilkS")
@@ -2941,7 +2941,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 92.8536434 14.2612648 -25)
+        (at 91.8870773 14.071175799999999 -25)
         (property "Reference" "D28"
             (at 0 0 -25)
             (layer "B.SilkS")
@@ -2965,7 +2965,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 112.5151538 5.2238419 -34)
+        (at 111.5485877 5.0337529 -34)
         (property "Reference" "D29"
             (at 0 0 -34)
             (layer "B.SilkS")
@@ -2989,7 +2989,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 109.9011314 25.779553399999998 -43)
+        (at 108.9345653 25.589464399999997 -43)
         (property "Reference" "D30"
             (at 0 0 -43)
             (layer "B.SilkS")
@@ -3015,9 +3015,9 @@
     
   (footprint "ceoloide:mcu_nice_nano"
     (layer "F.Cu")
-    (at 122.25346730000001 -54.8731048 -9)
+    (at 125.29447440000001 -57.6235444 -13)
     (property "Reference" "MCU1"
-      (at 0 -15 -9)
+      (at 0 -15 -13)
       (layer "F.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -3038,146 +3038,146 @@
     
     
     
-    (pad "24" thru_hole circle (at -7.62 -12.7 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 62 "P1"))
-    (pad "1" thru_hole circle (at 7.62 -12.7 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 51 "RAW"))
+    (pad "24" thru_hole circle (at -7.62 -12.7 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 62 "P1"))
+    (pad "1" thru_hole circle (at 7.62 -12.7 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 51 "RAW"))
       
-    (fp_text user "P1" (at -4.47 -12.7 -9) (layer "F.SilkS")
+    (fp_text user "P1" (at -4.47 -12.7 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
-    (fp_text user "RAW" (at 4.47 -12.7 -9) (layer "F.SilkS")
+    (fp_text user "RAW" (at 4.47 -12.7 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
     
-    (pad "23" thru_hole circle (at -7.62 -10.16 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 63 "P0"))
-    (pad "2" thru_hole circle (at 7.62 -10.16 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 3 "GND"))
+    (pad "23" thru_hole circle (at -7.62 -10.16 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 63 "P0"))
+    (pad "2" thru_hole circle (at 7.62 -10.16 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 3 "GND"))
       
-    (fp_text user "P0" (at -4.47 -10.16 -9) (layer "F.SilkS")
+    (fp_text user "P0" (at -4.47 -10.16 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
-    (fp_text user "GND" (at 4.47 -10.16 -9) (layer "F.SilkS")
+    (fp_text user "GND" (at 4.47 -10.16 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
     
-    (pad "22" thru_hole circle (at -7.62 -7.619999999999999 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 3 "GND"))
-    (pad "3" thru_hole circle (at 7.62 -7.619999999999999 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 52 "RST"))
+    (pad "22" thru_hole circle (at -7.62 -7.619999999999999 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 3 "GND"))
+    (pad "3" thru_hole circle (at 7.62 -7.619999999999999 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 52 "RST"))
       
-    (fp_text user "GND" (at -4.47 -7.619999999999999 -9) (layer "F.SilkS")
+    (fp_text user "GND" (at -4.47 -7.619999999999999 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
-    (fp_text user "RST" (at 4.47 -7.619999999999999 -9) (layer "F.SilkS")
+    (fp_text user "RST" (at 4.47 -7.619999999999999 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
     
-    (pad "21" thru_hole circle (at -7.62 -5.079999999999999 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 3 "GND"))
-    (pad "4" thru_hole circle (at 7.62 -5.079999999999999 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 53 "VCC"))
+    (pad "21" thru_hole circle (at -7.62 -5.079999999999999 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 3 "GND"))
+    (pad "4" thru_hole circle (at 7.62 -5.079999999999999 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 53 "VCC"))
       
-    (fp_text user "GND" (at -4.47 -5.079999999999999 -9) (layer "F.SilkS")
+    (fp_text user "GND" (at -4.47 -5.079999999999999 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
-    (fp_text user "VCC" (at 4.47 -5.079999999999999 -9) (layer "F.SilkS")
+    (fp_text user "VCC" (at 4.47 -5.079999999999999 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
     
-    (pad "20" thru_hole circle (at -7.62 -2.539999999999999 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 64 "P2"))
-    (pad "5" thru_hole circle (at 7.62 -2.539999999999999 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 54 "P21"))
+    (pad "20" thru_hole circle (at -7.62 -2.539999999999999 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 64 "P2"))
+    (pad "5" thru_hole circle (at 7.62 -2.539999999999999 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 54 "P21"))
       
-    (fp_text user "P2" (at -4.47 -2.539999999999999 -9) (layer "F.SilkS")
+    (fp_text user "P2" (at -4.47 -2.539999999999999 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
-    (fp_text user "P21" (at 4.47 -2.539999999999999 -9) (layer "F.SilkS")
+    (fp_text user "P21" (at 4.47 -2.539999999999999 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
     
-    (pad "19" thru_hole circle (at -7.62 0 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 65 "P3"))
-    (pad "6" thru_hole circle (at 7.62 0 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 55 "P20"))
+    (pad "19" thru_hole circle (at -7.62 0 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 65 "P3"))
+    (pad "6" thru_hole circle (at 7.62 0 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 55 "P20"))
       
-    (fp_text user "P3" (at -4.47 0 -9) (layer "F.SilkS")
+    (fp_text user "P3" (at -4.47 0 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
-    (fp_text user "P20" (at 4.47 0 -9) (layer "F.SilkS")
+    (fp_text user "P20" (at 4.47 0 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
     
-    (pad "18" thru_hole circle (at -7.62 2.540000000000001 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 66 "P4"))
-    (pad "7" thru_hole circle (at 7.62 2.540000000000001 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 56 "P19"))
+    (pad "18" thru_hole circle (at -7.62 2.540000000000001 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 66 "P4"))
+    (pad "7" thru_hole circle (at 7.62 2.540000000000001 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 56 "P19"))
       
-    (fp_text user "P4" (at -4.47 2.540000000000001 -9) (layer "F.SilkS")
+    (fp_text user "P4" (at -4.47 2.540000000000001 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
-    (fp_text user "P19" (at 4.47 2.540000000000001 -9) (layer "F.SilkS")
+    (fp_text user "P19" (at 4.47 2.540000000000001 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
     
-    (pad "17" thru_hole circle (at -7.62 5.080000000000002 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 67 "P5"))
-    (pad "8" thru_hole circle (at 7.62 5.080000000000002 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 57 "P18"))
+    (pad "17" thru_hole circle (at -7.62 5.080000000000002 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 67 "P5"))
+    (pad "8" thru_hole circle (at 7.62 5.080000000000002 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 57 "P18"))
       
-    (fp_text user "P5" (at -4.47 5.080000000000002 -9) (layer "F.SilkS")
+    (fp_text user "P5" (at -4.47 5.080000000000002 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
-    (fp_text user "P18" (at 4.47 5.080000000000002 -9) (layer "F.SilkS")
+    (fp_text user "P18" (at 4.47 5.080000000000002 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
     
-    (pad "16" thru_hole circle (at -7.62 7.620000000000001 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 68 "P6"))
-    (pad "9" thru_hole circle (at 7.62 7.620000000000001 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 58 "P15"))
+    (pad "16" thru_hole circle (at -7.62 7.620000000000001 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 68 "P6"))
+    (pad "9" thru_hole circle (at 7.62 7.620000000000001 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 58 "P15"))
       
-    (fp_text user "P6" (at -4.47 7.620000000000001 -9) (layer "F.SilkS")
+    (fp_text user "P6" (at -4.47 7.620000000000001 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
-    (fp_text user "P15" (at 4.47 7.620000000000001 -9) (layer "F.SilkS")
+    (fp_text user "P15" (at 4.47 7.620000000000001 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
     
-    (pad "15" thru_hole circle (at -7.62 10.16 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 69 "P7"))
-    (pad "10" thru_hole circle (at 7.62 10.16 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 59 "P14"))
+    (pad "15" thru_hole circle (at -7.62 10.16 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 69 "P7"))
+    (pad "10" thru_hole circle (at 7.62 10.16 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 59 "P14"))
       
-    (fp_text user "P7" (at -4.47 10.16 -9) (layer "F.SilkS")
+    (fp_text user "P7" (at -4.47 10.16 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
-    (fp_text user "P14" (at 4.47 10.16 -9) (layer "F.SilkS")
+    (fp_text user "P14" (at 4.47 10.16 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
     
-    (pad "14" thru_hole circle (at -7.62 12.7 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 70 "P8"))
-    (pad "11" thru_hole circle (at 7.62 12.7 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 60 "P16"))
+    (pad "14" thru_hole circle (at -7.62 12.7 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 70 "P8"))
+    (pad "11" thru_hole circle (at 7.62 12.7 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 60 "P16"))
       
-    (fp_text user "P8" (at -4.47 12.7 -9) (layer "F.SilkS")
+    (fp_text user "P8" (at -4.47 12.7 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
-    (fp_text user "P16" (at 4.47 12.7 -9) (layer "F.SilkS")
+    (fp_text user "P16" (at 4.47 12.7 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
     
-    (pad "13" thru_hole circle (at -7.62 15.240000000000002 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 71 "P9"))
-    (pad "12" thru_hole circle (at 7.62 15.240000000000002 -9) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 61 "P10"))
+    (pad "13" thru_hole circle (at -7.62 15.240000000000002 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 71 "P9"))
+    (pad "12" thru_hole circle (at 7.62 15.240000000000002 -13) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 61 "P10"))
       
-    (fp_text user "P9" (at -4.47 15.240000000000002 -9) (layer "F.SilkS")
+    (fp_text user "P9" (at -4.47 15.240000000000002 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
-    (fp_text user "P10" (at 4.47 15.240000000000002 -9) (layer "F.SilkS")
+    (fp_text user "P10" (at 4.47 15.240000000000002 -13) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
             
@@ -3204,9 +3204,9 @@
     
   (footprint "ceoloide:trrs_pj320a"
     (layer "F.Cu")
-    (at 132.1794323 -47.2261956 -99)
+    (at 134.6628388 -49.3028624 -103)
     (property "Reference" "TRRS1"
-      (at 0 14.2 -99)
+      (at 0 14.2 -103)
       (layer "F.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -3222,23 +3222,23 @@
     (fp_line (start 3.05 0) (end -3.05 0) (layer "Dwgs.User") (stroke (width 0.15) (type solid)))
       
     
-    (pad "" np_thru_hole circle (at 0 8.6 -99) (size 1.5 1.5) (drill 1.5) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at 0 1.6 -99) (size 1.5 1.5) (drill 1.5) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 8.6 -103) (size 1.5 1.5) (drill 1.5) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0 1.6 -103) (size 1.5 1.5) (drill 1.5) (layers "*.Cu" "*.Mask"))
       
     
-    (pad "2" thru_hole oval (at 2.3 3.2 -99) (size 1.6 2.2) (drill oval 0.9 1.5) (layers "*.Cu" "*.Mask") (net 3 "GND"))
-    (pad "3" thru_hole oval (at 2.3 6.2 -99) (size 1.6 2.2) (drill oval 0.9 1.5) (layers "*.Cu" "*.Mask") (net 99 "S"))
-    (pad "4" thru_hole oval (at 2.3 10.2 -99) (size 1.6 2.2) (drill oval 0.9 1.5) (layers "*.Cu" "*.Mask") (net 53 "VCC"))
-    (pad "5" thru_hole oval (at -2.3 11.3 -99) (size 1.6 2.2) (drill oval 0.9 1.5) (layers "*.Cu" "*.Mask") (net 53 "VCC"))
+    (pad "2" thru_hole oval (at 2.3 3.2 -103) (size 1.6 2.2) (drill oval 0.9 1.5) (layers "*.Cu" "*.Mask") (net 3 "GND"))
+    (pad "3" thru_hole oval (at 2.3 6.2 -103) (size 1.6 2.2) (drill oval 0.9 1.5) (layers "*.Cu" "*.Mask") (net 99 "S"))
+    (pad "4" thru_hole oval (at 2.3 10.2 -103) (size 1.6 2.2) (drill oval 0.9 1.5) (layers "*.Cu" "*.Mask") (net 53 "VCC"))
+    (pad "5" thru_hole oval (at -2.3 11.3 -103) (size 1.6 2.2) (drill oval 0.9 1.5) (layers "*.Cu" "*.Mask") (net 53 "VCC"))
         
   )
     
 
   (footprint "ceoloide:power_switch_smd_side"
     (layer "F.Cu")
-    (at 13.218998200000001 -66.9067119 185)
+    (at 38.333294599999995 -82.69724319999999 178)
     (property "Reference" "PWR1"
-      (at -3.6 0 95)
+      (at -3.6 0 88)
       (layer "F.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -3255,18 +3255,18 @@
     (fp_line (start 2.845 1.2) (end 2.845 0.35) (layer "F.Fab") (stroke (width 0.1) (type solid)))
     (fp_line (start 2.645 1.4) (end 2.845 1.2) (layer "F.Fab") (stroke (width 0.1) (type solid)))
     (fp_line (start 1.345 1.4) (end 2.645 1.4) (layer "F.Fab") (stroke (width 0.1) (type solid)))
-    (pad "" smd rect (at 1.125 -3.65 275) (size 1 0.8) (layers "F.Cu" "F.Paste" "F.Mask"))
-    (pad "" smd rect (at -1.085 -3.65 275) (size 1 0.8) (layers "F.Cu" "F.Paste" "F.Mask"))
-    (pad "" smd rect (at -1.085 3.65 275) (size 1 0.8) (layers "F.Cu" "F.Paste" "F.Mask"))
-    (pad "" smd rect (at 1.125 3.65 275) (size 1 0.8) (layers "F.Cu" "F.Paste" "F.Mask"))
-    (pad "1" smd rect (at -1.735 2.25 275) (size 0.7 1.5) (layers "F.Cu" "F.Paste" "F.Mask") (net 100 "BAT_P"))
-    (pad "2" smd rect (at -1.735 -0.75 275) (size 0.7 1.5) (layers "F.Cu" "F.Paste" "F.Mask") (net 51 "RAW"))
-    (pad "3" smd rect (at -1.735 -2.25 275) (size 0.7 1.5) (layers "F.Cu" "F.Paste" "F.Mask") )
+    (pad "" smd rect (at 1.125 -3.65 268) (size 1 0.8) (layers "F.Cu" "F.Paste" "F.Mask"))
+    (pad "" smd rect (at -1.085 -3.65 268) (size 1 0.8) (layers "F.Cu" "F.Paste" "F.Mask"))
+    (pad "" smd rect (at -1.085 3.65 268) (size 1 0.8) (layers "F.Cu" "F.Paste" "F.Mask"))
+    (pad "" smd rect (at 1.125 3.65 268) (size 1 0.8) (layers "F.Cu" "F.Paste" "F.Mask"))
+    (pad "1" smd rect (at -1.735 2.25 268) (size 0.7 1.5) (layers "F.Cu" "F.Paste" "F.Mask") (net 100 "BAT_P"))
+    (pad "2" smd rect (at -1.735 -0.75 268) (size 0.7 1.5) (layers "F.Cu" "F.Paste" "F.Mask") (net 51 "RAW"))
+    (pad "3" smd rect (at -1.735 -2.25 268) (size 0.7 1.5) (layers "F.Cu" "F.Paste" "F.Mask") )
     
-    (fp_text user "ON" (at 0 5 185) (layer "F.SilkS")
+    (fp_text user "ON" (at 0 5 178) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
-    (fp_text user "OFF" (at 0 -5 185) (layer "F.SilkS")
+    (fp_text user "OFF" (at 0 -5 178) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
     )
     (fp_line (start 0.415 -3.45) (end -0.375 -3.45) (layer "F.SilkS") (stroke (width 0.12) (type solid)))
@@ -3275,16 +3275,16 @@
     (fp_line (start 1.425 2.85) (end 1.425 -2.85) (layer "F.SilkS") (stroke (width 0.12) (type solid)))
     (fp_line (start -1.425 -1.4) (end -1.425 -1.6) (layer "F.SilkS") (stroke (width 0.12) (type solid)))
     
-    (pad "" np_thru_hole circle (at 0.025 -1.5 275) (size 0.9 0.9) (drill 0.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at 0.025 1.5 275) (size 0.9 0.9) (drill 0.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0.025 -1.5 268) (size 0.9 0.9) (drill 0.9) (layers "*.Cu" "*.Mask"))
+    (pad "" np_thru_hole circle (at 0.025 1.5 268) (size 0.9 0.9) (drill 0.9) (layers "*.Cu" "*.Mask"))
   )
     
 
   (footprint "ceoloide:reset_switch_smd_side"
     (layer "F.Cu")
-    (at 84.33941400000002 -77.5837755 -9)
+    (at 87.70728780000002 -77.0774234 -13)
     (property "Reference" "RST1"
-      (at 0 0 -9)
+      (at 0 0 -13)
       (layer "F.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -3298,10 +3298,10 @@
     (fp_line (start 1.3 -2.75) (end 1.3 -1.75) (stroke (width 0.1) (type solid)) (layer "Dwgs.User"))
     (fp_line (start 2.35 -1.75) (end 2.35 1.75) (stroke (width 0.1) (type solid)) (layer "Dwgs.User"))
     
-    (pad "1" smd rect (at 2.625 -0.85 171) (size 1.55 1) (layers "F.Cu" "F.Paste" "F.Mask") (net 52 "RST"))
-    (pad "2" smd rect (at 2.625 0.85 171) (size 1.55 1) (layers "F.Cu" "F.Paste" "F.Mask") (net 3 "GND"))
-    (pad "3" smd rect (at -2.625 -0.85 171) (size 1.55 1) (layers "F.Cu" "F.Paste" "F.Mask") (net 52 "RST"))
-    (pad "4" smd rect (at -2.625 0.85 171) (size 1.55 1) (layers "F.Cu" "F.Paste" "F.Mask") (net 3 "GND"))
+    (pad "1" smd rect (at 2.625 -0.85 167) (size 1.55 1) (layers "F.Cu" "F.Paste" "F.Mask") (net 52 "RST"))
+    (pad "2" smd rect (at 2.625 0.85 167) (size 1.55 1) (layers "F.Cu" "F.Paste" "F.Mask") (net 3 "GND"))
+    (pad "3" smd rect (at -2.625 -0.85 167) (size 1.55 1) (layers "F.Cu" "F.Paste" "F.Mask") (net 52 "RST"))
+    (pad "4" smd rect (at -2.625 0.85 167) (size 1.55 1) (layers "F.Cu" "F.Paste" "F.Mask") (net 3 "GND"))
     
     (fp_line (start -2.35 -1.5) (end -2.35 -1.75) (stroke (width 0.1) (type solid)) (layer "F.SilkS"))
     (fp_line (start -2.35 1.5) (end -2.35 1.75) (stroke (width 0.1) (type solid)) (layer "F.SilkS"))
@@ -3317,9 +3317,9 @@
 
   (footprint "ceoloide:display_nice_view"
     (layer F.Cu)
-    (at 119.4376469 -37.094714700000004 -9)
+    (at 121.24535540000002 -40.08488319999999 -13)
     (property "Reference" "DISP1"
-      (at 0 20 -9)
+      (at 0 20 -13)
       (layer "F.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
@@ -3331,19 +3331,19 @@
     (fp_line (start 6.41 15.37) (end 6.41 18.03) (layer "F.SilkS") (stroke (width 0.12) (type solid)))
     (fp_line (start 6.41 15.37) (end -6.41 15.37) (layer "F.SilkS") (stroke (width 0.12) (type solid)))
     
-    (fp_text user "MOSI" (at -5.08 18.5 81) (unlocked yes) (layer "F.SilkS")
+    (fp_text user "MOSI" (at -5.08 18.5 77) (unlocked yes) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)) (justify right))
     )
-    (fp_text user "SCK" (at -2.48 18.5 81) (unlocked yes) (layer "F.SilkS")
+    (fp_text user "SCK" (at -2.48 18.5 77) (unlocked yes) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)) (justify right))
     )
-    (fp_text user "VCC" (at 0.15 18.5 81) (unlocked yes) (layer "F.SilkS")
+    (fp_text user "VCC" (at 0.15 18.5 77) (unlocked yes) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)) (justify right))
     )
-    (fp_text user "GND" (at 2.62 18.5 81) (unlocked yes) (layer "F.SilkS")
+    (fp_text user "GND" (at 2.62 18.5 77) (unlocked yes) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)) (justify right))
     )
-    (fp_text user "CS" (at 5.12 18.5 81) (unlocked yes) (layer "F.SilkS")
+    (fp_text user "CS" (at 5.12 18.5 77) (unlocked yes) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)) (justify right))
     )
     
@@ -3352,11 +3352,11 @@
     (fp_line (start -6.82 18.45) (end -6.82 14.9) (layer "F.CrtYd") (stroke (width 0.15) (type solid)))
     (fp_line (start -6.82 14.9) (end 6.88 14.9) (layer "F.CrtYd") (stroke (width 0.15) (type solid)))
     
-    (pad "1" thru_hole oval (at -5.08 16.7 261) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 101 "MOSI"))
-    (pad "2" thru_hole oval (at -2.54 16.7 261) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 102 "SCK"))
-    (pad "3" thru_hole oval (at 0 16.7 261) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 53 "VCC"))
-    (pad "4" thru_hole oval (at 2.54 16.7 261) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 3 "GND"))
-    (pad "5" thru_hole circle (at 5.08 16.7 261) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 103 "CS"))
+    (pad "1" thru_hole oval (at -5.08 16.7 257) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 101 "MOSI"))
+    (pad "2" thru_hole oval (at -2.54 16.7 257) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 102 "SCK"))
+    (pad "3" thru_hole oval (at 0 16.7 257) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 53 "VCC"))
+    (pad "4" thru_hole oval (at 2.54 16.7 257) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 3 "GND"))
+    (pad "5" thru_hole circle (at 5.08 16.7 257) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 103 "CS"))
 
     (fp_line (start 5.4 13.4) (end 5.4 -11.9) (layer Dwgs.User) (stroke (width 0.15) (type solid)))
     (fp_line (start -5.4 13.4) (end -5.4 -11.9) (layer Dwgs.User) (stroke (width 0.15) (type solid)))
@@ -3372,15 +3372,15 @@
 
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
-    (at 113.74831979999999 -33.1359829 -9)
+    (at 115.29374000000001 -36.5326622 -13)
     (property "Reference" "MH1"
-      (at 0 2.55 -9)
+      (at 0 2.55 -13)
       (layer "F.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
     )
     (pad "" np_thru_hole circle
-      (at 0 0 -9)
+      (at 0 0 -13)
       (size 2.2 2.2)
       (drill 2.2)
       (layers "*.Cu" "*.Mask")
@@ -3390,15 +3390,15 @@
 
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
-    (at 123.62520319999999 -31.571638299999996 -9)
+    (at 125.0374406 -34.28315169999999 -13)
     (property "Reference" "MH2"
-      (at 0 2.55 -9)
+      (at 0 2.55 -13)
       (layer "F.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
     )
     (pad "" np_thru_hole circle
-      (at 0 0 -9)
+      (at 0 0 -13)
       (size 2.2 2.2)
       (drill 2.2)
       (layers "*.Cu" "*.Mask")
@@ -3408,15 +3408,15 @@
 
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
-    (at 110.4594786 -69.90313569999999 -9)
+    (at 114.57765720000002 -73.43966999999999 -13)
     (property "Reference" "MH3"
-      (at 0 2.55 -9)
+      (at 0 2.55 -13)
       (layer "F.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
     )
     (pad "" np_thru_hole circle
-      (at 0 0 -9)
+      (at 0 0 -13)
       (size 2.2 2.2)
       (drill 2.2)
       (layers "*.Cu" "*.Mask")
@@ -3426,15 +3426,15 @@
 
   (footprint "ceoloide:mounting_hole_plated"
     (layer "F.Cu")
-    (at 120.98664060000002 -69.2482622 -9)
+    (at 125.03349390000001 -72.052054 -13)
     (property "Reference" "H1"
-      (at 0 3 -9)
+      (at 0 3 -13)
       (layer "F.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
     )
     
-    (pad "" thru_hole circle (at 0 0 -9) (size 2.6 2.6) (drill 1) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 -13) (size 2.6 2.6) (drill 1) (layers "*.Cu" "*.Mask"))
     
     (fp_circle (center 0 0) (end -1.55 0) (layer "F.CrtYd") (stroke (width 0.05) (type solid)) (fill none))
     (fp_circle (center 0 0) (end -1.55 0) (layer "B.CrtYd") (stroke (width 0.05) (type solid)) (fill none))
@@ -3444,15 +3444,15 @@
 
   (footprint "ceoloide:mounting_hole_plated"
     (layer "F.Cu")
-    (at 127.90045900000001 -68.15322090000001 -9)
+    (at 131.8540844 -70.4773966 -13)
     (property "Reference" "H2"
-      (at 0 3 -9)
+      (at 0 3 -13)
       (layer "F.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
     )
     
-    (pad "" thru_hole circle (at 0 0 -9) (size 2.6 2.6) (drill 1) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 -13) (size 2.6 2.6) (drill 1) (layers "*.Cu" "*.Mask"))
     
     (fp_circle (center 0 0) (end -1.55 0) (layer "F.CrtYd") (stroke (width 0.05) (type solid)) (fill none))
     (fp_circle (center 0 0) (end -1.55 0) (layer "B.CrtYd") (stroke (width 0.05) (type solid)) (fill none))
@@ -3469,105 +3469,107 @@
 (gr_line (start -13.1243907 -41.012197900000004) (end -11.7298989 -25.0730826) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_line (start 2.2421156577712664 -60.425350011174) (end -12.700804616981673 -59.11801389239462) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_line (start -14.518882624904471 -56.95131308295262) (end -13.2115465 -42.0083925) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 9.899628400000001 4.152993899999999) (end 11.247602440443737 4.035061453206013) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 22.892597779956734 -65.337238026308) (end 22.8135814 -66.2403994) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 9.899628400000001 4.152993899999999) (end 11.235318110117968 4.036136192844223) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 22.856155646877607 -65.75377352173354) (end 22.8135814 -66.2403994) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_line (start 22.8135814 -66.2403994) (end 5.878271642228731 -64.758751788826) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_line (start 4.060193642988345 -62.592050980143604) (end 4.060193657011657 -62.5920508198564) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 36.075920133756966 -12.304826569392599) (end 42.85214849979674 -11.949699478347773) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 49.146581071629825 -76.59238678736438) (end 49.25734897626108 -78.70596421317202) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 47.36476188671392 -80.80789531262413) (end 32.385318884919315 -81.59293467838093) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 30.28338778546712 -79.70034758883378) (end 29.623945803767384 -67.117445612035) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 55.32771461399634 -76.59603172835068) (end 56.73781688058644 -85.49906707957035) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 75.03459195583484 -79.56374716765214) (end 75.50389534416517 -82.52681203234778) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 73.8413876750669 -84.81505772745348) (end 59.02606257569208 -87.16157474866864) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 65.90312178432413 -9.12500594730146) (end 73.26714616913385 -7.958659043153627) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 92.86206364948713 -70.66536226865765) (end 93.17493255051292 -72.64073873134248) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 91.51242488141465 -74.92898442644811) (end 76.69709962493312 -77.27550147254651) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 102.55840176978269 -10.429019894910198) (end 111.00240425840741 -63.742353830092156) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 109.3398965893091 -66.03059952519776) (end 94.52457131858539 -68.3771165735519) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 62.482784595804176 -0.31475367091849193) (end 63.61487608921846 -7.4624982782031) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 44.72285317694619 -9.639571370844408) (end 44.1756715378981 -6.184802387697914) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 45.2192728 20.9257918) (end 47.103541833054265 20.45599076686416) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 44.99904603256217 20.042510499862402) (end 45.2192728 20.9257918) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 65.59765490190374 -1.3726274880796456) (end 64.82618810000001 -1.4673517000000018) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 64.82618810000001 -1.4673517000000018) (end 64.78048115760777 -1.0950985307841847) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 88.340516435705 22.087160416872454) (end 90.98326634382587 23.319494945592876) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 123.9578291503276 5.248148729739171) (end 125.4237469 3.0748362999999994) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 125.4237469 3.0748362999999994) (end 124.30698511036891 2.3215709673109046) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 106.9178944688966 35.303587097500795) (end 109.24829886627387 37.476724352760414) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 112.07500296988349 37.37801375612642) (end 121.62298004611112 27.139061933958317) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 121.52426944947715 24.312357830348702) (end 118.68759883868967 21.667119693937664) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 108.55929040894378 -9.962420987689942) (end 116.55956601761677 -8.695301838595338) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 119.26876275379102 -8.26620723848563) (end 119.4238622 -8.241641900000001) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 119.4238622 -8.241641900000001) (end 121.14464126015454 -19.106213517204537) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 119.48213359105624 -21.394459212310057) (end 114.615961721105 -22.165185104867586) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 107.6750441670267 -17.164416046853262) (end 106.89678273984549 -12.250666682795668) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 126.74346655865102 -33.035543162395186) (end 115.79010673743082 -24.505774835097213) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 114.27260463900437 -22.725800114969147) (end 124.55659579427098 -21.096975897074138) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 126.83468162552074 -22.700972975728064) (end 135.47306765003339 -68.41241535915367) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 114.12649870000001 -73.8784299) (end 133.82071984479103 -70.75917164470378) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 114.12649870000001 -73.8784299) (end 114.0795683574183 -73.58212337989585) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 112.53032495684326 -38.6949595873408) (end 125.82751318238076 -36.58889183072347) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 104.42930293428194 -19.045198408914416) (end 111.78092100201671 -65.46148857791377) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 111.56203484278326 -66.73077854891898) (end 109.50402620929869 -70.51036166702329) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 111.17990673216723 -73.46515742502466) (end 114.0795683574183 -73.58212337989586) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 110.23859834383958 -37.009622105238805) (end 109.43332566332928 -31.515469209218395) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 109.70664786332925 -30.180849209218394) (end 112.85574894815686 -25.039166021323553) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 114.27260463900437 -22.725800114969132) (end 114.615961721105 -22.16518510486759) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 107.6750441670267 -17.164416046853248) (end 107.44564201638393 -17.024583195910708) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 44.99904603256217 20.04251049986239) (end 11.247602440443737 4.035061453206014) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 34.927698684292714 -8.601400802117812) (end 41.15674541128442 -4.791504727926487) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 62.482784595804176 -0.3147536709184635) (end 64.78048115760777 -1.0950985307842238) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 65.59765490190374 -1.3726274880796403) (end 73.59743835613017 -4.089517961051662) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 104.63037245165141 -8.118484886730492) (end 116.55956601761677 -8.695301838595338) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 119.26876275379102 -8.266207238485634) (end 124.30698511036891 2.3215709673108904) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 123.76030223012975 5.62038366268456) (end 118.19599354070998 19.458261523120427) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 106.75868296349176 35.16989458391026) (end 91.34281500976948 23.535710643578355) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 87.57055964980431 21.901193278428565) (end 47.662665452766525 20.397999560869863) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 28.685351782196367 -65.52528870009752) (end 25.943652261567763 -63.81472051017761) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 53.72700830998305 -74.94430865624675) (end 51.518510544218195 -74.52312269730433) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 35.572435726445775 -12.250681504950798) (end 41.934092810695695 -12.028527523179479) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 47.62717930321285 -76.62905020707399) (end 47.705359210250094 -78.86782999780394) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 45.77637651385973 -80.93641070117015) (end 30.785514213744342 -81.45990319786588) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 28.71693351037831 -79.53092050147552) (end 28.27237590913244 -66.80045545998485) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 73.50104945601024 -75.53484209589266) (end 74.65799895846494 -82.83953383008298) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 54.4670912343591 -76.81577099021752) (end 55.891920481917076 -85.8117888793596) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 72.99549128936667 -85.12777952518863) (end 58.18016617702274 -87.47429654845789) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 65.27209882157744 -9.902555263125688) (end 72.79662842140681 -8.16538073566404) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 77.42516622125393 -74.77207090986775) (end 77.66344351726339 -75.8041632737399) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 95.72657255858687 -69.58135278728656) (end 96.1764747414132 -71.53009331271352) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 94.67763678745548 -73.92873537899699) (end 80.06208577342626 -77.30300118386053) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 101.79481575077142 -11.402983506632609) (end 113.33979958275489 -61.40980262625584) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 111.84096167263431 -63.80844488241874) (end 97.22541051254451 -67.18271072100302) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 61.63568210224617 -0.6198604895099606) (end 62.846819966454326 -8.266684192987611) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 43.83967048930984 -9.716876810297606) (end 43.32302032375419 -6.4548759686679205) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 44.252706700000005 20.7357028) (end 46.1369757330543 20.265901766864154) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 44.03118289184204 19.847219353788432) (end 44.252706700000005 20.7357028) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 64.5553199610171 -1.5720197318788536) (end 63.85962200000001 -1.6574407000000022) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 63.85962200000001 -1.6574407000000022) (end 63.81967640070562 -1.3321099043859022) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 87.37395033570502 21.89707141687246) (end 90.01670024382588 23.129405945592875) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 122.9912630503275 5.058059729739341) (end 124.4571808 2.884747299999999) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 124.4571808 2.884747299999999) (end 123.5931833089906 2.3019736381945393) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 105.9513283688965 35.113498097500674) (end 108.28173276627385 37.28663535276038) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 111.10843686988349 37.18792475612641) (end 120.65641394611109 26.948972933958345) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 120.55770334947712 24.122268830348688) (end 117.72103273868966 21.477030693937664) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 109.62497342216226 -11.978536524566493) (end 117.38095921028363 -10.187926148926529) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 120.82496956791648 -9.39281372238834) (end 121.31741430000002 -9.279123899999995) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 121.31741430000002 -9.279123899999995) (end 124.0168268879584 -20.971564619270453) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 122.5179889778378 -23.370206875433496) (end 116.69295046063708 -24.715022955857027) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 108.82910755224843 -17.422085270418336) (end 108.12613551204164 -14.377178780729423) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 128.25022512034784 -35.52597157601622) (end 117.11244612706327 -28.039111914475384) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 115.96471333338914 -25.909453955860208) (end 125.23588891930291 -23.769034416336304) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 127.62031459876455 -25.21021292402537) (end 139.4263270500916 -70.20772118219475) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 118.51304710000001 -77.1494821) (end 137.94170571667223 -72.66402284078916) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 118.51304710000001 -77.1494821) (end 118.44556180190692 -76.85717115994373) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 114.4664866881274 -42.16306048004172) (end 127.58437189336897 -39.13455805915797) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 103.8752397164193 -18.191583861176753) (end 114.3027190582621 -63.35795918768116) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 114.3304281902412 -64.1138815630436) (end 112.69729392878978 -74.66157105782452) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 114.73272914382362 -76.96672125721764) (end 118.44556180190692 -76.85717115994375) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 112.06277951510629 -40.64169119690007) (end 110.89281368477906 -35.29297547012959) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 111.1389790118782 -33.82446742568237) (end 114.28905105416243 -28.657821070028177) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 115.96471333338914 -25.909453955860215) (end 116.69295046063708 -24.715022955857023) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 108.82910755224843 -17.422085270418343) (end 106.98158755236152 -16.11074815465424) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 44.03118289184204 19.847219353788454) (end 11.235318110117968 4.036136192844223) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 34.47858752295795 -8.533958205072594) (end 40.32359444165219 -5.049803381671591) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 61.63568210224617 -0.6198604895099749) (end 63.81967640070562 -1.3321099043858595) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 64.5553199610171 -1.5720197318788465) (end 72.96682825799884 -4.315200823045124) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 103.92511582569672 -8.961339423746848) (end 117.38095921028363 -10.187926148926529) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 120.82496956791648 -9.392813722388325) (end 123.5931833089906 2.3019736381945677) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 122.79373613012967 5.43029466268473) (end 117.22942744070998 19.268172523120427) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 105.79211686349166 34.97980558391018) (end 90.37624890976949 23.34562164357834) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 86.60399354980431 21.711104278428568) (end 46.69609935276655 20.207910560869866) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 27.376613378838005 -65.20191730947776) (end 25.95156422514372 -64.25974776849839) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 52.88147054845939 -75.16698502233533) (end 50.01571699929332 -74.59759622270032) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_arc (start 8.255861857011654 8.312084180143586) (mid 9.613639257011654 7.605270080143585) (end 10.073939857011654 6.145383380143586) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 47.66266545652784 20.397999561011538) (mid 47.38105615652784 20.40725376101154) (end 47.10354185652784 20.45599086101154) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 88.34051645356564 22.087160478570244) (mid 87.96483665356564 21.955678178570242) (end 87.57055965356564 21.901193278570243) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 91.34281496168651 23.535710607290657) (mid 91.1687259616865 23.418148607290657) (end 90.98326626168651 23.319494907290657) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 106.91789451540879 35.30358704762259) (mid 106.84002711540879 35.23467064762259) (end 106.75868301540879 35.16989454762259) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 109.24829881976169 37.476724402638595) (mid 110.68209451976168 38.0127987026386) (end 112.07500301976168 37.3780138026386) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 121.62298009598932 27.139061980470505) (mid 122.15905439598932 25.705266280470507) (end 121.52426949598932 24.312357780470506) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 118.19599359217749 19.458261543815876) (mid 118.09936159217749 20.638903143815874) (end 118.68759889217749 21.667119643815873) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 123.95782908159725 5.248148683380007) (mid 123.84923458159726 5.4290492833800075) (end 123.76030218159725 5.620383683380008) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 121.14464127805255 -19.10621353020813) (mid 120.78729867805255 -20.59465303020813) (end 119.48213357805255 -21.394459230208128) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 124.55659580727468 -21.096975879176107) (mid 126.02088350727468 -21.437043679176107) (end 126.83468170727468 -22.700972979176107) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 135.47306763178736 -68.41241536260175) (mid 135.14315963178734 -69.93521366260174) (end 133.82071983178736 -70.75917156260175) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 111.17990673216724 -73.46515742502466) (mid 109.52085043216724 -72.45347452502466) (end 109.50402623216723 -70.51036172502467) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 111.78092101991474 -65.46148859091758) (mid 111.77645341991474 -66.11423639091758) (end 111.56203481991474 -66.7307785909176) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 104.4293029163839 -19.04519839591071) (mid 105.2915740163839 -17.070704895910712) (end 107.44564211638391 -17.02458309591071) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 106.89678272194747 -12.250666669791961) (mid 107.25412532194747 -10.762227169791963) (end 108.55929042194747 -9.962420969791962) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 102.55840175188467 -10.42901988190643) (mid 103.04478575188467 -8.780897781906432) (end 104.63037245188467 -8.118484781906432) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 111.00240427630543 -63.74235384309586) (mid 110.64506167630543 -65.23079334309587) (end 109.33989657630543 -66.03059954309586) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 92.86206363158908 -70.66536225565389) (mid 93.21940623158908 -69.17692275565388) (end 94.52457133158907 -68.37711655565388) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 93.17493256841095 -72.64073874434618) (mid 92.81758996841096 -74.12917824434619) (end 91.51242486841096 -74.92898444434618) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 75.03459193793681 -79.5637471546485) (mid 75.3919345379368 -78.07530765464848) (end 76.6970996379368 -77.27550145464849) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 75.5038953620632 -82.52681204535148) (mid 75.14655276206321 -84.01525154535149) (end 73.84138766206321 -84.81505774535148) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 59.02606256268841 -87.16157476656667) (mid 57.53762306268841 -86.80423216656668) (end 56.73781686268841 -85.49906706656668) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 53.72700833189436 -74.94430864135433) (mid 54.78855783189436 -75.51704144135434) (end 55.32771463189436 -76.59603174135432) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 49.1465810661295 -76.59238678241192) (mid 49.8290542661295 -74.98061888241193) (end 51.5185105661295 -74.52312268241192) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 49.2573489817614 -78.7059642181245) (mid 48.7463795817614 -80.1488974181245) (end 47.3647618817614 -80.8078953181245) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 32.385318879966796 -81.59293468388125) (mid 30.942385679966794 -81.08196528388126) (end 30.283387779966795 -79.70034758388125) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 28.68535180926771 -65.52528871698759) (mid 29.349593909267714 -66.20644491698759) (end 29.623945809267713 -67.1174456169876) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 22.892597788639137 -65.33723802706766) (mid 23.991972588639136 -63.72198942706765) (end 25.943652288639136 -63.81472052706765) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 46.696099356527874 20.207910561011538) (mid 46.414490056527875 20.21716476101154) (end 46.136975756527875 20.26590186101154) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 87.37395035356565 21.89707147857024) (mid 86.99827055356565 21.765589178570238) (end 86.60399355356564 21.71110427857024) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 90.3762488616865 23.345621607290656) (mid 90.2021598616865 23.228059607290657) (end 90.0167001616865 23.129405907290657) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 105.95132841540868 35.11349804762249) (mid 105.87346101540868 35.04458164762249) (end 105.79211691540868 34.97980554762249) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 108.28173271976168 37.28663540263857) (mid 109.71552841976167 37.82270970263857) (end 111.10843691976167 37.18792480263857) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 120.65641399598928 26.94897298047052) (mid 121.19248829598928 25.51517728047052) (end 120.55770339598928 24.12226878047052) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 117.22942749217748 19.268172543815876) (mid 117.13279549217748 20.448814143815873) (end 117.72103279217748 21.477030643815873) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 122.99126298159719 5.058059683380177) (mid 122.8826684815972 5.238960283380178) (end 122.79373608159719 5.430294683380178) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 124.01682690481664 -20.971564592291653) (mid 123.76418300481664 -22.481305192291654) (end 122.51798900481664 -23.37020689229165) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 125.23588889232406 -23.76903439947804) (mid 126.72033159232406 -24.00613029947804) (end 127.62031459232405 -25.21021289947804) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 139.42632704365113 -70.20772115764751) (mid 139.2034477436511 -71.74982325764752) (end 137.9417057436511 -72.66402285764751) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 114.73272914391062 -76.96672126016564) (mid 113.17454474391062 -76.29137536016565) (end 112.69729384391061 -74.66157106016564) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 114.30271907512036 -63.35795916070231) (mid 114.35263667512037 -63.7345984607023) (end 114.33042817512037 -64.11388156070231) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 103.87523969956105 -18.191583888155666) (mid 104.71090209956104 -16.080038488155665) (end 106.98158749956104 -16.110748088155667) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 108.12613549518339 -14.37717880770828) (mid 108.37877939518339 -12.867438207708279) (end 109.62497339518339 -11.978536507708279) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 101.79481573391315 -11.402983533611472) (mid 102.23652633391315 -9.638219333611472) (end 103.92511583391315 -8.961339433611471) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 113.33979959961316 -61.409802599276986) (mid 113.08715569961316 -62.91954319927698) (end 111.84096169961316 -63.808444899276985) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 95.72657248556567 -69.58135280414476) (mid 95.97921648556567 -68.07161220414476) (end 97.22541048556567 -67.18271060414476) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 96.17647481443436 -71.53009329585525) (mid 95.92383081443435 -73.03983389585525) (end 94.67763681443435 -73.92873549585525) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 80.06208580040513 -77.3030012007188) (mid 78.55234520040513 -77.0503573007188) (end 77.66344350040514 -75.8041633007188) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 73.5010494381122 -75.53484208288893) (mid 75.0948080381122 -73.25871868288893) (end 77.4251662381122 -74.77207088288893) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 74.65799897636298 -82.83953384308668) (mid 74.30065637636298 -84.3279733430867) (end 72.99549127636298 -85.12777954308669) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 58.18016616401905 -87.47429656635592) (mid 56.69172666401905 -87.11695396635592) (end 55.89192046401905 -85.81178886635593) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 52.88147055225713 -75.16698500322117) (mid 53.933271652257126 -75.74230920322117) (end 54.46709125225713 -76.81577100322116) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 47.627179303091054 -76.62905020358615) (mid 48.33022090309105 -75.03574930358614) (end 50.015717003091055 -74.59759620358615) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 47.70535921037189 -78.86783000129172) (mid 47.169284910371886 -80.30162570129173) (end 45.77637651037189 -80.93641070129172) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 30.785514210256512 -81.4599031979877) (mid 29.35171851025651 -80.9238288979877) (end 28.716933510256514 -79.53092049798771) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 27.37661330925424 -65.20191736347263) (mid 28.018335709254238 -65.89256486347263) (end 28.27237580925424 -66.80045546347263) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 22.856155655560006 -65.7537735224932) (mid 23.979192955560006 -64.1269111224932) (end 25.951564155560007 -64.2597478224932) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_arc (start 5.878271642988344 -64.7587517801436) (mid 4.5204942429883435 -64.05193768014361) (end 4.060193642988343 -62.592050980143604) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_arc (start 2.2421156570116545 -60.42535001985641) (mid 3.5998930570116543 -61.13216411985641) (end 4.060193657011654 -62.59205081985641) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_arc (start -12.700804616222062 -59.118013883712216) (mid -14.058582016222061 -58.41119978371221) (end -14.518882616222061 -56.951313083712215) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_arc (start -8.85375938119604 7.801342313223421) (mid -8.146945281196041 9.159119713223422) (end -6.687058581196041 9.619420313223422) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 112.85574894815687 -25.03916602132351) (mid 114.20359684815688 -24.115991821323508) (end 115.79010674815687 -24.50577482132351) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 109.43332566332927 -31.51546920921834) (mid 109.45284906332927 -30.824170109218343) (end 109.70664786332927 -30.180849209218344) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 112.53032494383959 -38.69495960523889) (mid 111.03256344383958 -38.3308029052389) (end 110.23859834383958 -37.0096221052389) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 126.74346656937709 -33.0355431486215) (mid 127.45133586937709 -35.1127398486215) (end 125.8275131693771 -36.5888918486215) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 73.59743835613016 -4.089517961051657) (mid 74.94702945613017 -6.153395161051657) (end 73.26714615613017 -7.958659061051657) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 65.90312177132044 -9.125005965199394) (mid 64.41468227132043 -8.767663365199393) (end 63.61487607132044 -7.462498265199394) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 44.72285319484421 -9.639571383848104) (mid 44.30176849484421 -11.211081083848104) (end 42.852148494844215 -11.949699483848104) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 41.15674545579612 -4.7915048007015635) (mid 43.038384955796126 -4.681740600701563) (end 44.17567145579612 -6.184802400701563) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 36.07592012880445 -12.304826574892932) (mid 34.06095672880445 -10.89984007489293) (end 34.927698728804444 -8.60140077489293) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 114.28905102706324 -28.657821114475382) (mid 115.56857622706323 -27.745316114475383) (end 117.11244602706324 -28.039111914475384) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 110.89281358477905 -35.292975470129555) (mid 110.87413968477904 -34.53495887012956) (end 111.13897898477904 -33.824467370129554) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 114.46648671510629 -42.163060496900066) (mid 112.94697151510628 -41.90426949690006) (end 112.06277951510629 -40.64169119690006) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 128.25022512034784 -35.52597157601623) (mid 129.10126792034782 -37.54872987601623) (end 127.58437192034782 -39.134558176016235) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 72.96682824838568 -4.315200852522294) (mid 74.34477494838568 -6.3049657525222935) (end 72.79662844838568 -8.165380752522294) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 65.2720988485563 -9.902555279983906) (mid 63.7038109485563 -9.611890379983906) (end 62.8468199485563 -8.266684179983905) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 43.83967050720786 -9.716876823301277) (mid 43.40754300720786 -11.301902223301276) (end 41.93409280720787 -12.028527523301277) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 40.32359444165221 -5.049803381671627) (mid 42.196061741652215 -4.956616381671626) (end 43.32302034165221 -6.454875981671626) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 35.57243572295795 -12.250681505072597) (mid 33.58400272295795 -10.816562305072598) (end 34.478587522957945 -8.533958205072597) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 
 )
 

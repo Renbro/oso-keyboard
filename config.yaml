@@ -75,18 +75,18 @@ points:
     nav:
       anchor:
         ref: matrix_inner_home
-        shift: [20, -5]
+        shift: [22, -1]
       columns:
         c1:
           key:
-            width: 12
-            height: 12
+            width: 14
+            height: 14
             name: nav_center
 
     trrs:
       anchor:
-        ref: nav_center
-        shift: [5, 11]
+        ref: matrix_inner_home
+        shift: [25, 11]
       columns:
         c1:
           key:
@@ -96,8 +96,8 @@ points:
 
     mcu_standoffs_pair:
       anchor:
-        ref: nav_center
-        shift: [3, 10]
+        ref: matrix_inner_home
+        shift: [23, 10]
       columns:
         left:
           key:
@@ -114,8 +114,8 @@ points:
 
     mcu_standoffs_top:
       anchor:
-        ref: nav_center
-        shift: [-12, 53]
+        ref: matrix_inner_home
+        shift: [8, 53]
       columns:
         tl:
           key:
@@ -125,8 +125,8 @@ points:
 
     display:
       anchor:
-        ref: nav_center
-        shift: [2, 22]
+        ref: matrix_inner_home
+        shift: [22, 22]
       columns:
         c1:
           key:
@@ -136,15 +136,14 @@ points:
 
     mcu:
       anchor:
-        ref: nav_center
-        shift: [2, 40]
+        ref: matrix_inner_home
+        shift: [22, 40]
       columns:
         c1:
           key:
             width: 18
             height: 33
             name: mcu_board
-
     thumbs:
       anchor:
         ref: matrix_middle_bottom
@@ -218,7 +217,7 @@ outlines:
   nav_raw:
     - what: rectangle
       where: [nav_center]
-      size: [13, 13]
+      size: [14, 14]
 
   mcu_section_raw:
     - what: polygon
@@ -298,7 +297,8 @@ outlines:
         - ref: matrix_middle_num
         - ref: matrix_ring_num
 
-  plate_raw:
+  # 1. THE FULL PCB OUTLINE (Base Layer)
+  pcb_raw:
     - what: outline
       name: keys_raw
     - what: outline
@@ -317,9 +317,25 @@ outlines:
       name: column_bridges
       operation: add
 
-  plate_smooth:
+  pcb_smooth:
     - what: outline
-      name: plate_raw
+      name: pcb_raw
+      fillet: 2
+
+  # 2. THE FR4 SWITCH PLATE OUTLINE (Keys Only)
+  switch_plate_raw:
+    - what: outline
+      name: keys_raw
+    - what: outline
+      name: thumb_underbelly
+      operation: add
+    - what: outline
+      name: column_bridges
+      operation: add
+
+  switch_plate_smooth:
+    - what: outline
+      name: switch_plate_raw
       fillet: 2
 
   switch_holes:
@@ -327,27 +343,17 @@ outlines:
       where: [/matrix_/, /^thumb_/]
       size: [13.8, 13.8]
 
-  nav_hole:
-    - what: circle
-      where: [nav_center]
-      radius: 6
-
   m2_screw_holes:
     - what: circle
       where: /^m2_cover_/
       radius: 1.1
 
-  test_plate:
+  # 3. THE FINAL FR4 PLATE EXPORT
+  fr4_switch_plate:
     - what: outline
-      name: plate_smooth
+      name: switch_plate_smooth
     - what: outline
       name: switch_holes
-      operation: subtract
-    - what: outline
-      name: nav_hole
-      operation: subtract
-    - what: outline
-      name: m2_screw_holes
       operation: subtract
 
   mcu_cover_raw:
@@ -371,7 +377,8 @@ pcbs:
     template: kicad8
     outlines:
       main:
-        outline: plate_smooth
+        # Ensure the PCB uses the full board outline, not just the switch plate
+        outline: pcb_smooth
     footprints:
       choc:
         what: ceoloide/switch_choc_v1_v2
