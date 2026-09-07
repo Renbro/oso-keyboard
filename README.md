@@ -1,31 +1,44 @@
 # oso-keyboard
-A function-over-form, generous-key-count split ergo built around biomechanics. 4x6+1 layout, 5-key thumb cluster, aggressive pinky drop, splay, two unconventional extra keys, low-profile Choc v1, ZMK dongle setup, and nice!views.
 
+Split ergo, 30 keys per half. Column stagger, pinky drop, splay, extra
+middle-column key, 5-key thumb cluster. Kailh Choc v1, hotswap, MBK or
+other Choc-spaced caps.
 
-Switches: Kailh Choc v1 (PG1350) low-profile switches (60 pcs)
+Same PCB for a wireless or wired build.
+- Wireless: ZMK on nice!nano / SuperMini nRF, Seeed XIAO BLE dongle
+- Wired: QMK / Vial on an RP2040 Pro Micro
 
-Keycaps: Choc-spaced keycaps (e.g. MBK, CFX, Chicago Steno) (60 pcs)
+Optional 5-pin header for a nice!view, or a 4-pin I2C OLED (leave CS open).
+The screen can also live on the dongle.
 
-Hot-swap Sockets: Kailh Choc v1 sockets (CPG135001S30) (60 pcs)
+## Parts (per keyboard)
 
-Diodes: 1N4148W SOD-123 surface-mount diodes (60 pcs)
+| Part | Qty | Notes |
+| --- | --- | --- |
+| PCB left + right | 2 | Not reversible |
+| FR4 switch plate | 2 | Switch cutouts only |
+| FR4 MCU cover | 2 | Solid or display window |
+| 3D-printed bottom | 2 | Wired (TRRS opening) or wireless (power-switch slot) |
+| Kailh Choc v1 (PG1350) | 60 | Pitch `cx`×`cy`, extra spread on some columns |
+| Choc-spaced 1u caps | 60 | MBK / CFX / etc. |
+| Kailh Choc v1 hotswap | 60 | CPG135001S30 |
+| 1N4148W SOD-123 | 60 | |
+| MCU | 2 | nice!nano v2 or SuperMini nRF (wireless); RP2040 Pro Micro (wired) |
+| 2.54 mm female headers | 4×12 pin | |
+| E-Switch JS5208 | 2 | 12.4 mm 5-way SMT |
+| Adafruit 4697 cap | 2 | Fits JS5208 |
+| PJ-320A | 2 | Wired only |
+| TRRS cable | 1 | Wired only |
+| Reset | 2 | SMD side tact (SKHLLCA010 or equivalent) |
+| Power switch | 2 | SMD slide (MSK12C02 class), wireless only |
+| LiPo 301230 | 2 | 3×12×30 mm, 110 mAh, under the MCU |
+| M2 standoffs + screws | 3 per side | |
 
-Microcontrollers: Pro Micro footprint boards (nice!nano v2, RP2040 Pro Micro, or Bit-C) (2 pcs)
+## Source
 
-MCU Sockets: Mill-Max low-profile spring-loaded sockets (315 series) or machine pin headers (4x 12-pin strips)
+Layout generated with Ergogen 4.2.1. PCB edited in KiCad 10. Footprints
+from [ceoloide/ergogen-footprints](https://github.com/ceoloide/ergogen-footprints).
 
-5-Way Directional Navigation Switch: Adafruit 504 (2 pcs, one for each half)
+## License
 
-5-Way Directional Rubber Cap: Adafruit 4697 (2 pcs, one for each half)
-
-TRRS Jacks: PJ-320A 4-pole 3.5mm female jacks (2 pcs)
-
-TRRS Cable: 4-pole 3.5mm male-to-male aux cable (1 pc)
-
-Reset Switches: 3x6x2.5mm or 3x4mm SMD tactile pushbuttons (2 pcs)
-
-Power Switches: MSK-12D19 SMD miniature slide switches (2 pcs)
-
-Batteries (Wireless/nice!nano only): 301230 or 401030 3.7V LiPo cells (110-150mAh) (2 pcs)
-
-Fasteners: M2 female-female brass standoffs (4mm to 6mm height) + M2 4mm screws (4 sets total: 2 sets per side)
+See `LICENSE`.
