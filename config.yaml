@@ -51,6 +51,9 @@ points:
             splay: -7
             column_net: COL3
         index:
+          rows:
+            bottom:
+              spread: kx + 0.6
           key:
             stagger: -7
             splay: -4
@@ -72,21 +75,50 @@ points:
             column_net: COL3
             row_net: ROW_EXTRA
 
-    nav:
+    mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [22, -1]
+        shift: [24, 36]
       columns:
         c1:
           key:
-            width: 14
-            height: 14
-            name: nav_center
+            width: 18
+            height: 33
+            name: mcu_board
+
+    mcu_standoffs_top:
+      anchor:
+        ref: mcu_board
+        shift: [0, 19]
+      columns:
+        left:
+          key:
+            shift: [-12, -6.5]
+            width: 4
+            height: 4
+            name: m2_cover_top_left
+        right:
+          key:
+            shift: [-7, -6.5]
+            width: 4
+            height: 4
+            name: m2_cover_top_right
+
+    display:
+      anchor:
+        ref: mcu_board
+        shift: [0, -18.1]
+      columns:
+        c1:
+          key:
+            width: 13
+            height: 2.8
+            name: display_header_5p
 
     trrs:
       anchor:
-        ref: matrix_inner_home
-        shift: [25, 11]
+        ref: mcu_board
+        shift: [3, -24]
       columns:
         c1:
           key:
@@ -96,54 +128,32 @@ points:
 
     mcu_standoffs_pair:
       anchor:
-        ref: matrix_inner_home
-        shift: [23, 10]
+        ref: mcu_board
+        shift: [0, -30.5]
       columns:
         left:
           key:
-            shift: [-6, 7.2]
+            shift: [-5, 0]
             width: 4
             height: 4
-            name: m2_cover_left
+            name: m2_cover_bottom_left
         right:
           key:
-            shift: [-15, 7.2]
+            shift: [-14, 0]
             width: 4
             height: 4
-            name: m2_cover_right
+            name: m2_cover_bottom_light
 
-    mcu_standoffs_top:
+    nav:
       anchor:
-        ref: matrix_inner_home
-        shift: [8, 53]
-      columns:
-        tl:
-          key:
-            width: 4
-            height: 4
-            name: m2_cover_top_left
-
-    display:
-      anchor:
-        ref: matrix_inner_home
-        shift: [22, 22]
+        ref: mcu_board
+        shift: [0, -51] # White space gap below the standoffs
       columns:
         c1:
           key:
-            width: 13
-            height: 2.8
-            name: display_header_5p
-
-    mcu:
-      anchor:
-        ref: matrix_inner_home
-        shift: [22, 40]
-      columns:
-        c1:
-          key:
-            width: 18
-            height: 33
-            name: mcu_board
+            width: 14
+            height: 14
+            name: nav_center
 
     thumbs:
       anchor:
@@ -172,19 +182,19 @@ points:
               name: thumb_mid2
               column_net: COL_T3
               row_net: ROW_THUMB
-            upper:
-              padding: ky
-              rotate: -9
-              shift: [14, -2.5]
-              name: thumb_mid2_upper
-              column_net: COL_T3U
-              row_net: ROW_THUMB
         t4:
           key:
             splay: -18
             shift: [9.2, -5.28]
-            name: thumb_outer
+            name: thumb_mid3
             column_net: COL_T4
+            row_net: ROW_THUMB
+        t5:
+          key:
+            splay: -21
+            shift: [13.2, -4.7]
+            name: thumb_outer
+            column_net: COL_T5
             row_net: ROW_THUMB
 
     power_switch_zone:
@@ -234,7 +244,7 @@ points:
     m2_plate_ne:
       anchor:
         ref: matrix_inner_num
-        shift: [8, 8]
+        shift: [-10, -2.5]
       columns:
         c1:
           key:
@@ -263,18 +273,6 @@ points:
             width: 4
             height: 4
             name: m2_plate_thumb
-
-    m2_case_nav:
-      anchor:
-        ref: nav_center
-        shift: [10, 8]
-      columns:
-        c1:
-          key:
-            width: 4
-            height: 4
-            name: m2_case_nav
-
 outlines:
   keys_raw:
     - what: rectangle
@@ -311,7 +309,7 @@ outlines:
           shift: [-3, 3]
         - ref: mcu_board
           shift: [-9.5, 17.5]
-        - ref: m2_cover_left
+        - ref: m2_cover_bottom_left
           shift: [-4, -3]
         - ref: nav_center
           shift: [0, 6]
@@ -335,8 +333,6 @@ outlines:
           shift: [0.5 * kx, -0.5 * ky]
         - ref: nav_center
           shift: [6, -6]
-        - ref: thumb_mid2_upper
-          shift: [0.5 * kx, 0.5 * ky]
         - ref: thumb_outer
           shift: [0.5 * kx, -0.5 * ky]
         - ref: thumb_mid2
