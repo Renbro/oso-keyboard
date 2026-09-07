@@ -1,4 +1,4 @@
-units:
+ units:
   kx: cx
   ky: cy
   px: kx + 4
@@ -15,41 +15,51 @@ points:
       rows:
         bottom:
           padding: ky
+          row_net: ROW0
         home:
           padding: ky
+          row_net: ROW1
         top:
           padding: ky
+          row_net: ROW2
         num:
           padding: ky
+          row_net: ROW3
       columns:
         outer:
           key:
+            column_net: COL0
         pinky:
           key:
             stagger: 4
             splay: 0
+            column_net: COL1
         ring:
           rows:
             bottom:
-              spread: kx + 1.45
+              spread: kx + 0.9
           key:
             stagger: 14
-            splay: -8
+            splay: -7
+            column_net: COL2
         middle:
           rows:
             bottom:
-              spread: kx + 2
+              spread: kx + 1.8
           key:
             stagger: 6.5
-            splay: -6
+            splay: -7
+            column_net: COL3
         index:
           key:
             stagger: -7
-            splay: 0
+            splay: -2
+            column_net: COL4
         inner:
           key:
             stagger: -6
             splay: 0
+            column_net: COL5
 
     middle_extra:
       anchor:
@@ -59,11 +69,13 @@ points:
         c1:
           key:
             name: matrix_middle_extra
+            column_net: COL3
+            row_net: ROW_EXTRA
 
     nav:
       anchor:
         ref: matrix_inner_home
-        shift: [20, -6]
+        shift: [20, -5]
       columns:
         c1:
           key:
@@ -89,7 +101,7 @@ points:
       columns:
         left:
           key:
-            shift: [-6, 7.2] 
+            shift: [-6, 7.2]
             width: 4
             height: 4
             name: m2_cover_left
@@ -100,11 +112,10 @@ points:
             height: 4
             name: m2_cover_right
 
-    # Top-Left Tripod Standoff (Red)
     mcu_standoffs_top:
       anchor:
         ref: nav_center
-        shift: [-12, 53] 
+        shift: [-12, 53]
       columns:
         tl:
           key:
@@ -112,7 +123,6 @@ points:
             height: 4
             name: m2_cover_top_left
 
-    # 5-Pin Display Header (OLED / nice!view)
     display:
       anchor:
         ref: nav_center
@@ -137,18 +147,22 @@ points:
 
     thumbs:
       anchor:
-        ref: matrix_index_bottom
-        shift: [-1 * kx, -1.76 * ky]
+        ref: matrix_middle_bottom
+        shift: [0.05 * kx, -2.18 * ky]
         rotate: 23
       columns:
         t1:
           key:
             name: thumb_inner
+            column_net: COL_T1
+            row_net: ROW_THUMB
         t2:
           key:
             splay: -21
             shift: [2.85, -3]
             name: thumb_mid1
+            column_net: COL_T2
+            row_net: ROW_THUMB
         t3:
           key:
             splay: -18
@@ -156,20 +170,26 @@ points:
           rows:
             bottom:
               name: thumb_mid2
+              column_net: COL_T3
+              row_net: ROW_THUMB
             upper:
               padding: ky
               rotate: -9
               shift: [14, -2.5]
               name: thumb_mid2_upper
+              column_net: COL_T3U
+              row_net: ROW_THUMB
         t4:
           key:
             splay: -18
             shift: [9.2, -5.28]
             name: thumb_outer
+            column_net: COL_T4
+            row_net: ROW_THUMB
 
     power_switch_zone:
       anchor:
-        ref: matrix_pinky_num
+        ref: matrix_ring_num
         shift: [0, 10.5]
       columns:
         c1:
@@ -192,7 +212,7 @@ points:
 outlines:
   keys_raw:
     - what: rectangle
-      where: /^((?!nav_center|trrs_jack|display_header|mcu_board|m2_).)*$/
+      where: [/matrix_/, /^thumb_/]
       size: [kx + 1, ky + 1]
 
   nav_raw:
@@ -200,7 +220,6 @@ outlines:
       where: [nav_center]
       size: [13, 13]
 
-  # MCU cover area cleanly encompasses TRRS, standoffs, 5-pin display, and MCU
   mcu_section_raw:
     - what: polygon
       points:
@@ -209,9 +228,13 @@ outlines:
         - ref: trrs_jack
           shift: [6.5, -4]
         - ref: mcu_board
-          shift: [9.5, 17.5]
+          shift: [11, 17.5]
         - ref: mcu_board
-          shift: [-9.5, 17.5]
+          shift: [-11, 17.5]
+        - ref: mcu_board
+          shift: [-11, -17.5]
+        - ref: mcu_board
+          shift: [11, -17.5]
 
   mcu_inner_bridge:
     - what: polygon
@@ -301,7 +324,7 @@ outlines:
 
   switch_holes:
     - what: rectangle
-      where: /^((?!nav_center|trrs_jack|display_header|mcu_board|m2_).)*$/
+      where: [/matrix_/, /^thumb_/]
       size: [13.8, 13.8]
 
   nav_hole:
@@ -314,7 +337,6 @@ outlines:
       where: /^m2_cover_/
       radius: 1.1
 
-  # Final test plate with switch cutouts, 5-way hole, and M2 clearance holes
   test_plate:
     - what: outline
       name: plate_smooth
@@ -328,7 +350,6 @@ outlines:
       name: m2_screw_holes
       operation: subtract
 
-  # Create a raw cover shape that includes the new top-left tab
   mcu_cover_raw:
     - what: outline
       name: mcu_section_raw
@@ -337,7 +358,6 @@ outlines:
       size: [8, 8]
       operation: add
 
-  # Elevated FR4 Cover Plate with 3 holes
   mcu_cover_plate:
     - what: outline
       name: mcu_cover_raw
@@ -345,3 +365,90 @@ outlines:
     - what: outline
       name: m2_screw_holes
       operation: subtract
+
+pcbs:
+  oso_left:
+    template: kicad8
+    outlines:
+      main:
+        outline: plate_smooth
+    footprints:
+      choc:
+        what: ceoloide/switch_choc_v1_v2
+        where: [/matrix_/, /^thumb_/]
+        params:
+          from: "{{colrow}}"
+          to: "{{column_net}}"
+          hotswap: true
+          solder: false
+          reversible: false
+          choc_v1_support: true
+          choc_v2_support: false
+          include_corner_marks: true
+      diode:
+        what: ceoloide/diode_tht_sod123
+        where: [/matrix_/, /^thumb_/]
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+          reversible: false
+      mcu:
+        what: ceoloide/mcu_nice_nano
+        where: mcu_board
+        params:
+          reversible: false
+          show_instructions: false
+      trrs:
+        what: ceoloide/trrs_pj320a
+        where: mcu_board
+        params:
+          reversible: false
+          SL: GND
+          R2: S
+          R1: VCC
+          TP: VCC
+        adjust:
+          shift: [11, -6]
+          rotate: -90
+      power:
+        what: ceoloide/power_switch_smd_side
+        where: power_switch
+        params:
+          from: BAT_P
+          to: RAW
+        adjust:
+          rotate: 180
+      reset:
+        what: ceoloide/reset_switch_smd_side
+        where: reset_switch
+        params:
+          from: RST
+          to: GND
+      display:
+        what: ceoloide/display_nice_view
+        where: display_header_5p
+        params:
+          reversible: false
+          include_labels: true
+      m2:
+        what: ceoloide/mounting_hole_npth
+        where: /^m2_cover_/
+        params:
+          hole_size: 2.2
+          hole_drill: 2.2
+      bat_p:
+        what: ceoloide/mounting_hole_plated
+        where: mcu_board
+        params:
+          drill: 1.0
+          outline: 0.8
+        adjust:
+          shift: [-3.5, 14]
+      bat_n:
+        what: ceoloide/mounting_hole_plated
+        where: mcu_board
+        params:
+          drill: 1.0
+          outline: 0.8
+        adjust:
+          shift: [3.5, 14]
