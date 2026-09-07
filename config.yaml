@@ -1,4 +1,4 @@
- units:
+units:
   kx: cx
   ky: cy
   px: kx + 4
@@ -53,7 +53,7 @@ points:
         index:
           key:
             stagger: -7
-            splay: -2
+            splay: -4
             column_net: COL4
         inner:
           key:
