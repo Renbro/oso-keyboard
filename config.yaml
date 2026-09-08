@@ -11,7 +11,7 @@ points:
   zones:
     matrix:
       anchor:
-        rotate: 5
+        rotate: 16
       rows:
         bottom:
           padding: ky
@@ -37,10 +37,10 @@ points:
         ring:
           rows:
             bottom:
-              spread: kx + 0.9
+              spread: kx + 1.15
           key:
             stagger: 14
-            splay: -7
+            splay: -9
             column_net: COL2
         middle:
           rows:
@@ -505,6 +505,9 @@ pcbs:
           from: "{{colrow}}"
           to: "{{row_net}}"
           reversible: false
+          side: F
+        adjust:
+          shift: [0, -5.5]
       mcu:
         what: ceoloide/mcu_nice_nano
         where: mcu_board
