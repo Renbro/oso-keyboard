@@ -164,7 +164,7 @@ points:
     power_switch_zone:
       anchor:
         ref: matrix_index_num
-        shift: [0, 10.5]
+        shift: [0, 11.5]
       columns:
         c1:
           key:
@@ -175,7 +175,7 @@ points:
     reset_switch_zone:
       anchor:
         ref: matrix_inner_num
-        shift: [0, 10.5]
+        shift: [0, 11]
       columns:
         c1:
           key:
@@ -365,6 +365,18 @@ outlines:
         - ref: matrix_middle_num
         - ref: matrix_ring_num
 
+  switch_edge:
+    - what: rectangle
+      where: power_switch
+      size: [16, 9.71]
+      adjust:
+        shift: [0, -3]
+    - what: rectangle
+      where: reset_switch
+      size: [12, 7.4]
+      adjust:
+        shift: [0, -2]
+
   pcb_raw:
     - what: outline
       name: keys_raw
@@ -379,6 +391,9 @@ outlines:
       operation: add
     - what: outline
       name: column_bridges
+      operation: add
+    - what: outline
+      name: switch_edge
       operation: add
 
   pcb_smooth:
@@ -514,7 +529,7 @@ pcbs:
           BAT_P: BAT_P
           BAT_N: GND
         adjust:
-          rotate: 180
+          rotate: 270
       power:
         what: ceoloide/power_switch_smd_side
         where: power_switch
@@ -522,7 +537,7 @@ pcbs:
           from: BAT_P
           to: RAW
         adjust:
-          rotate: 180
+          rotate: 90
       reset:
         what: ceoloide/reset_switch_smd_side
         where: reset_switch

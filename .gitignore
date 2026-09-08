@@ -2,6 +2,8 @@ test/
 /plate.stl
 /plate.scad
 
+output/pcbs/.history/
+
 *-backups/
 *.kicad_prl
 fp-info-cache
