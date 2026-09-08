@@ -37,7 +37,7 @@ points:
         ring:
           rows:
             bottom:
-              spread: kx + 1.15
+              spread: kx + 1.3
           key:
             stagger: 14
             splay: -9
@@ -45,7 +45,7 @@ points:
         middle:
           rows:
             bottom:
-              spread: kx + 1.8
+              spread: kx + 1.05
           key:
             stagger: 6.5
             splay: -7
@@ -53,7 +53,7 @@ points:
         index:
           rows:
             bottom:
-              spread: kx + 0.6
+              spread: kx + 0.3
           key:
             stagger: -7
             splay: -4
@@ -63,17 +63,6 @@ points:
             stagger: -6
             splay: 0
             column_net: COL5
-
-    extra:
-      anchor:
-        ref: matrix_middle_bottom
-        shift: [0, -ky]
-      columns:
-        c1:
-          key:
-            name: extra
-            column_net: COL0
-            row_net: ROW5
 
     thumbs:
       anchor:
@@ -288,7 +277,7 @@ points:
 outlines:
   keys_raw:
     - what: rectangle
-      where: [/matrix_/, /^thumb_/, extra]
+      where: [/matrix_/, /^thumb_/]
       size: [kx + 1, ky + 1]
 
   mcu_section_raw:
@@ -330,9 +319,9 @@ outlines:
           shift: [-0.5 * kx, -0.5 * ky]
         - ref: matrix_ring_bottom
           shift: [-0.5 * kx, -0.5 * ky]
-        - ref: extra
+        - ref: matrix_middle_bottom
           shift: [-0.5 * kx, -0.5 * ky]
-        - ref: extra
+        - ref: matrix_middle_bottom
           shift: [0.5 * kx, -0.5 * ky]
         - ref: matrix_index_bottom
           shift: [0.5 * kx, -0.5 * ky]
@@ -361,7 +350,7 @@ outlines:
     - what: polygon
       points:
         - ref: matrix_ring_bottom
-        - ref: extra
+        - ref: matrix_middle_bottom
         - ref: matrix_middle_num
         - ref: matrix_ring_num
 
@@ -418,7 +407,7 @@ outlines:
 
   switch_holes:
     - what: rectangle
-      where: [/matrix_/, /^thumb_/, extra]
+      where: [/matrix_/, /^thumb_/]
       size: [13.8, 13.8]
 
   m2_cover_holes:
@@ -475,7 +464,7 @@ pcbs:
     footprints:
       choc:
         what: ceoloide/switch_choc_v1_v2
-        where: [/matrix_/, /^thumb_/, extra]
+        where: [/matrix_/, /^thumb_/]
         params:
           from: "{{colrow}}"
           to: "{{column_net}}"
@@ -500,14 +489,13 @@ pcbs:
           reversible: false
       diode:
         what: ceoloide/diode_tht_sod123
-        where: [/matrix_/, /^thumb_/, extra]
+        where: [/matrix_/, /^thumb_/]
         params:
           from: "{{colrow}}"
           to: "{{row_net}}"
           reversible: false
-          side: F
         adjust:
-          shift: [0, -5.5]
+          shift: [3, -4]
       mcu:
         what: ceoloide/mcu_nice_nano
         where: mcu_board
