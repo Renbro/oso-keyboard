@@ -1,0 +1,14 @@
+test/
+/plate.stl
+/plate.scad
+
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.kicad_pcb-bak
+*.lck
+\#auto_saved_files\#
+
+.DS_Store
+Thumbs.db
+*~
