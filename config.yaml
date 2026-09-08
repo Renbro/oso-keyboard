@@ -45,18 +45,18 @@ points:
         middle:
           rows:
             bottom:
-              spread: kx + 1.05
+              spread: kx + 1
           key:
             stagger: 6.5
-            splay: -7
+            splay: -6
             column_net: COL3
         index:
           rows:
             bottom:
-              spread: kx + 0.3
+              spread: kx + 0.35
           key:
             stagger: -7
-            splay: -4
+            splay: -5
             column_net: COL4
         inner:
           key:
@@ -67,7 +67,7 @@ points:
     thumbs:
       anchor:
         ref: matrix_middle_bottom
-        shift: [0.05 * kx, -2.18 * ky]
+        shift: [-0.1 * kx, -2.15 * ky]
         rotate: 23
       columns:
         t1:
@@ -100,11 +100,27 @@ points:
               row_net: ROW4
             upper:
               padding: ky
-              rotate: 9
+              rotate: 8.5
               shift: [-12.8, -2.4]
+              name: thumb_upper_1
+              column_net: COL3
+              row_net: ROW5
+        t5:
+          key:
+            splay: -21
+            shift: [13.25, -4.6]
+          rows:
+            bottom:
               name: thumb_t5
-              column_net: COL4
+              column_net: COL5
               row_net: ROW4
+            upper:
+              padding: ky
+              rotate: 11
+              shift: [-13.8, -2.7]
+              name: thumb_upper_2
+              column_net: COL4
+              row_net: ROW5
 
     mcu:
       anchor:
@@ -325,8 +341,10 @@ outlines:
           shift: [0.5 * kx, -0.5 * ky]
         - ref: matrix_index_bottom
           shift: [0.5 * kx, -0.5 * ky]
-        - ref: thumb_t5
+        - ref: thumb_upper_2
           shift: [0.5 * kx, 0.5 * ky]
+        - ref: thumb_t5
+          shift: [0.5 * kx, -0.5 * ky]
         - ref: thumb_t4
           shift: [0.5 * kx, -0.5 * ky]
         - ref: thumb_t3
@@ -476,7 +494,7 @@ pcbs:
           include_corner_marks: true
       encoder:
         what: ceoloide/rotary_encoder_ec11_ec12
-        where: thumb_t5
+        where: thumb_upper_1
         params:
           S1: "{{colrow}}"
           S2: "{{column_net}}"

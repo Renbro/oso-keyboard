@@ -15,13 +15,13 @@ A functional beast over a minimal beauty. Column stagger and splay kept aggressi
 Top to bottom:
 
 - **FR4 switch plate** — 1.2 mm, keys only. Two hole maps: Choc-T5 or encoder-T5. Flip for the other hand.
-- **2 mm M2 standoffs** — diodes on the **top** of the PCB in that gap.
-- **PCB** — 1.6 mm. Choc sockets on the **bottom**. PCB sits directly on the case.
+- **M2 unthreaded spacer** — 1.0 mm nylon or 1.5 mm brass
+- **PCB** — 1.6 mm. Choc sockets and diodes on the **bottom**. PCB sits directly on the case.
 - **3 mm printed case** — strong floor, cutouts for the Choc hotswap sockets, M2 × 3 mm heat-set inserts, recessed SJ-5012 feet.
 
-Screw through plate + 2 mm standoff + PCB into the insert: **M2 × 8**.
+Plate screws: through plate + spacer + PCB into the insert — **M2 × 8**.
 
-MCU cover is a separate 1.6 mm FR4 piece on the cover standoffs below.
+MCU cover: 1.6 mm FR4 on 4× female–female standoffs. **M2 × 5** through the cover into the standoff, **M2 × 5** through the PCB into the other end.
 
 Do not use Mill-Max low-profile MCU sockets. The 301230 will not fit under the MCU.
 
@@ -37,9 +37,11 @@ Do not use Mill-Max low-profile MCU sockets. The 301230 will not fit under the M
 - 58× 1N4148W SOD-123 — still 58 if the encoder click is used; 2 less only if you omit T5
 - 4× 12-pin 2.54 mm female headers
 - 2× Alps SKHLLCA010
-- M2 × 2 mm standoffs (plate to PCB)
+- M2 × 1.0 mm nylon unthreaded spacers **or** M2 × 1.5 mm brass unthreaded spacers (plate to PCB)
 - M2 × 3 mm heat-set inserts
-- M2 × 8 mm screws
+- M2 × 8 mm screws (plate)
+- 8× M2 female–female standoffs (4 per cover)
+- 16× M2 × 5 mm screws (cover)
 - 16× SJ-5012 bump-ons (8 per side)
 - Optional: 2× EC11 / EC12
 
