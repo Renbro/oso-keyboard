@@ -45,18 +45,18 @@ points:
         middle:
           rows:
             bottom:
-              spread: kx + 1
+              spread: kx + 1.05
           key:
             stagger: 6.5
-            splay: -6
+            splay: -7
             column_net: COL3
         index:
           rows:
             bottom:
-              spread: kx + 0.35
+              spread: kx + 0.3
           key:
             stagger: -7
-            splay: -5
+            splay: -4
             column_net: COL4
         inner:
           key:
@@ -67,7 +67,7 @@ points:
     thumbs:
       anchor:
         ref: matrix_middle_bottom
-        shift: [-0.1 * kx, -2.15 * ky]
+        shift: [0.05 * kx, -2.18 * ky]
         rotate: 23
       columns:
         t1:
@@ -103,7 +103,7 @@ points:
               rotate: 8.5
               shift: [-12.8, -2.4]
               name: thumb_upper_1
-              column_net: COL3
+              column_net: COL0
               row_net: ROW5
         t5:
           key:
@@ -112,14 +112,14 @@ points:
           rows:
             bottom:
               name: thumb_t5
-              column_net: COL5
+              column_net: COL4
               row_net: ROW4
             upper:
               padding: ky
               rotate: 11
               shift: [-13.8, -2.7]
               name: thumb_upper_2
-              column_net: COL4
+              column_net: COL1
               row_net: ROW5
 
     mcu:
