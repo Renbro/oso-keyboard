@@ -8,7 +8,7 @@ A functional beast over a minimal beauty. Column stagger and splay kept aggressi
 - T5 is a combo footprint: Choc or EC11 / EC12
 - ZMK (wireless) and QMK / Vial (wired) on the same PCB
 - 5-pin header: nice!view or 0.91" 128×32 SSD1306 I2C OLED
-- Low profile: Strong 3 mm case, PCB sits on the case with hot-swap cutouts, recessed feet
+- Low profile: strong 3 mm case, PCB on the case, cutouts for components, recessed feet
 
 ## Sandwich
 
@@ -16,14 +16,14 @@ Top to bottom:
 
 - **FR4 switch plate** — 1.2 mm, keys only. Two hole maps: Choc-T5 or encoder-T5. Flip for the other hand.
 - **M2 unthreaded spacer** — 1.0 mm nylon or 1.5 mm brass
-- **PCB** — 1.6 mm. Choc sockets and diodes on the **bottom**. PCB sits directly on the case.
-- **3 mm printed case** — strong floor, cutouts for the Choc hotswap sockets, M2 × 3 mm heat-set inserts, recessed SJ-5012 feet.
+- **PCB** — 1.6 mm. Choc sockets and diodes on the **bottom**. Window under the MCU for the 301230. PCB sits on the case.
+- **3 mm printed case** — cutouts for sockets and the battery, M2 × 3 mm heat-set inserts, recessed SJ-5012 feet.
 
 Plate screws: through plate + spacer + PCB into the insert — **M2 × 8**.
 
 MCU cover: 1.6 mm FR4 on 4× female–female standoffs. **M2 × 5** through the cover into the standoff, **M2 × 5** through the PCB into the other end.
 
-Do not use Mill-Max low-profile MCU sockets. The 301230 will not fit under the MCU.
+MCU sockets: **Mill-Max 315** (or equivalent low-profile). The cell sits in the PCB window, not in the socket gap.
 
 ## Parts
 
@@ -35,7 +35,7 @@ Do not use Mill-Max low-profile MCU sockets. The 301230 will not fit under the M
 - 2× 3D-printed bottom
 - 58× Kailh Choc v1 hotswap sockets (CPG135001S30) — 2 less if both T5s are EC11 / EC12
 - 58× 1N4148W SOD-123 — still 58 if the encoder click is used; 2 less only if you omit T5
-- 4× 12-pin 2.54 mm female headers
+- 4× 12-pin Mill-Max 315 (or equivalent) + matching pins
 - 2× Alps SKHLLCA010
 - M2 × 1.0 mm nylon unthreaded spacers **or** M2 × 1.5 mm brass unthreaded spacers (plate to PCB)
 - M2 × 3 mm heat-set inserts

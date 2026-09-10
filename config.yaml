@@ -67,7 +67,7 @@ points:
     thumbs:
       anchor:
         ref: matrix_middle_bottom
-        shift: [0.05 * kx, -2.18 * ky]
+        shift: [0.05 * kx, -2.25 * ky]
         rotate: 23
       columns:
         t1:
@@ -188,38 +188,46 @@ points:
             width: 8
             height: 4
 
-    mcu_standoffs_top:
+    m2_cover_top_left:
       anchor:
         ref: mcu_board
-        shift: [0, 19]
+        shift: [-12, 12.5]
       columns:
-        left:
+        c1:
           key:
-            shift: [-12, -6.5]
             width: 4
             height: 4
             name: m2_cover_top_left
-        right:
+
+    m2_cover_top_right:
+      anchor:
+        ref: mcu_board
+        shift: [12, 12.5]
+      columns:
+        c1:
           key:
-            shift: [-7, -6.5]
             width: 4
             height: 4
             name: m2_cover_top_right
 
-    mcu_standoffs_pair:
+    m2_cover_bottom_left:
       anchor:
         ref: mcu_board
-        shift: [0, -32]
+        shift: [-12, -32]
       columns:
-        left:
+        c1:
           key:
-            shift: [-12, 0]
             width: 4
             height: 4
             name: m2_cover_bottom_left
-        right:
+
+    m2_cover_bottom_right:
+      anchor:
+        ref: mcu_board
+        shift: [12, -32]
+      columns:
+        c1:
           key:
-            shift: [-7, 0]
             width: 4
             height: 4
             name: m2_cover_bottom_right
