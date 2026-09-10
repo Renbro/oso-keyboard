@@ -136,18 +136,18 @@ points:
     display:
       anchor:
         ref: mcu_board
-        shift: [0, -18.5]
+        shift: [0, -19]
       columns:
         c1:
           key:
-            width: 13
-            height: 2.8
+            width: 12.7
+            height: 2.54
             name: display_header_5p
 
     trrs:
       anchor:
         ref: mcu_board
-        shift: [10, -25]
+        shift: [11, -24]
       columns:
         c1:
           key:
@@ -157,8 +157,8 @@ points:
 
     bat_jst:
       anchor:
-        ref: trrs_jack
-        shift: [-10, 0]
+        ref: mcu_board
+        shift: [0.5, -24]
       columns:
         c1:
           key:
@@ -224,7 +224,7 @@ points:
     m2_cover_bottom_right:
       anchor:
         ref: mcu_board
-        shift: [12, -32]
+        shift: [12, -40]
       columns:
         c1:
           key:
@@ -289,8 +289,8 @@ points:
 
     m2_mcu:
       anchor:
-        ref: trrs_jack
-        shift: [2, 11]
+        ref: mcu_board
+        shift: [12, 5]
       columns:
         c1:
           key:
@@ -305,20 +305,11 @@ outlines:
       size: [kx + 1, ky + 1]
 
   mcu_section_raw:
-    - what: polygon
-      points:
-        - ref: trrs_jack
-          shift: [-6.5, -4]
-        - ref: trrs_jack
-          shift: [6.5, -4]
-        - ref: mcu_board
-          shift: [11, 17.5]
-        - ref: mcu_board
-          shift: [-11, 17.5]
-        - ref: mcu_board
-          shift: [-11, -17.5]
-        - ref: mcu_board
-          shift: [11, -17.5]
+    - what: rectangle
+      where: mcu_board
+      size: [32, 54]
+      adjust:
+        shift: [2, -8]
 
   mcu_inner_bridge:
     - what: polygon
@@ -539,6 +530,7 @@ pcbs:
           TP: VCC
         adjust:
           rotate: -90
+          shift: [5.3, -1]
       jst:
         what: ceoloide/battery_connector_jst_ph_2
         where: bat_jst
@@ -547,6 +539,7 @@ pcbs:
           BAT_N: GND
         adjust:
           rotate: 270
+          shift: [1, -1]
       power:
         what: ceoloide/power_switch_smd_side
         where: power_switch
@@ -567,6 +560,8 @@ pcbs:
         params:
           reversible: false
           include_labels: true
+        adjust:
+          shift: [0, 16.5]
       m2_cover:
         what: ceoloide/mounting_hole_npth
         where: /^m2_cover_/
