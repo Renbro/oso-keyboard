@@ -67,7 +67,7 @@ points:
     thumbs:
       anchor:
         ref: matrix_middle_bottom
-        shift: [0.05 * kx, -2.25 * ky]
+        shift: [0.05 * kx, -2.2 * ky]
         rotate: 23
       columns:
         t1:
@@ -213,7 +213,7 @@ points:
     m2_cover_bottom_left:
       anchor:
         ref: mcu_board
-        shift: [-12, -32]
+        shift: [-12, -28]
       columns:
         c1:
           key:
@@ -224,7 +224,7 @@ points:
     m2_cover_bottom_right:
       anchor:
         ref: mcu_board
-        shift: [12, -40]
+        shift: [12, -36]
       columns:
         c1:
           key:
@@ -307,25 +307,16 @@ outlines:
   mcu_section_raw:
     - what: rectangle
       where: mcu_board
-      size: [32, 54]
+      size: [35, 70]
       adjust:
-        shift: [2, -8]
+        shift: [-1, -18]
 
   mcu_inner_bridge:
-    - what: polygon
-      points:
-        - ref: matrix_inner_num
-          shift: [0.5 * kx + 1, 0.5 * ky + 1]
-        - ref: m2_cover_top_left
-          shift: [-3, 3]
-        - ref: mcu_board
-          shift: [-9.5, 17.5]
-        - ref: m2_cover_bottom_left
-          shift: [-4, -3]
-        - ref: matrix_inner_home
-          shift: [0.5 * kx + 1, -0.5 * ky]
-        - ref: matrix_inner_top
-          shift: [0.5 * kx + 1, 0]
+    - what: rectangle
+      where: mcu_board
+      size: [18, 40]
+      adjust:
+        shift: [-14, -4]
 
   thumb_underbelly:
     - what: polygon
