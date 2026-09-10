@@ -125,7 +125,7 @@ points:
     mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [27, 26]
+        shift: [27, 24]
       columns:
         c1:
           key:
@@ -147,7 +147,7 @@ points:
     trrs:
       anchor:
         ref: mcu_board
-        shift: [11, -24]
+        shift: [11, -31]
       columns:
         c1:
           key:
@@ -158,7 +158,7 @@ points:
     bat_jst:
       anchor:
         ref: mcu_board
-        shift: [0.5, -24]
+        shift: [8, -24]
       columns:
         c1:
           key:
@@ -213,7 +213,7 @@ points:
     m2_cover_bottom_left:
       anchor:
         ref: mcu_board
-        shift: [-12, -28]
+        shift: [-12, -30]
       columns:
         c1:
           key:
@@ -224,7 +224,7 @@ points:
     m2_cover_bottom_right:
       anchor:
         ref: mcu_board
-        shift: [12, -36]
+        shift: [12, -38]
       columns:
         c1:
           key:
