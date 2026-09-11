@@ -125,7 +125,7 @@ points:
     mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [27, 21]
+        shift: [26,  23]
       columns:
         c1:
           key:
@@ -147,7 +147,7 @@ points:
     trrs:
       anchor:
         ref: mcu_board
-        shift: [11, -28]
+        shift: [12, -28]
       columns:
         c1:
           key:
@@ -168,8 +168,9 @@ points:
 
     power_switch_zone:
       anchor:
-        ref: matrix_index_num
-        shift: [0, 11.5]
+        ref: mcu_board
+        shift: [15, -14]
+        rotate: 270
       columns:
         c1:
           key:
@@ -179,8 +180,9 @@ points:
 
     reset_switch_zone:
       anchor:
-        ref: matrix_inner_num
-        shift: [0, 11]
+        ref: mcu_board
+        shift: [15, -2]
+        rotate: 270
       columns:
         c1:
           key:
@@ -213,7 +215,7 @@ points:
     m2_cover_bottom_left:
       anchor:
         ref: mcu_board
-        shift: [-12, -27]
+        shift: [-12, -26]
       columns:
         c1:
           key:
@@ -290,7 +292,7 @@ points:
     m2_mcu:
       anchor:
         ref: mcu_board
-        shift: [12, 5]
+        shift: [12, 6.25]
       columns:
         c1:
           key:
@@ -298,115 +300,116 @@ points:
             height: 4
             name: m2_mcu
 
+# outline anchors
+# top row (num):
+#   matrix_outer_num
+#   matrix_pinky_num
+#   matrix_ring_num
+#   matrix_middle_num
+#   matrix_index_num
+#   matrix_inner_num
+# thumbs:
+#   thumb_t5
+#   thumb_upper_2
+# bottom-left (col0 bottom):
+#   matrix_outer_bottom
+
 outlines:
-  keys_raw:
-    - what: rectangle
-      where: [/matrix_/, /^thumb_/]
-      size: [kx + 1, ky + 1]
-
-  mcu_section_raw:
-    - what: rectangle
-      where: mcu_board
-      size: [35, 70]
-      adjust:
-        shift: [-1, -18]
-
-  mcu_inner_bridge:
-    - what: rectangle
-      where: mcu_board
-      size: [18, 40]
-      adjust:
-        shift: [-14, -4]
-
-  thumb_underbelly:
+  pcb_outline:
     - what: polygon
       points:
-        - ref: matrix_pinky_bottom
-          shift: [-0.5 * kx, -0.5 * ky]
-        - ref: matrix_ring_bottom
-          shift: [-0.5 * kx, -0.5 * ky]
-        - ref: matrix_middle_bottom
-          shift: [-0.5 * kx, -0.5 * ky]
-        - ref: matrix_middle_bottom
-          shift: [0.5 * kx, -0.5 * ky]
-        - ref: matrix_index_bottom
-          shift: [0.5 * kx, -0.5 * ky]
-        - ref: thumb_upper_2
-          shift: [0.5 * kx, 0.5 * ky]
-        - ref: thumb_t5
-          shift: [0.5 * kx, -0.5 * ky]
-        - ref: thumb_t4
-          shift: [0.5 * kx, -0.5 * ky]
-        - ref: thumb_t3
-          shift: [0, -0.5 * ky]
-        - ref: thumb_t1
-          shift: [-0.5 * kx, -0.5 * ky]
-
-  column_bridges:
-    - what: polygon
-      points:
-        - ref: matrix_outer_bottom
-        - ref: matrix_pinky_bottom
-        - ref: matrix_pinky_num
+        # top-left
         - ref: matrix_outer_num
-    - what: polygon
-      points:
-        - ref: matrix_pinky_bottom
-        - ref: matrix_ring_bottom
-        - ref: matrix_ring_num
+          shift: [-14, 15]
         - ref: matrix_pinky_num
-    - what: polygon
-      points:
-        - ref: matrix_ring_bottom
-        - ref: matrix_middle_bottom
-        - ref: matrix_middle_num
+          shift: [-12, 10]
+        - ref: matrix_pinky_num
+          shift: [-12, 14.5]
         - ref: matrix_ring_num
-
-  switch_edge:
-    - what: rectangle
-      where: power_switch
-      size: [16, 9.71]
-      adjust:
-        shift: [0, -3]
-    - what: rectangle
-      where: reset_switch
-      size: [12, 7.4]
-      adjust:
-        shift: [0, -2]
+          shift: [-12, -1]
+        - ref: matrix_ring_num
+          shift: [-12, 12.5]
+        - ref: matrix_middle_num
+          shift: [-12, 5.5]
+        - ref: matrix_middle_num
+          shift: [-12, 12.5]
+        - ref: matrix_middle_num
+          shift: [13, 12.5]
+        - ref: matrix_middle_num
+          shift: [13, 5]
+        - ref: matrix_index_num
+          shift: [12, 11]
+        - ref: matrix_index_num
+          shift: [12, 5]
+        - ref: matrix_inner_num
+          shift: [12, 11]
+        - ref: mcu_board
+          shift: [-15, 17]
+        # top-right
+        - ref: mcu_board
+          shift: [17, 17]
+        - ref: mcu_board
+          shift: [17, -40]
+        # bottom-right
+        - ref: thumb_upper_2
+          shift: [13, 12]
+        - ref: thumb_upper_2
+          shift: [13, -5]
+        - ref: thumb_t5
+          shift: [14, 12]
+        - ref: thumb_t5
+          shift: [13, -13]
+        - ref: thumb_t5
+          shift: [0, -13]
+        - ref: thumb_t4
+          shift: [0, -13]
+        - ref: thumb_t3
+          shift: [0, -13]
+        - ref: thumb_t2
+          shift: [0, -13]
+        - ref: thumb_t1
+          shift: [0, -13]
+        - ref: thumb_t1
+          shift: [-13, -13]
+        - ref: thumb_t1
+          shift: [-13, 9]
+        # bottom-left
+        - ref: matrix_pinky_bottom
+          shift: [-8, -11]
+        - ref: matrix_pinky_bottom
+          shift: [-8, -16]
+        - ref: matrix_outer_bottom
+          shift: [-14, -12]
 
   pcb_raw:
     - what: outline
-      name: keys_raw
-    - what: outline
-      name: mcu_section_raw
-      operation: add
-    - what: outline
-      name: mcu_inner_bridge
-      operation: add
-    - what: outline
-      name: thumb_underbelly
-      operation: add
-    - what: outline
-      name: column_bridges
-      operation: add
-    - what: outline
-      name: switch_edge
-      operation: add
+      name: pcb_outline
 
   pcb_smooth:
     - what: outline
       name: pcb_raw
       fillet: 2
 
+  battery_window:
+    - what: rectangle
+      where: mcu_board
+      size: [12.8, 30.5]
+      adjust:
+        shift: [0, -1]
+
+  battery_window_smooth:
+    - what: outline
+      name: battery_window
+      fillet: 0.8
+
+  keys_raw:
+    - what: rectangle
+      where: [/matrix_/, /^thumb_/]
+      size: [kx + 1, ky + 1]
+
   switch_plate_raw:
     - what: outline
       name: keys_raw
-    - what: outline
-      name: thumb_underbelly
-      operation: add
-    - what: outline
-      name: column_bridges
-      operation: add
 
   switch_plate_smooth:
     - what: outline
@@ -444,16 +447,11 @@ outlines:
       operation: subtract
 
   mcu_cover_raw:
-    - what: outline
-      name: mcu_section_raw
     - what: rectangle
-      where: m2_cover_top_left
-      size: [8, 8]
-      operation: add
-    - what: rectangle
-      where: m2_cover_top_right
-      size: [8, 8]
-      operation: add
+      where: mcu_board
+      size: [28, 52]
+      adjust:
+        shift: [0, -8]
 
   mcu_cover_plate:
     - what: outline
