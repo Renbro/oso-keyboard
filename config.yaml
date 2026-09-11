@@ -350,29 +350,69 @@ outlines:
           shift: [15.5, 16.5]
         - ref: mcu_board
           shift: [15.5, -42]
-        # bottom-right
         - ref: thumb_upper_2
           shift: [12, 10]
         - ref: thumb_upper_2
           shift: [12, -8]
         - ref: thumb_t5
-          shift: [12, 10.5]
+          shift: [11, 10.5]
         - ref: thumb_t5
-          shift: [11, -10.5]
+        # bottom-right
+          shift: [11, -9]
         - ref: thumb_t5
-          shift: [0, -10.5]
+          shift: [6, -9]
+        - ref: thumb_t5
+          shift: [3, -9]
+        - ref: thumb_t5
+          shift: [0, -9]
+        - ref: thumb_t5
+          shift: [-3, -9]
+        - ref: thumb_t5
+          shift: [-6, -9]
         - ref: thumb_t4
-          shift: [0, -10.5]
+          shift: [6, -9]
+        - ref: thumb_t4
+          shift: [3, -9]
+        - ref: thumb_t4
+          shift: [0, -9]
+        - ref: thumb_t4
+          shift: [-3, -9]
+        - ref: thumb_t4
+          shift: [-6, -9]
         - ref: thumb_t3
-          shift: [0, -10.5]
+          shift: [6, -9]
+        - ref: thumb_t3
+          shift: [3, -9]
+        - ref: thumb_t3
+          shift: [0, -9]
+        - ref: thumb_t3
+          shift: [-3, -9]
+        - ref: thumb_t3
+          shift: [-6, -9]
         - ref: thumb_t2
-          shift: [0, -10.5]
+          shift: [6, -9]
+        - ref: thumb_t2
+          shift: [3, -9]
+        - ref: thumb_t2
+          shift: [0, -9]
+        - ref: thumb_t2
+          shift: [-3, -9]
+        - ref: thumb_t2
+          shift: [-6, -9]
         - ref: thumb_t1
-          shift: [0, -10.5]
+          shift: [6, -9]
         - ref: thumb_t1
-          shift: [-13, -10.5]
+          shift: [3, -9]
         - ref: thumb_t1
-          shift: [-13, 9]
+          shift: [0, -9]
+        - ref: thumb_t1
+          shift: [-3, -9]
+        - ref: thumb_t1
+          shift: [-6, -9]
+        - ref: thumb_t1
+          shift: [-9.5, -9]
+        - ref: thumb_t1
+          shift: [-9.5, 9]
         # bottom-left
         - ref: matrix_pinky_bottom
           shift: [-8, -11]
