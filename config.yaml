@@ -125,7 +125,7 @@ points:
     mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [26,  23]
+        shift: [26, 23]
       columns:
         c1:
           key:
@@ -421,6 +421,50 @@ outlines:
       where: [/matrix_/, /^thumb_/]
       size: [13.8, 13.8]
 
+  socket_pockets:
+    - what: rectangle
+      where: [/matrix_/, /^thumb_/]
+      size: [13.2, 5.8]
+
+  diode_pockets:
+    - what: rectangle
+      where: [/matrix_/, /^thumb_/]
+      size: [5, 3.5]
+      adjust:
+        shift: [3, -4]
+
+  encoder_pocket:
+    - what: rectangle
+      where: thumb_upper_1
+      size: [14, 16]
+
+  feet:
+    - what: circle
+      where: matrix_outer_num
+      radius: 5.5
+      adjust:
+        shift: [-11, 12]
+    - what: circle
+      where: mcu_board
+      radius: 5.5
+      adjust:
+        shift: [14, 14]
+    - what: circle
+      where: matrix_outer_bottom
+      radius: 5.5
+      adjust:
+        shift: [-11, -9]
+    - what: circle
+      where: thumb_t5
+      radius: 5.5
+      adjust:
+        shift: [10, -10]
+    - what: circle
+      where: matrix_middle_num
+      radius: 5.5
+      adjust:
+        shift: [0, 9]
+
   m2_cover_holes:
     - what: circle
       where: /^m2_cover_/
@@ -459,6 +503,46 @@ outlines:
       fillet: 1.5
     - what: outline
       name: m2_cover_holes
+      operation: subtract
+
+  case_inner:
+    - what: outline
+      name: pcb_smooth
+      expand: 0.3
+
+  case_outer:
+    - what: outline
+      name: pcb_smooth
+      expand: 6.3
+
+cases:
+  bottom:
+    - what: outline
+      name: case_outer
+      extrude: 5
+    - what: outline
+      name: case_inner
+      extrude: 2
+      shift: [0, 0, 3]
+      operation: subtract
+    - what: outline
+      name: socket_pockets
+      extrude: 2
+      shift: [0, 0, 1]
+      operation: subtract
+    - what: outline
+      name: diode_pockets
+      extrude: 1.5
+      shift: [0, 0, 1.5]
+      operation: subtract
+    - what: outline
+      name: encoder_pocket
+      extrude: 2
+      shift: [0, 0, 1]
+      operation: subtract
+    - what: outline
+      name: feet
+      extrude: 1
       operation: subtract
 
 pcbs:
