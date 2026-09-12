@@ -163,16 +163,12 @@ function insert_holes_extrude_5_outline_fn(){
 ).union(
     CAG.circle({"center":[100.0532406,25.4054469],"radius":1.6})
 ).union(
+    CAG.circle({"center":[126.1362552,68.6914304],"radius":1.6})
+).union(
     CAG.circle({"center":[37.470704,87.1327822],"radius":1.6})
 ).union(
     CAG.circle({"center":[-11.1169522,62.3511296],"radius":1.6})
 ).extrude({ offset: [0, 0, 5] });
-}
-
-
-function mcu_screw_clearance_extrude_5_outline_fn(){
-    return CAG.circle({"center":[126.1362552,68.6914304],"radius":1.15})
-.extrude({ offset: [0, 0, 5] });
 }
 
 
@@ -290,22 +286,6 @@ function mcu_screw_clearance_extrude_5_outline_fn(){
 
                 bottom__part_6 = translate([0,0,0], bottom__part_6);
                 result = result.subtract(bottom__part_6);
-                
-            
-
-                // creating part 7 of case bottom
-                let bottom__part_7 = mcu_screw_clearance_extrude_5_outline_fn();
-
-                // make sure that rotations are relative
-                let bottom__part_7_bounds = bottom__part_7.getBounds();
-                let bottom__part_7_x = bottom__part_7_bounds[0].x + (bottom__part_7_bounds[1].x - bottom__part_7_bounds[0].x) / 2
-                let bottom__part_7_y = bottom__part_7_bounds[0].y + (bottom__part_7_bounds[1].y - bottom__part_7_bounds[0].y) / 2
-                bottom__part_7 = translate([-bottom__part_7_x, -bottom__part_7_y, 0], bottom__part_7);
-                bottom__part_7 = rotate([0,0,0], bottom__part_7);
-                bottom__part_7 = translate([bottom__part_7_x, bottom__part_7_y, 0], bottom__part_7);
-
-                bottom__part_7 = translate([0,0,0], bottom__part_7);
-                result = result.subtract(bottom__part_7);
                 
             
                     return result;

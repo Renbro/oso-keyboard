@@ -221,7 +221,7 @@ points:
           key:
             width: 4
             height: 4
-            name: m2_mcu
+            name: m2_plate_ne
 
     m2_plate_se:
       anchor:
@@ -464,20 +464,15 @@ outlines:
       where: /^m2_plate_/
       radius: 1.1
 
-  m2_mcu_hole:
-    - what: circle
-      where: m2_mcu
-      radius: 1.1
-
   insert_holes:
     - what: circle
       where: /^m2_plate_/
       radius: 1.6
 
-  mcu_screw_clearance:
+  mcu_pillar_outer:
     - what: circle
-      where: m2_mcu
-      radius: 1.15
+      where: m2_plate_ne
+      radius: 2.5
 
   fr4_switch_plate:
     - what: outline
@@ -520,6 +515,9 @@ outlines:
     - what: outline
       name: mcu_roof_shape
       operation: intersect
+    - what: outline
+      name: mcu_pillar_outer
+      operation: subtract
 
   mono_mcu_block:
     - what: outline
@@ -558,10 +556,6 @@ cases:
       operation: subtract
     - what: outline
       name: insert_holes
-      extrude: 5
-      operation: subtract
-    - what: outline
-      name: mcu_screw_clearance
       extrude: 5
       operation: subtract
 
@@ -658,12 +652,6 @@ pcbs:
       m2_plate:
         what: ceoloide/mounting_hole_npth
         where: /^m2_plate_/
-        params:
-          hole_size: 2.2
-          hole_drill: 2.2
-      m2_mcu:
-        what: ceoloide/mounting_hole_npth
-        where: m2_mcu
         params:
           hole_size: 2.2
           hole_drill: 2.2
