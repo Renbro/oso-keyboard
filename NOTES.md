@@ -1,1 +1,0 @@
-while true; do inotifywait -e close_write config.yaml && ergogen .; done

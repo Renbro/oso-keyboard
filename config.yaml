@@ -190,50 +190,6 @@ points:
             width: 8
             height: 4
 
-    m2_cover_top_left:
-      anchor:
-        ref: mcu_board
-        shift: [-12, 12.5]
-      columns:
-        c1:
-          key:
-            width: 4
-            height: 4
-            name: m2_cover_top_left
-
-    m2_cover_top_right:
-      anchor:
-        ref: mcu_board
-        shift: [12, 12.5]
-      columns:
-        c1:
-          key:
-            width: 4
-            height: 4
-            name: m2_cover_top_right
-
-    m2_cover_bottom_left:
-      anchor:
-        ref: mcu_board
-        shift: [-12, -26]
-      columns:
-        c1:
-          key:
-            width: 4
-            height: 4
-            name: m2_cover_bottom_left
-
-    m2_cover_bottom_right:
-      anchor:
-        ref: mcu_board
-        shift: [12, -35]
-      columns:
-        c1:
-          key:
-            width: 4
-            height: 4
-            name: m2_cover_bottom_right
-
     m2_plate_nw:
       anchor:
         ref: matrix_outer_num
@@ -514,11 +470,6 @@ outlines:
       adjust:
         shift: [0, -20]
 
-  m2_cover_holes:
-    - what: circle
-      where: /^m2_cover_/
-      radius: 1.1
-
   m2_plate_holes:
     - what: circle
       where: /^m2_plate_/
@@ -539,21 +490,6 @@ outlines:
       name: m2_plate_holes
       operation: subtract
 
-  mcu_cover_raw:
-    - what: rectangle
-      where: mcu_board
-      size: [28, 52]
-      adjust:
-        shift: [0, -8]
-
-  mcu_cover_plate:
-    - what: outline
-      name: mcu_cover_raw
-      fillet: 1.5
-    - what: outline
-      name: m2_cover_holes
-      operation: subtract
-
   case_inner:
     - what: outline
       name: pcb_smooth
@@ -563,6 +499,35 @@ outlines:
     - what: outline
       name: pcb_smooth
       expand: 4.3
+
+  # --- MONOBLOCK OUTLINES ---
+  mcu_roof_shape:
+    - what: polygon
+      points:
+        - ref: mcu_board
+          shift: [-15, 18]     
+        - ref: mcu_board
+          shift: [17, 18]      
+        - ref: mcu_board
+          shift: [17, -40]     
+        - ref: mcu_board
+          shift: [13, -40]     
+        - ref: mcu_board
+          shift: [-15, -27.5]  
+
+  mono_mcu_cavity:
+    - what: outline
+      name: pcb_smooth
+      expand: 0.5
+    - what: outline
+      name: mcu_roof_shape
+      operation: intersect
+
+  mono_mcu_block:
+    - what: outline
+      name: mcu_roof_shape
+      expand: 2.5 
+      fillet: 2
 
 cases:
   bottom:
@@ -684,12 +649,6 @@ pcbs:
           include_labels: true
         adjust:
           shift: [0, 16.5]
-      m2_cover:
-        what: ceoloide/mounting_hole_npth
-        where: /^m2_cover_/
-        params:
-          hole_size: 2.2
-          hole_drill: 2.2
       m2_plate:
         what: ceoloide/mounting_hole_npth
         where: /^m2_plate_/

@@ -3547,80 +3547,8 @@
 
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
-    (at 104.4339937 -73.7175469 -4)
-    (property "Reference" "MH1"
-      (at 0 2.55 -4)
-      (layer "F.SilkS")
-      hide
-      (effects (font (size 1 1) (thickness 0.15)))
-    )
-    (pad "" np_thru_hole circle
-      (at 0 0 -4)
-      (size 2.2 2.2)
-      (drill 2.2)
-      (layers "*.Cu" "*.Mask")
-    )
-  )
-  
-
-  (footprint "ceoloide:mounting_hole_npth"
-    (layer "F.Cu")
-    (at 128.3755309 -72.0433915 -4)
-    (property "Reference" "MH2"
-      (at 0 2.55 -4)
-      (layer "F.SilkS")
-      hide
-      (effects (font (size 1 1) (thickness 0.15)))
-    )
-    (pad "" np_thru_hole circle
-      (at 0 0 -4)
-      (size 2.2 2.2)
-      (drill 2.2)
-      (layers "*.Cu" "*.Mask")
-    )
-  )
-  
-
-  (footprint "ceoloide:mounting_hole_npth"
-    (layer "F.Cu")
-    (at 101.7483695 -35.311331 -4)
-    (property "Reference" "MH3"
-      (at 0 2.55 -4)
-      (layer "F.SilkS")
-      hide
-      (effects (font (size 1 1) (thickness 0.15)))
-    )
-    (pad "" np_thru_hole circle
-      (at 0 0 -4)
-      (size 2.2 2.2)
-      (drill 2.2)
-      (layers "*.Cu" "*.Mask")
-    )
-  )
-  
-
-  (footprint "ceoloide:mounting_hole_npth"
-    (layer "F.Cu")
-    (at 125.0620984 -24.6590992 -4)
-    (property "Reference" "MH4"
-      (at 0 2.55 -4)
-      (layer "F.SilkS")
-      hide
-      (effects (font (size 1 1) (thickness 0.15)))
-    )
-    (pad "" np_thru_hole circle
-      (at 0 0 -4)
-      (size 2.2 2.2)
-      (drill 2.2)
-      (layers "*.Cu" "*.Mask")
-    )
-  )
-  
-
-  (footprint "ceoloide:mounting_hole_npth"
-    (layer "F.Cu")
     (at -9.261603699999998 -61.322693099999995 16)
-    (property "Reference" "MH5"
+    (property "Reference" "MH1"
       (at 0 2.55 16)
       (layer "F.SilkS")
       hide
@@ -3638,7 +3566,7 @@
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
     (at 37.970704 -87.13278220000001 0)
-    (property "Reference" "MH6"
+    (property "Reference" "MH2"
       (at 0 2.55 0)
       (layer "F.SilkS")
       hide
@@ -3656,7 +3584,7 @@
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
     (at 80.21343069999999 -71.40144619999998 -4)
-    (property "Reference" "MH7"
+    (property "Reference" "MH3"
       (at 0 2.55 -4)
       (layer "F.SilkS")
       hide
@@ -3674,7 +3602,7 @@
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
     (at 97.63957369999999 -19.559575600000002 -4)
-    (property "Reference" "MH8"
+    (property "Reference" "MH4"
       (at 0 2.55 -4)
       (layer "F.SilkS")
       hide
@@ -3692,7 +3620,7 @@
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
     (at 124.90770819999999 9.418095499999994 -55)
-    (property "Reference" "MH9"
+    (property "Reference" "MH5"
       (at 0 2.55 -55)
       (layer "F.SilkS")
       hide
@@ -3710,7 +3638,7 @@
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
     (at 59.446531199999995 -11.020707700000003 23)
-    (property "Reference" "MH10"
+    (property "Reference" "MH6"
       (at 0 2.55 23)
       (layer "F.SilkS")
       hide
@@ -3728,7 +3656,7 @@
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
     (at 12.2277028 2.7355593 16)
-    (property "Reference" "MH11"
+    (property "Reference" "MH7"
       (at 0 2.55 16)
       (layer "F.SilkS")
       hide
@@ -3746,7 +3674,7 @@
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
     (at 127.939553 -65.8086162 -4)
-    (property "Reference" "MH12"
+    (property "Reference" "MH8"
       (at 0 2.55 -4)
       (layer "F.SilkS")
       hide
