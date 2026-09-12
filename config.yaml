@@ -212,10 +212,21 @@ points:
             height: 4
             name: m2_plate_n
 
+    m2_plate_n_2:
+      anchor:
+        ref: matrix_inner_num
+        shift: [-5, 12]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_plate_n_2
+
     m2_plate_ne:
       anchor:
         ref: mcu_board
-        shift: [13, 9]
+        shift: [13, 8]
       columns:
         c1:
           key:
@@ -248,7 +259,7 @@ points:
     m2_plate_thumb_w:
       anchor:
         ref: thumb_t2
-        shift: [-8, 13]
+        shift: [-5, 13]
       columns:
         c1:
           key:
@@ -281,19 +292,17 @@ outlines:
         - ref: matrix_ring_num
           shift: [-9.5, 10.5]
         - ref: matrix_middle_num
-          shift: [-12, 4]
+          shift: [-13, 4]
         - ref: matrix_middle_num
-          shift: [-10, 11]
+          shift: [-11, 12]
         - ref: matrix_middle_num
-          shift: [10, 11]
+          shift: [13, 12]
         - ref: matrix_middle_num
-          shift: [12.5, 5]
+          shift: [15.5, 6]
         - ref: matrix_index_num
           shift: [10, 11]
-        - ref: matrix_index_num
-          shift: [12, 5]
         - ref: matrix_inner_num
-          shift: [10, 11]
+          shift: [10, 10]
         - ref: mcu_board
           shift: [-11, 16.8]
         # top-right
@@ -454,10 +463,16 @@ outlines:
 
   feet:
     - what: circle
-      where: matrix_middle_bottom
-      radius: 5.5
+      where: mcu_board
+      radius: 4.5
       adjust:
-        shift: [0, -20]
+        shift: [14, 15.5]
+    - what: circle
+      where: matrix_middle_num
+      radius: 4.5
+      adjust:
+        shift: [11, 11]
+
 
   m2_plate_holes:
     - what: circle
@@ -559,7 +574,7 @@ cases:
       operation: subtract
     - what: outline
       name: feet
-      extrude: 1
+      extrude: 1.5
       operation: subtract
     - what: outline
       name: insert_holes
