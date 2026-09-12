@@ -513,15 +513,15 @@ outlines:
     - what: polygon
       points:
         - ref: mcu_board
-          shift: [-15, 18]
+          shift: [-10, 18]
         - ref: mcu_board
           shift: [17, 18]
         - ref: mcu_board
-          shift: [17, -40]
+          shift: [17, -35]
         - ref: mcu_board
-          shift: [13, -40]
+          shift: [4, -35]
         - ref: mcu_board
-          shift: [-15, -27.5]
+          shift: [-10, -27.5]
 
   mono_mcu_cavity:
     - what: outline

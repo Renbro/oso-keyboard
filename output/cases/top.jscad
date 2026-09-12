@@ -5,7 +5,7 @@ function pcb_smooth_extrude_1_2_outline_fn(){
 
 
 function mono_mcu_roof_solid_extrude_9_outline_fn(){
-    return new CSG.Path2D([[101.4836526,81.3389976],[102.0457191,79.9094271]]).appendArc([104.6284051,78.0144527],{"radius":3,"clockwise":false,"large":false}).appendPoint([127.1791378,76.4375517]).appendArc([129.9625604,73.23559],{"radius":3,"clockwise":true,"large":false}).appendPoint([126.4530758,23.0476221]).appendArc([127.4700196,20.5808278],{"radius":3,"clockwise":false,"large":false}).appendPoint([129.1696936,19.0933013]).appendArc([126.5340532,17.0378559],{"radius":2.5,"clockwise":true,"large":false}).appendPoint([122.5437968,17.3168818]).appendArc([121.5423002,17.6045988],{"radius":2.5,"clockwise":true,"large":false}).appendPoint([94.4824627,32.0273307]).appendArc([93.1644404,34.407915],{"radius":2.5,"clockwise":true,"large":false}).appendPoint([96.33836,79.7970793]).appendArc([99.0066611,82.1165982],{"radius":2.5,"clockwise":true,"large":false}).appendPoint([101.1456323,81.9670268]).appendArc([101.4836526,81.3389977],{"radius":3,"clockwise":true,"large":false}).close().innerToCAG()
+    return new CSG.Path2D([[101.7465141,80.6704306],[102.0457191,79.9094271]]).appendArc([104.6284051,78.0144527],{"radius":3,"clockwise":false,"large":false}).appendPoint([127.1791378,76.4375517]).appendArc([129.9625604,73.23559],{"radius":3,"clockwise":true,"large":false}).appendPoint([126.4530758,23.0476221]).appendArc([126.5515192,22.0488441],{"radius":3,"clockwise":false,"large":false}).appendPoint([113.9145027,22.9325103]).appendArc([112.7574938,23.3104398],{"radius":2.5,"clockwise":true,"large":false}).appendPoint([99.3147707,31.7687609]).appendArc([98.1522607,34.0591325],{"radius":2.5,"clockwise":true,"large":false}).appendPoint([101.3261802,79.4482969]).appendArc([101.7465141,80.6704306],{"radius":2.5,"clockwise":true,"large":false}).close().innerToCAG()
 .extrude({ offset: [0, 0, 9] });
 }
 
@@ -97,7 +97,7 @@ function m2_plate_holes_extrude_15_outline_fn(){
 
 
 function mono_mcu_cavity_extrude_8_4_outline_fn(){
-    return new CSG.Path2D.arc({"center":[104.8376746,81.0071448],"radius":2.5,"startangle":222.0544831,"endangle":265.9999987}).appendPoint([127.214016,76.9363337]).appendArc([130.4613425,73.2007118],{"radius":3.5,"clockwise":true,"large":false}).appendPoint([126.9518799,23.0130593]).appendPoint([126.7084442,19.531766]).appendPoint([122.718188,19.8107919]).appendPoint([95.6583505,34.2335238]).appendPoint([98.8322701,79.6226881]).appendPoint([102.9814041,79.3325524]).close().innerToCAG()
+    return new CSG.Path2D.arc({"center":[104.8376746,81.0071448],"radius":2.5,"startangle":245.0421938,"endangle":265.9999987}).appendPoint([127.214016,76.9363337]).appendArc([130.4613425,73.2007118],{"radius":3.5,"clockwise":true,"large":false}).appendPoint([127.0572266,24.5195863]).appendPoint([114.0888939,25.4264204]).appendPoint([100.6461708,33.8847415]).appendPoint([103.7827978,78.7405979]).close().innerToCAG()
 .subtract(
     CAG.circle({"center":[126.0664987,67.6938663],"radius":2.5})
 ).extrude({ offset: [0, 0, 8.4] });
