@@ -486,7 +486,14 @@ outlines:
   socket_pockets:
     - what: rectangle
       where: [/matrix_/, /^thumb_/]
-      size: [13.2, 5.8]
+      size: [14.2, 7.2]
+      adjust:
+        shift: [0, 2.4]
+    - what: rectangle
+      where: [/matrix_/, /^thumb_/]
+      size: [5.0, 3.2]
+      adjust:
+        shift: [-5.2, 4.6]
 
   diode_pockets:
     - what: rectangle
@@ -502,30 +509,10 @@ outlines:
 
   feet:
     - what: circle
-      where: matrix_outer_num
+      where: matrix_middle_bottom
       radius: 5.5
       adjust:
-        shift: [-11, 12]
-    - what: circle
-      where: mcu_board
-      radius: 5.5
-      adjust:
-        shift: [14, 14]
-    - what: circle
-      where: matrix_outer_bottom
-      radius: 5.5
-      adjust:
-        shift: [-11, -9]
-    - what: circle
-      where: thumb_t5
-      radius: 5.5
-      adjust:
-        shift: [10, -10]
-    - what: circle
-      where: matrix_middle_num
-      radius: 5.5
-      adjust:
-        shift: [0, 9]
+        shift: [0, -20]
 
   m2_cover_holes:
     - what: circle
@@ -575,7 +562,7 @@ outlines:
   case_outer:
     - what: outline
       name: pcb_smooth
-      expand: 6.3
+      expand: 4.3
 
 cases:
   bottom:
