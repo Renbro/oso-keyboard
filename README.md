@@ -8,7 +8,7 @@ A functional beast over a minimal beauty. Column stagger and splay kept aggressi
 - T5 is a combo footprint: Choc or EC11 / EC12
 - ZMK (wireless) and QMK / Vial (wired) on the same PCB
 - 5-pin header: nice!view or 0.91" 128×32 SSD1306 I2C OLED
-- Low profile: strong 3 mm case, PCB on the case, cutouts for components, recessed feet
+- Low profile: 3 mm floor, 2 mm wall, PCB on the case, cutouts for sockets and battery, recessed SJ-5076 feet
 
 ## Sandwich
 
@@ -17,9 +17,9 @@ Top to bottom:
 - **FR4 switch plate** — 1.2 mm, keys only. Two hole maps: Choc-T5 or encoder-T5. Flip for the other hand.
 - **M2 unthreaded spacer** — 1.0 mm nylon or 1.5 mm brass
 - **PCB** — 1.6 mm. Choc sockets and diodes on the **bottom**. Window under the MCU for the 301230. PCB sits on the case.
-- **3 mm printed case** — cutouts for sockets and the battery, M2 × 3 mm heat-set inserts, recessed SJ-5012 feet.
+- **3 mm printed case** — 2 mm wall, cutouts for sockets and the battery, M2 × 3 mm heat-set inserts, recessed SJ-5076 feet.
 
-Plate screws: through plate + spacer + PCB into the insert — **M2 × 8**.
+Plate screws: through plate + spacer + PCB into the insert — **M2 × 8**. Heads sit on the plate, so holes stay outside the keycaps.
 
 MCU cover: 1.6 mm FR4 on 4× female–female standoffs. **M2 × 5** through the cover into the standoff, **M2 × 5** through the PCB into the other end.
 
@@ -38,11 +38,11 @@ MCU sockets: **Mill-Max 315** (or equivalent low-profile). The cell sits in the 
 - 4× 12-pin Mill-Max 315 (or equivalent) + matching pins
 - 2× Alps SKHLLCA010
 - M2 × 1.0 mm nylon unthreaded spacers **or** M2 × 1.5 mm brass unthreaded spacers (plate to PCB)
-- M2 × 3 mm heat-set inserts
-- M2 × 8 mm screws (plate)
+- 14× M2 × 3 mm heat-set inserts
+- 14× M2 × 8 mm screws (plate)
 - 8× M2 female–female standoffs (4 per cover)
 - 16× M2 × 5 mm screws (cover)
-- 16× SJ-5012 bump-ons (8 per side)
+- 16–20× 3M SJ-5076 (8.0 × 2.8 mm flat cylinder, black)
 - Optional: 2× EC11 / EC12
 
 ### Wireless (recommended)
