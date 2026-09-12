@@ -507,7 +507,7 @@ outlines:
       where: [/matrix_/, /^thumb_/]
       size: [5, 3.5]
       adjust:
-        shift: [3, -4]
+        shift: [0, -3]
 
   encoder_pocket:
     - what: rectangle
@@ -661,7 +661,7 @@ pcbs:
           to: "{{row_net}}"
           reversible: false
         adjust:
-          shift: [3, -4]
+          shift: [0, -3]
       mcu:
         what: ceoloide/mcu_nice_nano
         where: mcu_board

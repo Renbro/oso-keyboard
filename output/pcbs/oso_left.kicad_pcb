@@ -2402,7 +2402,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 3.9863345 3.0181347 16)
+        (at 0.8269121 2.8837851 16)
         (property "Reference" "D1"
             (at 0 0 16)
             (layer "B.SilkS")
@@ -2426,7 +2426,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at -0.6995005000000001 -13.323314099999997 16)
+        (at -3.8589229 -13.457663699999998 16)
         (property "Reference" "D2"
             (at 0 0 16)
             (layer "B.SilkS")
@@ -2450,7 +2450,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at -5.3853355 -29.664762899999996 16)
+        (at -8.5447579 -29.799112499999996 16)
         (property "Reference" "D3"
             (at 0 0 16)
             (layer "B.SilkS")
@@ -2474,7 +2474,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at -10.0711705 -46.0062117 16)
+        (at -13.2305929 -46.1405613 16)
         (property "Reference" "D4"
             (at 0 0 16)
             (layer "B.SilkS")
@@ -2498,7 +2498,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 21.147757300000002 -6.0640218 16)
+        (at 17.9883349 -6.1983714 16)
         (property "Reference" "D5"
             (at 0 0 16)
             (layer "B.SilkS")
@@ -2522,7 +2522,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 16.461922299999998 -22.405470599999997 16)
+        (at 13.302499899999999 -22.539820199999998 16)
         (property "Reference" "D6"
             (at 0 0 16)
             (layer "B.SilkS")
@@ -2546,7 +2546,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 11.7760873 -38.7469194 16)
+        (at 8.6166649 -38.881269 16)
         (property "Reference" "D7"
             (at 0 0 16)
             (layer "B.SilkS")
@@ -2570,7 +2570,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 7.0902522999999995 -55.0883682 16)
+        (at 3.9308298999999995 -55.2227178 16)
         (property "Reference" "D8"
             (at 0 0 16)
             (layer "B.SilkS")
@@ -2594,7 +2594,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 35.319966300000004 -24.2550447 7)
+        (at 32.2204585 -24.8819828 7)
         (property "Reference" "D9"
             (at 0 0 7)
             (layer "B.SilkS")
@@ -2618,7 +2618,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 33.2481875 -41.128329300000004 7)
+        (at 30.148679700000002 -41.75526740000001 7)
         (property "Reference" "D10"
             (at 0 0 7)
             (layer "B.SilkS")
@@ -2642,7 +2642,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 31.1764087 -58.00161390000001 7)
+        (at 28.076900900000002 -58.62855200000001 7)
         (property "Reference" "D11"
             (at 0 0 7)
             (layer "B.SilkS")
@@ -2666,7 +2666,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 29.1046299 -74.87489850000001 7)
+        (at 26.0051221 -75.50183660000002 7)
         (property "Reference" "D12"
             (at 0 0 7)
             (layer "B.SilkS")
@@ -2690,7 +2690,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 52.970704 -32.6327822 0)
+        (at 49.970704 -33.6327822 0)
         (property "Reference" "D13"
             (at 0 0 0)
             (layer "B.SilkS")
@@ -2714,7 +2714,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 52.970704 -49.6327822 0)
+        (at 49.970704 -50.6327822 0)
         (property "Reference" "D14"
             (at 0 0 0)
             (layer "B.SilkS")
@@ -2738,7 +2738,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 52.970704 -66.63278220000001 0)
+        (at 49.970704 -67.63278220000001 0)
         (property "Reference" "D15"
             (at 0 0 0)
             (layer "B.SilkS")
@@ -2762,7 +2762,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 52.970704 -83.63278220000001 0)
+        (at 49.970704 -84.63278220000001 0)
         (property "Reference" "D16"
             (at 0 0 0)
             (layer "B.SilkS")
@@ -2786,7 +2786,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 70.9843703 -25.4332566 -4)
+        (at 68.0614346 -26.64009 -4)
         (property "Reference" "D17"
             (at 0 0 -4)
             (layer "B.SilkS")
@@ -2810,7 +2810,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 72.1702304 -42.3918455 -4)
+        (at 69.2472947 -43.5986789 -4)
         (property "Reference" "D18"
             (at 0 0 -4)
             (layer "B.SilkS")
@@ -2834,7 +2834,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 73.3560905 -59.3504344 -4)
+        (at 70.4331548 -60.5572678 -4)
         (property "Reference" "D19"
             (at 0 0 -4)
             (layer "B.SilkS")
@@ -2858,7 +2858,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 74.54195059999999 -76.30902329999999 -4)
+        (at 71.6190149 -77.5158567 -4)
         (property "Reference" "D20"
             (at 0 0 -4)
             (layer "B.SilkS")
@@ -2882,7 +2882,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 89.51954839999999 -18.1224993 -4)
+        (at 86.5966127 -19.329332700000002 -4)
         (property "Reference" "D21"
             (at 0 0 -4)
             (layer "B.SilkS")
@@ -2906,7 +2906,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 90.70540849999999 -35.081088199999996 -4)
+        (at 87.7824728 -36.2879216 -4)
         (property "Reference" "D22"
             (at 0 0 -4)
             (layer "B.SilkS")
@@ -2930,7 +2930,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 91.89126859999999 -52.03967709999999 -4)
+        (at 88.9683329 -53.24651049999999 -4)
         (property "Reference" "D23"
             (at 0 0 -4)
             (layer "B.SilkS")
@@ -2954,7 +2954,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 93.07712869999999 -68.99826599999999 -4)
+        (at 90.15419299999999 -70.2050994 -4)
         (property "Reference" "D24"
             (at 0 0 -4)
             (layer "B.SilkS")
@@ -2978,7 +2978,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 55.195143099999996 3.2770437999999973 23)
+        (at 52.042897399999994 3.5287323999999973 23)
         (property "Reference" "D25"
             (at 0 0 23)
             (layer "B.SilkS")
@@ -3002,7 +3002,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 74.45102899999999 0.13490009999999764 2)
+        (at 71.41795699999999 -0.7597922000000024 2)
         (property "Reference" "D26"
             (at 0 0 2)
             (layer "B.SilkS")
@@ -3026,7 +3026,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 93.42907449999998 3.4015330999999973 -16)
+        (at 90.82092669999999 1.6133592999999973 -16)
         (property "Reference" "D27"
             (at 0 0 -16)
             (layer "B.SilkS")
@@ -3050,7 +3050,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 110.53764229999999 12.432967799999997 -34)
+        (at 108.60972249999999 9.926351499999997 -34)
         (property "Reference" "D28"
             (at 0 0 -34)
             (layer "B.SilkS")
@@ -3074,7 +3074,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 109.94393399999997 -8.578579700000002 -25.5)
+        (at 107.66668919999998 -10.772698200000002 -25.5)
         (property "Reference" "D29"
             (at 0 0 -25.5)
             (layer "B.SilkS")
@@ -3098,7 +3098,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 123.64031759999999 26.785988899999992 -55)
+        (at 122.73874039999998 23.754956299999993 -55)
         (property "Reference" "D30"
             (at 0 0 -55)
             (layer "B.SilkS")
@@ -3122,7 +3122,7 @@
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 130.01240589999998 6.341967199999995 -44)
+        (at 128.54904489999998 3.538652299999995 -44)
         (property "Reference" "D31"
             (at 0 0 -44)
             (layer "B.SilkS")
