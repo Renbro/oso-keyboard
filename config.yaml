@@ -322,20 +322,6 @@ points:
             height: 4
             name: m2_mcu
 
-# outline anchors
-# top row (num):
-#   matrix_outer_num
-#   matrix_pinky_num
-#   matrix_ring_num
-#   matrix_middle_num
-#   matrix_index_num
-#   matrix_inner_num
-# thumbs:
-#   thumb_t5
-#   thumb_upper_2
-# bottom-left (col0 bottom):
-#   matrix_outer_bottom
-
 outlines:
   pcb_outline:
     - what: polygon
@@ -369,11 +355,11 @@ outlines:
         - ref: mcu_board
           shift: [15.5, 16.8]
         - ref: mcu_board
-          shift: [15.5, -42]
+          shift: [15.5, -38]
         - ref: thumb_upper_2
-          shift: [12, 10]
+          shift: [11, 15]
         - ref: thumb_upper_2
-          shift: [15, -7]
+          shift: [16, -5]
         - ref: thumb_t5
           shift: [12, 10.5]
         # bottom-right
