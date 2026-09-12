@@ -237,7 +237,7 @@ points:
     m2_plate_nw:
       anchor:
         ref: matrix_outer_num
-        shift: [-8, 8]
+        shift: [8, 10.5]
       columns:
         c1:
           key:
@@ -245,16 +245,16 @@ points:
             height: 4
             name: m2_plate_nw
 
-    m2_plate_sw:
+    m2_plate_n:
       anchor:
-        ref: matrix_outer_bottom
-        shift: [-8, -8]
+        ref: matrix_middle_num
+        shift: [-12, -0.5]
       columns:
         c1:
           key:
             width: 4
             height: 4
-            name: m2_plate_sw
+            name: m2_plate_n
 
     m2_plate_ne:
       anchor:
@@ -270,7 +270,7 @@ points:
     m2_plate_se:
       anchor:
         ref: matrix_inner_bottom
-        shift: [6, -8]
+        shift: [11, -2]
       columns:
         c1:
           key:
@@ -278,16 +278,38 @@ points:
             height: 4
             name: m2_plate_se
 
-    m2_plate_thumb:
+    m2_plate_thumb_e:
       anchor:
-        ref: thumb_t3
-        shift: [0, -9]
+        ref: thumb_t5
+        shift: [-10.5, 7]
       columns:
         c1:
           key:
             width: 4
             height: 4
-            name: m2_plate_thumb
+            name: m2_plate_thumb_e
+
+    m2_plate_thumb_w:
+      anchor:
+        ref: thumb_t1
+        shift: [12.5, 7.5]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_plate_thumb_w
+
+    m2_plate_sw:
+      anchor:
+        ref: matrix_outer_bottom
+        shift: [11, -6]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_plate_sw
 
     m2_mcu:
       anchor:
@@ -320,106 +342,120 @@ outlines:
       points:
         # top-left
         - ref: matrix_outer_num
-          shift: [-14, 15]
+          shift: [-9.5, 9]
         - ref: matrix_pinky_num
           shift: [-12, 10]
-        - ref: matrix_pinky_num
-          shift: [-12, 14.5]
         - ref: matrix_ring_num
-          shift: [-12, -1]
+          shift: [-12.5, -3]
         - ref: matrix_ring_num
-          shift: [-12, 12.5]
+          shift: [-9.5, 10.5]
         - ref: matrix_middle_num
-          shift: [-12, 5.5]
+          shift: [-12, 4]
         - ref: matrix_middle_num
-          shift: [-12, 12.5]
+          shift: [-10, 11]
         - ref: matrix_middle_num
-          shift: [13, 12.5]
+          shift: [10, 11]
         - ref: matrix_middle_num
-          shift: [13, 5]
+          shift: [12.5, 5]
         - ref: matrix_index_num
-          shift: [12, 11]
+          shift: [10, 11]
         - ref: matrix_index_num
           shift: [12, 5]
         - ref: matrix_inner_num
-          shift: [12, 11]
+          shift: [10, 11]
         - ref: mcu_board
-          shift: [-15, 16.5]
+          shift: [-14, 16.8]
         # top-right
         - ref: mcu_board
-          shift: [15.5, 16.5]
+          shift: [15.5, 16.8]
         - ref: mcu_board
           shift: [15.5, -42]
         - ref: thumb_upper_2
           shift: [12, 10]
         - ref: thumb_upper_2
-          shift: [12, -8]
+          shift: [15, -7]
         - ref: thumb_t5
-          shift: [11, 10.5]
-        - ref: thumb_t5
+          shift: [12, 10.5]
         # bottom-right
-          shift: [11, -9]
+        - ref: thumb_t5
+          shift: [12, -9]
         - ref: thumb_t5
           shift: [6, -9]
         - ref: thumb_t5
-          shift: [3, -9]
+          shift: [4, -9]
+        - ref: thumb_t5
+          shift: [2, -9]
         - ref: thumb_t5
           shift: [0, -9]
         - ref: thumb_t5
-          shift: [-3, -9]
+          shift: [-2, -9]
+        - ref: thumb_t5
+          shift: [-4, -9]
         - ref: thumb_t5
           shift: [-6, -9]
         - ref: thumb_t4
           shift: [6, -9]
         - ref: thumb_t4
-          shift: [3, -9]
+          shift: [4, -9]
+        - ref: thumb_t4
+          shift: [2, -9]
         - ref: thumb_t4
           shift: [0, -9]
         - ref: thumb_t4
-          shift: [-3, -9]
+          shift: [-2, -9]
+        - ref: thumb_t4
+          shift: [-4, -9]
         - ref: thumb_t4
           shift: [-6, -9]
         - ref: thumb_t3
           shift: [6, -9]
         - ref: thumb_t3
-          shift: [3, -9]
+          shift: [4, -9]
+        - ref: thumb_t3
+          shift: [2, -9]
         - ref: thumb_t3
           shift: [0, -9]
         - ref: thumb_t3
-          shift: [-3, -9]
+          shift: [-2, -9]
+        - ref: thumb_t3
+          shift: [-4, -9]
         - ref: thumb_t3
           shift: [-6, -9]
         - ref: thumb_t2
           shift: [6, -9]
         - ref: thumb_t2
-          shift: [3, -9]
+          shift: [4, -9]
+        - ref: thumb_t2
+          shift: [2, -9]
         - ref: thumb_t2
           shift: [0, -9]
         - ref: thumb_t2
-          shift: [-3, -9]
+          shift: [-2, -9]
+        - ref: thumb_t2
+          shift: [-4, -9]
         - ref: thumb_t2
           shift: [-6, -9]
         - ref: thumb_t1
           shift: [6, -9]
         - ref: thumb_t1
-          shift: [3, -9]
+          shift: [4, -9]
+        - ref: thumb_t1
+          shift: [2, -9]
         - ref: thumb_t1
           shift: [0, -9]
         - ref: thumb_t1
-          shift: [-3, -9]
+          shift: [-2, -9]
+        - ref: thumb_t1
+          shift: [-4, -9]
         - ref: thumb_t1
           shift: [-6, -9]
         - ref: thumb_t1
           shift: [-9.5, -9]
         - ref: thumb_t1
-          shift: [-9.5, 9]
+          shift: [-13, 6]
         # bottom-left
-        - ref: matrix_pinky_bottom
-          shift: [-8, -11]
-        - ref: matrix_pinky_bottom
-          shift: [-8, -16]
         - ref: matrix_outer_bottom
-          shift: [-14, -12]
+          shift: [-9.5, -9.5]
 
   pcb_raw:
     - what: outline
@@ -428,7 +464,7 @@ outlines:
   pcb_smooth:
     - what: outline
       name: pcb_raw
-      fillet: 1
+      fillet: 3
 
   battery_window:
     - what: rectangle
