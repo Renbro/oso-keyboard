@@ -193,7 +193,7 @@ points:
     m2_plate_nw:
       anchor:
         ref: matrix_outer_num
-        shift: [8, 10.5]
+        shift: [6.5, 12]
       columns:
         c1:
           key:
@@ -204,7 +204,7 @@ points:
     m2_plate_n:
       anchor:
         ref: matrix_middle_num
-        shift: [-12, -0.5]
+        shift: [-12.5, -0.5]
       columns:
         c1:
           key:
@@ -214,19 +214,18 @@ points:
 
     m2_plate_ne:
       anchor:
-        ref: matrix_inner_num
-        shift: [-10, -2.5]
+        ref: mcu_board
+        shift: [12, 9]
       columns:
         c1:
           key:
             width: 4
             height: 4
-            name: m2_plate_ne
-
+            name: m2_mcu
     m2_plate_se:
       anchor:
         ref: matrix_inner_bottom
-        shift: [11, -2]
+        shift: [13, 4]
       columns:
         c1:
           key:
@@ -237,7 +236,7 @@ points:
     m2_plate_thumb_e:
       anchor:
         ref: thumb_t5
-        shift: [-1, 11]
+        shift: [0, 12]
       columns:
         c1:
           key:
@@ -247,8 +246,8 @@ points:
 
     m2_plate_thumb_w:
       anchor:
-        ref: thumb_t1
-        shift: [12.5, 7.5]
+        ref: thumb_t2
+        shift: [-8, 13]
       columns:
         c1:
           key:
@@ -259,24 +258,13 @@ points:
     m2_plate_sw:
       anchor:
         ref: matrix_outer_bottom
-        shift: [11, -6]
+        shift: [12.5, -8]
       columns:
         c1:
           key:
             width: 4
             height: 4
             name: m2_plate_sw
-
-    m2_mcu:
-      anchor:
-        ref: mcu_board
-        shift: [12, 9]
-      columns:
-        c1:
-          key:
-            width: 4
-            height: 4
-            name: m2_mcu
 
 outlines:
   pcb_outline:
@@ -286,7 +274,7 @@ outlines:
         - ref: matrix_outer_num
           shift: [-9.5, 9]
         - ref: matrix_pinky_num
-          shift: [-12, 10]
+          shift: [-13, 12]
         - ref: matrix_ring_num
           shift: [-12.5, -3]
         - ref: matrix_ring_num
@@ -394,10 +382,10 @@ outlines:
         - ref: thumb_t1
           shift: [-9.5, -9]
         - ref: thumb_t1
-          shift: [-13, 6]
+          shift: [-13, 4.5]
         # bottom-left
         - ref: matrix_outer_bottom
-          shift: [-9.5, -9.5]
+          shift: [-9.5, -10]
 
   pcb_raw:
     - what: outline

@@ -3547,7 +3547,7 @@
 
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
-    (at -9.261603699999998 -61.322693099999995 16)
+    (at -11.1169522 -62.3511296 16)
     (property "Reference" "MH1"
       (at 0 2.55 16)
       (layer "F.SilkS")
@@ -3565,7 +3565,7 @@
 
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
-    (at 37.970704 -87.13278220000001 0)
+    (at 37.470704 -87.13278220000001 0)
     (property "Reference" "MH2"
       (at 0 2.55 0)
       (layer "F.SilkS")
@@ -3583,7 +3583,7 @@
 
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
-    (at 80.21343069999999 -71.40144619999998 -4)
+    (at 100.0532406 -25.4054469 -4)
     (property "Reference" "MH3"
       (at 0 2.55 -4)
       (layer "F.SilkS")
@@ -3601,26 +3601,8 @@
 
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
-    (at 97.63957369999999 -19.559575600000002 -4)
+    (at 135.026021 15.151309799999995 -55)
     (property "Reference" "MH4"
-      (at 0 2.55 -4)
-      (layer "F.SilkS")
-      hide
-      (effects (font (size 1 1) (thickness 0.15)))
-    )
-    (pad "" np_thru_hole circle
-      (at 0 0 -4)
-      (size 2.2 2.2)
-      (drill 2.2)
-      (layers "*.Cu" "*.Mask")
-    )
-  )
-  
-
-  (footprint "ceoloide:mounting_hole_npth"
-    (layer "F.Cu")
-    (at 133.63329259999998 14.905734199999994 -55)
-    (property "Reference" "MH5"
       (at 0 2.55 -55)
       (layer "F.SilkS")
       hide
@@ -3637,15 +3619,15 @@
 
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
-    (at 59.446531199999995 -11.020707700000003 23)
-    (property "Reference" "MH6"
-      (at 0 2.55 23)
+    (at 62.86443839999999 -16.4708495 2)
+    (property "Reference" "MH5"
+      (at 0 2.55 2)
       (layer "F.SilkS")
       hide
       (effects (font (size 1 1) (thickness 0.15)))
     )
     (pad "" np_thru_hole circle
-      (at 0 0 23)
+      (at 0 0 2)
       (size 2.2 2.2)
       (drill 2.2)
       (layers "*.Cu" "*.Mask")
@@ -3655,8 +3637,8 @@
 
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
-    (at 12.2277028 2.7355593 16)
-    (property "Reference" "MH7"
+    (at 14.22087 4.2446266 16)
+    (property "Reference" "MH6"
       (at 0 2.55 16)
       (layer "F.SilkS")
       hide
@@ -3674,7 +3656,7 @@
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
     (at 125.1386912 -68.7611869 -4)
-    (property "Reference" "MH8"
+    (property "Reference" "MH7"
       (at 0 2.55 -4)
       (layer "F.SilkS")
       hide
@@ -3688,10 +3670,10 @@
     )
   )
   
-  (gr_line (start -7.324019424378028 8.92368390208457) (end -25.056761773946775 -52.91773825137392) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start -23.80067081658129 -56.26469246876248) (end -11.446962156585041 -64.24394718389863) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start -10.899545287006758 -64.52265507953943) (end 11.870921941675036 -73.31172861457122) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 13.776688305632822 -75.82143994385973) (end 14.709352710695036 -85.45674817736162) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+  (gr_line (start -7.1685543169280415 9.465855378320686) (end -25.13634342881348 -53.19527245949813) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start -24.193109247821077 -56.31003564307197) (end -13.176926745202444 -65.65394158912403) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start -12.101483733394582 -66.2386484338802) (end 11.671259119872358 -73.398118012242) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 13.792194849686652 -75.98163725683114) (end 14.70935271069504 -85.45674817736165) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_line (start 17.196037907570684 -88.1258578668395) (end 36.105227174435036 -91.3178752819579) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_line (start 38.49044057966055 -93.45186022881194) (end 39.349036381132066 -96.45694553396226) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_line (start 42.2336082 -98.63278220000001) (end 57.97070394999999 -98.63278220000001) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
@@ -3714,13 +3696,13 @@
 (gr_line (start 83.1627817670698 5.698414464790816) (end 77.855729070451 5.05527458178138) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_line (start 65.90478315573243 5.436389297175075) (end 77.39011346696319 5.035312781903171) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_line (start 65.3634934848847 5.504937413444415) (end 60.181188070964176 6.647646263830339) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 47.83382730311693 11.833538855424433) (end 59.654982965999615 6.815755996205134) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 44.238714341420476 10.84105219133756) (end 37.76930328508586 1.9803320214318632) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_line (start 34.57712538447996 0.8496631399387677) (end -3.6709761326644617 10.99646857832246) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start -23.800670800442738 -56.264692443776326) (mid -24.981692900442738 -54.798744043776324) (end -25.05676170044274 -52.91773824377632) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start -10.89954524044648 -64.52265505891246) (mid -11.180406040446481 -64.39734925891246) (end -11.44696214044648 -64.24394715891246) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 11.870921895114758 -73.3117286351982) (mid 13.17987129511476 -74.2962029351982) (end 13.77668829511476 -75.8214399351982) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 17.1960379212131 -88.12585788602318) (mid 15.5003921212131 -87.21269288602318) (end 14.7093526212131 -85.45674818602318) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 47.779353125552134 11.856661771850696) (end 59.654982965999615 6.815755996205134) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 44.228198483369184 10.922862368928456) (end 38.33420686923055 3.2512195619356703) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_line (start 35.24996022919828 2.163017704720529) (end -3.5794839662745987 11.554860291445255) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start -24.19310925530944 -56.310035651900535) (mid -25.12379355530944 -54.891671951900534) (end -25.13634345530944 -53.19527245190053) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start -12.10148375269081 -66.2386483979526) (mid -12.66934515269081 -66.0017307979526) (end -13.17692675269081 -65.6539415979526) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 11.671259139168592 -73.39811804816961) (mid 13.124876139168592 -74.3671225481696) (end 13.792194939168592 -75.9816372481696) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 17.1960379212131 -88.12585788602321) (mid 15.5003921212131 -87.2126928860232) (end 14.7093526212131 -85.4567481860232) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_arc (start 36.10522716079261 -91.31787526277418) (mid 37.60617346079261 -92.04022816277418) (end 38.49044066079261 -93.45186016277418) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_arc (start 42.2336082 -98.63278220000001) (mid 40.427021599999996 -98.02782810000001) (end 39.3490363 -96.4569455) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_arc (start 60.73993464999999 -96.78662840000001) (mid 59.63480444999999 -98.12893310000001) (end 57.97070394999999 -98.63278220000001) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
@@ -3743,9 +3725,9 @@
 (gr_arc (start 77.85572907045098 5.055274581781376) (mid 77.62330947045098 5.036238481781376) (end 77.39011347045098 5.035312781781376) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_arc (start 65.90478315922023 5.436389297053279) (mid 65.63257675922023 5.458332197053279) (end 65.36349345922022 5.504937397053279) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_arc (start 60.1811880452997 6.647646247439207) (mid 59.914207945299694 6.7195637474392065) (end 59.65498294529969 6.815756047439207) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 44.23871432381684 10.841052204190357) (mid 45.863300423816845 11.963851204190355) (end 47.83382732381685 11.833538804190356) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start 37.769303302689494 1.9803320085790603) (mid 36.34800830268949 0.9215078085790602) (end 34.57712540268949 0.8496632085790603) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
-(gr_arc (start -7.324019450873992 8.923683909682163) (mid -5.920746150873992 10.706002509682163) (end -3.6709761508739924 10.996468609682163) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 44.22819854625204 10.922862320616627) (mid 45.844226346252036 11.996514420616627) (end 47.77935304625204 11.856661720616627) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start 38.334206806347694 3.251219610247496) (mid 36.95341570634769 2.249861410247496) (end 35.249960206347694 2.163017710247496) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
+(gr_arc (start -7.168554343424004 9.465855385918283) (mid -5.7938917434240045 11.231731185918283) (end -3.5794839434240044 11.554860385918282) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 
 )
 
