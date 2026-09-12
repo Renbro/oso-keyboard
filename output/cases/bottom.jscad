@@ -154,7 +154,7 @@ function feet_extrude_1_outline_fn(){
 }
 
 
-function insert_holes_extrude_5_outline_fn(){
+function insert_holes_extrude_6_outline_fn(){
     return CAG.circle({"center":[14.22087,-4.2446266],"radius":1.6})
 .union(
     CAG.circle({"center":[62.8644384,16.4708495],"radius":1.6})
@@ -168,7 +168,7 @@ function insert_holes_extrude_5_outline_fn(){
     CAG.circle({"center":[37.470704,87.1327822],"radius":1.6})
 ).union(
     CAG.circle({"center":[-11.1169522,62.3511296],"radius":1.6})
-).extrude({ offset: [0, 0, 5] });
+).extrude({ offset: [0, 0, 6] });
 }
 
 
@@ -274,7 +274,7 @@ function insert_holes_extrude_5_outline_fn(){
             
 
                 // creating part 6 of case bottom
-                let bottom__part_6 = insert_holes_extrude_5_outline_fn();
+                let bottom__part_6 = insert_holes_extrude_6_outline_fn();
 
                 // make sure that rotations are relative
                 let bottom__part_6_bounds = bottom__part_6.getBounds();
@@ -284,7 +284,7 @@ function insert_holes_extrude_5_outline_fn(){
                 bottom__part_6 = rotate([0,0,0], bottom__part_6);
                 bottom__part_6 = translate([bottom__part_6_x, bottom__part_6_y, 0], bottom__part_6);
 
-                bottom__part_6 = translate([0,0,0], bottom__part_6);
+                bottom__part_6 = translate([0,0,-0.5], bottom__part_6);
                 result = result.subtract(bottom__part_6);
                 
             

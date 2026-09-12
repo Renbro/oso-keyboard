@@ -524,6 +524,13 @@ outlines:
       name: mcu_roof_shape
       expand: 2.5
       fillet: 2
+      
+  mono_mcu_roof_solid:
+    - what: outline
+      name: pcb_smooth
+    - what: outline
+      name: mono_mcu_block
+      operation: intersect
 
 cases:
   bottom:
@@ -556,7 +563,32 @@ cases:
       operation: subtract
     - what: outline
       name: insert_holes
-      extrude: 5
+      extrude: 6
+      shift: [0, 0, -0.5]
+      operation: subtract
+      
+  top:
+    - what: outline
+      name: pcb_smooth
+      extrude: 1.2
+    - what: outline
+      name: mono_mcu_roof_solid
+      extrude: 9.0
+      operation: add
+    - what: outline
+      name: switch_holes
+      extrude: 15
+      shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
+      name: m2_plate_holes
+      extrude: 15
+      shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
+      name: mono_mcu_cavity
+      extrude: 8.4
+      shift: [0, 0, -1]
       operation: subtract
 
 pcbs:
