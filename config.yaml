@@ -284,19 +284,17 @@ outlines:
       points:
         # top-left
         - ref: matrix_outer_num
-          shift: [-9.5, 14]
-        - ref: matrix_pinky_num
-          shift: [-13, 12]
+          shift: [-10.5, 17]
         - ref: matrix_ring_num
-          shift: [-19, -3]
+          shift: [-20, -3]
         - ref: matrix_ring_num
-          shift: [-13.5, 10.5]
+          shift: [-14.5, 10.5]
         - ref: matrix_middle_num
           shift: [-13, 4]
         - ref: matrix_middle_num
-          shift: [-11, 12]
+          shift: [-11, 15]
         - ref: matrix_middle_num
-          shift: [13, 12]
+          shift: [15, 15]
         - ref: matrix_middle_num
           shift: [15.5, 6]
         - ref: matrix_index_num
@@ -311,7 +309,7 @@ outlines:
         - ref: mcu_board
           shift: [16.5, -37]
         - ref: thumb_upper_2
-          shift: [12, 14.5]
+          shift: [13, 16.5]
         - ref: thumb_upper_2
           shift: [16, -5]
         - ref: thumb_t5
@@ -390,12 +388,12 @@ outlines:
         - ref: thumb_t1
           shift: [-6, -9]
         - ref: thumb_t1
-          shift: [-10.5, -9]
+          shift: [-11.5, -9]
         - ref: thumb_t1
-          shift: [-13, 4.5]
+          shift: [-14, 4.5]
         # bottom-left
         - ref: matrix_outer_bottom
-          shift: [-9.5, -10]
+          shift: [-10.5, -10]
 
   pcb_raw:
     - what: outline
@@ -440,19 +438,19 @@ outlines:
   socket_pockets:
     - what: rectangle
       where: [/matrix_/, /^thumb_/]
-      size: [14.2, 7.2]
+      size: [8.4, 8.4]
       adjust:
-        shift: [0, 2.4]
+        shift: [-3.0, 5.0]
     - what: rectangle
       where: [/matrix_/, /^thumb_/]
-      size: [5.0, 3.2]
+      size: [8.4, 8.4]
       adjust:
-        shift: [-5.2, 4.6]
+        shift: [5.4, 3.2]
 
   diode_pockets:
     - what: rectangle
       where: [/matrix_/, /^thumb_/]
-      size: [5, 3.5]
+      size: [5.2, 3.6]
       adjust:
         shift: [0, -3]
 
@@ -466,17 +464,17 @@ outlines:
       where: matrix_outer_num
       radius: 4.5
       adjust:
-        shift: [-7.5, 12]
+        shift: [-7.5, 15]
     - what: circle
       where: matrix_ring_num
       radius: 4.5
       adjust:
-        shift: [-12.5, 9]
+        shift: [-13.5, 7]
     - what: circle
       where: matrix_middle_num
       radius: 4.5
       adjust:
-        shift: [11, 11]
+        shift: [13, 13]
     - what: circle
       where: mcu_board
       radius: 4.5
@@ -486,7 +484,7 @@ outlines:
       where: thumb_upper_2
       radius: 4.5
       adjust:
-        shift: [11, 11]
+        shift: [12, 13]
     - what: circle
       where: thumb_t5
       radius: 4.5
@@ -496,12 +494,22 @@ outlines:
       where: thumb_t1
       radius: 4.5
       adjust:
-        shift: [-8, -8]
+        shift: [-9, -7]
     - what: circle
       where: matrix_outer_bottom
       radius: 4.5
       adjust:
         shift: [-8, -8]
+    - what: circle
+      where: matrix_middle_bottom
+      radius: 4.5
+      adjust:
+        shift: [0, -13]
+    - what: circle
+      where: thumb_t2
+      radius: 4.5
+      adjust:
+        shift: [5, 14]
 
   m2_plate_holes:
     - what: circle

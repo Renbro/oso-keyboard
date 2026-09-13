@@ -1,0 +1,100 @@
+units:
+  kx: cx
+  ky: cy
+
+points:
+  key:
+    width: kx
+    height: ky
+  zones:
+    matrix:
+      rows:
+        bottom:
+          padding: ky
+        top:
+          padding: ky
+      columns:
+        one:
+        two:
+
+outlines:
+  pcb_smooth:
+    - what: rectangle
+      where: true
+      size: [kx + 8, ky + 8]
+      bound: true
+
+  switch_holes:
+    - what: rectangle
+      where: true
+      size: [13.8, 13.8]
+
+  socket_pockets:
+    - what: rectangle
+      where: true
+      size: [8.4, 8.4]
+      adjust:
+        shift: [-3.0, 5.0]
+    - what: rectangle
+      where: true
+      size: [8.4, 8.4]
+      adjust:
+        shift: [5.4, 3.2]
+
+  diode_pockets:
+    - what: rectangle
+      where: [/matrix_/, /^thumb_/]
+      size: [5.2, 3.6]
+      adjust:
+        shift: [0, -3]
+
+  case_inner_raw:
+    - what: outline
+      name: pcb_smooth
+      expand: 0.3
+
+  case_inner:
+    - what: outline
+      name: case_inner_raw
+      fillet: 1.5
+
+  case_outer_raw:
+    - what: outline
+      name: pcb_smooth
+      expand: 4.3
+
+  case_outer:
+    - what: outline
+      name: case_outer_raw
+      fillet: 2
+
+cases:
+  bottom:
+    - what: outline
+      name: case_outer
+      extrude: 5
+    - what: outline
+      name: case_inner
+      extrude: 2
+      shift: [0, 0, 3]
+      operation: subtract
+    - what: outline
+      name: socket_pockets
+      extrude: 2
+      shift: [0, 0, 1]
+      operation: subtract
+    - what: outline
+      name: diode_pockets
+      extrude: 1.5
+      shift: [0, 0, 1.5]
+      operation: subtract
+
+  top:
+    - what: outline
+      name: pcb_smooth
+      extrude: 1.2
+    - what: outline
+      name: switch_holes
+      extrude: 15
+      shift: [0, 0, -1]
+      operation: subtract
