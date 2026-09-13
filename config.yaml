@@ -435,6 +435,11 @@ outlines:
       where: [/matrix_/, /^thumb_/]
       size: [13.8, 13.8]
 
+  switch_rebates:
+    - what: rectangle
+      where: [/matrix_/, /^thumb_/]
+      size: [16.8, 16.8]
+
   socket_pockets:
     - what: rectangle
       where: [/matrix_/, /^thumb_/]
@@ -632,7 +637,7 @@ cases:
   top:
     - what: outline
       name: pcb_smooth
-      extrude: 1.2
+      extrude: 1.8
     - what: outline
       name: mono_mcu_roof_solid
       extrude: 9.0
@@ -641,6 +646,10 @@ cases:
       name: switch_holes
       extrude: 15
       shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
+      name: switch_rebates
+      extrude: 0.6
       operation: subtract
     - what: outline
       name: m2_plate_holes

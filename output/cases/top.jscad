@@ -1,6 +1,6 @@
-function pcb_smooth_extrude_1_2_outline_fn(){
+function pcb_smooth_extrude_1_8_outline_fn(){
     return new CSG.Path2D([[-8.1276667,-9.748988],[-28.0217503,59.6299266]]).appendArc([-26.0072041,63.3281493],{"radius":3,"clockwise":true,"large":false}).appendPoint([4.5629043,72.5827132]).appendArc([6.5891764,74.6691568],{"radius":3,"clockwise":false,"large":false}).appendPoint([9.4643329,85.276111]).appendArc([11.8668365,87.4504574],{"radius":3,"clockwise":true,"large":false}).appendPoint([34.8895255,91.2860562]).appendArc([37.3481278,93.7086134],{"radius":3,"clockwise":false,"large":false}).appendPoint([38.5228233,100.1694384]).appendArc([41.474433,102.6327822],{"radius":3,"clockwise":true,"large":false}).appendPoint([62.1327446,102.6327822]).appendArc([65.1281257,99.7991922],{"radius":3,"clockwise":true,"large":false}).appendPoint([65.3374732,96.0309358]).appendArc([67.8399093,93.238122],{"radius":3,"clockwise":false,"large":false}).appendPoint([82.2584402,90.8362956]).appendArc([82.8662444,90.6678336],{"radius":3,"clockwise":true,"large":false}).appendPoint([100.0213584,83.9014096]).appendArc([101.6174126,82.4248971],{"radius":3,"clockwise":true,"large":false}).appendPoint([102.9773196,79.6344054]).appendArc([105.4648535,77.9559625],{"radius":3,"clockwise":false,"large":false}).appendPoint([127.1791378,76.4375517]).appendArc([129.9625604,73.23559],{"radius":3,"clockwise":true,"large":false}).appendPoint([126.5252485,24.0797387]).appendArc([127.5841536,21.5768983],{"radius":3,"clockwise":false,"large":false}).appendPoint([149.3104595,3.2587148]).appendArc([149.8019824,-0.8006053],{"radius":3,"clockwise":true,"large":false}).appendPoint([139.4887729,-14.9661096]).appendArc([138.9999586,-17.4445149],{"radius":3,"clockwise":false,"large":false}).appendPoint([140.7663495,-24.6674703]).appendArc([139.5729543,-27.8375825],{"radius":3,"clockwise":true,"large":false}).appendPoint([127.7377779,-36.1246622]).appendArc([123.5595925,-35.3879354],{"radius":3,"clockwise":true,"large":false}).appendPoint([114.5464693,-22.5158615]).appendArc([114.1769308,-22.0823855],{"radius":3,"clockwise":false,"large":false}).appendPoint([110.4192436,-18.4403271]).appendArc([110.0089048,-18.1074196],{"radius":3,"clockwise":false,"large":false}).appendPoint([100.4726352,-11.6751245]).appendArc([100.070392,-11.4468147],{"radius":3,"clockwise":false,"large":false}).appendPoint([95.1521428,-9.1368914]).appendArc([94.7037195,-8.9685288],{"radius":3,"clockwise":false,"large":false}).appendPoint([83.6287769,-5.7928401]).appendArc([83.1627818,-5.6984145],{"radius":3,"clockwise":false,"large":false}).appendPoint([77.8557291,-5.0552746]).appendArc([77.3901135,-5.0353128],{"radius":3,"clockwise":false,"large":false}).appendPoint([65.9047832,-5.4363893]).appendArc([65.3634935,-5.5049374],{"radius":3,"clockwise":false,"large":false}).appendPoint([60.1811881,-6.6476463]).appendArc([59.6549829,-6.815756],{"radius":3,"clockwise":false,"large":false}).appendPoint([46.0985531,-12.5701191]).appendArc([42.424456,-11.4640432],{"radius":3,"clockwise":true,"large":false}).appendPoint([37.383429,-3.84542]).appendArc([34.1841494,-2.5830398],{"radius":3,"clockwise":false,"large":false}).appendPoint([-4.5465058,-11.8398947]).appendArc([-8.1276667,-9.748988],{"radius":3,"clockwise":true,"large":false}).close().innerToCAG()
-.extrude({ offset: [0, 0, 1.2] });
+.extrude({ offset: [0, 0, 1.8] });
 }
 
 
@@ -76,6 +76,72 @@ function switch_holes_extrude_15_outline_fn(){
 }
 
 
+function switch_rebates_extrude_0_6_outline_fn(){
+    return new CSG.Path2D([[46.4206047,-11.7816],[61.8850862,-5.2173171]]).appendPoint([55.3208033,10.2471644]).appendPoint([39.8563218,3.6828815]).appendPoint([46.4206047,-11.7816]).close().innerToCAG()
+.union(
+    new CSG.Path2D([[113.4972773,-19.9713919],[123.1333614,-33.7331462]]).appendPoint([136.8951157,-24.0970621]).appendPoint([127.2590316,-10.3353078]).appendPoint([113.4972773,-19.9713919]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[118.7554354,-1.5879569],[130.840344,-13.2582175]]).appendPoint([142.5106046,-1.1733089]).appendPoint([130.425696,10.4969517]).appendPoint([118.7554354,-1.5879569]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[81.39797,65.404208],[98.157046,64.2322992]]).appendPoint([99.3289548,80.9913752]).appendPoint([82.5698788,82.163284]).appendPoint([81.39797,65.404208]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[77.8403897,14.5284413],[94.5994657,13.3565325]]).appendPoint([95.7713745,30.1156085]).appendPoint([79.0122985,31.2875173]).appendPoint([77.8403897,14.5284413]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[62.8627919,72.7149653],[79.6218679,71.5430565]]).appendPoint([80.7937767,88.3021325]).appendPoint([64.0347007,89.4740413]).appendPoint([62.8627919,72.7149653]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[80.2121099,48.4456191],[96.9711859,47.2737103]]).appendPoint([98.1430947,64.0327863]).appendPoint([81.3840187,65.2046951]).appendPoint([80.2121099,48.4456191]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[79.0262498,31.4870302],[95.7853258,30.3151214]]).appendPoint([96.9572346,47.0741974]).appendPoint([80.1981586,48.2461062]).appendPoint([79.0262498,31.4870302]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[59.3052116,21.8391986],[76.0642876,20.6672898]]).appendPoint([77.2361964,37.4263658]).appendPoint([60.4771204,38.5982746]).appendPoint([59.3052116,21.8391986]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[61.6769318,55.7563764],[78.4360078,54.5844676]]).appendPoint([79.6079166,71.3435436]).appendPoint([62.8488406,72.5154524]).appendPoint([61.6769318,55.7563764]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[60.4910717,38.7977875],[77.2501477,37.6258787]]).appendPoint([78.4220565,54.3849547]).appendPoint([61.6629805,55.5568635]).appendPoint([60.4910717,38.7977875]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[11.4021783,-1.3077955],[27.5513748,3.322912]]).appendPoint([22.9206673,19.4721085]).appendPoint([6.7714708,14.841401]).appendPoint([11.4021783,-1.3077955]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[-10.4450795,5.9514968],[5.704117,10.5822043]]).appendPoint([1.0734095,26.7314008]).appendPoint([-15.075787,22.1006933]).appendPoint([-10.4450795,5.9514968]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[-5.7592445,-10.389952],[10.389952,-5.7592445]]).appendPoint([5.7592445,10.389952]).appendPoint([-10.389952,5.7592445]).appendPoint([-5.7592445,-10.389952]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[-2.6553267,47.7165509],[13.4938698,52.3472584]]).appendPoint([8.8631623,68.4964549]).appendPoint([-7.2860342,63.8657474]).appendPoint([-2.6553267,47.7165509]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[2.0305083,31.3751021],[18.1797048,36.0058096]]).appendPoint([13.5489973,52.1550061]).appendPoint([-2.6001992,47.5242986]).appendPoint([2.0305083,31.3751021]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[-19.8167495,38.6343944],[-3.667553,43.2651019]]).appendPoint([-8.2982605,59.4142984]).appendPoint([-24.447457,54.7835909]).appendPoint([-19.8167495,38.6343944]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[-15.1309145,22.2929456],[1.018282,26.9236531]]).appendPoint([-3.6124255,43.0728496]).appendPoint([-19.761622,38.4421421]).appendPoint([-15.1309145,22.2929456]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[81.2578868,-4.4888187],[97.4070833,-9.1195262]]).appendPoint([102.0377908,7.0296703]).appendPoint([85.8885943,11.6603778]).appendPoint([81.2578868,-4.4888187]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[6.7163433,15.0336533],[22.8655398,19.6643608]]).appendPoint([18.2348323,35.8135573]).appendPoint([2.0856358,31.1828498]).appendPoint([6.7163433,15.0336533]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[98.6261652,-9.705934],[112.5539964,-19.1003748]]).appendPoint([121.9484372,-5.1725436]).appendPoint([108.020606,4.2218972]).appendPoint([98.6261652,-9.705934]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[41.570704,79.2327822],[58.370704,79.2327822]]).appendPoint([58.370704,96.0327822]).appendPoint([41.570704,96.0327822]).appendPoint([41.570704,79.2327822]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[41.570704,45.2327822],[58.370704,45.2327822]]).appendPoint([58.370704,62.0327822]).appendPoint([41.570704,62.0327822]).appendPoint([41.570704,45.2327822]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[41.570704,28.2327822],[58.370704,28.2327822]]).appendPoint([58.370704,45.0327822]).appendPoint([41.570704,45.0327822]).appendPoint([41.570704,28.2327822]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[41.570704,62.2327822],[58.370704,62.2327822]]).appendPoint([58.370704,79.0327822]).appendPoint([41.570704,79.0327822]).appendPoint([41.570704,62.2327822]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[63.2115313,-4.930074],[80.0012972,-4.3437625]]).appendPoint([79.4149857,12.4460034]).appendPoint([62.6252198,11.8596919]).appendPoint([63.2115313,-4.930074]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[97.7602129,9.5150309],[112.9236457,2.2824445]]).appendPoint([120.1562321,17.4458773]).appendPoint([104.9927993,24.6784637]).appendPoint([97.7602129,9.5150309]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[20.3976077,52.2451003],[37.0723831,54.2925053]]).appendPoint([35.0249781,70.9672807]).appendPoint([18.3502027,68.9198757]).appendPoint([20.3976077,52.2451003]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[18.3258289,69.1183849],[35.0006043,71.1657899]]).appendPoint([32.9531993,87.8405653]).appendPoint([16.2784239,85.7931603]).appendPoint([18.3258289,69.1183849]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[22.4693865,35.3718157],[39.1441619,37.4192207]]).appendPoint([37.0967569,54.0939961]).appendPoint([20.4219815,52.0465911]).appendPoint([22.4693865,35.3718157]).close().innerToCAG()
+).union(
+    new CSG.Path2D([[24.5411653,18.4985311],[41.2159407,20.5459361]]).appendPoint([39.1685357,37.2207115]).appendPoint([22.4937603,35.1733065]).appendPoint([24.5411653,18.4985311]).close().innerToCAG()
+).extrude({ offset: [0, 0, 0.6] });
+}
+
+
 function m2_plate_holes_extrude_15_outline_fn(){
     return CAG.circle({"center":[14.22087,-4.2446266],"radius":1.1})
 .union(
@@ -110,7 +176,7 @@ function mono_mcu_cavity_extrude_8_4_outline_fn(){
                     
 
                 // creating part 0 of case top
-                let top__part_0 = pcb_smooth_extrude_1_2_outline_fn();
+                let top__part_0 = pcb_smooth_extrude_1_8_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_0_bounds = top__part_0.getBounds();
@@ -158,7 +224,7 @@ function mono_mcu_cavity_extrude_8_4_outline_fn(){
             
 
                 // creating part 3 of case top
-                let top__part_3 = m2_plate_holes_extrude_15_outline_fn();
+                let top__part_3 = switch_rebates_extrude_0_6_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_3_bounds = top__part_3.getBounds();
@@ -168,13 +234,13 @@ function mono_mcu_cavity_extrude_8_4_outline_fn(){
                 top__part_3 = rotate([0,0,0], top__part_3);
                 top__part_3 = translate([top__part_3_x, top__part_3_y, 0], top__part_3);
 
-                top__part_3 = translate([0,0,-1], top__part_3);
+                top__part_3 = translate([0,0,0], top__part_3);
                 result = result.subtract(top__part_3);
                 
             
 
                 // creating part 4 of case top
-                let top__part_4 = mono_mcu_cavity_extrude_8_4_outline_fn();
+                let top__part_4 = m2_plate_holes_extrude_15_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_4_bounds = top__part_4.getBounds();
@@ -186,6 +252,22 @@ function mono_mcu_cavity_extrude_8_4_outline_fn(){
 
                 top__part_4 = translate([0,0,-1], top__part_4);
                 result = result.subtract(top__part_4);
+                
+            
+
+                // creating part 5 of case top
+                let top__part_5 = mono_mcu_cavity_extrude_8_4_outline_fn();
+
+                // make sure that rotations are relative
+                let top__part_5_bounds = top__part_5.getBounds();
+                let top__part_5_x = top__part_5_bounds[0].x + (top__part_5_bounds[1].x - top__part_5_bounds[0].x) / 2
+                let top__part_5_y = top__part_5_bounds[0].y + (top__part_5_bounds[1].y - top__part_5_bounds[0].y) / 2
+                top__part_5 = translate([-top__part_5_x, -top__part_5_y, 0], top__part_5);
+                top__part_5 = rotate([0,0,0], top__part_5);
+                top__part_5 = translate([top__part_5_x, top__part_5_y, 0], top__part_5);
+
+                top__part_5 = translate([0,0,-1], top__part_5);
+                result = result.subtract(top__part_5);
                 
             
                     return result;
