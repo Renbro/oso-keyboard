@@ -125,7 +125,7 @@ points:
     mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [23, 23]
+        shift: [25, 23]
       columns:
         c1:
           key:
@@ -300,9 +300,9 @@ outlines:
         - ref: matrix_index_num
           shift: [10, 11]
         - ref: matrix_inner_num
-          shift: [10, 11]
+          shift: [11, 11]
         - ref: mcu_board
-          shift: [-10, 16.8]
+          shift: [-11, 16.8]
         # top-right
         - ref: mcu_board
           shift: [16.5, 16.8]
