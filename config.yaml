@@ -302,9 +302,9 @@ outlines:
         - ref: matrix_index_num
           shift: [10, 11]
         - ref: matrix_inner_num
-          shift: [10, 10]
+          shift: [10, 11]
         - ref: mcu_board
-          shift: [-11, 16.8]
+          shift: [-10, 16.8]
         # top-right
         - ref: mcu_board
           shift: [16.5, 16.8]
@@ -316,7 +316,7 @@ outlines:
           shift: [16, -5]
         - ref: thumb_t5
           shift: [12, 10.5]
-        # bottom-right
+        # thumb south
         - ref: thumb_t5
           shift: [12, -9]
         - ref: thumb_t5
@@ -473,7 +473,6 @@ outlines:
       adjust:
         shift: [11, 11]
 
-
   m2_plate_holes:
     - what: circle
       where: /^m2_plate_/
@@ -499,15 +498,25 @@ outlines:
       name: m2_plate_holes
       operation: subtract
 
-  case_inner:
+  case_inner_raw:
     - what: outline
       name: pcb_smooth
       expand: 0.3
 
-  case_outer:
+  case_inner:
+    - what: outline
+      name: case_inner_raw
+      fillet: 1.5
+
+  case_outer_raw:
     - what: outline
       name: pcb_smooth
       expand: 4.3
+
+  case_outer:
+    - what: outline
+      name: case_outer_raw
+      fillet: 2
 
   mcu_roof_shape:
     - what: polygon
@@ -539,7 +548,7 @@ outlines:
       name: mcu_roof_shape
       expand: 2.5
       fillet: 2
-      
+
   mono_mcu_roof_solid:
     - what: outline
       name: pcb_smooth
@@ -581,7 +590,7 @@ cases:
       extrude: 6
       shift: [0, 0, -0.5]
       operation: subtract
-      
+
   top:
     - what: outline
       name: pcb_smooth
