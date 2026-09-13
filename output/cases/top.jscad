@@ -4,9 +4,9 @@ function pcb_smooth_extrude_1_8_outline_fn(){
 }
 
 
-function mono_mcu_roof_solid_extrude_9_outline_fn(){
+function mono_mcu_roof_solid_extrude_12_outline_fn(){
     return new CSG.Path2D([[103.6103243,80.3127144],[103.9748836,79.5646488]]).appendArc([106.4624176,77.886206],{"radius":3,"clockwise":false,"large":false}).appendPoint([129.1742659,76.2980387]).appendArc([131.9576885,73.096077],{"radius":3,"clockwise":true,"large":false}).appendPoint([128.5196109,23.9292765]).appendArc([129.1415442,21.8816648],{"radius":3,"clockwise":false,"large":false}).appendArc([128.8779637,21.8861632],{"radius":2.5,"clockwise":true,"large":false}).appendPoint([115.9096308,22.7929973]).appendArc([114.7526219,23.1709268],{"radius":2.5,"clockwise":true,"large":false}).appendPoint([101.3098988,31.6292479]).appendArc([100.1473888,33.9196195],{"radius":2.5,"clockwise":true,"large":false}).appendPoint([103.3213083,79.3087839]).appendArc([103.6103243,80.3127144],{"radius":2.5,"clockwise":true,"large":false}).close().innerToCAG()
-.extrude({ offset: [0, 0, 9] });
+.extrude({ offset: [0, 0, 12] });
 }
 
 
@@ -162,11 +162,11 @@ function m2_plate_holes_extrude_15_outline_fn(){
 }
 
 
-function mono_mcu_cavity_extrude_8_4_outline_fn(){
+function mono_mcu_cavity_extrude_11_4_outline_fn(){
     return new CSG.Path2D.arc({"center":[106.6716871,80.8788981],"radius":2.5,"startangle":248.9577521,"endangle":265.9999987}).appendPoint([129.2091441,76.7968207]).appendArc([132.4564706,73.0611988],{"radius":3.5,"clockwise":true,"large":false}).appendPoint([129.0523547,24.3800733]).appendPoint([116.084022,25.2869074]).appendPoint([102.6412989,33.7452285]).appendPoint([105.7740465,78.5456083]).close().innerToCAG()
 .subtract(
     CAG.circle({"center":[127.9918704,66.5567893],"radius":2.5})
-).extrude({ offset: [0, 0, 8.4] });
+).extrude({ offset: [0, 0, 11.4] });
 }
 
 
@@ -192,7 +192,7 @@ function mono_mcu_cavity_extrude_8_4_outline_fn(){
             
 
                 // creating part 1 of case top
-                let top__part_1 = mono_mcu_roof_solid_extrude_9_outline_fn();
+                let top__part_1 = mono_mcu_roof_solid_extrude_12_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_1_bounds = top__part_1.getBounds();
@@ -256,7 +256,7 @@ function mono_mcu_cavity_extrude_8_4_outline_fn(){
             
 
                 // creating part 5 of case top
-                let top__part_5 = mono_mcu_cavity_extrude_8_4_outline_fn();
+                let top__part_5 = mono_mcu_cavity_extrude_11_4_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_5_bounds = top__part_5.getBounds();
