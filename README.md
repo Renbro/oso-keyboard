@@ -5,22 +5,23 @@ A functional beast over a minimal beauty. Column stagger and splay kept aggressi
 - Split ergo
 - 4×6 and a 7-key thumb cluster per half (31 keys per side, 62 total)
 - Choc v1 hotswap only
+- One combo footprint: Choc or EC11 / EC12
 - ZMK (wireless) and QMK / Vial (wired) on the same PCB
 - 5-pin header: nice!view or 0.91" 128×32 SSD1306 I2C OLED
-- Low profile: 3 mm floor, 2 mm wall, PCB on the case, cutouts for sockets, battery, and 1.5 mm recessed SJ-5076 feet
+- Low profile: PCB on the case floor, cutouts for sockets and battery, recessed feet
 
 ## Sandwich
 
 Top to bottom:
 
-- **3D-printed top** — monoblock enclosing the switches and MCU.
-- **PCB** — 1.6 mm. Choc sockets and diodes on the **bottom**. Window under the MCU for the 301230. PCB sits directly on the case.
-- **3D-printed bottom** — 3 mm floor, 2 mm wall, cutouts for sockets and the battery, M2 × 3 mm heat-set inserts, 1.5 mm recessed SJ-5076 feet.
+- **3D-printed top** — monoblock switch plate + MCU housing.
+- **PCB** — 1.6 mm. Sockets and diodes on the **bottom**. Window under the MCU for the 301230. PCB sits on the case.
+- **3D-printed bottom** — 3 mm floor, cutouts for sockets and the battery, M2 × 3 mm heat-set inserts, 1.5 mm recessed SJ-5076 feet.
 
-Plate screws: through top + PCB into the insert — **M2 × 8**.
-MCU screws: **M2 × 12** (one per side).
+Plate screws: through top + PCB into the insert — **M2 × 8** (7 per side).
+MCU: 1x **M2 × 12** per side
 
-MCU sockets: **Mill-Max 315** (or equivalent low-profile). The cell sits in the PCB window, not in the socket gap.
+MCU sockets: **Mill-Max 315**. The cell sits in the PCB window, not in the socket gap.
 
 ## Parts
 
@@ -29,17 +30,17 @@ MCU sockets: **Mill-Max 315** (or equivalent low-profile). The cell sits in the 
 - 2× PCB (left + right)
 - 2× 3D-printed top
 - 2× 3D-printed bottom
-- 62× Kailh Choc v1 hotswap sockets (CPG135001S30) — less if using rotary encoders
+- 62× Kailh Choc v1 hotswap sockets (CPG135001S30)
 - 62× 1N4148W SOD-123
 - 4× 12-pin Mill-Max 315 (or equivalent) + matching pins
 - 2× Alps SKHLLCA010
 - 16× M2 × 3 mm heat-set inserts
 - 14× M2 × 8 mm screws
 - 2× M2 × 12 mm screws
-- 24× 3M SJ-5076 (8.0 × 2.8 mm flat cylinder, black)
+- 20× 3M SJ-5076 (8.0 × 2.8 mm flat cylinder, black)
 - Optional: 2× EC11 / EC12
 
-### Wireless (recommended)
+### Wireless
 
 MCU: **nice!nano v2**
 
