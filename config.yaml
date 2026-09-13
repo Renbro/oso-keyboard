@@ -284,13 +284,13 @@ outlines:
       points:
         # top-left
         - ref: matrix_outer_num
-          shift: [-9.5, 9]
+          shift: [-9.5, 14]
         - ref: matrix_pinky_num
           shift: [-13, 12]
         - ref: matrix_ring_num
-          shift: [-12.5, -3]
+          shift: [-19, -3]
         - ref: matrix_ring_num
-          shift: [-9.5, 10.5]
+          shift: [-13.5, 10.5]
         - ref: matrix_middle_num
           shift: [-13, 4]
         - ref: matrix_middle_num
@@ -309,16 +309,16 @@ outlines:
         - ref: mcu_board
           shift: [16.5, 16.8]
         - ref: mcu_board
-          shift: [16.5, -38]
+          shift: [16.5, -37]
         - ref: thumb_upper_2
-          shift: [11, 15]
+          shift: [12, 14.5]
         - ref: thumb_upper_2
           shift: [16, -5]
         - ref: thumb_t5
-          shift: [12, 10.5]
+          shift: [13, 10.5]
         # thumb south
         - ref: thumb_t5
-          shift: [12, -9]
+          shift: [13, -9]
         - ref: thumb_t5
           shift: [6, -9]
         - ref: thumb_t5
@@ -390,7 +390,7 @@ outlines:
         - ref: thumb_t1
           shift: [-6, -9]
         - ref: thumb_t1
-          shift: [-9.5, -9]
+          shift: [-10.5, -9]
         - ref: thumb_t1
           shift: [-13, 4.5]
         # bottom-left
@@ -463,15 +463,45 @@ outlines:
 
   feet:
     - what: circle
-      where: mcu_board
+      where: matrix_outer_num
       radius: 4.5
       adjust:
-        shift: [14, 15.5]
+        shift: [-7.5, 12]
+    - what: circle
+      where: matrix_ring_num
+      radius: 4.5
+      adjust:
+        shift: [-12.5, 9]
     - what: circle
       where: matrix_middle_num
       radius: 4.5
       adjust:
         shift: [11, 11]
+    - what: circle
+      where: mcu_board
+      radius: 4.5
+      adjust:
+        shift: [14, 15.5]
+    - what: circle
+      where: thumb_upper_2
+      radius: 4.5
+      adjust:
+        shift: [11, 11]
+    - what: circle
+      where: thumb_t5
+      radius: 4.5
+      adjust:
+        shift: [11, -7]
+    - what: circle
+      where: thumb_t1
+      radius: 4.5
+      adjust:
+        shift: [-8, -8]
+    - what: circle
+      where: matrix_outer_bottom
+      radius: 4.5
+      adjust:
+        shift: [-8, -8]
 
   m2_plate_holes:
     - what: circle
