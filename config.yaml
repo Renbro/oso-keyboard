@@ -212,7 +212,7 @@ points:
             height: 4
             name: m2_plate_n
 
-    m2_plate_n_2:
+    m2_plate_ne:
       anchor:
         ref: matrix_inner_num
         shift: [-5, 12]
@@ -221,9 +221,9 @@ points:
           key:
             width: 4
             height: 4
-            name: m2_plate_n_2
+            name: m2_plate_ne
 
-    m2_plate_ne:
+    m2_mcu:
       anchor:
         ref: mcu_board
         shift: [13, 6]
@@ -232,7 +232,7 @@ points:
           key:
             width: 4
             height: 4
-            name: m2_plate_ne
+            name: m2_mcu
 
     m2_plate_se:
       anchor:
@@ -300,16 +300,16 @@ outlines:
         - ref: matrix_index_num
           shift: [10, 11]
         - ref: matrix_inner_num
-          shift: [11, 11]
+          shift: [10.5, 11]
         - ref: mcu_board
-          shift: [-11, 16.8]
+          shift: [-13.5, 16.8]
         # top-right
         - ref: mcu_board
           shift: [16.5, 16.8]
         - ref: mcu_board
-          shift: [16.5, -37]
+          shift: [16.5, -37.5]
         - ref: thumb_upper_2
-          shift: [13, 17.5]
+          shift: [13, 17]
         - ref: thumb_upper_2
           shift: [16, -5]
         - ref: thumb_t5
@@ -514,10 +514,83 @@ outlines:
       where: /^m2_plate_/
       radius: 1.6
 
-  mcu_pillar_outer:
+  m2_csk_nw:
+    - what: circle
+      where: m2_plate_nw
+      radius: 2.0
+  m2_csk_n:
+    - what: circle
+      where: m2_plate_n
+      radius: 2.0
+  m2_csk_ne:
     - what: circle
       where: m2_plate_ne
-      radius: 2.5
+      radius: 2.0
+  m2_csk_se:
+    - what: circle
+      where: m2_plate_se
+      radius: 2.0
+  m2_csk_thumb_e:
+    - what: circle
+      where: m2_plate_thumb_e
+      radius: 2.0
+  m2_csk_thumb_w:
+    - what: circle
+      where: m2_plate_thumb_w
+      radius: 2.0
+  m2_csk_sw:
+    - what: circle
+      where: m2_plate_sw
+      radius: 2.0
+
+  m2_hole_nw:
+    - what: circle
+      where: m2_plate_nw
+      radius: 1.1
+  m2_hole_n:
+    - what: circle
+      where: m2_plate_n
+      radius: 1.1
+  m2_hole_ne:
+    - what: circle
+      where: m2_plate_ne
+      radius: 1.1
+  m2_hole_se:
+    - what: circle
+      where: m2_plate_se
+      radius: 1.1
+  m2_hole_thumb_e:
+    - what: circle
+      where: m2_plate_thumb_e
+      radius: 1.1
+  m2_hole_thumb_w:
+    - what: circle
+      where: m2_plate_thumb_w
+      radius: 1.1
+  m2_hole_sw:
+    - what: circle
+      where: m2_plate_sw
+      radius: 1.1
+
+  mcu_screw_clear:
+    - what: circle
+      where: m2_mcu
+      radius: 1.1
+
+  mcu_csk_bottom:
+    - what: circle
+      where: m2_mcu
+      radius: 2.0
+
+  mcu_pillar_outer:
+    - what: circle
+      where: m2_mcu
+      radius: 3.0
+
+  mcu_pillar_insert:
+    - what: circle
+      where: m2_mcu
+      radius: 1.6
 
   fr4_switch_plate:
     - what: outline
@@ -621,6 +694,11 @@ cases:
       extrude: 6
       shift: [0, 0, -0.5]
       operation: subtract
+    - what: outline
+      name: mcu_screw_clear
+      extrude: 6
+      shift: [0, 0, -0.5]
+      operation: subtract
 
   top:
     - what: outline
@@ -648,6 +726,10 @@ cases:
       name: mono_mcu_cavity
       extrude: 11.4
       shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
+      name: mcu_pillar_insert
+      extrude: 7
       operation: subtract
 
 pcbs:
@@ -743,6 +825,12 @@ pcbs:
       m2_plate:
         what: ceoloide/mounting_hole_npth
         where: /^m2_plate_/
+        params:
+          hole_size: 2.2
+          hole_drill: 2.2
+      m2_mcu:
+        what: ceoloide/mounting_hole_npth
+        where: m2_mcu
         params:
           hole_size: 2.2
           hole_drill: 2.2

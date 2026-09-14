@@ -19,7 +19,8 @@ A functional beast over a minimal beauty. Column stagger and splay kept aggressi
 - 62× 1N4148W SOD-123
 - 4× 12-pin 2.54 mm female headers
 - 2× Alps SKHLLCA010
-- M2 inserts and screws
+- 16× M2 × 3 mm heat-set inserts
+- 16× M2 × 8 mm screws
 - 20× 3M SJ-5076
 - Optional: 2× EC11 / EC12
 
