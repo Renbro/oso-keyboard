@@ -147,7 +147,8 @@ points:
     trrs:
       anchor:
         ref: mcu_board
-        shift: [11, -28]
+        shift: [13, 11.2]
+        rotate: 90
       columns:
         c1:
           key:
@@ -158,7 +159,7 @@ points:
     bat_jst:
       anchor:
         ref: mcu_board
-        shift: [10, -24.5]
+        shift: [6, -24]
       columns:
         c1:
           key:
@@ -169,7 +170,7 @@ points:
     power_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [14.9, -15]
+        shift: [17.65, -9.5]
         rotate: 270
       columns:
         c1:
@@ -181,7 +182,7 @@ points:
     reset_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [14.6, -3]
+        shift: [17.6, -24.5]
         rotate: 270
       columns:
         c1:
@@ -226,7 +227,7 @@ points:
     m2_mcu:
       anchor:
         ref: mcu_board
-        shift: [13, 6]
+        shift: [15, 0.5]
       columns:
         c1:
           key:
@@ -305,9 +306,9 @@ outlines:
           shift: [-13.5, 16.8]
         # top-right
         - ref: mcu_board
-          shift: [16.5, 16.8]
+          shift: [19.5, 16.8]
         - ref: mcu_board
-          shift: [16.5, -37.5]
+          shift: [19.5, -37.5]
         - ref: thumb_upper_2
           shift: [13, 17]
         - ref: thumb_upper_2
