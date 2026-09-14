@@ -29,6 +29,20 @@ outlines:
       where: true
       size: [13.8, 13.8]
 
+  switch_rebates_upper:
+    - what: rectangle
+      where: true
+      size: [16.8, 4.5]
+      adjust:
+        shift: [0, 3.65]
+
+  switch_rebates_lower:
+    - what: rectangle
+      where: true
+      size: [16.8, 4.5]
+      adjust:
+        shift: [0, -3.65]
+
   socket_pockets:
     - what: rectangle
       where: true
@@ -92,9 +106,17 @@ cases:
   top:
     - what: outline
       name: pcb_smooth
-      extrude: 1.2
+      extrude: 1.8
     - what: outline
       name: switch_holes
       extrude: 15
       shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
+      name: switch_rebates_upper
+      extrude: 0.6
+      operation: subtract
+    - what: outline
+      name: switch_rebates_lower
+      extrude: 0.6
       operation: subtract

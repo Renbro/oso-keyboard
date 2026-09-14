@@ -423,10 +423,19 @@ outlines:
       where: [/matrix_/, /^thumb_/]
       size: [13.8, 13.8]
 
-  switch_rebates:
+  switch_rebates_upper:
     - what: rectangle
       where: [/matrix_/, /^thumb_/]
-      size: [16.8, 16.8]
+      size: [16.8, 4.5]
+      adjust:
+        shift: [0, 3.65]
+
+  switch_rebates_lower:
+    - what: rectangle
+      where: [/matrix_/, /^thumb_/]
+      size: [16.8, 4.5]
+      adjust:
+        shift: [0, -3.65]
 
   socket_pockets:
     - what: rectangle
@@ -714,7 +723,11 @@ cases:
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
-      name: switch_rebates
+      name: switch_rebates_upper
+      extrude: 0.6
+      operation: subtract
+    - what: outline
+      name: switch_rebates_lower
       extrude: 0.6
       operation: subtract
     - what: outline
