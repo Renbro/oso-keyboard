@@ -426,14 +426,14 @@ outlines:
   switch_rebates_upper:
     - what: rectangle
       where: [/matrix_/, /^thumb_/]
-      size: [16.8, 4.5]
+      size: [16.8, 4.9]
       adjust:
         shift: [0, 3.65]
 
   switch_rebates_lower:
     - what: rectangle
       where: [/matrix_/, /^thumb_/]
-      size: [16.8, 4.5]
+      size: [16.8, 4.9]
       adjust:
         shift: [0, -3.65]
 
@@ -742,7 +742,8 @@ cases:
       operation: subtract
     - what: outline
       name: mcu_pillar_insert
-      extrude: 7
+      extrude: 11.4
+      shift: [0, 0, -1]
       operation: subtract
 
 pcbs:

@@ -32,14 +32,14 @@ outlines:
   switch_rebates_upper:
     - what: rectangle
       where: true
-      size: [16.8, 4.5]
+      size: [16.8, 4.9]
       adjust:
         shift: [0, 3.65]
 
   switch_rebates_lower:
     - what: rectangle
       where: true
-      size: [16.8, 4.5]
+      size: [16.8, 4.9]
       adjust:
         shift: [0, -3.65]
 
