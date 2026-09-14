@@ -11,7 +11,7 @@
   (paper "A3")
   (title_block
     (title "oso_left")
-    (date "2026-09-13")
+    (date "2026-09-14")
     (rev "v1.0.0")
     (company "Unknown")
   )
@@ -3411,7 +3411,7 @@
 
   (footprint "ceoloide:power_switch_smd_side"
     (layer "F.Cu")
-    (at 128.4223561 -45.475406899999996 356)
+    (at 128.3525996 -44.4778429 356)
     (property "Reference" "PWR1"
       (at -3.6 0 266)
       (layer "F.SilkS")
@@ -3457,7 +3457,7 @@
 
   (footprint "ceoloide:reset_switch_smd_side"
     (layer "F.Cu")
-    (at 128.96016459999998 -57.467102499999996 266)
+    (at 128.8904081 -56.4695384 266)
     (property "Reference" "RST1"
       (at 0 0 266)
       (layer "F.SilkS")
@@ -3601,7 +3601,7 @@
 
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
-    (at 127.99187039999998 -66.5567893 -4)
+    (at 127.92211389999999 -65.5592252 -4)
     (property "Reference" "MH4"
       (at 0 2.55 -4)
       (layer "F.SilkS")

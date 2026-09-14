@@ -169,7 +169,7 @@ points:
     power_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [14.9, -14]
+        shift: [14.9, -15]
         rotate: 270
       columns:
         c1:
@@ -181,7 +181,7 @@ points:
     reset_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [14.6, -2]
+        shift: [14.6, -3]
         rotate: 270
       columns:
         c1:
@@ -226,7 +226,7 @@ points:
     m2_plate_ne:
       anchor:
         ref: mcu_board
-        shift: [13, 7]
+        shift: [13, 6]
       columns:
         c1:
           key:

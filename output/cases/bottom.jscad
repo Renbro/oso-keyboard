@@ -181,7 +181,7 @@ function insert_holes_extrude_6_outline_fn(){
 ).union(
     CAG.circle({"center":[100.0532406,25.4054469],"radius":1.6})
 ).union(
-    CAG.circle({"center":[127.9918704,66.5567893],"radius":1.6})
+    CAG.circle({"center":[127.9221139,65.5592252],"radius":1.6})
 ).union(
     CAG.circle({"center":[86.2127198,85.5173426],"radius":1.6})
 ).union(

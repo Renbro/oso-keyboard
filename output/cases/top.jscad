@@ -151,7 +151,7 @@ function m2_plate_holes_extrude_15_outline_fn(){
 ).union(
     CAG.circle({"center":[100.0532406,25.4054469],"radius":1.1})
 ).union(
-    CAG.circle({"center":[127.9918704,66.5567893],"radius":1.1})
+    CAG.circle({"center":[127.9221139,65.5592252],"radius":1.1})
 ).union(
     CAG.circle({"center":[86.2127198,85.5173426],"radius":1.1})
 ).union(
@@ -165,7 +165,7 @@ function m2_plate_holes_extrude_15_outline_fn(){
 function mono_mcu_cavity_extrude_11_4_outline_fn(){
     return new CSG.Path2D.arc({"center":[106.6716871,80.8788981],"radius":2.5,"startangle":248.9577521,"endangle":265.9999987}).appendPoint([129.2091441,76.7968207]).appendArc([132.4564706,73.0611988],{"radius":3.5,"clockwise":true,"large":false}).appendPoint([129.0523547,24.3800733]).appendPoint([116.084022,25.2869074]).appendPoint([102.6412989,33.7452285]).appendPoint([105.7740465,78.5456083]).close().innerToCAG()
 .subtract(
-    CAG.circle({"center":[127.9918704,66.5567893],"radius":2.5})
+    CAG.circle({"center":[127.9221139,65.5592252],"radius":2.5})
 ).extrude({ offset: [0, 0, 11.4] });
 }
 
