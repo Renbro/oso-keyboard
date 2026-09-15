@@ -7,7 +7,7 @@ A functional beast over a minimal beauty. Column stagger and splay kept aggressi
 - EC11
 - Choc v1 hotswap
 - Seeed Studio XIAO nRF52840
-- Big 400–500 mAh battery support (503030)
+- 31x27x4 mAh battery support (502525 recommended) TODO need rounded corners
 
 ## Parts
 

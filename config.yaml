@@ -384,7 +384,7 @@ outlines:
   battery_hole:
     - what: rectangle
       where: bat_hole_ref
-      size: [27, 27]
+      size: [31, 27]
 
   pcb_final:
     - what: outline

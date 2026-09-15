@@ -187,7 +187,7 @@ function mcu_screw_clear_extrude_6_outline_fn(){
 
 
 function battery_hole_extrude_1_5_outline_fn(){
-    return new CSG.Path2D([[102.7703716,28.4232607],[129.704601,26.5398359]]).appendPoint([131.5880258,53.4740653]).appendPoint([104.6537964,55.3574901]).appendPoint([102.7703716,28.4232607]).close().innerToCAG()
+    return new CSG.Path2D([[100.7752435,28.5627737],[131.6997291,26.400323]]).appendPoint([133.5831539,53.3345523]).appendPoint([102.6586683,55.497003]).appendPoint([100.7752435,28.5627737]).close().innerToCAG()
 .extrude({ offset: [0, 0, 1.5] });
 }
 
