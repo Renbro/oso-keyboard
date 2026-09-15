@@ -91,20 +91,11 @@ points:
             row_net: ROW4
         t4:
           key:
+            name: thumb_t4
             splay: -18
             shift: [9.2, -5.28]
-          rows:
-            bottom:
-              name: thumb_t4
-              column_net: COL3
-              row_net: ROW4
-            upper:
-              padding: ky
-              rotate: 8.5
-              shift: [-12.8, -2.4]
-              name: encoder_wing
-              column_net: COL5
-              row_net: ROW4
+            column_net: COL3
+            row_net: ROW4
         t5:
           key:
             name: thumb_t5
@@ -132,6 +123,17 @@ points:
         c1:
           key:
             name: bat_hole_ref
+
+    encoder_zone:
+      anchor:
+        ref: mcu_board
+        shift: [4, -49]
+      columns:
+        c1:
+          key:
+            name: encoder_wing
+            column_net: COL5
+            row_net: ROW4
 
     bat_jst:
       anchor:

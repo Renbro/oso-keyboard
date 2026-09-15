@@ -118,9 +118,9 @@
 (net 34 "t1_default")
 (net 35 "t2_default")
 (net 36 "t3_default")
-(net 37 "t4_bottom")
+(net 37 "t4_default")
 (net 38 "t5_default")
-(net 39 "t4_upper")
+(net 39 "c1_default")
 (net 40 "ENC_A")
 (net 41 "ENC_C")
 (net 42 "ROW0")
@@ -2089,7 +2089,7 @@
     
     
     
-    (pad "1" smd rect (at -3.275 -5.95 -34) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 37 "t4_bottom"))
+    (pad "1" smd rect (at -3.275 -5.95 -34) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 37 "t4_default"))
     
 
     
@@ -2174,7 +2174,7 @@
 
   (footprint "ceoloide:rotary_encoder_ec11_ec12"
     (layer "F.Cu")
-    (at 108.95822249999998 -13.480454100000003 -25.5)
+    (at 115.50504329999998 -17.007125799999997 -4)
     (property "Reference" "RE1"
       (at 0 -8.5)
       (layer "F.SilkS")
@@ -2182,15 +2182,15 @@
       (effects (font (size 1 1) (thickness 0.15)))
     )
     (attr through_hole)
-    (pad "A" thru_hole oval (at 2.5 8.254 -25.5) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 40 "ENC_A"))
-    (pad "B" thru_hole oval (at 0 8.254 -25.5) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 3 "GND"))
-    (pad "C" thru_hole oval (at -2.5 8.254 -25.5) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 41 "ENC_C"))
+    (pad "A" thru_hole oval (at 2.5 8.254 -4) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 40 "ENC_A"))
+    (pad "B" thru_hole oval (at 0 8.254 -4) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 3 "GND"))
+    (pad "C" thru_hole oval (at -2.5 8.254 -4) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 41 "ENC_C"))
     
-    (pad "S1" thru_hole oval (at -2.5 -7 -25.5) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 39 "t4_upper"))
-    (pad "S2" thru_hole oval (at 2.5 -7 -25.5) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 30 "COL5"))
+    (pad "S1" thru_hole oval (at -2.5 -7 -4) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 39 "c1_default"))
+    (pad "S2" thru_hole oval (at 2.5 -7 -4) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 30 "COL5"))
     
     (pad "" thru_hole roundrect
-      (at -8 0 -115.5)
+      (at -8 0 -94)
       (size 2.5999999999999996 1.8)
       (drill oval 2.3 1.5)
       (layers "*.Cu" "*.Mask")
@@ -2199,7 +2199,7 @@
       (chamfer top_right top_left)
     )
     (pad "" thru_hole roundrect
-      (at 8 0 -115.5)
+      (at 8 0 -94)
       (size 2.5999999999999996 1.8)
       (drill oval 2.3 1.5)
       (layers "*.Cu" "*.Mask")
@@ -2878,7 +2878,7 @@
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
       (pad "1" smd rect (at -1.65 0 -34) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 46 "ROW4"))
-      (pad "2" smd rect (at 1.65 0 -34) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 37 "t4_bottom"))
+      (pad "2" smd rect (at 1.65 0 -34) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 37 "t4_default"))
         
     )
         
