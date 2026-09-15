@@ -186,6 +186,12 @@ function mcu_screw_clear_extrude_6_outline_fn(){
 }
 
 
+function battery_hole_extrude_1_5_outline_fn(){
+    return new CSG.Path2D([[102.7703716,28.4232607],[129.704601,26.5398359]]).appendPoint([131.5880258,53.4740653]).appendPoint([104.6537964,55.3574901]).appendPoint([102.7703716,28.4232607]).close().innerToCAG()
+.extrude({ offset: [0, 0, 1.5] });
+}
+
+
 
 
                 function bottom_case_fn() {
@@ -316,6 +322,22 @@ function mcu_screw_clear_extrude_6_outline_fn(){
 
                 bottom__part_7 = translate([0,0,-0.5], bottom__part_7);
                 result = result.subtract(bottom__part_7);
+                
+            
+
+                // creating part 8 of case bottom
+                let bottom__part_8 = battery_hole_extrude_1_5_outline_fn();
+
+                // make sure that rotations are relative
+                let bottom__part_8_bounds = bottom__part_8.getBounds();
+                let bottom__part_8_x = bottom__part_8_bounds[0].x + (bottom__part_8_bounds[1].x - bottom__part_8_bounds[0].x) / 2
+                let bottom__part_8_y = bottom__part_8_bounds[0].y + (bottom__part_8_bounds[1].y - bottom__part_8_bounds[0].y) / 2
+                bottom__part_8 = translate([-bottom__part_8_x, -bottom__part_8_y, 0], bottom__part_8);
+                bottom__part_8 = rotate([0,0,0], bottom__part_8);
+                bottom__part_8 = translate([bottom__part_8_x, bottom__part_8_y, 0], bottom__part_8);
+
+                bottom__part_8 = translate([0,0,1.5], bottom__part_8);
+                result = result.subtract(bottom__part_8);
                 
             
                     return result;
