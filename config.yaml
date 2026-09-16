@@ -394,19 +394,27 @@ outlines:
       where: bat_hole_ref
       size: [34, 23]
 
-  cable_shaft_raw:
-    - what: rectangle
-      where: cable_shaft_ref
-      size: [13.1, 7]
-      adjust:
-        shift: [0.05, 0]
-
-  combined_cutouts_raw:
+  battery_hole_smooth:
     - what: outline
       name: battery_hole_raw
-    - what: outline
-      name: cable_shaft_raw
-      operation: add
+      fillet: 1.5
+
+  # Manually drafted pure polygon for PCB cutout (prevents 2D add bug)
+  combined_cutouts_raw:
+    - what: polygon
+      points:
+        - ref: mcu_board
+          shift: [24, -8.5]
+        - ref: mcu_board
+          shift: [24, -35.5]
+        - ref: mcu_board
+          shift: [-10, -35.5]
+        - ref: mcu_board
+          shift: [-10, -12.5]
+        - ref: mcu_board
+          shift: [11, -12.5]
+        - ref: mcu_board
+          shift: [11, -8.5]
 
   combined_cutouts:
     - what: outline
@@ -693,7 +701,7 @@ outlines:
 
   battery_cover_block:
     - what: outline
-      name: combined_cutouts
+      name: battery_hole_smooth
       expand: 2.5
 
   battery_cover_solid:
@@ -708,7 +716,7 @@ outlines:
       name: pcb_smooth
       expand: 0.5
     - what: outline
-      name: combined_cutouts
+      name: battery_hole_smooth
       operation: intersect
 
 cases:
