@@ -397,7 +397,9 @@ outlines:
   cable_shaft_raw:
     - what: rectangle
       where: cable_shaft_ref
-      size: [13, 7]
+      size: [13.1, 7]
+      adjust:
+        shift: [0.05, 0]
 
   combined_cutouts_raw:
     - what: outline
@@ -436,6 +438,11 @@ outlines:
     - what: rectangle
       where: [/matrix_/, /^thumb_/]
       size: [13.8, 13.8]
+
+  encoder_hole:
+    - what: rectangle
+      where: encoder_wing
+      size: [12.7, 13]
 
   switch_rebates_upper:
     - what: rectangle
@@ -622,6 +629,9 @@ outlines:
       name: switch_holes
       operation: subtract
     - what: outline
+      name: encoder_hole
+      operation: subtract
+    - what: outline
       name: m2_plate_holes
       operation: subtract
 
@@ -760,6 +770,11 @@ cases:
       operation: add
     - what: outline
       name: switch_holes
+      extrude: 15
+      shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
+      name: encoder_hole
       extrude: 15
       shift: [0, 0, -1]
       operation: subtract
