@@ -150,7 +150,7 @@ points:
     cable_shaft_zone:
       anchor:
         ref: mcu_board
-        shift: [17, -12]
+        shift: [17.5, -12]
       columns:
         c1:
           key:
@@ -392,12 +392,12 @@ outlines:
   battery_hole_raw:
     - what: rectangle
       where: bat_hole_ref
-      size: [32, 23]
+      size: [34, 23]
 
   cable_shaft_raw:
     - what: rectangle
       where: cable_shaft_ref
-      size: [12, 7]
+      size: [13, 7]
 
   combined_cutouts_raw:
     - what: outline
@@ -651,22 +651,11 @@ outlines:
         - ref: mcu_board
           shift: [-10, 18]
         - ref: mcu_board
-          shift: [21.5, 18]
+          shift: [30, 18]
         - ref: mcu_board
-          shift: [21.5, -24]
+          shift: [30, -16]
         - ref: mcu_board
-          shift: [-10, -22]
-
-  mono_mcu_cavity:
-    - what: outline
-      name: pcb_smooth
-      expand: 0.5
-    - what: outline
-      name: mcu_roof_shape
-      operation: intersect
-    - what: outline
-      name: mcu_pillar_outer
-      operation: subtract
+          shift: [-10, -16]
 
   mono_mcu_block:
     - what: outline
@@ -679,6 +668,37 @@ outlines:
       name: pcb_smooth
     - what: outline
       name: mono_mcu_block
+      operation: intersect
+
+  mono_mcu_cavity:
+    - what: outline
+      name: pcb_smooth
+      expand: 0.5
+    - what: outline
+      name: mcu_roof_shape
+      operation: intersect
+    - what: outline
+      name: mcu_pillar_outer
+      operation: subtract
+
+  battery_cover_block:
+    - what: outline
+      name: combined_cutouts
+      expand: 2.5
+
+  battery_cover_solid:
+    - what: outline
+      name: pcb_smooth
+    - what: outline
+      name: battery_cover_block
+      operation: intersect
+
+  battery_cover_cavity:
+    - what: outline
+      name: pcb_smooth
+      expand: 0.5
+    - what: outline
+      name: combined_cutouts
       operation: intersect
 
 cases:
@@ -735,6 +755,10 @@ cases:
       extrude: 6.0
       operation: add
     - what: outline
+      name: battery_cover_solid
+      extrude: 4.4
+      operation: add
+    - what: outline
       name: switch_holes
       extrude: 15
       shift: [0, 0, -1]
@@ -755,6 +779,11 @@ cases:
     - what: outline
       name: mono_mcu_cavity
       extrude: 5.0
+      shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
+      name: battery_cover_cavity
+      extrude: 3.4
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
