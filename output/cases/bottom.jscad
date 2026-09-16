@@ -171,7 +171,7 @@ function insert_holes_extrude_6_outline_fn(){
 ).union(
     CAG.circle({"center":[126.7503753,-5.0759096],"radius":1.6})
 ).union(
-    CAG.circle({"center":[103.1854457,27.1913056],"radius":1.6})
+    CAG.circle({"center":[102.0483687,25.265934],"radius":1.6})
 ).union(
     CAG.circle({"center":[86.2127198,85.5173426],"radius":1.6})
 ).union(
@@ -188,8 +188,8 @@ function mcu_screw_clear_extrude_6_outline_fn(){
 }
 
 
-function battery_hole_extrude_2_outline_fn(){
-    return new CSG.Path2D([[104.9747691,31.27644],[133.9041266,29.2535022]]).appendArc([135.5051074,30.6452136],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([136.9002369,50.5964946]).appendArc([135.5085255,52.1974754],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([106.579168,54.2204132]).appendArc([104.9781872,52.8287018],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([103.5830577,32.8774208]).appendArc([104.9747691,31.27644],{"radius":1.5,"clockwise":false,"large":false}).close().innerToCAG()
+function combined_cutouts_extrude_2_outline_fn(){
+    return new CSG.Path2D([[104.9747691,31.27644],[133.9041266,29.2535022]]).appendArc([135.5051074,30.6452136],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([136.7956021,49.1001485]).appendPoint([137.0048716,52.0928407]).appendPoint([137.1792628,54.5867507]).appendArc([135.7875514,56.1877315],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([126.809475,56.8155398]).appendArc([125.2084942,55.4238285],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([125.1387377,54.4262645]).appendArc([123.5377569,53.0345531],{"radius":1.5,"clockwise":true,"large":false}).appendPoint([106.579168,54.2204132]).appendArc([104.9781872,52.8287018],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([103.5830577,32.8774208]).appendArc([104.9747691,31.27644],{"radius":1.5,"clockwise":false,"large":false}).close().innerToCAG()
 .extrude({ offset: [0, 0, 2] });
 }
 
@@ -328,7 +328,7 @@ function battery_hole_extrude_2_outline_fn(){
             
 
                 // creating part 8 of case bottom
-                let bottom__part_8 = battery_hole_extrude_2_outline_fn();
+                let bottom__part_8 = combined_cutouts_extrude_2_outline_fn();
 
                 // make sure that rotations are relative
                 let bottom__part_8_bounds = bottom__part_8.getBounds();

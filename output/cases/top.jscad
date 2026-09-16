@@ -203,7 +203,7 @@ function m2_plate_holes_extrude_15_outline_fn(){
 ).union(
     CAG.circle({"center":[126.7503753,-5.0759096],"radius":1.1})
 ).union(
-    CAG.circle({"center":[103.1854457,27.1913056],"radius":1.1})
+    CAG.circle({"center":[102.0483687,25.265934],"radius":1.1})
 ).union(
     CAG.circle({"center":[86.2127198,85.5173426],"radius":1.1})
 ).union(

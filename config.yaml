@@ -138,7 +138,7 @@ points:
     bat_jst:
       anchor:
         ref: mcu_board
-        shift: [13.5, -2.85]
+        shift: [14.5, -2.85]
         rotate: 90
       columns:
         c1:
@@ -146,6 +146,15 @@ points:
             width: 8
             height: 6
             name: bat_jst
+
+    cable_shaft_zone:
+      anchor:
+        ref: mcu_board
+        shift: [17, -12]
+      columns:
+        c1:
+          key:
+            name: cable_shaft_ref
 
     power_switch_zone:
       anchor:
@@ -217,7 +226,7 @@ points:
     m2_plate_se:
       anchor:
         ref: matrix_inner_bottom
-        shift: [16, 6]
+        shift: [15, 4]
       columns:
         c1:
           key:
@@ -385,16 +394,28 @@ outlines:
       where: bat_hole_ref
       size: [32, 23]
 
-  battery_hole:
+  cable_shaft_raw:
+    - what: rectangle
+      where: cable_shaft_ref
+      size: [12, 7]
+
+  combined_cutouts_raw:
     - what: outline
       name: battery_hole_raw
+    - what: outline
+      name: cable_shaft_raw
+      operation: add
+
+  combined_cutouts:
+    - what: outline
+      name: combined_cutouts_raw
       fillet: 1.5
 
   pcb_final:
     - what: outline
       name: pcb_smooth
     - what: outline
-      name: battery_hole
+      name: combined_cutouts
       operation: subtract
 
   keys_raw:
@@ -700,7 +721,7 @@ cases:
       shift: [0, 0, -0.5]
       operation: subtract
     - what: outline
-      name: battery_hole
+      name: combined_cutouts
       extrude: 2
       shift: [0, 0, 1]
       operation: subtract
