@@ -399,7 +399,6 @@ outlines:
       name: battery_hole_raw
       fillet: 1.5
 
-  # Manually drafted pure polygon for PCB cutout (prevents 2D add bug)
   combined_cutouts_raw:
     - what: polygon
       points:
@@ -447,10 +446,25 @@ outlines:
       where: [/matrix_/, /^thumb_/]
       size: [13.8, 13.8]
 
+  # EC11 specific precision cutouts
   encoder_hole:
     - what: rectangle
       where: encoder_wing
-      size: [12.7, 13]
+      size: [12.0, 12.3]
+
+  encoder_rebates_upper:
+    - what: rectangle
+      where: encoder_wing
+      size: [9.4, 4]
+      adjust:
+        shift: [0, 6.15]
+
+  encoder_rebates_lower:
+    - what: rectangle
+      where: encoder_wing
+      size: [9.4, 4]
+      adjust:
+        shift: [0, -6.15]
 
   switch_rebates_upper:
     - what: rectangle
@@ -792,6 +806,14 @@ cases:
       operation: subtract
     - what: outline
       name: switch_rebates_lower
+      extrude: 0.6
+      operation: subtract
+    - what: outline
+      name: encoder_rebates_upper
+      extrude: 0.6
+      operation: subtract
+    - what: outline
+      name: encoder_rebates_lower
       extrude: 0.6
       operation: subtract
     - what: outline
