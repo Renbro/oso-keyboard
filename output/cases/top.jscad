@@ -223,7 +223,7 @@ function m2_plate_holes_extrude_15_outline_fn(){
 function mono_mcu_cavity_extrude_5_outline_fn(){
     return new CSG.Path2D([[105.7663889,78.436098],[139.1847846,76.099256]]).appendArc([142.4321111,72.3636341],{"radius":3.5,"clockwise":true,"large":false}).appendPoint([140.7509801,48.3223406]).appendPoint([103.8411102,50.9033301]).appendPoint([105.7663889,78.436098]).close().innerToCAG()
 .subtract(
-    CAG.circle({"center":[134.1551337,68.6820388],"radius":3})
+    CAG.circle({"center":[137.5629233,60.0733531],"radius":3})
 ).extrude({ offset: [0, 0, 5] });
 }
 
@@ -235,7 +235,7 @@ function battery_cover_cavity_extrude_3_4_outline_fn(){
 
 
 function mcu_pillar_insert_extrude_5_outline_fn(){
-    return CAG.circle({"center":[134.1551337,68.6820388],"radius":1.6})
+    return CAG.circle({"center":[137.5629233,60.0733531],"radius":1.6})
 .extrude({ offset: [0, 0, 5] });
 }
 

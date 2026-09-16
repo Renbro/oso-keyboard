@@ -2970,7 +2970,7 @@
 
     (footprint "ceoloide:battery_connector_jst_ph_2"
         (layer "F.Cu")
-        (at 130.26604759999998 -63.2400714 356)
+        (at 130.3950971 -65.0855649 356)
         (property "Reference" "JST1"
             (at 0 4.8 356)
             (layer "F.SilkS")
@@ -3012,7 +3012,7 @@
 
   (footprint "ceoloide:power_switch_smd_side"
     (layer "F.Cu")
-    (at 139.31353869999998 -61.454601 356)
+    (at 139.80183399999999 -68.4375493 356)
     (property "Reference" "PWR1"
       (at -3.6 0 266)
       (layer "F.SilkS")
@@ -3058,7 +3058,7 @@
 
   (footprint "ceoloide:reset_switch_smd_side"
     (layer "F.Cu")
-    (at 130.5380746 -74.2980324 -4)
+    (at 131.5356387 -74.2282759 -4)
     (property "Reference" "RST1"
       (at 0 0 -4)
       (layer "F.SilkS")
@@ -3219,7 +3219,7 @@
 
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
-    (at 134.1551337 -68.6820388 -4)
+    (at 137.5629233 -60.07335309999999 -4)
     (property "Reference" "MH8"
       (at 0 2.55 -4)
       (layer "F.SilkS")

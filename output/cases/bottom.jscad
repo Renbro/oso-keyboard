@@ -183,7 +183,7 @@ function insert_holes_extrude_6_outline_fn(){
 
 
 function mcu_screw_clear_extrude_6_outline_fn(){
-    return CAG.circle({"center":[134.1551337,68.6820388],"radius":1.1})
+    return CAG.circle({"center":[137.5629233,60.0733531],"radius":1.1})
 .extrude({ offset: [0, 0, 6] });
 }
 
