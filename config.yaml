@@ -219,7 +219,7 @@ points:
     m2_mcu_s:
       anchor:
         ref: mcu_board
-        shift: [13, -61]
+        shift: [14, -61]
       columns:
         c1:
           key:

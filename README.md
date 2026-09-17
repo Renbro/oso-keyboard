@@ -4,25 +4,26 @@ A functional beast over a minimal beauty. Column stagger and splay kept aggressi
 
 - Wireless split ergo (ZMK)
 - 4×6 with 5-key thumb cluster
-- EC11
+- EC11 with 22mm knob
 - Choc v1 hotswap
 - Seeed Studio XIAO nRF52840
-- 25x25x5 mAh battery support
+- 200 mAh battery
 
 ## Parts
 
-- 58× Kailh Choc v1 switches
+- 58× Kailh Choc v1 switches (Ambients Silent highly recommended)
 - 58× Kailh Choc v1 hotswap sockets (CPG135001S30)
 - 58× 1N4148W SOD-123
-- 2× EC11N1524402 (tactile/stepped) or EC11E153440D (smooth/stepless)
+- 2× EC11N1524402 (stepped) or EC11E153440D (stepless)
+- 2x EC11 knob (OEDNI-90-4-7 recommended)
 - 2× Seeed Studio XIAO nRF52840
 - 2× 502525 LiPo
-- 2× JST PH 2.0 S2B-PH-K-S
+- 2× JST PH 2.0 S2B-PH-K-S (optional)
 - 2× MSK12C02 (Power Switch)
-- 2× C&K KMS231G LFS or Generic 3x6x4.3mm Side-Push (Reset Switch)
-- 14× M2 × 3 mm heat-set inserts (buy 16× for spares)
-- 14× M2 × 8 mm screws (buy 16× for spares)
-- 20× 3M SJ-5076
+- 2× C&K KMS231G LFS (Reset Switch)
+- 14× M2 × 3 mm heat-set inserts
+- 14× M2 × 8 mm screws
+- 20× 8mm rubber feet (3M SJ-5076 recommended)
 
 ## Source
 

@@ -179,7 +179,7 @@ function m2_plate_inserts_extrude_6_outline_fn(){
 
 
 function m2_mcu_hole_clear_extrude_6_outline_fn(){
-    return CAG.circle({"center":[122.787991,6.4734336],"radius":1.1})
+    return CAG.circle({"center":[123.785555,6.4036771],"radius":1.1})
 .union(
     CAG.circle({"center":[128.0302132,74.2729108],"radius":1.1})
 ).extrude({ offset: [0, 0, 6] });

@@ -3201,7 +3201,7 @@
 
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
-    (at 122.78799099999999 -6.473433599999993 -4)
+    (at 123.78555499999999 -6.403677099999996 -4)
     (property "Reference" "MH7"
       (at 0 2.55 -4)
       (layer "F.SilkS")
