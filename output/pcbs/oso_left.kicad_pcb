@@ -3058,7 +3058,7 @@
 
   (footprint "ceoloide:reset_switch_smd_side"
     (layer "F.Cu")
-    (at 130.01125729999998 -7.271508000000004 266)
+    (at 129.7322314 -3.281251800000007 266)
     (property "Reference" "RST1"
       (at 0 0 266)
       (layer "F.SilkS")
@@ -3201,7 +3201,7 @@
 
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
-    (at 123.87623839999999 -7.700510300000005 -4)
+    (at 123.666969 -4.7078182000000055 -4)
     (property "Reference" "MH7"
       (at 0 2.55 -4)
       (layer "F.SilkS")

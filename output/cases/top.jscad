@@ -5,7 +5,7 @@ function pcb_smooth_extrude_1_8_outline_fn(){
 
 
 function mcu_cover_solid_extrude_6_5_outline_fn(){
-    return new CSG.Path2D([[101.8576052,83.2777842],[104.3216319,81.7082897]]).appendArc([105.7240687,81.2458946],{"radius":3,"clockwise":false,"large":false}).appendPoint([133.8935005,79.2760959]).appendArc([136.6769231,76.0741342],{"radius":3,"clockwise":true,"large":false}).appendPoint([131.1929675,-2.350085]).appendPoint([98.2892342,13.1686779]).appendArc([96.8617659,15.6041974],{"radius":2.5,"clockwise":true,"large":false}).appendPoint([101.6040791,83.4224352]).appendArc([101.8576053,83.2777842],{"radius":3,"clockwise":true,"large":false}).close().innerToCAG()
+    return new CSG.Path2D([[101.8576052,83.2777842],[104.3216319,81.7082897]]).appendArc([105.7240687,81.2458946],{"radius":3,"clockwise":false,"large":false}).appendPoint([133.8935005,79.2760959]).appendArc([136.6769231,76.0741342],{"radius":3,"clockwise":true,"large":false}).appendPoint([130.8666811,-7.0161981]).appendPoint([98.0624301,14.3316071]).appendArc([96.9315224,16.6017617],{"radius":2.5,"clockwise":true,"large":false}).appendPoint([101.6040791,83.4224352]).appendArc([101.8576053,83.2777842],{"radius":3,"clockwise":true,"large":false}).close().innerToCAG()
 .extrude({ offset: [0, 0, 6.5] });
 }
 
@@ -229,9 +229,9 @@ function m2_plate_holes_extrude_15_outline_fn(){
 
 
 function mcu_cover_cavity_extrude_5_outline_fn(){
-    return new CSG.Path2D([[104.0441328,82.4778622],[104.5902496,82.1300058]]).appendArc([105.758947,81.7446766],{"radius":2.5,"clockwise":false,"large":false}).appendPoint([133.9283787,79.7748779]).appendArc([137.1757052,76.039256],{"radius":3.5,"clockwise":true,"large":false}).appendPoint([131.8652999,0.0969218]).appendPoint([99.355676,15.4298064]).appendPoint([104.0441328,82.4778622]).close().innerToCAG()
+    return new CSG.Path2D([[104.0441328,82.4778622],[104.5902496,82.1300058]]).appendArc([105.758947,81.7446766],{"radius":2.5,"clockwise":false,"large":false}).appendPoint([133.9283787,79.7748779]).appendArc([137.1757052,76.039256],{"radius":3.5,"clockwise":true,"large":false}).appendPoint([131.5455827,-4.4752468]).appendPoint([105.4659384,12.4964305]).appendPoint([117.8856107,11.6279624]).appendArc([119.4865915,13.0196738],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([120.3236692,24.9904424]).appendArc([118.9319578,26.5914232],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([102.4721509,27.742405]).appendArc([100.8711701,26.3506936],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([100.1445402,15.9594016]).appendPoint([99.4254325,16.4273705]).appendPoint([104.0441328,82.4778622]).close().innerToCAG()
 .subtract(
-    CAG.circle({"center":[123.8762384,7.7005103],"radius":3})
+    CAG.circle({"center":[123.666969,4.7078182],"radius":3})
 .union(
     CAG.circle({"center":[128.1208966,75.569744],"radius":3})
 )).extrude({ offset: [0, 0, 5] });
@@ -239,7 +239,7 @@ function mcu_cover_cavity_extrude_5_outline_fn(){
 
 
 function m2_mcu_pillar_insert_extrude_4_5_outline_fn(){
-    return CAG.circle({"center":[123.8762384,7.7005103],"radius":1.6})
+    return CAG.circle({"center":[123.666969,4.7078182],"radius":1.6})
 .union(
     CAG.circle({"center":[128.1208966,75.569744],"radius":1.6})
 ).extrude({ offset: [0, 0, 4.5] });

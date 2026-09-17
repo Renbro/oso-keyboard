@@ -163,7 +163,7 @@ points:
     reset_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [20.15, -61]
+        shift: [20.15, -65]
         rotate: 270
       columns:
         c1:
@@ -219,7 +219,7 @@ points:
     m2_mcu_s:
       anchor:
         ref: mcu_board
-        shift: [14, -61]
+        shift: [14, -64]
       columns:
         c1:
           key:
@@ -411,6 +411,11 @@ outlines:
     - what: rectangle
       where: encoder_wing
       size: [12.0, 16.5]
+
+  encoder_tube_keepout:
+    - what: outline
+      name: encoder_hole
+      expand: 1.5
 
   encoder_rebates_upper:
     - what: rectangle
@@ -642,9 +647,9 @@ outlines:
         - ref: mcu_board
           shift: [25, 18]
         - ref: mcu_board
-          shift: [25, -69]
+          shift: [25, -74]
         - ref: mcu_board
-          shift: [-11, -55]
+          shift: [-11, -54]
 
   mcu_cover_block:
     - what: outline
@@ -668,6 +673,9 @@ outlines:
       operation: intersect
     - what: outline
       name: m2_mcu_pillar_outer
+      operation: subtract
+    - what: outline
+      name: encoder_tube_keepout
       operation: subtract
 
 cases:
