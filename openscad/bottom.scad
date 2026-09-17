@@ -5,10 +5,10 @@ mcu_screws = ["n", "s"];
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 
-module mcu_cone(suffix) {
+module mcu_cone(name) {
     hull() {
-        linear_extrude(0.02) o(str("mcu_csk_bottom_", suffix));
-        translate([0, 0, 1.2]) linear_extrude(0.02) o(str("mcu_screw_clear_", suffix));
+        linear_extrude(0.02) o(str("m2_mcu_", name, "_csk"));
+        translate([0, 0, 1.2]) linear_extrude(0.02) o(str("m2_mcu_", name, "_hole"));
     }
 }
 

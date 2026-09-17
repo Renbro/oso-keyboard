@@ -7,7 +7,7 @@ A functional beast over a minimal beauty. Column stagger and splay kept aggressi
 - EC11
 - Choc v1 hotswap
 - Seeed Studio XIAO nRF52840
-- 30x20x5 mAh battery support (502030 recommended)
+- 20x20x5 mAh battery support
 
 ## Parts
 
@@ -16,12 +16,12 @@ A functional beast over a minimal beauty. Column stagger and splay kept aggressi
 - 58× 1N4148W SOD-123
 - 2× EC11
 - 2× Seeed Studio XIAO nRF52840
-- 2× 503030 LiPo
+- 2× 502021 LiPo
 - 2× JST PH 2.0 S2B-PH-K-S
-- 2× MSK12C02
-- 2× Alps SKHLLCA010
-- 16× M2 × 3 mm heat-set inserts
-- 16× M2 × 8 mm screws
+- 2× MSK12C02 (Power Switch)
+- 2× C&K KMS231G LFS or Generic 3x6x4.3mm Side-Push (Reset Switch)
+- 14× M2 × 3 mm heat-set inserts (buy 16× for spares)
+- 14× M2 × 8 mm screws (buy 16× for spares)
 - 20× 3M SJ-5076
 
 ## Source
