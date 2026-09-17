@@ -7,16 +7,16 @@ A functional beast over a minimal beauty. Column stagger and splay kept aggressi
 - EC11
 - Choc v1 hotswap
 - Seeed Studio XIAO nRF52840
-- 20x20x5 mAh battery support
+- 25x25x5 mAh battery support
 
 ## Parts
 
 - 58× Kailh Choc v1 switches
 - 58× Kailh Choc v1 hotswap sockets (CPG135001S30)
 - 58× 1N4148W SOD-123
-- 2× EC11
+- 2× EC11(EC11N1524402)
 - 2× Seeed Studio XIAO nRF52840
-- 2× 502021 LiPo
+- 2× 502525 LiPo
 - 2× JST PH 2.0 S2B-PH-K-S
 - 2× MSK12C02 (Power Switch)
 - 2× C&K KMS231G LFS or Generic 3x6x4.3mm Side-Push (Reset Switch)
