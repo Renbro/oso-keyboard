@@ -204,7 +204,7 @@ points:
             height: 4
             name: m2_plate_ne
 
-    m2_mcu:
+    m2_mcu_n:
       anchor:
         ref: mcu_board
         shift: [13.5, 7]
@@ -213,9 +213,9 @@ points:
           key:
             width: 4
             height: 4
-            name: m2_mcu
+            name: m2_mcu_n
 
-    m2_plate_thumb_e:
+    m2_mcu_s:
       anchor:
         ref: mcu_board
         shift: [13, -61]
@@ -224,9 +224,9 @@ points:
           key:
             width: 4
             height: 4
-            name: m2_plate_thumb_e
+            name: m2_mcu_s
 
-    m2_plate_thumb_w:
+    m2_plate_se:
       anchor:
         ref: thumb_t2
         shift: [-5, 13]
@@ -235,7 +235,7 @@ points:
           key:
             width: 4
             height: 4
-            name: m2_plate_thumb_w
+            name: m2_plate_se
 
     m2_plate_sw:
       anchor:
@@ -537,13 +537,9 @@ outlines:
     - what: circle
       where: m2_plate_ne
       radius: 2.0
-  m2_csk_thumb_e:
+  m2_csk_se:
     - what: circle
-      where: m2_plate_thumb_e
-      radius: 2.0
-  m2_csk_thumb_w:
-    - what: circle
-      where: m2_plate_thumb_w
+      where: m2_plate_se
       radius: 2.0
   m2_csk_sw:
     - what: circle
@@ -562,13 +558,9 @@ outlines:
     - what: circle
       where: m2_plate_ne
       radius: 1.1
-  m2_hole_thumb_e:
+  m2_hole_se:
     - what: circle
-      where: m2_plate_thumb_e
-      radius: 1.1
-  m2_hole_thumb_w:
-    - what: circle
-      where: m2_plate_thumb_w
+      where: m2_plate_se
       radius: 1.1
   m2_hole_sw:
     - what: circle
@@ -577,22 +569,42 @@ outlines:
 
   mcu_screw_clear:
     - what: circle
-      where: m2_mcu
+      where: /^m2_mcu_/
       radius: 1.1
 
   mcu_csk_bottom:
     - what: circle
-      where: m2_mcu
+      where: /^m2_mcu_/
       radius: 2.0
+
+  mcu_csk_bottom_n:
+    - what: circle
+      where: m2_mcu_n
+      radius: 2.0
+
+  mcu_screw_clear_n:
+    - what: circle
+      where: m2_mcu_n
+      radius: 1.1
+
+  mcu_csk_bottom_s:
+    - what: circle
+      where: m2_mcu_s
+      radius: 2.0
+
+  mcu_screw_clear_s:
+    - what: circle
+      where: m2_mcu_s
+      radius: 1.1
 
   mcu_pillar_outer:
     - what: circle
-      where: m2_mcu
+      where: /^m2_mcu_/
       radius: 3.0
 
   mcu_pillar_insert:
     - what: circle
-      where: m2_mcu
+      where: /^m2_mcu_/
       radius: 1.6
 
   fr4_switch_plate:
@@ -628,61 +640,45 @@ outlines:
       name: case_outer_raw
       fillet: 2
 
-  mcu_roof_shape:
+  mcu_cover_shape:
     - what: polygon
       points:
         - ref: mcu_board
-          shift: [-10, 18]
+          shift: [-11, 18]
         - ref: mcu_board
-          shift: [30, 18]
+          shift: [25, 18]
         - ref: mcu_board
-          shift: [30, -16]
+          shift: [22, -70]
         - ref: mcu_board
-          shift: [-10, -16]
+          shift: [9, -62.5]
+        - ref: bat_hole_ref
+          shift: [3, -15]
+        - ref: bat_hole_ref
+          shift: [-16.5, -15]
 
-  mono_mcu_block:
+  mcu_cover_block:
     - what: outline
-      name: mcu_roof_shape
-      expand: 2.5
+      name: mcu_cover_shape
+      expand: 1.5
       fillet: 2
 
-  mono_mcu_roof_solid:
+  mcu_cover_solid:
     - what: outline
       name: pcb_smooth
     - what: outline
-      name: mono_mcu_block
+      name: mcu_cover_block
       operation: intersect
 
-  mono_mcu_cavity:
+  mcu_cover_cavity:
     - what: outline
       name: pcb_smooth
       expand: 0.5
     - what: outline
-      name: mcu_roof_shape
+      name: mcu_cover_shape
       operation: intersect
     - what: outline
       name: mcu_pillar_outer
       operation: subtract
-
-  battery_cover_block:
-    - what: outline
-      name: battery_hole_smooth
-      expand: 2.5
-
-  battery_cover_solid:
-    - what: outline
-      name: pcb_smooth
-    - what: outline
-      name: battery_cover_block
-      operation: intersect
-
-  battery_cover_cavity:
-    - what: outline
-      name: pcb_smooth
-      expand: 0.5
-    - what: outline
-      name: battery_hole_smooth
-      operation: intersect
 
 cases:
   bottom:
@@ -734,12 +730,8 @@ cases:
       name: pcb_smooth
       extrude: 1.8
     - what: outline
-      name: mono_mcu_roof_solid
+      name: mcu_cover_solid
       extrude: 6.0
-      operation: add
-    - what: outline
-      name: battery_cover_solid
-      extrude: 4.4
       operation: add
     - what: outline
       name: switch_holes
@@ -773,18 +765,13 @@ cases:
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
-      name: mono_mcu_cavity
+      name: mcu_cover_cavity
       extrude: 5.0
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: battery_cover_cavity
-      extrude: 3.4
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
       name: mcu_pillar_insert
-      extrude: 5.0
+      extrude: 15
       shift: [0, 0, -1]
       operation: subtract
 
@@ -877,7 +864,7 @@ pcbs:
           hole_drill: 2.2
       m2_mcu:
         what: ceoloide/mounting_hole_npth
-        where: m2_mcu
+        where: /^m2_mcu_/
         params:
           hole_size: 2.2
           hole_drill: 2.2

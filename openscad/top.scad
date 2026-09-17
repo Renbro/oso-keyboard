@@ -3,7 +3,8 @@ dxf = "../output/outlines";
 plate_h = 1.8;
 csk_h = 0.8;
 side = "left";
-names = ["nw", "n", "ne", "se", "thumb_e", "thumb_w", "sw"];
+// Removed thumb_e and thumb_w, replaced with se and sw to match your new layout
+names = ["nw", "n", "ne", "se", "sw"];
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 

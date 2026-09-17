@@ -169,8 +169,6 @@ function insert_holes_extrude_6_outline_fn(){
 .union(
     CAG.circle({"center":[65.8626109,16.575548],"radius":1.6})
 ).union(
-    CAG.circle({"center":[121.7904269,6.54319],"radius":1.6})
-).union(
     CAG.circle({"center":[86.2127198,85.5173426],"radius":1.6})
 ).union(
     CAG.circle({"center":[37.470704,87.1327822],"radius":1.6})
@@ -181,8 +179,10 @@ function insert_holes_extrude_6_outline_fn(){
 
 
 function mcu_screw_clear_extrude_6_outline_fn(){
-    return CAG.circle({"center":[127.0326491,74.3426672],"radius":1.1})
-.extrude({ offset: [0, 0, 6] });
+    return CAG.circle({"center":[121.7904269,6.54319],"radius":1.1})
+.union(
+    CAG.circle({"center":[127.0326491,74.3426672],"radius":1.1})
+).extrude({ offset: [0, 0, 6] });
 }
 
 

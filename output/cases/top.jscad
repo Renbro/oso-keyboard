@@ -4,15 +4,9 @@ function pcb_smooth_extrude_1_8_outline_fn(){
 }
 
 
-function mono_mcu_roof_solid_extrude_6_outline_fn(){
-    return new CSG.Path2D([[102.1324949,82.6567781],[103.0576894,81.2850552]]).appendArc([105.3355699,79.9698866],{"radius":3,"clockwise":false,"large":false}).appendPoint([132.805253,78.0490191]).appendArc([135.5886756,74.8470574],{"radius":3,"clockwise":true,"large":false}).appendPoint([133.7331535,48.3118539]).appendPoint([101.8111038,50.544061]).appendArc([99.4915849,53.2123623],{"radius":2.5,"clockwise":true,"large":false}).appendPoint([101.5928061,83.2612263]).appendArc([102.1324949,82.6567781],{"radius":3,"clockwise":true,"large":false}).close().innerToCAG()
+function mcu_cover_solid_extrude_6_outline_fn(){
+    return new CSG.Path2D([[102.1324949,82.6567781],[103.0576894,81.2850552]]).appendArc([105.3355699,79.9698866],{"radius":3,"clockwise":false,"large":false}).appendPoint([132.805253,78.0490191]).appendArc([135.5886756,74.8470574],{"radius":3,"clockwise":true,"large":false}).appendPoint([130.2151132,-1.9984645]).appendArc([130.7549154,-3.934966],{"radius":3,"clockwise":false,"large":false}).appendPoint([131.004311,-4.2891397]).appendArc([129.3023042,-4.3065198],{"radius":1.5,"clockwise":true,"large":false}).appendPoint([116.8571451,4.0820447]).appendArc([116.1972554,5.3976726],{"radius":1.5,"clockwise":true,"large":false}).appendPoint([117.1250149,24.7568493]).appendArc([115.2668206,26.8477146],{"radius":2,"clockwise":false,"large":false}).appendPoint([99.2300679,27.9691136]).appendArc([97.8383565,29.5700944],{"radius":1.5,"clockwise":true,"large":false}).appendPoint([101.5928061,83.2612263]).appendArc([102.1324949,82.6567781],{"radius":3,"clockwise":true,"large":false}).close().innerToCAG()
 .extrude({ offset: [0, 0, 6] });
-}
-
-
-function battery_cover_solid_extrude_4_4_outline_fn(){
-    return new CSG.Path2D([[134.3571775,57.2358138],[132.2441491,27.0180998]]).appendArc([129.1569892,25.8764194],{"radius":4,"clockwise":true,"large":false}).appendPoint([102.22276,27.7598442]).appendArc([98.5114493,32.0279745],{"radius":4,"clockwise":true,"large":false}).appendArc([98.5115297,32.0291263],{"radius":2.5,"clockwise":true,"large":false}).appendPoint([100.2554416,56.9682275]).appendArc([104.5247238,60.6794578],{"radius":4,"clockwise":true,"large":false}).appendPoint([131.458953,58.796033]).appendArc([134.3571775,57.2358138],{"radius":4,"clockwise":true,"large":false}).close().innerToCAG()
-.extrude({ offset: [0, 0, 4.4] });
 }
 
 
@@ -225,8 +219,6 @@ function m2_plate_holes_extrude_15_outline_fn(){
 .union(
     CAG.circle({"center":[65.8626109,16.575548],"radius":1.1})
 ).union(
-    CAG.circle({"center":[121.7904269,6.54319],"radius":1.1})
-).union(
     CAG.circle({"center":[86.2127198,85.5173426],"radius":1.1})
 ).union(
     CAG.circle({"center":[37.470704,87.1327822],"radius":1.1})
@@ -236,23 +228,21 @@ function m2_plate_holes_extrude_15_outline_fn(){
 }
 
 
-function mono_mcu_cavity_extrude_5_outline_fn(){
-    return new CSG.Path2D.arc({"center":[105.5448394,82.9625787],"radius":2.5,"startangle":230.1761274,"endangle":265.9999987}).appendPoint([132.8401312,78.5478011]).appendArc([136.0874577,74.8121792],{"radius":3.5,"clockwise":true,"large":false}).appendPoint([134.4063266,50.7708857]).appendPoint([101.985495,53.0379711]).appendPoint([103.943765,81.0425368]).close().innerToCAG()
+function mcu_cover_cavity_extrude_5_outline_fn(){
+    return new CSG.Path2D([[103.024273,82.2287747],[103.4722144,81.5646425]]).appendArc([105.3704482,80.4686686],{"radius":2.5,"clockwise":false,"large":false}).appendPoint([132.8401312,78.5478011]).appendArc([136.0874577,74.8121792],{"radius":3.5,"clockwise":true,"large":false}).appendPoint([131.662572,11.5333667]).appendPoint([130.140695,-3.0626947]).appendPoint([117.6955359,5.3258698]).appendPoint([118.7872015,28.1052084]).appendPoint([99.3347026,29.4654597]).appendPoint([103.024273,82.2287747]).close().innerToCAG()
 .subtract(
+    CAG.circle({"center":[121.7904269,6.54319],"radius":3})
+.union(
     CAG.circle({"center":[127.0326491,74.3426672],"radius":3})
-).extrude({ offset: [0, 0, 5] });
+)).extrude({ offset: [0, 0, 5] });
 }
 
 
-function battery_cover_cavity_extrude_3_4_outline_fn(){
-    return new CSG.Path2D([[102.3971512,30.2537543],[129.3313805,28.3703295]]).appendArc([130.9323613,29.7620409],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([132.6762732,54.7011421]).appendArc([131.2845618,56.3021229],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([104.3503325,58.1855477]).appendArc([102.7493517,56.7938363],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([101.0054398,31.8547351]).appendArc([102.3971512,30.2537543],{"radius":1.5,"clockwise":false,"large":false}).close().innerToCAG()
-.extrude({ offset: [0, 0, 3.4] });
-}
-
-
-function mcu_pillar_insert_extrude_5_outline_fn(){
-    return CAG.circle({"center":[127.0326491,74.3426672],"radius":1.6})
-.extrude({ offset: [0, 0, 5] });
+function mcu_pillar_insert_extrude_15_outline_fn(){
+    return CAG.circle({"center":[121.7904269,6.54319],"radius":1.6})
+.union(
+    CAG.circle({"center":[127.0326491,74.3426672],"radius":1.6})
+).extrude({ offset: [0, 0, 15] });
 }
 
 
@@ -278,7 +268,7 @@ function mcu_pillar_insert_extrude_5_outline_fn(){
             
 
                 // creating part 1 of case top
-                let top__part_1 = mono_mcu_roof_solid_extrude_6_outline_fn();
+                let top__part_1 = mcu_cover_solid_extrude_6_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_1_bounds = top__part_1.getBounds();
@@ -294,7 +284,7 @@ function mcu_pillar_insert_extrude_5_outline_fn(){
             
 
                 // creating part 2 of case top
-                let top__part_2 = battery_cover_solid_extrude_4_4_outline_fn();
+                let top__part_2 = switch_holes_extrude_15_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_2_bounds = top__part_2.getBounds();
@@ -304,13 +294,13 @@ function mcu_pillar_insert_extrude_5_outline_fn(){
                 top__part_2 = rotate([0,0,0], top__part_2);
                 top__part_2 = translate([top__part_2_x, top__part_2_y, 0], top__part_2);
 
-                top__part_2 = translate([0,0,0], top__part_2);
-                result = result.union(top__part_2);
+                top__part_2 = translate([0,0,-1], top__part_2);
+                result = result.subtract(top__part_2);
                 
             
 
                 // creating part 3 of case top
-                let top__part_3 = switch_holes_extrude_15_outline_fn();
+                let top__part_3 = encoder_hole_extrude_15_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_3_bounds = top__part_3.getBounds();
@@ -326,7 +316,7 @@ function mcu_pillar_insert_extrude_5_outline_fn(){
             
 
                 // creating part 4 of case top
-                let top__part_4 = encoder_hole_extrude_15_outline_fn();
+                let top__part_4 = switch_rebates_upper_extrude_0_6_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_4_bounds = top__part_4.getBounds();
@@ -336,13 +326,13 @@ function mcu_pillar_insert_extrude_5_outline_fn(){
                 top__part_4 = rotate([0,0,0], top__part_4);
                 top__part_4 = translate([top__part_4_x, top__part_4_y, 0], top__part_4);
 
-                top__part_4 = translate([0,0,-1], top__part_4);
+                top__part_4 = translate([0,0,0], top__part_4);
                 result = result.subtract(top__part_4);
                 
             
 
                 // creating part 5 of case top
-                let top__part_5 = switch_rebates_upper_extrude_0_6_outline_fn();
+                let top__part_5 = switch_rebates_lower_extrude_0_6_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_5_bounds = top__part_5.getBounds();
@@ -358,7 +348,7 @@ function mcu_pillar_insert_extrude_5_outline_fn(){
             
 
                 // creating part 6 of case top
-                let top__part_6 = switch_rebates_lower_extrude_0_6_outline_fn();
+                let top__part_6 = encoder_rebates_upper_extrude_0_6_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_6_bounds = top__part_6.getBounds();
@@ -374,7 +364,7 @@ function mcu_pillar_insert_extrude_5_outline_fn(){
             
 
                 // creating part 7 of case top
-                let top__part_7 = encoder_rebates_upper_extrude_0_6_outline_fn();
+                let top__part_7 = encoder_rebates_lower_extrude_0_6_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_7_bounds = top__part_7.getBounds();
@@ -390,7 +380,7 @@ function mcu_pillar_insert_extrude_5_outline_fn(){
             
 
                 // creating part 8 of case top
-                let top__part_8 = encoder_rebates_lower_extrude_0_6_outline_fn();
+                let top__part_8 = m2_plate_holes_extrude_15_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_8_bounds = top__part_8.getBounds();
@@ -400,13 +390,13 @@ function mcu_pillar_insert_extrude_5_outline_fn(){
                 top__part_8 = rotate([0,0,0], top__part_8);
                 top__part_8 = translate([top__part_8_x, top__part_8_y, 0], top__part_8);
 
-                top__part_8 = translate([0,0,0], top__part_8);
+                top__part_8 = translate([0,0,-1], top__part_8);
                 result = result.subtract(top__part_8);
                 
             
 
                 // creating part 9 of case top
-                let top__part_9 = m2_plate_holes_extrude_15_outline_fn();
+                let top__part_9 = mcu_cover_cavity_extrude_5_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_9_bounds = top__part_9.getBounds();
@@ -422,7 +412,7 @@ function mcu_pillar_insert_extrude_5_outline_fn(){
             
 
                 // creating part 10 of case top
-                let top__part_10 = mono_mcu_cavity_extrude_5_outline_fn();
+                let top__part_10 = mcu_pillar_insert_extrude_15_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_10_bounds = top__part_10.getBounds();
@@ -434,38 +424,6 @@ function mcu_pillar_insert_extrude_5_outline_fn(){
 
                 top__part_10 = translate([0,0,-1], top__part_10);
                 result = result.subtract(top__part_10);
-                
-            
-
-                // creating part 11 of case top
-                let top__part_11 = battery_cover_cavity_extrude_3_4_outline_fn();
-
-                // make sure that rotations are relative
-                let top__part_11_bounds = top__part_11.getBounds();
-                let top__part_11_x = top__part_11_bounds[0].x + (top__part_11_bounds[1].x - top__part_11_bounds[0].x) / 2
-                let top__part_11_y = top__part_11_bounds[0].y + (top__part_11_bounds[1].y - top__part_11_bounds[0].y) / 2
-                top__part_11 = translate([-top__part_11_x, -top__part_11_y, 0], top__part_11);
-                top__part_11 = rotate([0,0,0], top__part_11);
-                top__part_11 = translate([top__part_11_x, top__part_11_y, 0], top__part_11);
-
-                top__part_11 = translate([0,0,-1], top__part_11);
-                result = result.subtract(top__part_11);
-                
-            
-
-                // creating part 12 of case top
-                let top__part_12 = mcu_pillar_insert_extrude_5_outline_fn();
-
-                // make sure that rotations are relative
-                let top__part_12_bounds = top__part_12.getBounds();
-                let top__part_12_x = top__part_12_bounds[0].x + (top__part_12_bounds[1].x - top__part_12_bounds[0].x) / 2
-                let top__part_12_y = top__part_12_bounds[0].y + (top__part_12_bounds[1].y - top__part_12_bounds[0].y) / 2
-                top__part_12 = translate([-top__part_12_x, -top__part_12_y, 0], top__part_12);
-                top__part_12 = rotate([0,0,0], top__part_12);
-                top__part_12 = translate([top__part_12_x, top__part_12_y, 0], top__part_12);
-
-                top__part_12 = translate([0,0,-1], top__part_12);
-                result = result.subtract(top__part_12);
                 
             
                     return result;
