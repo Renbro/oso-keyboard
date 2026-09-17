@@ -164,7 +164,7 @@ function feet_extrude_1_outline_fn(){
 }
 
 
-function insert_holes_extrude_6_outline_fn(){
+function m2_plate_inserts_extrude_6_outline_fn(){
     return CAG.circle({"center":[14.22087,-4.2446266],"radius":1.6})
 .union(
     CAG.circle({"center":[65.8626109,16.575548],"radius":1.6})
@@ -178,7 +178,7 @@ function insert_holes_extrude_6_outline_fn(){
 }
 
 
-function mcu_screw_clear_extrude_6_outline_fn(){
+function m2_mcu_hole_clear_extrude_6_outline_fn(){
     return CAG.circle({"center":[121.7904269,6.54319],"radius":1.1})
 .union(
     CAG.circle({"center":[127.0326491,74.3426672],"radius":1.1})
@@ -294,7 +294,7 @@ function battery_hole_smooth_extrude_2_outline_fn(){
             
 
                 // creating part 6 of case bottom
-                let bottom__part_6 = insert_holes_extrude_6_outline_fn();
+                let bottom__part_6 = m2_plate_inserts_extrude_6_outline_fn();
 
                 // make sure that rotations are relative
                 let bottom__part_6_bounds = bottom__part_6.getBounds();
@@ -310,7 +310,7 @@ function battery_hole_smooth_extrude_2_outline_fn(){
             
 
                 // creating part 7 of case bottom
-                let bottom__part_7 = mcu_screw_clear_extrude_6_outline_fn();
+                let bottom__part_7 = m2_mcu_hole_clear_extrude_6_outline_fn();
 
                 // make sure that rotations are relative
                 let bottom__part_7_bounds = bottom__part_7.getBounds();

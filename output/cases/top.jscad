@@ -238,7 +238,7 @@ function mcu_cover_cavity_extrude_5_outline_fn(){
 }
 
 
-function mcu_pillar_insert_extrude_15_outline_fn(){
+function m2_mcu_pillar_insert_extrude_15_outline_fn(){
     return CAG.circle({"center":[121.7904269,6.54319],"radius":1.6})
 .union(
     CAG.circle({"center":[127.0326491,74.3426672],"radius":1.6})
@@ -412,7 +412,7 @@ function mcu_pillar_insert_extrude_15_outline_fn(){
             
 
                 // creating part 10 of case top
-                let top__part_10 = mcu_pillar_insert_extrude_15_outline_fn();
+                let top__part_10 = m2_mcu_pillar_insert_extrude_15_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_10_bounds = top__part_10.getBounds();

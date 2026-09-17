@@ -520,92 +520,88 @@ outlines:
       where: /^m2_plate_/
       radius: 1.1
 
-  insert_holes:
+  m2_plate_inserts:
     - what: circle
       where: /^m2_plate_/
       radius: 1.6
 
-  m2_csk_nw:
+  m2_plate_nw_csk:
     - what: circle
       where: m2_plate_nw
       radius: 2.0
-  m2_csk_n:
+  m2_plate_n_csk:
     - what: circle
       where: m2_plate_n
       radius: 2.0
-  m2_csk_ne:
+  m2_plate_ne_csk:
     - what: circle
       where: m2_plate_ne
       radius: 2.0
-  m2_csk_se:
+  m2_plate_se_csk:
     - what: circle
       where: m2_plate_se
       radius: 2.0
-  m2_csk_sw:
+  m2_plate_sw_csk:
     - what: circle
       where: m2_plate_sw
       radius: 2.0
 
-  m2_hole_nw:
+  m2_plate_nw_hole:
     - what: circle
       where: m2_plate_nw
       radius: 1.1
-  m2_hole_n:
+  m2_plate_n_hole:
     - what: circle
       where: m2_plate_n
       radius: 1.1
-  m2_hole_ne:
+  m2_plate_ne_hole:
     - what: circle
       where: m2_plate_ne
       radius: 1.1
-  m2_hole_se:
+  m2_plate_se_hole:
     - what: circle
       where: m2_plate_se
       radius: 1.1
-  m2_hole_sw:
+  m2_plate_sw_hole:
     - what: circle
       where: m2_plate_sw
       radius: 1.1
 
-  mcu_screw_clear:
-    - what: circle
-      where: /^m2_mcu_/
-      radius: 1.1
-
-  mcu_csk_bottom:
-    - what: circle
-      where: /^m2_mcu_/
-      radius: 2.0
-
-  mcu_csk_bottom_n:
-    - what: circle
-      where: m2_mcu_n
-      radius: 2.0
-
-  mcu_screw_clear_n:
-    - what: circle
-      where: m2_mcu_n
-      radius: 1.1
-
-  mcu_csk_bottom_s:
-    - what: circle
-      where: m2_mcu_s
-      radius: 2.0
-
-  mcu_screw_clear_s:
-    - what: circle
-      where: m2_mcu_s
-      radius: 1.1
-
-  mcu_pillar_outer:
+  # ==========================================
+  # --- M2 MCU SCREWS (Bottom to Cover) ------
+  # ==========================================
+  m2_mcu_pillar_outer:
     - what: circle
       where: /^m2_mcu_/
       radius: 3.0
 
-  mcu_pillar_insert:
+  m2_mcu_pillar_insert:
     - what: circle
       where: /^m2_mcu_/
       radius: 1.6
+
+  m2_mcu_hole_clear:
+    - what: circle
+      where: /^m2_mcu_/
+      radius: 1.1
+
+  m2_mcu_n_csk:
+    - what: circle
+      where: m2_mcu_n
+      radius: 2.0
+  m2_mcu_s_csk:
+    - what: circle
+      where: m2_mcu_s
+      radius: 2.0
+
+  m2_mcu_n_hole:
+    - what: circle
+      where: m2_mcu_n
+      radius: 1.1
+  m2_mcu_s_hole:
+    - what: circle
+      where: m2_mcu_s
+      radius: 1.1
 
   fr4_switch_plate:
     - what: outline
@@ -677,7 +673,7 @@ outlines:
       name: mcu_cover_shape
       operation: intersect
     - what: outline
-      name: mcu_pillar_outer
+      name: m2_mcu_pillar_outer
       operation: subtract
 
 cases:
@@ -710,12 +706,12 @@ cases:
       extrude: 1
       operation: subtract
     - what: outline
-      name: insert_holes
+      name: m2_plate_inserts
       extrude: 6
       shift: [0, 0, -0.5]
       operation: subtract
     - what: outline
-      name: mcu_screw_clear
+      name: m2_mcu_hole_clear
       extrude: 6
       shift: [0, 0, -0.5]
       operation: subtract
@@ -770,7 +766,7 @@ cases:
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
-      name: mcu_pillar_insert
+      name: m2_mcu_pillar_insert
       extrude: 15
       shift: [0, 0, -1]
       operation: subtract
