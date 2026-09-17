@@ -10,6 +10,12 @@ function mcu_cover_solid_extrude_6_5_outline_fn(){
 }
 
 
+function encoder_tube_solid_extrude_7_5_outline_fn(){
+    return new CSG.Path2D([[119.4865915,13.0196738],[120.3236692,24.9904424]]).appendArc([118.9319578,26.5914232],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([102.4721509,27.742405]).appendArc([100.8711701,26.3506936],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([100.0340924,14.379925]).appendArc([101.4258038,12.7789442],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([117.8856107,11.6279624]).appendArc([119.4865915,13.0196738],{"radius":1.5,"clockwise":false,"large":false}).close().innerToCAG()
+.extrude({ offset: [0, 0, 7.5] });
+}
+
+
 function switch_holes_extrude_15_outline_fn(){
     return new CSG.Path2D([[115.58637,-20.3397553],[123.5017248,-31.6440535]]).appendPoint([134.806023,-23.7286987]).appendPoint([126.8906682,-12.4244005]).appendPoint([115.58637,-20.3397553]).close().innerToCAG()
 .union(
@@ -284,7 +290,7 @@ function m2_mcu_pillar_insert_extrude_4_5_outline_fn(){
             
 
                 // creating part 2 of case top
-                let top__part_2 = switch_holes_extrude_15_outline_fn();
+                let top__part_2 = encoder_tube_solid_extrude_7_5_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_2_bounds = top__part_2.getBounds();
@@ -294,13 +300,13 @@ function m2_mcu_pillar_insert_extrude_4_5_outline_fn(){
                 top__part_2 = rotate([0,0,0], top__part_2);
                 top__part_2 = translate([top__part_2_x, top__part_2_y, 0], top__part_2);
 
-                top__part_2 = translate([0,0,-1], top__part_2);
-                result = result.subtract(top__part_2);
+                top__part_2 = translate([0,0,0], top__part_2);
+                result = result.union(top__part_2);
                 
             
 
                 // creating part 3 of case top
-                let top__part_3 = encoder_hole_extrude_15_outline_fn();
+                let top__part_3 = switch_holes_extrude_15_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_3_bounds = top__part_3.getBounds();
@@ -316,7 +322,7 @@ function m2_mcu_pillar_insert_extrude_4_5_outline_fn(){
             
 
                 // creating part 4 of case top
-                let top__part_4 = switch_rebates_upper_extrude_0_6_outline_fn();
+                let top__part_4 = encoder_hole_extrude_15_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_4_bounds = top__part_4.getBounds();
@@ -326,13 +332,13 @@ function m2_mcu_pillar_insert_extrude_4_5_outline_fn(){
                 top__part_4 = rotate([0,0,0], top__part_4);
                 top__part_4 = translate([top__part_4_x, top__part_4_y, 0], top__part_4);
 
-                top__part_4 = translate([0,0,0], top__part_4);
+                top__part_4 = translate([0,0,-1], top__part_4);
                 result = result.subtract(top__part_4);
                 
             
 
                 // creating part 5 of case top
-                let top__part_5 = switch_rebates_lower_extrude_0_6_outline_fn();
+                let top__part_5 = switch_rebates_upper_extrude_0_6_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_5_bounds = top__part_5.getBounds();
@@ -348,7 +354,7 @@ function m2_mcu_pillar_insert_extrude_4_5_outline_fn(){
             
 
                 // creating part 6 of case top
-                let top__part_6 = encoder_rebates_upper_extrude_0_6_outline_fn();
+                let top__part_6 = switch_rebates_lower_extrude_0_6_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_6_bounds = top__part_6.getBounds();
@@ -364,7 +370,7 @@ function m2_mcu_pillar_insert_extrude_4_5_outline_fn(){
             
 
                 // creating part 7 of case top
-                let top__part_7 = encoder_rebates_lower_extrude_0_6_outline_fn();
+                let top__part_7 = encoder_rebates_upper_extrude_0_6_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_7_bounds = top__part_7.getBounds();
@@ -380,7 +386,7 @@ function m2_mcu_pillar_insert_extrude_4_5_outline_fn(){
             
 
                 // creating part 8 of case top
-                let top__part_8 = m2_plate_holes_extrude_15_outline_fn();
+                let top__part_8 = encoder_rebates_lower_extrude_0_6_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_8_bounds = top__part_8.getBounds();
@@ -390,13 +396,13 @@ function m2_mcu_pillar_insert_extrude_4_5_outline_fn(){
                 top__part_8 = rotate([0,0,0], top__part_8);
                 top__part_8 = translate([top__part_8_x, top__part_8_y, 0], top__part_8);
 
-                top__part_8 = translate([0,0,-1], top__part_8);
+                top__part_8 = translate([0,0,0], top__part_8);
                 result = result.subtract(top__part_8);
                 
             
 
                 // creating part 9 of case top
-                let top__part_9 = mcu_cover_cavity_extrude_5_outline_fn();
+                let top__part_9 = m2_plate_holes_extrude_15_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_9_bounds = top__part_9.getBounds();
@@ -412,7 +418,7 @@ function m2_mcu_pillar_insert_extrude_4_5_outline_fn(){
             
 
                 // creating part 10 of case top
-                let top__part_10 = m2_mcu_pillar_insert_extrude_4_5_outline_fn();
+                let top__part_10 = mcu_cover_cavity_extrude_5_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_10_bounds = top__part_10.getBounds();
@@ -424,6 +430,22 @@ function m2_mcu_pillar_insert_extrude_4_5_outline_fn(){
 
                 top__part_10 = translate([0,0,-1], top__part_10);
                 result = result.subtract(top__part_10);
+                
+            
+
+                // creating part 11 of case top
+                let top__part_11 = m2_mcu_pillar_insert_extrude_4_5_outline_fn();
+
+                // make sure that rotations are relative
+                let top__part_11_bounds = top__part_11.getBounds();
+                let top__part_11_x = top__part_11_bounds[0].x + (top__part_11_bounds[1].x - top__part_11_bounds[0].x) / 2
+                let top__part_11_y = top__part_11_bounds[0].y + (top__part_11_bounds[1].y - top__part_11_bounds[0].y) / 2
+                top__part_11 = translate([-top__part_11_x, -top__part_11_y, 0], top__part_11);
+                top__part_11 = rotate([0,0,0], top__part_11);
+                top__part_11 = translate([top__part_11_x, top__part_11_y, 0], top__part_11);
+
+                top__part_11 = translate([0,0,-1], top__part_11);
+                result = result.subtract(top__part_11);
                 
             
                     return result;

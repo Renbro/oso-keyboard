@@ -412,7 +412,7 @@ outlines:
       where: encoder_wing
       size: [12.0, 16.5]
 
-  encoder_tube_keepout:
+  encoder_tube_solid:
     - what: outline
       name: encoder_hole
       expand: 1.5
@@ -675,7 +675,7 @@ outlines:
       name: m2_mcu_pillar_outer
       operation: subtract
     - what: outline
-      name: encoder_tube_keepout
+      name: encoder_tube_solid
       operation: subtract
 
 cases:
@@ -730,6 +730,10 @@ cases:
     - what: outline
       name: mcu_cover_solid
       extrude: 6.5
+      operation: add
+    - what: outline
+      name: encoder_tube_solid
+      extrude: 7.5
       operation: add
     - what: outline
       name: switch_holes
