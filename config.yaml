@@ -148,6 +148,15 @@ points:
             height: 6
             name: bat_jst
 
+    jst_cutout_ref:
+      anchor:
+        ref: mcu_board
+        shift: [13.5, -5.75]
+      columns:
+        c1:
+          key:
+            name: jst_cutout_ref
+
     power_switch_zone:
       anchor:
         ref: mcu_board
@@ -417,6 +426,11 @@ outlines:
       name: encoder_hole
       expand: 1.5
 
+  jst_cutout:
+    - what: rectangle
+      where: jst_cutout_ref
+      size: [9.0, 14.5]
+
   encoder_rebates_upper:
     - what: rectangle
       where: encoder_wing
@@ -674,9 +688,6 @@ outlines:
     - what: outline
       name: m2_mcu_pillar_outer
       operation: subtract
-    - what: outline
-      name: encoder_tube_solid
-      operation: subtract
 
 cases:
   bottom:
@@ -774,6 +785,11 @@ cases:
     - what: outline
       name: m2_mcu_pillar_insert
       extrude: 4.5
+      shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
+      name: jst_cutout
+      extrude: 6.0
       shift: [0, 0, -1]
       operation: subtract
 
