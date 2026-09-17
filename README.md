@@ -15,7 +15,7 @@ A functional beast over a minimal beauty. Column stagger and splay kept aggressi
 - 58× Kailh Choc v1 hotswap sockets (CPG135001S30)
 - 58× 1N4148W SOD-123
 - 2× EC11N1524402 (stepped) or EC11E153440D (stepless)
-- 2x EC11 knob (OEDNI-90-4-7 recommended)
+- 2x EC11 knob (OEJNI-90-4-7 or OEDNI-90-4-7 recommended)
 - 2× Seeed Studio XIAO nRF52840
 - 2× 502525 LiPo
 - 2× JST PH 2.0 S2B-PH-K-S (optional)

@@ -119,7 +119,7 @@ points:
     mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [24, 30.7]
+        shift: [24, 32]
       columns:
         c1:
           key:
@@ -151,7 +151,7 @@ points:
     power_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [20.15, -47]
+        shift: [20.15, -45]
         rotate: 270
       columns:
         c1:
@@ -163,7 +163,7 @@ points:
     reset_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [20.15, -62]
+        shift: [20.15, -61]
         rotate: 270
       columns:
         c1:
@@ -278,9 +278,9 @@ outlines:
         - ref: mcu_board
           shift: [22, 11.1]
         - ref: mcu_board
-          shift: [22, -71]
+          shift: [22, -79]
         - ref: thumb_t5
-          shift: [13, 15]
+          shift: [13, 10]
         # bottom-right
         - ref: thumb_t5
           shift: [13, -9]
@@ -642,13 +642,9 @@ outlines:
         - ref: mcu_board
           shift: [25, 18]
         - ref: mcu_board
-          shift: [22, -70]
+          shift: [25, -69]
         - ref: mcu_board
-          shift: [11.5, -62.5]
-        - ref: bat_hole_ref
-          shift: [6, -15]
-        - ref: bat_hole_ref
-          shift: [-16.5, -15]
+          shift: [-11, -55]
 
   mcu_cover_block:
     - what: outline
