@@ -104,6 +104,17 @@ points:
             column_net: COL4
             row_net: ROW4
 
+    encoder_zone:
+      anchor:
+        ref: thumb_t3
+        shift: [11, 21]
+      columns:
+        c1:
+          key:
+            name: encoder_wing
+            column_net: COL5
+            row_net: ROW4
+
     mcu:
       anchor:
         ref: matrix_inner_home
@@ -123,17 +134,6 @@ points:
         c1:
           key:
             name: bat_hole_ref
-
-    encoder_zone:
-      anchor:
-        ref: mcu_board
-        shift: [4, -49]
-      columns:
-        c1:
-          key:
-            name: encoder_wing
-            column_net: COL5
-            row_net: ROW4
 
     bat_jst:
       anchor:

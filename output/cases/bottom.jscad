@@ -135,7 +135,7 @@ function diode_pockets_extrude_1_5_outline_fn(){
 
 
 function encoder_pocket_extrude_2_outline_fn(){
-    return new CSG.Path2D([[107.9640432,9.5149087],[121.9299399,8.5383181]]).appendPoint([123.0460434,24.4993429]).appendPoint([109.0801467,25.4759335]).appendPoint([107.9640432,9.5149087]).close().innerToCAG()
+    return new CSG.Path2D([[99.0761712,12.6642784],[112.5338349,8.8053554]]).appendPoint([116.9440326,24.1855426]).appendPoint([103.4863689,28.0444656]).appendPoint([99.0761712,12.6642784]).close().innerToCAG()
 .extrude({ offset: [0, 0, 2] });
 }
 

@@ -79,7 +79,7 @@ function switch_holes_extrude_15_outline_fn(){
 
 
 function encoder_hole_extrude_15_outline_fn(){
-    return new CSG.Path2D([[109.0906567,11.2906457],[121.0614253,10.453568]]).appendPoint([121.9194299,22.7236059]).appendPoint([109.9486613,23.5606836]).appendPoint([109.0906567,11.2906457]).close().innerToCAG()
+    return new CSG.Path2D([[100.547362,14.1669752],[112.0825023,10.8593269]]).appendPoint([115.4728418,22.6828458]).appendPoint([103.9377015,25.9904941]).appendPoint([100.547362,14.1669752]).close().innerToCAG()
 .extrude({ offset: [0, 0, 15] });
 }
 
@@ -209,13 +209,13 @@ function switch_rebates_lower_extrude_0_6_outline_fn(){
 
 
 function encoder_rebates_upper_extrude_0_6_outline_fn(){
-    return new CSG.Path2D([[111.1059816,21.474872],[120.4830837,20.8191612]]).appendPoint([120.7621096,24.8094174]).appendPoint([111.3850075,25.4651282]).appendPoint([111.1059816,21.474872]).close().innerToCAG()
+    return new CSG.Path2D([[104.6360669,23.7096421],[113.6719269,21.1186509]]).appendPoint([114.7744763,24.9636977]).appendPoint([105.7386163,27.5546889]).appendPoint([104.6360669,23.7096421]).close().innerToCAG()
 .extrude({ offset: [0, 0, 0.6] });
 }
 
 
 function encoder_rebates_lower_extrude_0_6_outline_fn(){
-    return new CSG.Path2D([[110.247977,9.2048342],[119.6250791,8.5491234]]).appendPoint([119.904105,12.5393796]).appendPoint([110.5270029,13.1950904]).appendPoint([110.247977,9.2048342]).close().innerToCAG()
+    return new CSG.Path2D([[101.2457275,11.8861233],[110.2815875,9.2951321]]).appendPoint([111.3841369,13.1401789]).appendPoint([102.3482769,15.7311701]).appendPoint([101.2457275,11.8861233]).close().innerToCAG()
 .extrude({ offset: [0, 0, 0.6] });
 }
 
