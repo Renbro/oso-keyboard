@@ -2174,7 +2174,7 @@
 
   (footprint "ceoloide:rotary_encoder_ec11_ec12"
     (layer "F.Cu")
-    (at 110.17888079999999 -19.685183700000003 -4)
+    (at 110.17888079999999 -19.685183700000003 86)
     (property "Reference" "RE1"
       (at 0 -8.5)
       (layer "F.SilkS")
@@ -2182,15 +2182,15 @@
       (effects (font (size 1 1) (thickness 0.15)))
     )
     (attr through_hole)
-    (pad "A" thru_hole oval (at 2.5 8.254 -4) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 40 "ENC_A"))
-    (pad "B" thru_hole oval (at 0 8.254 -4) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 3 "GND"))
-    (pad "C" thru_hole oval (at -2.5 8.254 -4) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 41 "ENC_C"))
+    (pad "A" thru_hole oval (at 2.5 8.254 86) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 40 "ENC_A"))
+    (pad "B" thru_hole oval (at 0 8.254 86) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 3 "GND"))
+    (pad "C" thru_hole oval (at -2.5 8.254 86) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 41 "ENC_C"))
     
-    (pad "S1" thru_hole oval (at -2.5 -7 -4) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 39 "c1_default"))
-    (pad "S2" thru_hole oval (at 2.5 -7 -4) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 30 "COL5"))
+    (pad "S1" thru_hole oval (at -2.5 -7 86) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 39 "c1_default"))
+    (pad "S2" thru_hole oval (at 2.5 -7 86) (size 1.6 1.1) (drill oval 1 0.5) (layers "*.Cu" "*.Mask") (net 30 "COL5"))
     
     (pad "" thru_hole roundrect
-      (at -8 0 -94)
+      (at -8 0 -4)
       (size 2.5999999999999996 1.8)
       (drill oval 2.3 1.5)
       (layers "*.Cu" "*.Mask")
@@ -2199,7 +2199,7 @@
       (chamfer top_right top_left)
     )
     (pad "" thru_hole roundrect
-      (at 8 0 -94)
+      (at 8 0 -4)
       (size 2.5999999999999996 1.8)
       (drill oval 2.3 1.5)
       (layers "*.Cu" "*.Mask")

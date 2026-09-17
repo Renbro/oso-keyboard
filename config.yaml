@@ -108,6 +108,7 @@ points:
       anchor:
         ref: matrix_inner_bottom
         shift: [23.5, -1]
+        rotate: 90
       columns:
         c1:
           key:
@@ -409,7 +410,7 @@ outlines:
   encoder_hole:
     - what: rectangle
       where: encoder_wing
-      size: [12.0, 12.3]
+      size: [12.0, 16.5]
 
   encoder_rebates_upper:
     - what: rectangle
@@ -643,9 +644,9 @@ outlines:
         - ref: mcu_board
           shift: [22, -70]
         - ref: mcu_board
-          shift: [9, -62.5]
+          shift: [11.5, -62.5]
         - ref: bat_hole_ref
-          shift: [4, -15]
+          shift: [6, -15]
         - ref: bat_hole_ref
           shift: [-16.5, -15]
 
