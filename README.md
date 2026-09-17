@@ -1,29 +1,32 @@
 # oso-keyboard
 
-A functional beast over a minimal beauty. Column stagger and splay kept aggressive on purpose — not flattened to make the outline prettier. Rather extra keys for the odd case than find they are missing when you would like to have them.
+A functional beast over a sleek beauty
 
 - Wireless split ergo (ZMK)
-- 4×6 with 5-key thumb cluster
-- EC11 with 22mm knob
 - Choc v1 hotswap
-- Seeed Studio XIAO nRF52840
-- 200 mAh battery
+- 4×6 with 5-key thumb cluster
+- Very low profile due to hotswap and bumper cutouts
+- EC11 for a 23mm knob
+- 240 mAh battery
+- Aggressive splay on every finger
+- Aggressive stagger on every column
 
 ## Parts
 
-- 58× Kailh Choc v1 switches (Ambients Silent highly recommended)
-- 58× Kailh Choc v1 hotswap sockets (CPG135001S30)
+- 2× Seeed Studio XIAO nRF52840
+- 58× Hotswap sockets (CPG135001S30)
 - 58× 1N4148W SOD-123
 - 2× EC11N1524402 (stepped) or EC11E153440D (stepless)
-- 2x EC11 knob (OEJNI-90-4-7 or OEDNI-90-4-7 recommended)
-- 2× Seeed Studio XIAO nRF52840
-- 2× 502525 LiPo
-- 2× JST PH 2.0 S2B-PH-K-S (optional)
-- 2× MSK12C02 (Power Switch)
-- 2× C&K KMS231G LFS (Reset Switch)
+- 2× EC11 knob (OEJNI-90-4-7 or OEDNI-90-4-7 recommended)
+- 2× 502525 LiPo (with JST 2.0 Plug optionally)
+- 2× S2B-PH-K-S (optional)
+- 2× MSK12C02 (power switch)
+- 2× C&K KMS231G LFS (reset button)
 - 14× M2 × 3 mm heat-set inserts
 - 14× M2 × 8 mm screws
 - 20× 8mm rubber feet (3M SJ-5076 recommended)
+
+I recommend Ambients Silent switches and MBK keycaps.
 
 ## Source
 
