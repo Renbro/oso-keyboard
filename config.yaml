@@ -271,9 +271,9 @@ outlines:
         - ref: matrix_index_num
           shift: [10, 11]
         - ref: matrix_inner_num
-          shift: [10.5, 11]
+          shift: [6, 12]
         - ref: mcu_board
-          shift: [-10, 11.1]
+          shift: [-14, 11.1]
         # top-right
         - ref: mcu_board
           shift: [22, 11.1]
