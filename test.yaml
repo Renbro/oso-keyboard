@@ -26,6 +26,22 @@ points:
           padding: ky
           row_net: ROW3
       columns:
+        middle:
+          rows:
+            bottom:
+              spread: kx + 1.05
+          key:
+            stagger: 6.5
+            splay: -7
+            column_net: COL3
+        index:
+          rows:
+            bottom:
+              spread: kx + 0.3
+          key:
+            stagger: -7
+            splay: -4
+            column_net: COL4
         inner:
           key:
             stagger: -6
@@ -34,10 +50,29 @@ points:
 
     thumbs:
       anchor:
-        ref: matrix_inner_bottom
-        shift: [-5, -25]
+        ref: matrix_middle_bottom
+        shift: [0.05 * kx, -2.2 * ky]
         rotate: 23
       columns:
+        t1:
+          key:
+            name: thumb_t1
+            column_net: COL0
+            row_net: ROW4
+        t2:
+          key:
+            splay: -21
+            shift: [2.85, -3]
+            name: thumb_t2
+            column_net: COL1
+            row_net: ROW4
+        t3:
+          key:
+            splay: -18
+            shift: [5.8, -4.63]
+            name: thumb_t3
+            column_net: COL2
+            row_net: ROW4
         t4:
           key:
             name: thumb_t4
@@ -53,10 +88,21 @@ points:
             column_net: COL4
             row_net: ROW4
 
+    encoder_zone:
+      anchor:
+        ref: matrix_inner_bottom
+        shift: [21.5, -2]
+      columns:
+        c1:
+          key:
+            name: encoder_wing
+            column_net: COL5
+            row_net: ROW4
+
     mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [25, 28.7]
+        shift: [23, 30.7]
       columns:
         c1:
           key:
@@ -67,27 +113,16 @@ points:
     battery_zone:
       anchor:
         ref: mcu_board
-        shift: [7, -24]
+        shift: [5.5, -24.7]
       columns:
         c1:
           key:
             name: bat_hole_ref
 
-    encoder_zone:
-      anchor:
-        ref: mcu_board
-        shift: [4, -49]
-      columns:
-        c1:
-          key:
-            name: encoder_wing
-            column_net: COL5
-            row_net: ROW4
-
     bat_jst:
       anchor:
         ref: mcu_board
-        shift: [14.5, -1]
+        shift: [14.5, 0]
         rotate: 90
       columns:
         c1:
@@ -96,19 +131,10 @@ points:
             height: 6
             name: bat_jst
 
-    cable_shaft_zone:
-      anchor:
-        ref: mcu_board
-        shift: [17.5, -12]
-      columns:
-        c1:
-          key:
-            name: cable_shaft_ref
-
     power_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [24.65, 4]
+        shift: [20.15, -47]
         rotate: 270
       columns:
         c1:
@@ -120,7 +146,8 @@ points:
     reset_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [16, 9.2]
+        shift: [20.15, -62]
+        rotate: 270
       columns:
         c1:
           key:
@@ -128,34 +155,181 @@ points:
             width: 8
             height: 4
 
-    m2_mcu:
+    m2_plate_nw:
       anchor:
-        ref: mcu_board
-        shift: [23, -4.5]
+        ref: matrix_middle_num
+        shift: [-5, 12]
       columns:
         c1:
           key:
             width: 4
             height: 4
-            name: m2_mcu
+            name: m2_plate_nw
+    m2_plate_n:
+      anchor:
+        ref: matrix_middle_num
+        shift: [-12.5, -0.5]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_plate_n
+    m2_plate_ne:
+      anchor:
+        ref: matrix_inner_num
+        shift: [-5, 12]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_plate_ne
+    m2_plate_se:
+      anchor:
+        ref: thumb_t2
+        shift: [-5, 13]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_plate_se
+    m2_plate_sw:
+      anchor:
+        ref: matrix_middle_bottom
+        shift: [-5, -12]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_plate_sw
+
+    m2_mcu_n:
+      anchor:
+        ref: mcu_board
+        shift: [13.5, 7]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_mcu_n
+    m2_mcu_s:
+      anchor:
+        ref: mcu_board
+        shift: [13, -61]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_mcu_s
 
 outlines:
   pcb_outline:
     - what: polygon
       points:
-        - ref: matrix_inner_num
+        # top-left (re-anchored to middle)
+        - ref: matrix_middle_num
           shift: [-10.5, 17]
+        - ref: matrix_middle_num
+          shift: [15, 15]
+        - ref: matrix_middle_num
+          shift: [17, 6]
+        - ref: matrix_index_num
+          shift: [10, 11]
+        - ref: matrix_inner_num
+          shift: [10.5, 11]
         - ref: mcu_board
-          shift: [-13.5, 11.1]
+          shift: [-10, 11.1]
+        # top-right
         - ref: mcu_board
-          shift: [26.5, 11.1]
+          shift: [22, 11.1]
         - ref: mcu_board
-          shift: [26.5, -75.5]
+          shift: [22, -70]
+        - ref: thumb_t5
+          shift: [13, 15]
+        # bottom-right
         - ref: thumb_t5
           shift: [13, -9]
+        - ref: thumb_t5
+          shift: [6, -9]
+        - ref: thumb_t5
+          shift: [4, -9]
+        - ref: thumb_t5
+          shift: [2, -9]
+        - ref: thumb_t5
+          shift: [0, -9]
+        - ref: thumb_t5
+          shift: [-2, -9]
+        - ref: thumb_t5
+          shift: [-4, -9]
+        - ref: thumb_t5
+          shift: [-6, -9]
         - ref: thumb_t4
-          shift: [-10, -9]
-        - ref: matrix_inner_bottom
+          shift: [6, -9]
+        - ref: thumb_t4
+          shift: [4, -9]
+        - ref: thumb_t4
+          shift: [2, -9]
+        - ref: thumb_t4
+          shift: [0, -9]
+        - ref: thumb_t4
+          shift: [-2, -9]
+        - ref: thumb_t4
+          shift: [-4, -9]
+        - ref: thumb_t4
+          shift: [-6, -9]
+        - ref: thumb_t3
+          shift: [6, -9]
+        - ref: thumb_t3
+          shift: [4, -9]
+        - ref: thumb_t3
+          shift: [2, -9]
+        - ref: thumb_t3
+          shift: [0, -9]
+        - ref: thumb_t3
+          shift: [-2, -9]
+        - ref: thumb_t3
+          shift: [-4, -9]
+        - ref: thumb_t3
+          shift: [-6, -9]
+        - ref: thumb_t2
+          shift: [6, -9]
+        - ref: thumb_t2
+          shift: [4, -9]
+        - ref: thumb_t2
+          shift: [2, -9]
+        - ref: thumb_t2
+          shift: [0, -9]
+        - ref: thumb_t2
+          shift: [-2, -9]
+        - ref: thumb_t2
+          shift: [-4, -9]
+        - ref: thumb_t2
+          shift: [-6, -9]
+        - ref: thumb_t1
+          shift: [6, -9]
+        - ref: thumb_t1
+          shift: [4, -9]
+        - ref: thumb_t1
+          shift: [2, -9]
+        - ref: thumb_t1
+          shift: [0, -9]
+        - ref: thumb_t1
+          shift: [-2, -9]
+        - ref: thumb_t1
+          shift: [-4, -9]
+        - ref: thumb_t1
+          shift: [-6, -9]
+        - ref: thumb_t1
+          shift: [-11.5, -9]
+        - ref: thumb_t1
+          shift: [-14, 4.5]
+        # bottom-left (re-anchored to middle)
+        - ref: matrix_middle_bottom
           shift: [-10.5, -10]
 
   pcb_raw:
@@ -170,39 +344,18 @@ outlines:
   battery_hole_raw:
     - what: rectangle
       where: bat_hole_ref
-      size: [34, 23]
+      size: [30, 28]
 
   battery_hole_smooth:
     - what: outline
       name: battery_hole_raw
       fillet: 1.5
 
-  combined_cutouts_raw:
-    - what: polygon
-      points:
-        - ref: mcu_board
-          shift: [24, -8.5]
-        - ref: mcu_board
-          shift: [24, -35.5]
-        - ref: mcu_board
-          shift: [-10, -35.5]
-        - ref: mcu_board
-          shift: [-10, -12.5]
-        - ref: mcu_board
-          shift: [11, -12.5]
-        - ref: mcu_board
-          shift: [11, -8.5]
-
-  combined_cutouts:
-    - what: outline
-      name: combined_cutouts_raw
-      fillet: 1.5
-
   pcb_final:
     - what: outline
       name: pcb_smooth
     - what: outline
-      name: combined_cutouts
+      name: battery_hole_smooth
       operation: subtract
 
   keys_raw:
@@ -224,7 +377,6 @@ outlines:
       where: [/matrix_/, /^thumb_/]
       size: [13.8, 13.8]
 
-  # EC11 friction-fit hole
   encoder_hole:
     - what: rectangle
       where: encoder_wing
@@ -284,45 +436,130 @@ outlines:
 
   feet:
     - what: circle
-      where: matrix_inner_num
+      where: matrix_middle_num
       radius: 4.5
       adjust:
-        shift: [-5, 10]
+        shift: [-5, 15]
+    - what: circle
+      where: matrix_middle_num
+      radius: 4.5
+      adjust:
+        shift: [13, 13]
     - what: circle
       where: mcu_board
       radius: 4.5
       adjust:
-        shift: [24, 9.5]
+        shift: [20.2, 9.5]
+    - what: circle
+      where: thumb_t5
+      radius: 4.5
+      adjust:
+        shift: [-12.5, 12.5]
     - what: circle
       where: thumb_t5
       radius: 4.5
       adjust:
         shift: [11, -7]
     - what: circle
-      where: matrix_inner_bottom
+      where: thumb_t1
       radius: 4.5
       adjust:
-        shift: [-5, -5]
-
-  mcu_screw_clear:
+        shift: [-9, -7]
     - what: circle
-      where: m2_mcu
+      where: matrix_middle_bottom
+      radius: 4.5
+      adjust:
+        shift: [-5, -8]
+    - what: circle
+      where: thumb_t2
+      radius: 4.5
+      adjust:
+        shift: [7, 15]
+
+  m2_plate_holes:
+    - what: circle
+      where: /^m2_plate_/
       radius: 1.1
 
-  mcu_csk_bottom:
+  m2_plate_inserts:
     - what: circle
-      where: m2_mcu
+      where: /^m2_plate_/
+      radius: 1.6
+
+  m2_plate_nw_csk:
+    - what: circle
+      where: m2_plate_nw
+      radius: 2.0
+  m2_plate_n_csk:
+    - what: circle
+      where: m2_plate_n
+      radius: 2.0
+  m2_plate_ne_csk:
+    - what: circle
+      where: m2_plate_ne
+      radius: 2.0
+  m2_plate_se_csk:
+    - what: circle
+      where: m2_plate_se
+      radius: 2.0
+  m2_plate_sw_csk:
+    - what: circle
+      where: m2_plate_sw
       radius: 2.0
 
-  mcu_pillar_outer:
+  m2_plate_nw_hole:
     - what: circle
-      where: m2_mcu
+      where: m2_plate_nw
+      radius: 1.1
+  m2_plate_n_hole:
+    - what: circle
+      where: m2_plate_n
+      radius: 1.1
+  m2_plate_ne_hole:
+    - what: circle
+      where: m2_plate_ne
+      radius: 1.1
+  m2_plate_se_hole:
+    - what: circle
+      where: m2_plate_se
+      radius: 1.1
+  m2_plate_sw_hole:
+    - what: circle
+      where: m2_plate_sw
+      radius: 1.1
+
+  m2_mcu_pillar_outer:
+    - what: circle
+      where: /^m2_mcu_/
       radius: 3.0
 
-  mcu_pillar_insert:
+  m2_mcu_pillar_insert:
     - what: circle
-      where: m2_mcu
+      where: /^m2_mcu_/
       radius: 1.6
+
+  m2_mcu_hole_clear:
+    - what: circle
+      where: /^m2_mcu_/
+      radius: 1.1
+
+  m2_mcu_n_csk:
+    - what: circle
+      where: m2_mcu_n
+      radius: 2.0
+  m2_mcu_s_csk:
+    - what: circle
+      where: m2_mcu_s
+      radius: 2.0
+
+  m2_mcu_n_hole:
+    - what: circle
+      where: m2_mcu_n
+      radius: 1.1
+  m2_mcu_s_hole:
+    - what: circle
+      where: m2_mcu_s
+      radius: 1.1
 
   fr4_switch_plate:
     - what: outline
@@ -332,6 +569,9 @@ outlines:
       operation: subtract
     - what: outline
       name: encoder_hole
+      operation: subtract
+    - what: outline
+      name: m2_plate_holes
       operation: subtract
 
   case_inner_raw:
@@ -354,61 +594,45 @@ outlines:
       name: case_outer_raw
       fillet: 2
 
-  mcu_roof_shape:
+  mcu_cover_shape:
     - what: polygon
       points:
         - ref: mcu_board
-          shift: [-10, 18]
+          shift: [-11, 18]
         - ref: mcu_board
-          shift: [30, 18]
+          shift: [25, 18]
         - ref: mcu_board
-          shift: [30, -16]
+          shift: [22, -70]
         - ref: mcu_board
-          shift: [-10, -16]
+          shift: [9, -62.5]
+        - ref: bat_hole_ref
+          shift: [3, -15]
+        - ref: bat_hole_ref
+          shift: [-16.5, -15]
 
-  mono_mcu_block:
+  mcu_cover_block:
     - what: outline
-      name: mcu_roof_shape
-      expand: 2.5
+      name: mcu_cover_shape
+      expand: 1.5
       fillet: 2
 
-  mono_mcu_roof_solid:
+  mcu_cover_solid:
     - what: outline
       name: pcb_smooth
     - what: outline
-      name: mono_mcu_block
+      name: mcu_cover_block
       operation: intersect
 
-  mono_mcu_cavity:
+  mcu_cover_cavity:
     - what: outline
       name: pcb_smooth
       expand: 0.5
     - what: outline
-      name: mcu_roof_shape
+      name: mcu_cover_shape
       operation: intersect
     - what: outline
-      name: mcu_pillar_outer
+      name: m2_mcu_pillar_outer
       operation: subtract
-
-  battery_cover_block:
-    - what: outline
-      name: battery_hole_smooth
-      expand: 2.5
-
-  battery_cover_solid:
-    - what: outline
-      name: pcb_smooth
-    - what: outline
-      name: battery_cover_block
-      operation: intersect
-
-  battery_cover_cavity:
-    - what: outline
-      name: pcb_smooth
-      expand: 0.5
-    - what: outline
-      name: battery_hole_smooth
-      operation: intersect
 
 cases:
   bottom:
@@ -440,12 +664,17 @@ cases:
       extrude: 1
       operation: subtract
     - what: outline
-      name: mcu_screw_clear
+      name: m2_plate_inserts
       extrude: 6
       shift: [0, 0, -0.5]
       operation: subtract
     - what: outline
-      name: combined_cutouts
+      name: m2_mcu_hole_clear
+      extrude: 6
+      shift: [0, 0, -0.5]
+      operation: subtract
+    - what: outline
+      name: battery_hole_smooth
       extrude: 2
       shift: [0, 0, 1]
       operation: subtract
@@ -453,14 +682,10 @@ cases:
   top:
     - what: outline
       name: pcb_smooth
-      extrude: 6.2
+      extrude: 7.2
     - what: outline
-      name: mono_mcu_roof_solid
-      extrude: 10.4
-      operation: add
-    - what: outline
-      name: battery_cover_solid
-      extrude: 8.8
+      name: mcu_cover_solid
+      extrude: 11.4
       operation: add
     - what: outline
       name: switch_holes
@@ -474,37 +699,37 @@ cases:
       operation: subtract
     - what: outline
       name: switch_rebates_upper
-      extrude: 5.1
+      extrude: 6.1
       shift: [0, 0, -0.1]
       operation: subtract
     - what: outline
       name: switch_rebates_lower
-      extrude: 5.1
+      extrude: 6.1
       shift: [0, 0, -0.1]
       operation: subtract
     - what: outline
       name: encoder_rebates_upper
-      extrude: 5.1
+      extrude: 6.1
       shift: [0, 0, -0.1]
       operation: subtract
     - what: outline
       name: encoder_rebates_lower
-      extrude: 5.1
+      extrude: 6.1
       shift: [0, 0, -0.1]
       operation: subtract
     - what: outline
-      name: mono_mcu_cavity
-      extrude: 9.4
+      name: m2_plate_holes
+      extrude: 20
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
-      name: battery_cover_cavity
-      extrude: 7.8
+      name: mcu_cover_cavity
+      extrude: 10.4
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
-      name: mcu_pillar_insert
-      extrude: 9.4
+      name: m2_mcu_pillar_insert
+      extrude: 20
       shift: [0, 0, -1]
       operation: subtract
 
@@ -589,9 +814,15 @@ pcbs:
         params:
           from: RST
           to: GND
+      m2_plate:
+        what: ceoloide/mounting_hole_npth
+        where: /^m2_plate_/
+        params:
+          hole_size: 2.2
+          hole_drill: 2.2
       m2_mcu:
         what: ceoloide/mounting_hole_npth
-        where: m2_mcu
+        where: /^m2_mcu_/
         params:
           hole_size: 2.2
           hole_drill: 2.2
