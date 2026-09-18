@@ -116,6 +116,28 @@ points:
             column_net: COL5
             row_net: ROW4
 
+    extra_button_ring_zone:
+      anchor:
+        ref: matrix_ring_bottom
+        shift: [0, -15]
+      columns:
+        c1:
+          key:
+            name: extra_button_ring
+            column_net: COL2
+            row_net: ROW5
+
+    extra_button_middle_zone:
+      anchor:
+        ref: matrix_middle_bottom
+        shift: [0, -15]
+      columns:
+        c1:
+          key:
+            name: extra_button_middle
+            column_net: COL3
+            row_net: ROW5
+
     mcu:
       anchor:
         ref: matrix_inner_home
@@ -239,7 +261,7 @@ points:
     m2_plate_se:
       anchor:
         ref: thumb_t2
-        shift: [-5, 13]
+        shift: [5, 14]
       columns:
         c1:
           key:
@@ -421,6 +443,16 @@ outlines:
       where: encoder_wing
       size: [12.0, 16.5]
 
+  extra_button_hole:
+    - what: rectangle
+      where: /^extra_button_/
+      size: [7, 7]
+
+  extra_button_pocket:
+    - what: rectangle
+      where: /^extra_button_/
+      size: [8, 8]
+
   encoder_tube_solid:
     - what: outline
       name: encoder_hole
@@ -473,7 +505,7 @@ outlines:
 
   diode_pockets:
     - what: rectangle
-      where: [/matrix_/, /^thumb_/]
+      where: [/matrix_/, /^thumb_/, /^extra_button_/]
       size: [5.2, 3.6]
       adjust:
         shift: [0, -3]
@@ -525,15 +557,10 @@ outlines:
       adjust:
         shift: [-8, -8]
     - what: circle
-      where: matrix_middle_bottom
-      radius: 4.5
-      adjust:
-        shift: [0, -12]
-    - what: circle
       where: thumb_t2
       radius: 4.5
       adjust:
-        shift: [7, 15]
+        shift: [-4, 15]
 
   m2_plate_holes:
     - what: circle
@@ -630,6 +657,9 @@ outlines:
       name: encoder_hole
       operation: subtract
     - what: outline
+      name: extra_button_hole
+      operation: subtract
+    - what: outline
       name: m2_plate_holes
       operation: subtract
 
@@ -715,6 +745,11 @@ cases:
       shift: [0, 0, 1]
       operation: subtract
     - what: outline
+      name: extra_button_pocket
+      extrude: 2
+      shift: [0, 0, 1]
+      operation: subtract
+    - what: outline
       name: feet
       extrude: 1
       operation: subtract
@@ -753,6 +788,11 @@ cases:
       operation: subtract
     - what: outline
       name: encoder_hole
+      extrude: 15
+      shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
+      name: extra_button_hole
       extrude: 15
       shift: [0, 0, -1]
       operation: subtract
@@ -827,7 +867,7 @@ pcbs:
           reversible: false
       diode:
         what: ceoloide/diode_tht_sod123
-        where: [/matrix_/, /^thumb_/]
+        where: [/matrix_/, /^thumb_/, /^extra_button_/]
         params:
           from: "{{colrow}}"
           to: "{{row_net}}"
@@ -886,3 +926,9 @@ pcbs:
         params:
           hole_size: 2.2
           hole_drill: 2.2
+      kill_switches:
+        what: button
+        where: /^extra_button_/
+        params:
+          from: "{{colrow}}"
+          to: "{{column_net}}"

@@ -24,7 +24,7 @@ A functional beast over a sleek beauty
 - 2× C&K KMS231G LFS (reset button)
 - 14× M2 × 3 mm heat-set inserts
 - 14× M2 × 8 mm screws
-- 20× 8mm rubber feet (3M SJ-5076 recommended)
+- 18× 8mm rubber feet (3M SJ-5076 recommended)
 
 I recommend Ambients Silent switches and MBK keycaps.
 

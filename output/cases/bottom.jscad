@@ -99,6 +99,8 @@ function diode_pockets_extrude_1_5_outline_fn(){
 ).union(
     new CSG.Path2D([[47.370704,31.8327822],[52.570704,31.8327822]]).appendPoint([52.570704,35.4327822]).appendPoint([47.370704,35.4327822]).appendPoint([47.370704,31.8327822]).close().innerToCAG()
 ).union(
+    new CSG.Path2D([[47.370704,16.8327822],[52.570704,16.8327822]]).appendPoint([52.570704,20.4327822]).appendPoint([47.370704,20.4327822]).appendPoint([47.370704,16.8327822]).close().innerToCAG()
+).union(
     new CSG.Path2D([[47.370704,48.8327822],[52.570704,48.8327822]]).appendPoint([52.570704,52.4327822]).appendPoint([47.370704,52.4327822]).appendPoint([47.370704,48.8327822]).close().innerToCAG()
 ).union(
     new CSG.Path2D([[68.8823599,-1.12985],[74.0791922,-0.9483726]]).appendPoint([73.9535541,2.6494344]).appendPoint([68.7567218,2.467957]).appendPoint([68.8823599,-1.12985]).close().innerToCAG()
@@ -123,6 +125,8 @@ function diode_pockets_extrude_1_5_outline_fn(){
 ).union(
     new CSG.Path2D([[29.8592033,22.7785394],[35.0204433,23.41226]]).appendPoint([34.5817137,26.9854262]).appendPoint([29.4204737,26.3517056]).appendPoint([29.8592033,22.7785394]).close().innerToCAG()
 ).union(
+    new CSG.Path2D([[31.6872435,7.8903471],[36.8484835,8.5240677]]).appendPoint([36.4097539,12.0972339]).appendPoint([31.2485139,11.4635133]).appendPoint([31.6872435,7.8903471]).close().innerToCAG()
+).union(
     new CSG.Path2D([[25.7156457,56.5251086],[30.8768857,57.1588292]]).appendPoint([30.4381561,60.7319954]).appendPoint([25.2769161,60.0982748]).appendPoint([25.7156457,56.5251086]).close().innerToCAG()
 ).union(
     new CSG.Path2D([[27.7874245,39.651824],[32.9486645,40.2855446]]).appendPoint([32.5099349,43.8587108]).appendPoint([27.3486949,43.2249902]).appendPoint([27.7874245,39.651824]).close().innerToCAG()
@@ -140,11 +144,17 @@ function encoder_pocket_extrude_2_outline_fn(){
 }
 
 
-function feet_extrude_1_outline_fn(){
-    return CAG.circle({"center":[77.7855018,18.9931236],"radius":4.5})
+function extra_button_pocket_extrude_2_outline_fn(){
+    return new CSG.Path2D([[30.2001835,8.513767],[38.1405527,9.4887218]]).appendPoint([37.1655979,17.429091]).appendPoint([29.2252287,16.4541362]).appendPoint([30.2001835,8.513767]).close().innerToCAG()
 .union(
-    CAG.circle({"center":[49.970704,24.6327822],"radius":4.5})
-).union(
+    new CSG.Path2D([[45.970704,17.6327822],[53.970704,17.6327822]]).appendPoint([53.970704,25.6327822]).appendPoint([45.970704,25.6327822]).appendPoint([45.970704,17.6327822]).close().innerToCAG()
+).extrude({ offset: [0, 0, 2] });
+}
+
+
+function feet_extrude_1_outline_fn(){
+    return CAG.circle({"center":[66.774753,19.1089245],"radius":4.5})
+.union(
     CAG.circle({"center":[-5.4849947,-9.8951924],"radius":4.5})
 ).union(
     CAG.circle({"center":[45.3212782,-10.7273319],"radius":4.5})
@@ -167,7 +177,7 @@ function feet_extrude_1_outline_fn(){
 function m2_plate_inserts_extrude_6_outline_fn(){
     return CAG.circle({"center":[14.22087,-4.2446266],"radius":1.6})
 .union(
-    CAG.circle({"center":[65.8626109,16.575548],"radius":1.6})
+    CAG.circle({"center":[75.8216197,17.9239338],"radius":1.6})
 ).union(
     CAG.circle({"center":[86.2127198,85.5173426],"radius":1.6})
 ).union(
@@ -278,7 +288,7 @@ function battery_hole_smooth_extrude_2_outline_fn(){
             
 
                 // creating part 5 of case bottom
-                let bottom__part_5 = feet_extrude_1_outline_fn();
+                let bottom__part_5 = extra_button_pocket_extrude_2_outline_fn();
 
                 // make sure that rotations are relative
                 let bottom__part_5_bounds = bottom__part_5.getBounds();
@@ -288,13 +298,13 @@ function battery_hole_smooth_extrude_2_outline_fn(){
                 bottom__part_5 = rotate([0,0,0], bottom__part_5);
                 bottom__part_5 = translate([bottom__part_5_x, bottom__part_5_y, 0], bottom__part_5);
 
-                bottom__part_5 = translate([0,0,0], bottom__part_5);
+                bottom__part_5 = translate([0,0,1], bottom__part_5);
                 result = result.subtract(bottom__part_5);
                 
             
 
                 // creating part 6 of case bottom
-                let bottom__part_6 = m2_plate_inserts_extrude_6_outline_fn();
+                let bottom__part_6 = feet_extrude_1_outline_fn();
 
                 // make sure that rotations are relative
                 let bottom__part_6_bounds = bottom__part_6.getBounds();
@@ -304,13 +314,13 @@ function battery_hole_smooth_extrude_2_outline_fn(){
                 bottom__part_6 = rotate([0,0,0], bottom__part_6);
                 bottom__part_6 = translate([bottom__part_6_x, bottom__part_6_y, 0], bottom__part_6);
 
-                bottom__part_6 = translate([0,0,-0.5], bottom__part_6);
+                bottom__part_6 = translate([0,0,0], bottom__part_6);
                 result = result.subtract(bottom__part_6);
                 
             
 
                 // creating part 7 of case bottom
-                let bottom__part_7 = m2_mcu_hole_clear_extrude_6_outline_fn();
+                let bottom__part_7 = m2_plate_inserts_extrude_6_outline_fn();
 
                 // make sure that rotations are relative
                 let bottom__part_7_bounds = bottom__part_7.getBounds();
@@ -326,7 +336,7 @@ function battery_hole_smooth_extrude_2_outline_fn(){
             
 
                 // creating part 8 of case bottom
-                let bottom__part_8 = battery_hole_smooth_extrude_2_outline_fn();
+                let bottom__part_8 = m2_mcu_hole_clear_extrude_6_outline_fn();
 
                 // make sure that rotations are relative
                 let bottom__part_8_bounds = bottom__part_8.getBounds();
@@ -336,8 +346,24 @@ function battery_hole_smooth_extrude_2_outline_fn(){
                 bottom__part_8 = rotate([0,0,0], bottom__part_8);
                 bottom__part_8 = translate([bottom__part_8_x, bottom__part_8_y, 0], bottom__part_8);
 
-                bottom__part_8 = translate([0,0,1], bottom__part_8);
+                bottom__part_8 = translate([0,0,-0.5], bottom__part_8);
                 result = result.subtract(bottom__part_8);
+                
+            
+
+                // creating part 9 of case bottom
+                let bottom__part_9 = battery_hole_smooth_extrude_2_outline_fn();
+
+                // make sure that rotations are relative
+                let bottom__part_9_bounds = bottom__part_9.getBounds();
+                let bottom__part_9_x = bottom__part_9_bounds[0].x + (bottom__part_9_bounds[1].x - bottom__part_9_bounds[0].x) / 2
+                let bottom__part_9_y = bottom__part_9_bounds[0].y + (bottom__part_9_bounds[1].y - bottom__part_9_bounds[0].y) / 2
+                bottom__part_9 = translate([-bottom__part_9_x, -bottom__part_9_y, 0], bottom__part_9);
+                bottom__part_9 = rotate([0,0,0], bottom__part_9);
+                bottom__part_9 = translate([bottom__part_9_x, bottom__part_9_y, 0], bottom__part_9);
+
+                bottom__part_9 = translate([0,0,1], bottom__part_9);
+                result = result.subtract(bottom__part_9);
                 
             
                     return result;

@@ -11,7 +11,7 @@
   (paper "A3")
   (title_block
     (title "oso_left")
-    (date "2026-09-17")
+    (date "2026-09-18")
     (rev "v1.0.0")
     (company "Unknown")
   )
@@ -128,18 +128,19 @@
 (net 44 "ROW2")
 (net 45 "ROW3")
 (net 46 "ROW4")
-(net 47 "3V3")
-(net 48 "5V")
-(net 49 "SWCLK")
-(net 50 "SWDIO")
-(net 51 "RST")
-(net 52 "BAT_POS")
-(net 53 "BAT_NEG")
-(net 54 "ENC_B")
-(net 55 "BAT_P")
-(net 56 "JST1_1")
-(net 57 "JST1_2")
-(net 58 "RAW")
+(net 47 "ROW5")
+(net 48 "3V3")
+(net 49 "5V")
+(net 50 "SWCLK")
+(net 51 "SWDIO")
+(net 52 "RST")
+(net 53 "BAT_POS")
+(net 54 "BAT_NEG")
+(net 55 "ENC_B")
+(net 56 "BAT_P")
+(net 57 "JST1_1")
+(net 58 "JST1_2")
+(net 59 "RAW")
 
   
   (footprint "ceoloide:switch_choc_v1_v2"
@@ -2906,6 +2907,54 @@
         
     )
         
+
+    (footprint "ceoloide:diode_tht_sod123"
+        (layer "B.Cu")
+        (at 34.0484987 -9.993790500000001 7)
+        (property "Reference" "D30"
+            (at 0 0 7)
+            (layer "B.SilkS")
+            hide
+            (effects (font (size 1 1) (thickness 0.15)))
+        )
+        
+      (fp_line (start 0.25 0) (end 0.75 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
+      (fp_line (start 0.25 0.4) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
+      (fp_line (start 0.25 -0.4) (end 0.25 0.4) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
+      (fp_line (start -0.35 0) (end 0.25 -0.4) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
+      (fp_line (start -0.35 0) (end -0.35 0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
+      (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
+      (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
+        
+      (pad "1" smd rect (at -1.65 0 7) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 47 "ROW5"))
+      (pad "2" smd rect (at 1.65 0 7) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 39 "c1_default"))
+        
+    )
+        
+
+    (footprint "ceoloide:diode_tht_sod123"
+        (layer "B.Cu")
+        (at 49.970704 -18.6327822 0)
+        (property "Reference" "D31"
+            (at 0 0 0)
+            (layer "B.SilkS")
+            hide
+            (effects (font (size 1 1) (thickness 0.15)))
+        )
+        
+      (fp_line (start 0.25 0) (end 0.75 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
+      (fp_line (start 0.25 0.4) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
+      (fp_line (start 0.25 -0.4) (end 0.25 0.4) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
+      (fp_line (start -0.35 0) (end 0.25 -0.4) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
+      (fp_line (start -0.35 0) (end -0.35 0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
+      (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
+      (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
+        
+      (pad "1" smd rect (at -1.65 0 0) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 47 "ROW5"))
+      (pad "2" smd rect (at 1.65 0 0) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 39 "c1_default"))
+        
+    )
+        
 (footprint "XIAO-BLE"
 (at 114.1654866 -69.528508 -4)
 (layer "F.Cu")
@@ -2926,17 +2975,17 @@
 (pad "9" thru_hole oval (at 7.62 5.08 176) (size 2.75 1.8) (drill 1 (offset -0.475 0)) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 20 "COL3"))
 (pad "10" thru_hole oval (at 7.62 2.54 176) (size 2.75 1.8) (drill 1 (offset -0.475 0)) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 25 "COL4"))
 (pad "11" thru_hole oval (at 7.62 0 176) (size 2.75 1.8) (drill 1 (offset -0.475 0)) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 30 "COL5"))
-(pad "12" thru_hole oval (at 7.62 -2.54 176) (size 2.75 1.8) (drill 1 (offset -0.475 0)) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 47 "3V3"))
+(pad "12" thru_hole oval (at 7.62 -2.54 176) (size 2.75 1.8) (drill 1 (offset -0.475 0)) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 48 "3V3"))
 (pad "13" thru_hole oval (at 7.62 -5.08 176) (size 2.75 1.8) (drill 1 (offset -0.475 0)) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 3 "GND"))
-(pad "14" thru_hole oval (at 7.62 -7.62 176) (size 2.75 1.8) (drill 1 (offset -0.475 0)) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 48 "5V"))
-(pad "15" thru_hole circle (at -1.27 -8.572 86) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 49 "SWCLK"))
-(pad "16" thru_hole circle (at 1.27 -8.572 86) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 50 "SWDIO"))
+(pad "14" thru_hole oval (at 7.62 -7.62 176) (size 2.75 1.8) (drill 1 (offset -0.475 0)) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 49 "5V"))
+(pad "15" thru_hole circle (at -1.27 -8.572 86) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 50 "SWCLK"))
+(pad "16" thru_hole circle (at 1.27 -8.572 86) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 51 "SWDIO"))
 (pad "17" thru_hole circle (at -1.27 -6.032 86) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 3 "GND"))
-(pad "18" thru_hole circle (at 1.27 -6.032 86) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 51 "RST"))
-(pad "19" thru_hole circle (at -4.445 -0.317 176) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 52 "BAT_POS"))
-(pad "20" thru_hole circle (at -4.445 -2.222 176) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 53 "BAT_NEG"))
+(pad "18" thru_hole circle (at 1.27 -6.032 86) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 52 "RST"))
+(pad "19" thru_hole circle (at -4.445 -0.317 176) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 53 "BAT_POS"))
+(pad "20" thru_hole circle (at -4.445 -2.222 176) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 54 "BAT_NEG"))
 (pad "21" thru_hole circle (at 3.802408 8.801408 -94) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 40 "ENC_A"))
-(pad "22" thru_hole circle (at 5.707408 8.801408 -94) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 54 "ENC_B"))
+(pad "22" thru_hole circle (at 5.707408 8.801408 -94) (size 1.397 1.397) (drill 1.016) (layers "*.Cu" "*.Mask") (remove_unused_layers no)  (net 55 "ENC_B"))
 (fp_line (start -4.699 -1.7902) (end -4.699 -0.7488) (stroke (width 0.12) (type solid)) (layer "Edge.Cuts") )
 (fp_line (start -4.0132 -2.476) (end -2.413 -2.476) (stroke (width 0.12) (type solid)) (layer "Edge.Cuts") )
 (fp_line (start -4.0132 -0.063) (end -2.413 -0.063) (stroke (width 0.12) (type solid)) (layer "Edge.Cuts") )
@@ -3005,7 +3054,7 @@
         (fp_line (start 3.06 6.36) (end 3.06 5.36) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))
         
         (pad "1" thru_hole roundrect (at -1 0 356) (size 1.2 1.75) (drill 0.75) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.20) (net 3 "GND"))
-        (pad "2" thru_hole oval (at 1 0 356) (size 1.2 1.75) (drill 0.75) (layers "*.Cu" "*.Mask") (net 55 "BAT_P"))
+        (pad "2" thru_hole oval (at 1 0 356) (size 1.2 1.75) (drill 0.75) (layers "*.Cu" "*.Mask") (net 56 "BAT_P"))
         
     )
         
@@ -3035,8 +3084,8 @@
     (pad "" smd rect (at -1.085 -3.65 446) (size 1 0.8) (layers "F.Cu" "F.Paste" "F.Mask"))
     (pad "" smd rect (at -1.085 3.65 446) (size 1 0.8) (layers "F.Cu" "F.Paste" "F.Mask"))
     (pad "" smd rect (at 1.125 3.65 446) (size 1 0.8) (layers "F.Cu" "F.Paste" "F.Mask"))
-    (pad "1" smd rect (at -1.735 2.25 446) (size 0.7 1.5) (layers "F.Cu" "F.Paste" "F.Mask") (net 55 "BAT_P"))
-    (pad "2" smd rect (at -1.735 -0.75 446) (size 0.7 1.5) (layers "F.Cu" "F.Paste" "F.Mask") (net 58 "RAW"))
+    (pad "1" smd rect (at -1.735 2.25 446) (size 0.7 1.5) (layers "F.Cu" "F.Paste" "F.Mask") (net 56 "BAT_P"))
+    (pad "2" smd rect (at -1.735 -0.75 446) (size 0.7 1.5) (layers "F.Cu" "F.Paste" "F.Mask") (net 59 "RAW"))
     (pad "3" smd rect (at -1.735 -2.25 446) (size 0.7 1.5) (layers "F.Cu" "F.Paste" "F.Mask") )
     
     (fp_text user "ON" (at 0 5 356) (layer "F.SilkS")
@@ -3074,9 +3123,9 @@
     (fp_line (start 1.3 -2.75) (end 1.3 -1.75) (stroke (width 0.1) (type solid)) (layer "Dwgs.User"))
     (fp_line (start 2.35 -1.75) (end 2.35 1.75) (stroke (width 0.1) (type solid)) (layer "Dwgs.User"))
     
-    (pad "1" smd rect (at 2.625 -0.85 446) (size 1.55 1) (layers "F.Cu" "F.Paste" "F.Mask") (net 51 "RST"))
+    (pad "1" smd rect (at 2.625 -0.85 446) (size 1.55 1) (layers "F.Cu" "F.Paste" "F.Mask") (net 52 "RST"))
     (pad "2" smd rect (at 2.625 0.85 446) (size 1.55 1) (layers "F.Cu" "F.Paste" "F.Mask") (net 3 "GND"))
-    (pad "3" smd rect (at -2.625 -0.85 446) (size 1.55 1) (layers "F.Cu" "F.Paste" "F.Mask") (net 51 "RST"))
+    (pad "3" smd rect (at -2.625 -0.85 446) (size 1.55 1) (layers "F.Cu" "F.Paste" "F.Mask") (net 52 "RST"))
     (pad "4" smd rect (at -2.625 0.85 446) (size 1.55 1) (layers "F.Cu" "F.Paste" "F.Mask") (net 3 "GND"))
     
     (fp_line (start -2.35 -1.5) (end -2.35 -1.75) (stroke (width 0.1) (type solid)) (layer "F.SilkS"))
@@ -3147,7 +3196,7 @@
 
   (footprint "ceoloide:mounting_hole_npth"
     (layer "F.Cu")
-    (at 65.86261089999999 -16.575548000000005 2)
+    (at 75.82161969999999 -17.9239338 2)
     (property "Reference" "MH4"
       (at 0 2.55 2)
       (layer "F.SilkS")
@@ -3216,6 +3265,66 @@
     )
   )
   
+
+    
+    (module E73:SW_TACT_ALPS_SKQGABE010 (layer F.Cu) (tstamp 5BF2CC94)
+
+        (descr "Low-profile SMD Tactile Switch, https://www.e-switch.com/product-catalog/tact/product-lines/tl3342-series-low-profile-smt-tact-switch")
+        (tags "SPST Tactile Switch")
+
+        (at 33.6828907 -12.971429 7)
+        
+        (fp_text reference "B1" (at 0 0) (layer F.SilkS) hide (effects (font (size 1.27 1.27) (thickness 0.15))))
+        (fp_text value "" (at 0 0) (layer F.SilkS) hide (effects (font (size 1.27 1.27) (thickness 0.15))))
+        
+        
+        (fp_line (start 2.75 1.25) (end 1.25 2.75) (layer F.SilkS) (width 0.15))
+        (fp_line (start 2.75 -1.25) (end 1.25 -2.75) (layer F.SilkS) (width 0.15))
+        (fp_line (start 2.75 -1.25) (end 2.75 1.25) (layer F.SilkS) (width 0.15))
+        (fp_line (start -1.25 2.75) (end 1.25 2.75) (layer F.SilkS) (width 0.15))
+        (fp_line (start -1.25 -2.75) (end 1.25 -2.75) (layer F.SilkS) (width 0.15))
+        (fp_line (start -2.75 1.25) (end -1.25 2.75) (layer F.SilkS) (width 0.15))
+        (fp_line (start -2.75 -1.25) (end -1.25 -2.75) (layer F.SilkS) (width 0.15))
+        (fp_line (start -2.75 -1.25) (end -2.75 1.25) (layer F.SilkS) (width 0.15))
+        
+        
+        (pad 1 smd rect (at -3.1 -1.85 7) (size 1.8 1.1) (layers F.Cu F.Paste F.Mask) (net 39 "c1_default"))
+        (pad 1 smd rect (at 3.1 -1.85 7) (size 1.8 1.1) (layers F.Cu F.Paste F.Mask) (net 39 "c1_default"))
+        (pad 2 smd rect (at -3.1 1.85 7) (size 1.8 1.1) (layers F.Cu F.Paste F.Mask) (net 15 "COL2"))
+        (pad 2 smd rect (at 3.1 1.85 7) (size 1.8 1.1) (layers F.Cu F.Paste F.Mask) (net 15 "COL2"))
+    )
+    
+    
+
+    
+    (module E73:SW_TACT_ALPS_SKQGABE010 (layer F.Cu) (tstamp 5BF2CC94)
+
+        (descr "Low-profile SMD Tactile Switch, https://www.e-switch.com/product-catalog/tact/product-lines/tl3342-series-low-profile-smt-tact-switch")
+        (tags "SPST Tactile Switch")
+
+        (at 49.970704 -21.6327822 0)
+        
+        (fp_text reference "B2" (at 0 0) (layer F.SilkS) hide (effects (font (size 1.27 1.27) (thickness 0.15))))
+        (fp_text value "" (at 0 0) (layer F.SilkS) hide (effects (font (size 1.27 1.27) (thickness 0.15))))
+        
+        
+        (fp_line (start 2.75 1.25) (end 1.25 2.75) (layer F.SilkS) (width 0.15))
+        (fp_line (start 2.75 -1.25) (end 1.25 -2.75) (layer F.SilkS) (width 0.15))
+        (fp_line (start 2.75 -1.25) (end 2.75 1.25) (layer F.SilkS) (width 0.15))
+        (fp_line (start -1.25 2.75) (end 1.25 2.75) (layer F.SilkS) (width 0.15))
+        (fp_line (start -1.25 -2.75) (end 1.25 -2.75) (layer F.SilkS) (width 0.15))
+        (fp_line (start -2.75 1.25) (end -1.25 2.75) (layer F.SilkS) (width 0.15))
+        (fp_line (start -2.75 -1.25) (end -1.25 -2.75) (layer F.SilkS) (width 0.15))
+        (fp_line (start -2.75 -1.25) (end -2.75 1.25) (layer F.SilkS) (width 0.15))
+        
+        
+        (pad 1 smd rect (at -3.1 -1.85 0) (size 1.8 1.1) (layers F.Cu F.Paste F.Mask) (net 39 "c1_default"))
+        (pad 1 smd rect (at 3.1 -1.85 0) (size 1.8 1.1) (layers F.Cu F.Paste F.Mask) (net 39 "c1_default"))
+        (pad 2 smd rect (at -3.1 1.85 0) (size 1.8 1.1) (layers F.Cu F.Paste F.Mask) (net 20 "COL3"))
+        (pad 2 smd rect (at 3.1 1.85 0) (size 1.8 1.1) (layers F.Cu F.Paste F.Mask) (net 20 "COL3"))
+    )
+    
+    
   (gr_line (start -8.127666708007492 9.748987981661745) (end -28.021750304998584 -59.62992659785924) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_line (start -26.007204131494543 -63.328149290261635) (end 4.56290426293927 -72.58271320966224) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
 (gr_line (start 6.5891763560946455 -74.66915678441126) (end 9.464332923752899 -85.27611096592625) (layer Edge.Cuts) (stroke (width 0.15) (type default)))
