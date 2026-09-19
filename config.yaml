@@ -192,12 +192,12 @@ points:
     mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [24, 32]
+        shift: [24, 24]
       columns:
         c1:
           key:
-            width: 17.5
-            height: 21
+            width: 18
+            height: 33.5
             name: mcu_board
 
     bat_jst:
@@ -212,22 +212,10 @@ points:
             height: 6
             name: bat_jst
 
-    power_switch_zone:
-      anchor:
-        ref: mcu_board
-        shift: [20.15, -45]
-        rotate: 270
-      columns:
-        c1:
-          key:
-            name: power_switch
-            width: 12
-            height: 4
-
     reset_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [20.15, -65]
+        shift: [14, -6]
         rotate: 270
       columns:
         c1:
@@ -235,6 +223,40 @@ points:
             name: reset_switch
             width: 8
             height: 4
+
+    power_switch_zone:
+      anchor:
+        ref: matrix_middle_num
+        shift: [-16, 10.15]
+      columns:
+        c1:
+          key:
+            name: power_switch
+            width: 12
+            height: 4
+
+    display:
+      anchor:
+        ref: mcu_board
+        shift: [0, -1.9]
+      columns:
+        c1:
+          key:
+            name: display
+            width: 14
+            height: 36
+
+    trrs:
+      anchor:
+        ref: display
+        shift: [15.8, -21.7]
+        rotate: 270
+      columns:
+        c1:
+          key:
+            name: trrs
+            width: 14
+            height: 6
 
     m2_plate_nw:
       anchor:
@@ -269,7 +291,7 @@ points:
             height: 4
             name: m2_plate_ne
 
-    m2_mcu_n:
+    m2_mcu:
       anchor:
         ref: mcu_board
         shift: [13.5, 7]
@@ -278,18 +300,7 @@ points:
           key:
             width: 4
             height: 4
-            name: m2_mcu_n
-
-    m2_mcu_s:
-      anchor:
-        ref: mcu_board
-        shift: [14, -64]
-      columns:
-        c1:
-          key:
-            width: 4
-            height: 4
-            name: m2_mcu_s
+            name: m2_mcu
 
     m2_plate_se:
       anchor:
@@ -331,16 +342,16 @@ outlines:
         - ref: matrix_index_num
           shift: [10, 11]
         - ref: matrix_inner_num
-          shift: [6, 12]
+          shift: [8, 12]
         - ref: mcu_board
-          shift: [-14, 11.1]
+          shift: [-14, 16.7]
         # top-right
         - ref: mcu_board
-          shift: [22, 11.1]
+          shift: [16, 16.7]
         - ref: mcu_board
-          shift: [22, -79]
+          shift: [16, -64]
         - ref: thumb_t5
-          shift: [13, 10]
+          shift: [13, 11]
         # bottom-right
         - ref: thumb_t5
           shift: [13, -9]
@@ -520,7 +531,7 @@ outlines:
       where: matrix_outer_num
       radius: 4.5
       adjust:
-        shift: [-7.5, 15]
+        shift: [-8, 14]
     - what: circle
       where: matrix_middle_num
       radius: 4.5
@@ -530,12 +541,12 @@ outlines:
       where: mcu_board
       radius: 4.5
       adjust:
-        shift: [20.2, 9.5]
+        shift: [14, 15]
     - what: circle
       where: thumb_t5
       radius: 4.5
       adjust:
-        shift: [-12.5, 12.5]
+        shift: [-19.5, 12.5]
     - what: circle
       where: thumb_t5
       radius: 4.5
@@ -611,35 +622,27 @@ outlines:
 
   m2_mcu_pillar_outer:
     - what: circle
-      where: /^m2_mcu_/
+      where: m2_mcu
       radius: 3.0
 
   m2_mcu_pillar_insert:
     - what: circle
-      where: /^m2_mcu_/
+      where: m2_mcu
       radius: 1.6
 
   m2_mcu_hole_clear:
     - what: circle
-      where: /^m2_mcu_/
+      where: m2_mcu
       radius: 1.1
 
-  m2_mcu_n_csk:
+  m2_mcu_csk:
     - what: circle
-      where: m2_mcu_n
-      radius: 2.0
-  m2_mcu_s_csk:
-    - what: circle
-      where: m2_mcu_s
+      where: m2_mcu
       radius: 2.0
 
-  m2_mcu_n_hole:
+  m2_mcu_hole:
     - what: circle
-      where: m2_mcu_n
-      radius: 1.1
-  m2_mcu_s_hole:
-    - what: circle
-      where: m2_mcu_s
+      where: m2_mcu
       radius: 1.1
 
   fr4_switch_plate:
@@ -684,11 +687,11 @@ outlines:
         - ref: mcu_board
           shift: [-11, 18]
         - ref: mcu_board
-          shift: [25, 18]
+          shift: [20, 18]
         - ref: mcu_board
-          shift: [25, -74]
+          shift: [20, -27.7]
         - ref: mcu_board
-          shift: [-11, -54]
+          shift: [-11, -27.7]
 
   mcu_cover_block:
     - what: outline
@@ -765,7 +768,7 @@ cases:
       extrude: 1.8
     - what: outline
       name: mcu_cover_solid
-      extrude: 4.7
+      extrude: 7.2
       shift: [0, 0, 1.8]
       operation: add
     - what: outline
@@ -798,12 +801,12 @@ cases:
       operation: subtract
     - what: outline
       name: mcu_cover_cavity
-      extrude: 5.0
+      extrude: 7.5
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
       name: m2_mcu_pillar_insert
-      extrude: 4.5
+      extrude: 6.0
       shift: [0, 0, -1]
       operation: subtract
 
@@ -865,9 +868,11 @@ pcbs:
           reversible: false
           include_tht: false
       mcu:
-        what: xiao-ble
+        what: ceoloide/mcu_nice_nano
         where: mcu_board
         params:
+          reverse_mount: true
+          reversible: false
           P0: ROW0
           P1: ROW1
           P2: ROW2
@@ -879,8 +884,32 @@ pcbs:
           P8: COL3
           P9: COL4
           P10: COL5
-          NFC1: ROW5
-          NFC2: ROW6
+          P20: ROW5
+          P19: ROW6
+          P16: MOSI
+          P15: SCK
+          P21: CS
+          P18: UART_TX
+          P14: UART_RX
+      display:
+        what: ceoloide/display_nice_view
+        where: display
+        params:
+          MOSI: MOSI
+          SCK: SCK
+          VCC: VCC
+          GND: GND
+          CS: CS
+          reversible: false
+          include_traces: false
+      trrs:
+        what: ceoloide/trrs_pj320a
+        where: trrs
+        params:
+          TP: VCC
+          SL: GND
+          R2: UART_TX
+          R1: UART_RX
       jst:
         what: ceoloide/battery_connector_jst_ph_2
         where: bat_jst
@@ -909,7 +938,7 @@ pcbs:
           hole_drill: 2.2
       m2_mcu:
         what: ceoloide/mounting_hole_npth
-        where: /^m2_mcu_/
+        where: m2_mcu
         params:
           hole_size: 2.2
           hole_drill: 2.2

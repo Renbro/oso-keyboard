@@ -779,9 +779,11 @@ pcbs:
         adjust:
           shift: [0, -3]
       mcu:
-        what: xiao-ble
+        what: ceoloide/mcu_nice_nano
         where: mcu_board
         params:
+          reverse_mount: true
+          reversible: false
           P0: ROW0
           P1: ROW1
           P2: ROW2
@@ -793,8 +795,8 @@ pcbs:
           P8: COL3
           P9: COL4
           P10: COL5
-          NFC1: ENC_A
-          NFC2: ENC_B
+          P20: ENC_A
+          P19: ENC_B
       jst:
         what: ceoloide/battery_connector_jst_ph_2
         where: bat_jst
