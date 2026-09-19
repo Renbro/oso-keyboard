@@ -200,35 +200,17 @@ points:
             height: 21
             name: mcu_board
 
-    battery_zone:
-      anchor:
-        ref: mcu_board
-        shift: [5.5, -24.7]
-      columns:
-        c1:
-          key:
-            name: bat_hole_ref
-
     bat_jst:
       anchor:
-        ref: mcu_board
-        shift: [14.5, 0]
-        rotate: 90
+        ref: matrix_ring_num
+        shift: [3.35, 16.15]
+        rotate: 270
       columns:
         c1:
           key:
             width: 8
             height: 6
             name: bat_jst
-
-    jst_cutout_ref:
-      anchor:
-        ref: mcu_board
-        shift: [13.5, -5.75]
-      columns:
-        c1:
-          key:
-            name: jst_cutout_ref
 
     power_switch_zone:
       anchor:
@@ -257,7 +239,7 @@ points:
     m2_plate_nw:
       anchor:
         ref: matrix_outer_num
-        shift: [6.5, 12]
+        shift: [6.5, 11]
       columns:
         c1:
           key:
@@ -337,19 +319,15 @@ outlines:
       points:
         # top-left
         - ref: matrix_outer_num
-          shift: [-10.5, 17]
+          shift: [-10.5, 13.5]
         - ref: matrix_ring_num
-          shift: [-20, -3]
+          shift: [-9, -5]
         - ref: matrix_ring_num
-          shift: [-14.5, 10.5]
+          shift: [-9, 21]
         - ref: matrix_middle_num
-          shift: [-13, 4]
+          shift: [-21, 12]
         - ref: matrix_middle_num
-          shift: [-11, 15]
-        - ref: matrix_middle_num
-          shift: [15, 15]
-        - ref: matrix_middle_num
-          shift: [17, 6]
+          shift: [10, 12]
         - ref: matrix_index_num
           shift: [10, 11]
         - ref: matrix_inner_num
@@ -453,16 +431,6 @@ outlines:
       name: pcb_raw
       fillet: 3
 
-  battery_hole_raw:
-    - what: rectangle
-      where: bat_hole_ref
-      size: [30, 28]
-
-  battery_hole_smooth:
-    - what: outline
-      name: battery_hole_raw
-      fillet: 1.5
-
   fiveway_hole:
     - what: rectangle
       where: fiveway
@@ -471,9 +439,6 @@ outlines:
   pcb_final:
     - what: outline
       name: pcb_smooth
-    - what: outline
-      name: battery_hole_smooth
-      operation: subtract
 
   keys_raw:
     - what: rectangle
@@ -503,11 +468,6 @@ outlines:
     - what: rectangle
       where: /^utility_button_/
       size: [8, 8]
-
-  jst_cutout:
-    - what: rectangle
-      where: jst_cutout_ref
-      size: [9.0, 14.5]
 
   switch_rebates_upper:
     - what: rectangle
@@ -562,15 +522,10 @@ outlines:
       adjust:
         shift: [-7.5, 15]
     - what: circle
-      where: matrix_ring_num
-      radius: 4.5
-      adjust:
-        shift: [-13.5, 7]
-    - what: circle
       where: matrix_middle_num
       radius: 4.5
       adjust:
-        shift: [13, 13]
+        shift: [-13, 10]
     - what: circle
       where: mcu_board
       radius: 4.5
@@ -803,11 +758,6 @@ cases:
       extrude: 6
       shift: [0, 0, -0.5]
       operation: subtract
-    - what: outline
-      name: battery_hole_smooth
-      extrude: 2
-      shift: [0, 0, 1]
-      operation: subtract
 
   top:
     - what: outline
@@ -815,7 +765,8 @@ cases:
       extrude: 1.8
     - what: outline
       name: mcu_cover_solid
-      extrude: 6.5
+      extrude: 4.7
+      shift: [0, 0, 1.8]
       operation: add
     - what: outline
       name: switch_holes
@@ -853,11 +804,6 @@ cases:
     - what: outline
       name: m2_mcu_pillar_insert
       extrude: 4.5
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: jst_cutout
-      extrude: 6.0
       shift: [0, 0, -1]
       operation: subtract
 
@@ -941,9 +887,6 @@ pcbs:
         params:
           BAT_P: BAT_P
           BAT_N: GND
-        adjust:
-          rotate: 270
-          shift: [1, -1]
       power:
         what: ceoloide/power_switch_smd_side
         where: power_switch
