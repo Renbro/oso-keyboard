@@ -10,12 +10,6 @@ function mcu_cover_solid_extrude_6_5_outline_fn(){
 }
 
 
-function encoder_tube_solid_extrude_7_5_outline_fn(){
-    return new CSG.Path2D([[119.4865915,13.0196738],[120.3236692,24.9904424]]).appendArc([118.9319578,26.5914232],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([102.4721509,27.742405]).appendArc([100.8711701,26.3506936],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([100.0340924,14.379925]).appendArc([101.4258038,12.7789442],{"radius":1.5,"clockwise":false,"large":false}).appendPoint([117.8856107,11.6279624]).appendArc([119.4865915,13.0196738],{"radius":1.5,"clockwise":false,"large":false}).close().innerToCAG()
-.extrude({ offset: [0, 0, 7.5] });
-}
-
-
 function switch_holes_extrude_15_outline_fn(){
     return new CSG.Path2D([[115.58637,-20.3397553],[123.5017248,-31.6440535]]).appendPoint([134.806023,-23.7286987]).appendPoint([126.8906682,-12.4244005]).appendPoint([115.58637,-20.3397553]).close().innerToCAG()
 .union(
@@ -78,13 +72,13 @@ function switch_holes_extrude_15_outline_fn(){
 }
 
 
-function encoder_hole_extrude_15_outline_fn(){
-    return new CSG.Path2D([[117.9902454,13.1243085],[118.8273231,25.0950771]]).appendPoint([102.3675162,26.2460589]).appendPoint([101.5304385,14.2752903]).appendPoint([117.9902454,13.1243085]).close().innerToCAG()
+function fiveway_hole_extrude_15_outline_fn(){
+    return new CSG.Path2D([[104.522082,14.7678035],[115.096261,14.0283849]]).appendPoint([115.8356796,24.6025639]).appendPoint([105.2615006,25.3419825]).appendPoint([104.522082,14.7678035]).close().innerToCAG()
 .extrude({ offset: [0, 0, 15] });
 }
 
 
-function extra_button_hole_extrude_15_outline_fn(){
+function utility_button_hole_extrude_15_outline_fn(){
     return new CSG.Path2D([[30.6355219,9.0709748],[37.5833449,9.9240602]]).appendPoint([36.7302595,16.8718832]).appendPoint([29.7824365,16.0187978]).appendPoint([30.6355219,9.0709748]).close().innerToCAG()
 .union(
     new CSG.Path2D([[46.470704,18.1327822],[53.470704,18.1327822]]).appendPoint([53.470704,25.1327822]).appendPoint([46.470704,25.1327822]).appendPoint([46.470704,18.1327822]).close().innerToCAG()
@@ -216,18 +210,6 @@ function switch_rebates_lower_extrude_0_6_outline_fn(){
 }
 
 
-function encoder_rebates_upper_extrude_0_6_outline_fn(){
-    return new CSG.Path2D([[105.7111346,15.286122],[106.3668454,24.6632241]]).appendPoint([102.3765892,24.94225]).appendPoint([101.7208784,15.5651479]).appendPoint([105.7111346,15.286122]).close().innerToCAG()
-.extrude({ offset: [0, 0, 0.6] });
-}
-
-
-function encoder_rebates_lower_extrude_0_6_outline_fn(){
-    return new CSG.Path2D([[117.9811724,14.4281174],[118.6368832,23.8052195]]).appendPoint([114.646627,24.0842454]).appendPoint([113.9909162,14.7071433]).appendPoint([117.9811724,14.4281174]).close().innerToCAG()
-.extrude({ offset: [0, 0, 0.6] });
-}
-
-
 function m2_plate_holes_extrude_15_outline_fn(){
     return CAG.circle({"center":[14.22087,-4.2446266],"radius":1.1})
 .union(
@@ -304,7 +286,7 @@ function jst_cutout_extrude_6_outline_fn(){
             
 
                 // creating part 2 of case top
-                let top__part_2 = encoder_tube_solid_extrude_7_5_outline_fn();
+                let top__part_2 = switch_holes_extrude_15_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_2_bounds = top__part_2.getBounds();
@@ -314,13 +296,13 @@ function jst_cutout_extrude_6_outline_fn(){
                 top__part_2 = rotate([0,0,0], top__part_2);
                 top__part_2 = translate([top__part_2_x, top__part_2_y, 0], top__part_2);
 
-                top__part_2 = translate([0,0,0], top__part_2);
-                result = result.union(top__part_2);
+                top__part_2 = translate([0,0,-1], top__part_2);
+                result = result.subtract(top__part_2);
                 
             
 
                 // creating part 3 of case top
-                let top__part_3 = switch_holes_extrude_15_outline_fn();
+                let top__part_3 = fiveway_hole_extrude_15_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_3_bounds = top__part_3.getBounds();
@@ -336,7 +318,7 @@ function jst_cutout_extrude_6_outline_fn(){
             
 
                 // creating part 4 of case top
-                let top__part_4 = encoder_hole_extrude_15_outline_fn();
+                let top__part_4 = utility_button_hole_extrude_15_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_4_bounds = top__part_4.getBounds();
@@ -352,7 +334,7 @@ function jst_cutout_extrude_6_outline_fn(){
             
 
                 // creating part 5 of case top
-                let top__part_5 = extra_button_hole_extrude_15_outline_fn();
+                let top__part_5 = switch_rebates_upper_extrude_0_6_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_5_bounds = top__part_5.getBounds();
@@ -362,13 +344,13 @@ function jst_cutout_extrude_6_outline_fn(){
                 top__part_5 = rotate([0,0,0], top__part_5);
                 top__part_5 = translate([top__part_5_x, top__part_5_y, 0], top__part_5);
 
-                top__part_5 = translate([0,0,-1], top__part_5);
+                top__part_5 = translate([0,0,0], top__part_5);
                 result = result.subtract(top__part_5);
                 
             
 
                 // creating part 6 of case top
-                let top__part_6 = switch_rebates_upper_extrude_0_6_outline_fn();
+                let top__part_6 = switch_rebates_lower_extrude_0_6_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_6_bounds = top__part_6.getBounds();
@@ -384,7 +366,7 @@ function jst_cutout_extrude_6_outline_fn(){
             
 
                 // creating part 7 of case top
-                let top__part_7 = switch_rebates_lower_extrude_0_6_outline_fn();
+                let top__part_7 = m2_plate_holes_extrude_15_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_7_bounds = top__part_7.getBounds();
@@ -394,13 +376,13 @@ function jst_cutout_extrude_6_outline_fn(){
                 top__part_7 = rotate([0,0,0], top__part_7);
                 top__part_7 = translate([top__part_7_x, top__part_7_y, 0], top__part_7);
 
-                top__part_7 = translate([0,0,0], top__part_7);
+                top__part_7 = translate([0,0,-1], top__part_7);
                 result = result.subtract(top__part_7);
                 
             
 
                 // creating part 8 of case top
-                let top__part_8 = encoder_rebates_upper_extrude_0_6_outline_fn();
+                let top__part_8 = mcu_cover_cavity_extrude_5_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_8_bounds = top__part_8.getBounds();
@@ -410,13 +392,13 @@ function jst_cutout_extrude_6_outline_fn(){
                 top__part_8 = rotate([0,0,0], top__part_8);
                 top__part_8 = translate([top__part_8_x, top__part_8_y, 0], top__part_8);
 
-                top__part_8 = translate([0,0,0], top__part_8);
+                top__part_8 = translate([0,0,-1], top__part_8);
                 result = result.subtract(top__part_8);
                 
             
 
                 // creating part 9 of case top
-                let top__part_9 = encoder_rebates_lower_extrude_0_6_outline_fn();
+                let top__part_9 = m2_mcu_pillar_insert_extrude_4_5_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_9_bounds = top__part_9.getBounds();
@@ -426,13 +408,13 @@ function jst_cutout_extrude_6_outline_fn(){
                 top__part_9 = rotate([0,0,0], top__part_9);
                 top__part_9 = translate([top__part_9_x, top__part_9_y, 0], top__part_9);
 
-                top__part_9 = translate([0,0,0], top__part_9);
+                top__part_9 = translate([0,0,-1], top__part_9);
                 result = result.subtract(top__part_9);
                 
             
 
                 // creating part 10 of case top
-                let top__part_10 = m2_plate_holes_extrude_15_outline_fn();
+                let top__part_10 = jst_cutout_extrude_6_outline_fn();
 
                 // make sure that rotations are relative
                 let top__part_10_bounds = top__part_10.getBounds();
@@ -444,54 +426,6 @@ function jst_cutout_extrude_6_outline_fn(){
 
                 top__part_10 = translate([0,0,-1], top__part_10);
                 result = result.subtract(top__part_10);
-                
-            
-
-                // creating part 11 of case top
-                let top__part_11 = mcu_cover_cavity_extrude_5_outline_fn();
-
-                // make sure that rotations are relative
-                let top__part_11_bounds = top__part_11.getBounds();
-                let top__part_11_x = top__part_11_bounds[0].x + (top__part_11_bounds[1].x - top__part_11_bounds[0].x) / 2
-                let top__part_11_y = top__part_11_bounds[0].y + (top__part_11_bounds[1].y - top__part_11_bounds[0].y) / 2
-                top__part_11 = translate([-top__part_11_x, -top__part_11_y, 0], top__part_11);
-                top__part_11 = rotate([0,0,0], top__part_11);
-                top__part_11 = translate([top__part_11_x, top__part_11_y, 0], top__part_11);
-
-                top__part_11 = translate([0,0,-1], top__part_11);
-                result = result.subtract(top__part_11);
-                
-            
-
-                // creating part 12 of case top
-                let top__part_12 = m2_mcu_pillar_insert_extrude_4_5_outline_fn();
-
-                // make sure that rotations are relative
-                let top__part_12_bounds = top__part_12.getBounds();
-                let top__part_12_x = top__part_12_bounds[0].x + (top__part_12_bounds[1].x - top__part_12_bounds[0].x) / 2
-                let top__part_12_y = top__part_12_bounds[0].y + (top__part_12_bounds[1].y - top__part_12_bounds[0].y) / 2
-                top__part_12 = translate([-top__part_12_x, -top__part_12_y, 0], top__part_12);
-                top__part_12 = rotate([0,0,0], top__part_12);
-                top__part_12 = translate([top__part_12_x, top__part_12_y, 0], top__part_12);
-
-                top__part_12 = translate([0,0,-1], top__part_12);
-                result = result.subtract(top__part_12);
-                
-            
-
-                // creating part 13 of case top
-                let top__part_13 = jst_cutout_extrude_6_outline_fn();
-
-                // make sure that rotations are relative
-                let top__part_13_bounds = top__part_13.getBounds();
-                let top__part_13_x = top__part_13_bounds[0].x + (top__part_13_bounds[1].x - top__part_13_bounds[0].x) / 2
-                let top__part_13_y = top__part_13_bounds[0].y + (top__part_13_bounds[1].y - top__part_13_bounds[0].y) / 2
-                top__part_13 = translate([-top__part_13_x, -top__part_13_y, 0], top__part_13);
-                top__part_13 = rotate([0,0,0], top__part_13);
-                top__part_13 = translate([top__part_13_x, top__part_13_y, 0], top__part_13);
-
-                top__part_13 = translate([0,0,-1], top__part_13);
-                result = result.subtract(top__part_13);
                 
             
                     return result;

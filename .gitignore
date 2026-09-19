@@ -2,7 +2,7 @@ test/
 /plate.stl
 /plate.scad
 
-output/pcbs/.history/
+/output/
 
 *-backups/
 *.kicad_prl

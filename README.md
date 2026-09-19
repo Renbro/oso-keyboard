@@ -6,7 +6,7 @@ A functional beast over a sleek beauty
 - Choc v1 hotswap
 - 4×6 with 5-key thumb cluster
 - Very low profile due to hotswap and bumper cutouts
-- EC11 for a 23mm knob
+- 10×10mm 5-way navigation switch
 - 240 mAh battery
 - Aggressive splay on every finger
 - Aggressive stagger on every column
@@ -16,8 +16,7 @@ A functional beast over a sleek beauty
 - 2× Seeed Studio XIAO nRF52840
 - 58× Hotswap sockets (CPG135001S30)
 - 58× 1N4148W SOD-123
-- 2× EC11N1524402 (stepped) or EC11E153440D (stepless)
-- 2× EC11 knob (OEJNI-90-4-7 or OEDNI-90-4-7 recommended)
+- 2× 10×10×10mm DIP 5-way navigation switch
 - 2× 502525 LiPo (with JST 2.0 Plug optionally)
 - 2× S2B-PH-K-S (optional)
 - 2× MSK12C02 (power switch)
