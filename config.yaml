@@ -340,8 +340,10 @@ outlines:
           shift: [-2, 21]
         - ref: matrix_middle_num
           shift: [10, 12]
-        - ref: matrix_index_num
-          shift: [10, 11]
+        - ref: matrix_middle_num
+          shift: [13, 4]
+        - ref: m2_plate_ne
+          shift: [2, 4]
         - ref: matrix_inner_num
           shift: [8, 12]
         - ref: mcu_board
