@@ -192,7 +192,7 @@ points:
     mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [24, 24]
+        shift: [25, 24]
       columns:
         c1:
           key:
@@ -295,7 +295,7 @@ points:
     m2_mcu_nw:
       anchor:
         ref: mcu_board
-        shift: [-12, 19]
+        shift: [-11.2, 19]
       columns:
         c1:
           key:
@@ -369,9 +369,9 @@ outlines:
         - ref: matrix_inner_num
           shift: [-9, 17]
         - ref: matrix_inner_num
-          shift: [-7, 12]
+          shift: [-7, 13]
         - ref: m2_mcu_nw
-          shift: [3, 3]
+          shift: [3, 4]
         - ref: mcu_board
           shift: [-8.5, 16.7]
         # top-right
@@ -734,27 +734,19 @@ outlines:
     - what: polygon
       points:
         - ref: mcu_board
-          shift: [-11, 18]
+          shift: [-13, 23]
         - ref: mcu_board
-          shift: [20, 18]
+          shift: [20, 23]
         - ref: mcu_board
           shift: [20, -28.7]
         - ref: mcu_board
-          shift: [-11, -28.7]
-
-  mcu_cover_nw_pad:
-    - what: circle
-      where: m2_mcu_nw
-      radius: 4.0
+          shift: [-13, -28.7]
 
   mcu_cover_block:
     - what: outline
       name: mcu_cover_shape
       expand: 2.5
       fillet: 2
-    - what: outline
-      name: mcu_cover_nw_pad
-      operation: add
 
   mcu_cover_solid:
     - what: outline
