@@ -262,7 +262,7 @@ points:
     m2_plate_nw:
       anchor:
         ref: matrix_outer_num
-        shift: [6.5, 11]
+        shift: [0, 12]
       columns:
         c1:
           key:
