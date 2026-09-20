@@ -107,11 +107,22 @@ points:
     fiveway_zone:
       anchor:
         ref: matrix_inner_bottom
-        shift: [23.5, -1]
+        shift: [20, -3.5]
+        rotate: -23
       columns:
         c1:
           key:
             name: fiveway
+            row_net: ROW5
+
+    fiveway_d_top_zone:
+      anchor:
+        ref: fiveway
+        shift: [0, 8.5]
+      columns:
+        c1:
+          key:
+            name: fiveway_d_top
             row_net: ROW5
 
     fiveway_d_left_top_zone:
@@ -154,17 +165,6 @@ points:
         c1:
           key:
             name: fiveway_d_bottom_right
-            row_net: ROW5
-
-    fiveway_d_right_zone:
-      anchor:
-        ref: fiveway
-        shift: [8.5, 0]
-        rotate: 90
-      columns:
-        c1:
-          key:
-            name: fiveway_d_right
             row_net: ROW5
 
     utility_button_ring_zone:
