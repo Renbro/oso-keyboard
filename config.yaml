@@ -203,7 +203,7 @@ points:
     bat_jst:
       anchor:
         ref: matrix_ring_num
-        shift: [3.35, 16.15]
+        shift: [5, 16.15]
         rotate: 270
       columns:
         c1:
@@ -215,7 +215,7 @@ points:
     reset_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [14, -6]
+        shift: [14, -15]
         rotate: 270
       columns:
         c1:
@@ -226,8 +226,9 @@ points:
 
     power_switch_zone:
       anchor:
-        ref: matrix_middle_num
-        shift: [-16, 10.15]
+        ref: mcu_board
+        shift: [14.15, -1.5]
+        rotate: 0
       columns:
         c1:
           key:
@@ -249,7 +250,7 @@ points:
     trrs:
       anchor:
         ref: display
-        shift: [15.8, -21.7]
+        shift: [15.7, -22.7]
         rotate: 270
       columns:
         c1:
@@ -334,9 +335,9 @@ outlines:
         - ref: matrix_ring_num
           shift: [-9, -5]
         - ref: matrix_ring_num
-          shift: [-9, 21]
-        - ref: matrix_middle_num
-          shift: [-21, 12]
+          shift: [-9, 9]
+        - ref: matrix_ring_num
+          shift: [-2, 21]
         - ref: matrix_middle_num
           shift: [10, 12]
         - ref: matrix_index_num
@@ -689,9 +690,9 @@ outlines:
         - ref: mcu_board
           shift: [20, 18]
         - ref: mcu_board
-          shift: [20, -27.7]
+          shift: [20, -28.7]
         - ref: mcu_board
-          shift: [-11, -27.7]
+          shift: [-11, -28.7]
 
   mcu_cover_block:
     - what: outline
@@ -921,8 +922,6 @@ pcbs:
         params:
           from: BAT_P
           to: RAW
-        adjust:
-          rotate: 90
       reset:
         what: ceoloide/reset_switch_smd_side
         where: reset_switch
