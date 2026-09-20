@@ -217,7 +217,7 @@ points:
     reset_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [17.5, -21]
+        shift: [17.5, -7.5]
         rotate: 270
       columns:
         c1:
@@ -228,9 +228,9 @@ points:
 
     power_switch_zone:
       anchor:
-        ref: mcu_board
-        shift: [17.65, -7.5]
-        rotate: 0
+        ref: matrix_middle_num
+        shift: [-15.5, 10.15]
+        rotate: 90
       columns:
         c1:
           key:
@@ -307,7 +307,7 @@ points:
     m2_mcu_s:
       anchor:
         ref: display
-        shift: [0, -22.5]
+        shift: [-11, -18]
       columns:
         c1:
           key:
@@ -318,7 +318,7 @@ points:
     m2_plate_s:
       anchor:
         ref: thumb_t2
-        shift: [5, 14]
+        shift: [5, 12]
       columns:
         c1:
           key:
@@ -329,7 +329,7 @@ points:
     m2_plate_se:
       anchor:
         ref: thumb_t5
-        shift: [-11, 7]
+        shift: [-11.5, 7]
       columns:
         c1:
           key:
@@ -360,9 +360,9 @@ outlines:
         - ref: matrix_ring_num
           shift: [-10, 9]
         - ref: matrix_ring_num
-          shift: [-3, 20]
-        - ref: matrix_ring_num
-          shift: [5, 20.2]
+          shift: [-3, 20.4]
+        - ref: matrix_middle_num
+          shift: [-21, 12]
         - ref: matrix_middle_num
           shift: [9, 12]
         - ref: matrix_middle_num
@@ -379,9 +379,9 @@ outlines:
         - ref: mcu_board
           shift: [19.5, 16.7]
         - ref: mcu_board
-          shift: [19.5, -28]
+          shift: [19.5, -14]
         - ref: mcu_board
-          shift: [9, -28]
+          shift: [9, -24]
         - ref: mcu_board
           shift: [9, -52]
         - ref: thumb_t5
@@ -759,9 +759,9 @@ outlines:
         - ref: mcu_board
           shift: [20, 23]
         - ref: mcu_board
-          shift: [20, -25.5]
+          shift: [20, -21.5]
         - ref: mcu_board
-          shift: [-13, -25.5]
+          shift: [-13, -21.5]
 
   mcu_cover_block:
     - what: outline
