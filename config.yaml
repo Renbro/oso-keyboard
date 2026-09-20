@@ -203,7 +203,7 @@ points:
     bat_jst:
       anchor:
         ref: matrix_ring_num
-        shift: [5, 16.15]
+        shift: [4, 16.15]
         rotate: 270
       columns:
         c1:
@@ -333,11 +333,13 @@ outlines:
         - ref: matrix_outer_num
           shift: [-10.5, 13.5]
         - ref: matrix_ring_num
-          shift: [-9, -5]
+          shift: [-10, -5]
         - ref: matrix_ring_num
-          shift: [-9, 9]
+          shift: [-10, 9]
         - ref: matrix_ring_num
-          shift: [-2, 21]
+          shift: [-3, 20]
+        - ref: matrix_ring_num
+          shift: [5, 20.2]
         - ref: matrix_middle_num
           shift: [10, 12]
         - ref: matrix_middle_num
@@ -352,7 +354,11 @@ outlines:
         - ref: mcu_board
           shift: [16, 16.7]
         - ref: mcu_board
-          shift: [16, -64]
+          shift: [16, -32]
+        - ref: mcu_board
+          shift: [5, -32]
+        - ref: mcu_board
+          shift: [5, -50]
         - ref: thumb_t5
           shift: [13, 11]
         # bottom-right
