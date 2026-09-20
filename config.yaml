@@ -281,17 +281,6 @@ points:
             height: 4
             name: m2_plate_n
 
-    m2_plate_ne:
-      anchor:
-        ref: matrix_inner_num
-        shift: [-5, 13]
-      columns:
-        c1:
-          key:
-            width: 4
-            height: 4
-            name: m2_plate_ne
-
     m2_mcu_n:
       anchor:
         ref: mcu_board
@@ -302,6 +291,17 @@ points:
             width: 4
             height: 4
             name: m2_mcu_n
+
+    m2_mcu_nw:
+      anchor:
+        ref: mcu_board
+        shift: [-12, 19]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_mcu_nw
 
     m2_mcu_s:
       anchor:
@@ -366,14 +366,14 @@ outlines:
           shift: [9, 12]
         - ref: matrix_middle_num
           shift: [12, 4]
-        - ref: m2_plate_ne
-          shift: [2, 4]
         - ref: matrix_inner_num
-          shift: [0, 10.5]
+          shift: [-9, 17]
         - ref: matrix_inner_num
-          shift: [8, 10.5]
+          shift: [-7, 12]
+        - ref: m2_mcu_nw
+          shift: [3, 3]
         - ref: mcu_board
-          shift: [-12, 16.7]
+          shift: [-8.5, 16.7]
         # top-right
         - ref: mcu_board
           shift: [16, 16.7]
@@ -619,10 +619,6 @@ outlines:
     - what: circle
       where: m2_plate_n
       radius: 2.0
-  m2_plate_ne_csk:
-    - what: circle
-      where: m2_plate_ne
-      radius: 2.0
   m2_plate_s_csk:
     - what: circle
       where: m2_plate_s
@@ -643,10 +639,6 @@ outlines:
   m2_plate_n_hole:
     - what: circle
       where: m2_plate_n
-      radius: 1.1
-  m2_plate_ne_hole:
-    - what: circle
-      where: m2_plate_ne
       radius: 1.1
   m2_plate_s_hole:
     - what: circle
@@ -680,6 +672,10 @@ outlines:
     - what: circle
       where: m2_mcu_n
       radius: 2.0
+  m2_mcu_nw_csk:
+    - what: circle
+      where: m2_mcu_nw
+      radius: 2.0
   m2_mcu_s_csk:
     - what: circle
       where: m2_mcu_s
@@ -688,6 +684,10 @@ outlines:
   m2_mcu_n_hole:
     - what: circle
       where: m2_mcu_n
+      radius: 1.1
+  m2_mcu_nw_hole:
+    - what: circle
+      where: m2_mcu_nw
       radius: 1.1
   m2_mcu_s_hole:
     - what: circle
@@ -742,11 +742,19 @@ outlines:
         - ref: mcu_board
           shift: [-11, -28.7]
 
+  mcu_cover_nw_pad:
+    - what: circle
+      where: m2_mcu_nw
+      radius: 4.0
+
   mcu_cover_block:
     - what: outline
       name: mcu_cover_shape
       expand: 2.5
       fillet: 2
+    - what: outline
+      name: mcu_cover_nw_pad
+      operation: add
 
   mcu_cover_solid:
     - what: outline
