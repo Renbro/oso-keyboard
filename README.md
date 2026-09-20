@@ -7,7 +7,7 @@ A functional beast over a sleek beauty
 - 4×6 with 5-key thumb cluster
 - Very low profile due to hotswap and bumper cutouts
 - 10×10mm 5-way navigation switch
-- 300 mAh battery
+- 400 mAh battery
 - Aggressive splay on every finger
 - Aggressive stagger on every column
 - Wired (TRRS) and nice!view possible
@@ -25,6 +25,8 @@ A functional beast over a sleek beauty
 - 2× S2B-PH-K-S (optional)
 - 2× MSK12C02 (power switch)
 - 2× C&K KMS231G LFS (reset button)
+- 4× Omron B3F-4050 (1.27 N / 130 gf, ivory) or B3F-4055 (2.55 N / 260 gf, yellow)
+- 4× Omron B32-13x0 key top (ivory B32-1300, black B32-1310, orange B32-1320, yellow B32-1330, blue B32-1340, green B32-1350, white B32-1360, red B32-1380)
 - 16× M2 × 3 mm heat-set inserts
 - 16× M2 × 8 mm screws
 - 16× 8mm rubber feet (3M SJ-5076 recommended)
@@ -33,9 +35,8 @@ I recommend Ambients Silent switches and MBK keycaps.
 
 ## To do
 
-- Expand case for a battery pocket
-- Utility switch type check
 - Five-way switch type check
+- Expand case for a battery pocket
 - Complete MCU cover with  port cutouts
 - nice!view case opening
 
