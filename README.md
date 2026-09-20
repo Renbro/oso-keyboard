@@ -1,6 +1,6 @@
 # oso-keyboard
 
-A functional beast over a sleek beauty
+Not a sleek beauty, but a functional beast.
 
 - Wireless split ergo (ZMK)
 - Choc v1 hotswap

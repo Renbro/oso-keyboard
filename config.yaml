@@ -194,7 +194,7 @@ points:
     mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [25, 19]
+        shift: [25, 21]
       columns:
         c1:
           key:
