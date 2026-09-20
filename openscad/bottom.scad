@@ -1,20 +1,21 @@
 $fn = 64;
 dxf = "../output/outlines";
 side = "left";
+names = ["n", "s"];
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 
-module mcu_cone() {
+module mcu_cone(name) {
     hull() {
-        linear_extrude(0.02) o("m2_mcu_csk");
-        translate([0, 0, 1.2]) linear_extrude(0.02) o("m2_mcu_hole");
+        linear_extrude(0.02) o(str("m2_mcu_", name, "_csk"));
+        translate([0, 0, 1.2]) linear_extrude(0.02) o(str("m2_mcu_", name, "_hole"));
     }
 }
 
 module part() {
     difference() {
         import("../cases/bottom_left_raw.stl", convexity = 12);
-        mcu_cone();
+        for (n = names) mcu_cone(n);
     }
 }
 

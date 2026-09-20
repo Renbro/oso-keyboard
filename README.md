@@ -25,9 +25,9 @@ A functional beast over a sleek beauty
 - 2× S2B-PH-K-S (optional)
 - 2× MSK12C02 (power switch)
 - 2× C&K KMS231G LFS (reset button)
-- 14× M2 × 3 mm heat-set inserts
-- 14× M2 × 8 mm screws
-- 18× 8mm rubber feet (3M SJ-5076 recommended)
+- 16× M2 × 3 mm heat-set inserts
+- 16× M2 × 8 mm screws
+- 16× 8mm rubber feet (3M SJ-5076 recommended)
 
 I recommend Ambients Silent switches and MBK keycaps.
 
@@ -37,7 +37,6 @@ I recommend Ambients Silent switches and MBK keycaps.
 - Utility switch type check
 - Check five-way position
 - MCU cover south slope, gradually over the TRRS
-- Add southeast screw
 - Complete MCU cover with  port cutouts
 - Wired and nice!view case and firmware
 
