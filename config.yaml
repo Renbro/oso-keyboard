@@ -505,14 +505,34 @@ outlines:
       size: [13.8, 13.8]
 
   utility_button_hole:
+    - what: circle
+      where: /^utility_button_/
+      radius: 2.5
     - what: rectangle
       where: /^utility_button_/
-      size: [7, 7]
+      size: [2.2, 7]
+      adjust:
+        shift: [6.25, 0]
+    - what: rectangle
+      where: /^utility_button_/
+      size: [2.2, 7]
+      adjust:
+        shift: [-6.25, 0]
 
   utility_button_pocket:
+    - what: circle
+      where: /^utility_button_/
+      radius: 2.5
     - what: rectangle
       where: /^utility_button_/
-      size: [8, 8]
+      size: [2.4, 8]
+      adjust:
+        shift: [6.25, 0]
+    - what: rectangle
+      where: /^utility_button_/
+      size: [2.4, 8]
+      adjust:
+        shift: [-6.25, 0]
 
   switch_rebates_upper:
     - what: rectangle
