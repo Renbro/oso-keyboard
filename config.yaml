@@ -388,79 +388,79 @@ outlines:
           shift: [13, 11]
         # bottom-right
         - ref: thumb_t5
-          shift: [13, -9]
+          shift: [13, -10]
         - ref: thumb_t5
-          shift: [6, -9]
+          shift: [6, -10]
         - ref: thumb_t5
-          shift: [4, -9]
+          shift: [4, -10]
         - ref: thumb_t5
-          shift: [2, -9]
+          shift: [2, -10]
         - ref: thumb_t5
-          shift: [0, -9]
+          shift: [0, -10]
         - ref: thumb_t5
-          shift: [-2, -9]
+          shift: [-2, -10]
         - ref: thumb_t5
-          shift: [-4, -9]
+          shift: [-4, -10]
         - ref: thumb_t5
-          shift: [-6, -9]
+          shift: [-6, -10]
         - ref: thumb_t4
-          shift: [6, -9]
+          shift: [6, -10]
         - ref: thumb_t4
-          shift: [4, -9]
+          shift: [4, -10]
         - ref: thumb_t4
-          shift: [2, -9]
+          shift: [2, -10]
         - ref: thumb_t4
-          shift: [0, -9]
+          shift: [0, -10]
         - ref: thumb_t4
-          shift: [-2, -9]
+          shift: [-2, -10]
         - ref: thumb_t4
-          shift: [-4, -9]
+          shift: [-4, -10]
         - ref: thumb_t4
-          shift: [-6, -9]
+          shift: [-6, -10]
         - ref: thumb_t3
-          shift: [6, -9]
+          shift: [6, -10]
         - ref: thumb_t3
-          shift: [4, -9]
+          shift: [4, -10]
         - ref: thumb_t3
-          shift: [2, -9]
+          shift: [2, -10]
         - ref: thumb_t3
-          shift: [0, -9]
+          shift: [0, -10]
         - ref: thumb_t3
-          shift: [-2, -9]
+          shift: [-2, -10]
         - ref: thumb_t3
-          shift: [-4, -9]
+          shift: [-4, -10]
         - ref: thumb_t3
-          shift: [-6, -9]
+          shift: [-6, -10]
         - ref: thumb_t2
-          shift: [6, -9]
+          shift: [6, -10]
         - ref: thumb_t2
-          shift: [4, -9]
+          shift: [4, -10]
         - ref: thumb_t2
-          shift: [2, -9]
+          shift: [2, -10]
         - ref: thumb_t2
-          shift: [0, -9]
+          shift: [0, -10]
         - ref: thumb_t2
-          shift: [-2, -9]
+          shift: [-2, -10]
         - ref: thumb_t2
-          shift: [-4, -9]
+          shift: [-4, -10]
         - ref: thumb_t2
-          shift: [-6, -9]
+          shift: [-6, -10]
         - ref: thumb_t1
-          shift: [6, -9]
+          shift: [6, -10]
         - ref: thumb_t1
-          shift: [4, -9]
+          shift: [4, -10]
         - ref: thumb_t1
-          shift: [2, -9]
+          shift: [2, -10]
         - ref: thumb_t1
-          shift: [0, -9]
+          shift: [0, -10]
         - ref: thumb_t1
-          shift: [-2, -9]
+          shift: [-2, -10]
         - ref: thumb_t1
-          shift: [-4, -9]
+          shift: [-4, -10]
         - ref: thumb_t1
-          shift: [-6, -9]
+          shift: [-6, -10]
         - ref: thumb_t1
-          shift: [-11.5, -9]
+          shift: [-11.5, -10]
         - ref: thumb_t1
           shift: [-14, 4.5]
         # bottom-left
