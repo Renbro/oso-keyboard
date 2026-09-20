@@ -293,17 +293,6 @@ points:
             height: 4
             name: m2_mcu_n
 
-    m2_mcu_nw:
-      anchor:
-        ref: mcu_board
-        shift: [-11.2, 19]
-      columns:
-        c1:
-          key:
-            width: 4
-            height: 4
-            name: m2_mcu_nw
-
     m2_mcu_s:
       anchor:
         ref: display
@@ -371,8 +360,6 @@ outlines:
           shift: [-9, 17]
         - ref: matrix_inner_num
           shift: [-7, 12]
-        - ref: m2_mcu_nw
-          shift: [3, 4]
         - ref: mcu_board
           shift: [-8.5, 16.7]
         # top-right
@@ -693,10 +680,6 @@ outlines:
     - what: circle
       where: m2_mcu_n
       radius: 2.0
-  m2_mcu_nw_csk:
-    - what: circle
-      where: m2_mcu_nw
-      radius: 2.0
   m2_mcu_s_csk:
     - what: circle
       where: m2_mcu_s
@@ -705,10 +688,6 @@ outlines:
   m2_mcu_n_hole:
     - what: circle
       where: m2_mcu_n
-      radius: 1.1
-  m2_mcu_nw_hole:
-    - what: circle
-      where: m2_mcu_nw
       radius: 1.1
   m2_mcu_s_hole:
     - what: circle

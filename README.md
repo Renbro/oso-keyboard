@@ -27,8 +27,8 @@ Not a sleek beauty, but a functional beast.
 - 2× C&K KMS231G LFS (reset button)
 - 4× Omron B3F-4050 (1.27 N / 130 gf, ivory) or B3F-4055 (2.55 N / 260 gf, yellow)
 - 4× Omron B32-13x0 key top (ivory B32-1300, black B32-1310, orange B32-1320, yellow B32-1330, blue B32-1340, green B32-1350, white B32-1360, red B32-1380)
-- 16× M2 × 3 mm heat-set inserts
-- 16× M2 × 8 mm countersunk screws (DIN 7991, conical head)
+- 14× M2 × 3 mm heat-set inserts
+- 14× M2 × 8 mm countersunk screws (DIN 7991, conical head)
 - 16× 8mm rubber feet (3M SJ-5076 recommended)
 
 I recommend Ambients Silent switches and MBK keycaps.

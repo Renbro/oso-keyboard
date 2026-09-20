@@ -1,7 +1,7 @@
 $fn = 64;
 dxf = "../output/outlines";
 side = "left";
-names = ["n", "nw", "s"];
+names = ["n", "s"];
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 
