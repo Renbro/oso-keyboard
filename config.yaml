@@ -112,7 +112,7 @@ points:
         c1:
           key:
             name: fiveway
-            row_net: ROW6
+            row_net: ROW5
 
     fiveway_d_left_top_zone:
       anchor:
@@ -123,7 +123,7 @@ points:
         c1:
           key:
             name: fiveway_d_left_top
-            row_net: ROW6
+            row_net: ROW5
 
     fiveway_d_left_bottom_zone:
       anchor:
@@ -134,7 +134,7 @@ points:
         c1:
           key:
             name: fiveway_d_left_bottom
-            row_net: ROW6
+            row_net: ROW5
 
     fiveway_d_bottom_left_zone:
       anchor:
@@ -144,7 +144,7 @@ points:
         c1:
           key:
             name: fiveway_d_bottom_left
-            row_net: ROW6
+            row_net: ROW5
 
     fiveway_d_bottom_right_zone:
       anchor:
@@ -154,7 +154,7 @@ points:
         c1:
           key:
             name: fiveway_d_bottom_right
-            row_net: ROW6
+            row_net: ROW5
 
     fiveway_d_right_zone:
       anchor:
@@ -165,7 +165,7 @@ points:
         c1:
           key:
             name: fiveway_d_right
-            row_net: ROW6
+            row_net: ROW5
 
     utility_button_ring_zone:
       anchor:
@@ -175,8 +175,8 @@ points:
         c1:
           key:
             name: utility_button_ring
-            column_net: COL2
-            row_net: ROW5
+            column_net: COL5
+            row_net: ROW4
 
     utility_button_middle_zone:
       anchor:
@@ -186,7 +186,7 @@ points:
         c1:
           key:
             name: utility_button_middle
-            column_net: COL3
+            column_net: COL5
             row_net: ROW5
 
     mcu:
@@ -864,7 +864,7 @@ pcbs:
         where: /^fiveway_d_/
         params:
           from: FIVEWAY_COM
-          to: ROW6
+          to: ROW5
           reversible: false
           include_tht: false
       mcu:
@@ -885,7 +885,6 @@ pcbs:
           P9: COL4
           P10: COL5
           P20: ROW5
-          P19: ROW6
           P16: MOSI
           P15: SCK
           P21: CS
