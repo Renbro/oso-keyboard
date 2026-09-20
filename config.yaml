@@ -578,7 +578,7 @@ outlines:
       where: mcu_board
       radius: 4.5
       adjust:
-        shift: [14, -29]
+        shift: [18, -26]
     - what: circle
       where: thumb_t5
       radius: 4.5
