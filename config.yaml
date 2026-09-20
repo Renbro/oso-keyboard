@@ -107,7 +107,7 @@ points:
     fiveway_zone:
       anchor:
         ref: matrix_inner_bottom
-        shift: [20, -3.5]
+        shift: [20.5, -5]
         rotate: -23
       columns:
         c1:
@@ -331,9 +331,9 @@ outlines:
       points:
         # top-left
         - ref: matrix_outer_num
-          shift: [-10.5, 13.5]
+          shift: [-10.5, 15.8]
         - ref: matrix_ring_num
-          shift: [-10, -5]
+          shift: [-10, -2.7]
         - ref: matrix_ring_num
           shift: [-10, 9]
         - ref: matrix_ring_num
@@ -341,24 +341,26 @@ outlines:
         - ref: matrix_ring_num
           shift: [5, 20.2]
         - ref: matrix_middle_num
-          shift: [10, 12]
+          shift: [9, 12]
         - ref: matrix_middle_num
-          shift: [13, 4]
+          shift: [12, 4]
         - ref: m2_plate_ne
           shift: [2, 4]
         - ref: matrix_inner_num
-          shift: [8, 12]
+          shift: [0, 10.5]
+        - ref: matrix_inner_num
+          shift: [8, 10.5]
         - ref: mcu_board
-          shift: [-14, 16.7]
+          shift: [-12, 16.7]
         # top-right
         - ref: mcu_board
           shift: [16, 16.7]
         - ref: mcu_board
-          shift: [16, -32]
+          shift: [16, -31.2]
         - ref: mcu_board
-          shift: [5, -32]
+          shift: [7, -31.2]
         - ref: mcu_board
-          shift: [5, -50]
+          shift: [7, -52]
         - ref: thumb_t5
           shift: [13, 11]
         # bottom-right
@@ -540,7 +542,7 @@ outlines:
       where: matrix_outer_num
       radius: 4.5
       adjust:
-        shift: [-8, 14]
+        shift: [-7.5, 14.7]
     - what: circle
       where: matrix_middle_num
       radius: 4.5
