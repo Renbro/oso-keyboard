@@ -170,7 +170,8 @@ points:
     utility_button_ring_zone:
       anchor:
         ref: matrix_ring_bottom
-        shift: [0, -15]
+        shift: [0, -17]
+        rotate: 90
       columns:
         c1:
           key:
@@ -181,7 +182,8 @@ points:
     utility_button_middle_zone:
       anchor:
         ref: matrix_middle_bottom
-        shift: [0, -15]
+        shift: [0, -17]
+        rotate: 90
       columns:
         c1:
           key:
@@ -988,7 +990,7 @@ pcbs:
           hole_size: 2.2
           hole_drill: 2.2
       utility_buttons:
-        what: button
+        what: b3f_4050
         where: /^utility_button_/
         params:
           from: "{{colrow}}"
