@@ -36,7 +36,6 @@ I recommend Ambients Silent switches and MBK keycaps.
 - Expand case for a battery pocket
 - Utility switch type check
 - Five-way switch type check
-- MCU cover south slope, gradually over the TRRS
 - Complete MCU cover with  port cutouts
 - nice!view case opening
 

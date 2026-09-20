@@ -192,7 +192,7 @@ points:
     mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [25, 24]
+        shift: [25, 19]
       columns:
         c1:
           key:
@@ -215,7 +215,7 @@ points:
     reset_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [14, -15]
+        shift: [17.5, -21]
         rotate: 270
       columns:
         c1:
@@ -227,7 +227,7 @@ points:
     power_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [14.15, -1.5]
+        shift: [17.65, -7.5]
         rotate: 0
       columns:
         c1:
@@ -250,8 +250,7 @@ points:
     trrs:
       anchor:
         ref: display
-        shift: [15.7, -22.7]
-        rotate: 270
+        shift: [13.7, 18.4]
       columns:
         c1:
           key:
@@ -284,7 +283,7 @@ points:
     m2_mcu_n:
       anchor:
         ref: mcu_board
-        shift: [13.5, 7]
+        shift: [14.5, 0]
       columns:
         c1:
           key:
@@ -306,7 +305,7 @@ points:
     m2_mcu_s:
       anchor:
         ref: display
-        shift: [-7, -22.5]
+        shift: [0, -22.5]
       columns:
         c1:
           key:
@@ -369,20 +368,20 @@ outlines:
         - ref: matrix_inner_num
           shift: [-9, 17]
         - ref: matrix_inner_num
-          shift: [-7, 13]
+          shift: [-7, 12]
         - ref: m2_mcu_nw
           shift: [3, 4]
         - ref: mcu_board
           shift: [-8.5, 16.7]
         # top-right
         - ref: mcu_board
-          shift: [16, 16.7]
+          shift: [19.5, 16.7]
         - ref: mcu_board
-          shift: [16, -31.2]
+          shift: [19.5, -28]
         - ref: mcu_board
-          shift: [7, -31.2]
+          shift: [9, -28]
         - ref: mcu_board
-          shift: [7, -52]
+          shift: [9, -52]
         - ref: thumb_t5
           shift: [13, 11]
         # bottom-right
@@ -738,9 +737,9 @@ outlines:
         - ref: mcu_board
           shift: [20, 23]
         - ref: mcu_board
-          shift: [20, -28.7]
+          shift: [20, -25.5]
         - ref: mcu_board
-          shift: [-13, -28.7]
+          shift: [-13, -25.5]
 
   mcu_cover_block:
     - what: outline
