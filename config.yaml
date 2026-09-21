@@ -217,7 +217,7 @@ points:
     reset_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [17.5, -7.5]
+        shift: [16.5, -7.5]
         rotate: 270
       columns:
         c1:
@@ -252,7 +252,7 @@ points:
     trrs:
       anchor:
         ref: display
-        shift: [13.7, 18.4]
+        shift: [13.5, 18.4]
       columns:
         c1:
           key:
@@ -285,7 +285,7 @@ points:
     m2_mcu_n:
       anchor:
         ref: mcu_board
-        shift: [14.5, 0]
+        shift: [14, 0]
       columns:
         c1:
           key:
@@ -361,14 +361,14 @@ outlines:
         - ref: matrix_inner_num
           shift: [-7, 12]
         - ref: mcu_board
-          shift: [-13, 23]
+          shift: [-16, 23]
         - ref: mcu_board
-          shift: [-11, 16.7]
+          shift: [-13.5, 16.7]
         # top-right
         - ref: mcu_board
-          shift: [19.5, 16.7]
+          shift: [18.5, 16.7]
         - ref: mcu_board
-          shift: [19.5, -14]
+          shift: [18.5, -14]
         - ref: mcu_board
           shift: [9, -18]
         - ref: mcu_board
@@ -736,13 +736,13 @@ outlines:
     - what: polygon
       points:
         - ref: mcu_board
-          shift: [-13, 23]
+          shift: [-12, 23]
         - ref: mcu_board
           shift: [20, 23]
         - ref: mcu_board
           shift: [20, -21.5]
         - ref: mcu_board
-          shift: [-13, -21.5]
+          shift: [-12, -21.5]
 
   mcu_cover_block:
     - what: outline
