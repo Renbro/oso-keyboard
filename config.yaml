@@ -104,6 +104,73 @@ points:
             column_net: COL4
             row_net: ROW4
 
+    mcu:
+      anchor:
+        ref: matrix_inner_home
+        shift: [25, 21]
+      columns:
+        c1:
+          key:
+            width: 18
+            height: 33.5
+            name: mcu_board
+
+    display:
+      anchor:
+        ref: mcu_board
+        shift: [0, -1.9]
+      columns:
+        c1:
+          key:
+            name: display
+            width: 14
+            height: 36
+
+    trrs:
+      anchor:
+        ref: display
+        shift: [13.5, 18.4]
+      columns:
+        c1:
+          key:
+            name: trrs
+            width: 14
+            height: 6
+
+    reset_switch_zone:
+      anchor:
+        ref: mcu_board
+        shift: [16.5, -7.5]
+        rotate: 270
+      columns:
+        c1:
+          key:
+            name: reset_switch
+            width: 8
+            height: 4
+
+    m2_mcu_n:
+      anchor:
+        ref: mcu_board
+        shift: [14, 0]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_mcu_n
+
+    m2_mcu_s:
+      anchor:
+        ref: display
+        shift: [-11, -18]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_mcu_s
+
     fiveway_zone:
       anchor:
         ref: matrix_inner_bottom
@@ -167,6 +234,30 @@ points:
             name: fiveway_d_bottom_right
             row_net: ROW5
 
+    power_switch_zone:
+      anchor:
+        ref: matrix_middle_num
+        shift: [-15.5, 10.15]
+        rotate: 90
+      columns:
+        c1:
+          key:
+            name: power_switch
+            width: 12
+            height: 4
+
+    bat_jst:
+      anchor:
+        ref: matrix_ring_num
+        shift: [3.5, 16.15]
+        rotate: 270
+      columns:
+        c1:
+          key:
+            width: 8
+            height: 6
+            name: bat_jst
+
     utility_button_ring_zone:
       anchor:
         ref: matrix_ring_bottom
@@ -191,75 +282,6 @@ points:
             column_net: COL5
             row_net: ROW5
 
-    mcu:
-      anchor:
-        ref: matrix_inner_home
-        shift: [25, 21]
-      columns:
-        c1:
-          key:
-            width: 18
-            height: 33.5
-            name: mcu_board
-
-    bat_jst:
-      anchor:
-        ref: matrix_ring_num
-        shift: [3.5, 16.15]
-        rotate: 270
-      columns:
-        c1:
-          key:
-            width: 8
-            height: 6
-            name: bat_jst
-
-    reset_switch_zone:
-      anchor:
-        ref: mcu_board
-        shift: [16.5, -7.5]
-        rotate: 270
-      columns:
-        c1:
-          key:
-            name: reset_switch
-            width: 8
-            height: 4
-
-    power_switch_zone:
-      anchor:
-        ref: matrix_middle_num
-        shift: [-15.5, 10.15]
-        rotate: 90
-      columns:
-        c1:
-          key:
-            name: power_switch
-            width: 12
-            height: 4
-
-    display:
-      anchor:
-        ref: mcu_board
-        shift: [0, -1.9]
-      columns:
-        c1:
-          key:
-            name: display
-            width: 14
-            height: 36
-
-    trrs:
-      anchor:
-        ref: display
-        shift: [13.5, 18.4]
-      columns:
-        c1:
-          key:
-            name: trrs
-            width: 14
-            height: 6
-
     m2_plate_nw:
       anchor:
         ref: matrix_outer_num
@@ -281,28 +303,6 @@ points:
             width: 4
             height: 4
             name: m2_plate_n
-
-    m2_mcu_n:
-      anchor:
-        ref: mcu_board
-        shift: [14, 0]
-      columns:
-        c1:
-          key:
-            width: 4
-            height: 4
-            name: m2_mcu_n
-
-    m2_mcu_s:
-      anchor:
-        ref: display
-        shift: [-11, -18]
-      columns:
-        c1:
-          key:
-            width: 4
-            height: 4
-            name: m2_mcu_s
 
     m2_plate_s:
       anchor:
@@ -880,16 +880,6 @@ pcbs:
           choc_v1_support: true
           choc_v2_support: false
           include_corner_marks: true
-      fiveway:
-        what: fiveway_10mm
-        where: fiveway
-        params:
-          COM: FIVEWAY_COM
-          CENTER: COL0
-          UP: COL1
-          DOWN: COL2
-          LEFT: COL3
-          RIGHT: COL4
       diode:
         what: ceoloide/diode_tht_sod123
         where: [/matrix_/, /^thumb_/]
@@ -900,24 +890,6 @@ pcbs:
           include_tht: false
         adjust:
           shift: [0, -3]
-      diode_utility:
-        what: ceoloide/diode_tht_sod123
-        where: /^utility_button_/
-        params:
-          from: "{{colrow}}"
-          to: "{{row_net}}"
-          reversible: false
-          include_tht: false
-        adjust:
-          shift: [0, -4]
-      diode_fiveway:
-        what: ceoloide/diode_tht_sod123
-        where: /^fiveway_d_/
-        params:
-          from: FIVEWAY_COM
-          to: ROW5
-          reversible: false
-          include_tht: false
       mcu:
         what: ceoloide/mcu_nice_nano
         where: mcu_board
@@ -925,22 +897,40 @@ pcbs:
           reverse_mount: true
           reversible: false
           P0: ROW0
+          P0_label: P0
           P1: ROW1
+          P1_label: P1
           P2: ROW2
+          P2_label: P2
           P3: ROW3
+          P3_label: P3
           P4: ROW4
+          P4_label: P4
           P5: COL0
+          P5_label: P5
           P6: COL1
+          P6_label: P6
           P7: COL2
+          P7_label: P7
           P8: COL3
+          P8_label: P8
           P9: COL4
+          P9_label: P9
           P10: COL5
+          P10_label: P10
           P20: ROW5
+          P20_label: P20
           P16: MOSI
+          P16_label: P16
           P15: SCK
+          P15_label: P15
           P21: CS
+          P21_label: P21
           P18: UART_TX
+          P18_label: P18
           P14: UART_RX
+          P14_label: P14
+          P19_label: P19
       display:
         what: ceoloide/display_nice_view
         where: display
@@ -960,39 +950,67 @@ pcbs:
           SL: GND
           R2: UART_TX
           R1: UART_RX
-      jst:
-        what: ceoloide/battery_connector_jst_ph_2
-        where: bat_jst
-        params:
-          BAT_P: BAT_P
-          BAT_N: GND
-      power:
-        what: ceoloide/power_switch_smd_side
-        where: power_switch
-        params:
-          from: BAT_P
-          to: RAW
       reset:
         what: ceoloide/reset_switch_smd_side
         where: reset_switch
         params:
           from: RST
           to: GND
-      m2_plate:
-        what: ceoloide/mounting_hole_npth
-        where: /^m2_plate_/
-        params:
-          hole_size: 2.2
-          hole_drill: 2.2
       m2_mcu:
         what: ceoloide/mounting_hole_npth
         where: /^m2_mcu_/
         params:
           hole_size: 2.2
           hole_drill: 2.2
+      fiveway:
+        what: fiveway_10mm
+        where: fiveway
+        params:
+          COM: FIVEWAY_COM
+          CENTER: COL0
+          UP: COL1
+          DOWN: COL2
+          LEFT: COL3
+          RIGHT: COL4
+      diode_fiveway:
+        what: ceoloide/diode_tht_sod123
+        where: /^fiveway_d_/
+        params:
+          from: FIVEWAY_COM
+          to: ROW5
+          reversible: false
+          include_tht: false
+      power:
+        what: ceoloide/power_switch_smd_side
+        where: power_switch
+        params:
+          from: BAT_P
+          to: RAW
+      jst:
+        what: ceoloide/battery_connector_jst_ph_2
+        where: bat_jst
+        params:
+          BAT_P: BAT_P
+          BAT_N: GND
       utility_buttons:
         what: b3f_4050
         where: /^utility_button_/
         params:
           from: "{{colrow}}"
           to: "{{column_net}}"
+      diode_utility:
+        what: ceoloide/diode_tht_sod123
+        where: /^utility_button_/
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+          reversible: false
+          include_tht: false
+        adjust:
+          shift: [0, -4]
+      m2_plate:
+        what: ceoloide/mounting_hole_npth
+        where: /^m2_plate_/
+        params:
+          hole_size: 2.2
+          hole_drill: 2.2
