@@ -370,7 +370,7 @@ outlines:
         - ref: mcu_board
           shift: [19.5, -14]
         - ref: mcu_board
-          shift: [9, -24]
+          shift: [9, -18]
         - ref: mcu_board
           shift: [9, -52]
         - ref: thumb_t5
