@@ -118,7 +118,7 @@ points:
     fiveway_d_top_zone:
       anchor:
         ref: fiveway
-        shift: [0, 8.5]
+        shift: [0, 6.65]
       columns:
         c1:
           key:
