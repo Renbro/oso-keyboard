@@ -29,7 +29,7 @@ Not a sleek beauty, but a functional beast.
 - 4× Omron B32-13x0 key top (ivory B32-1300, black B32-1310, orange B32-1320, yellow B32-1330, blue B32-1340, green B32-1350, white B32-1360, red B32-1380)
 - 14× M2 × 3 mm heat-set inserts
 - 14× M2 × 8 mm countersunk screws (DIN 7991, conical head)
-- 16× 8mm rubber feet (3M SJ-5076 recommended)
+- 24× 8mm rubber feet (3M SJ-5076 recommended)
 
 I recommend Ambients Silent switches and MBK keycaps.
 
