@@ -3,6 +3,13 @@ units:
   ky: cy
   px: kx + 4
   py: ky + 4
+  plate_h: 1.8
+  cover_h: 7.2
+  bottom_floor: 3
+  pcb_pocket: 2
+  bottom_h: bottom_floor + pcb_pocket + plate_h + cover_h
+  cavity_h: pcb_pocket + plate_h + cover_h
+  thumb_cut_h: bottom_h
 
 points:
   key:
@@ -774,6 +781,33 @@ outlines:
       name: case_outer_raw
       fillet: 2
 
+  thumb_south_arc:
+    - what: rectangle
+      where: /^thumb_/
+      size: [24, 18]
+      adjust:
+        shift: [0, -14]
+    - what: rectangle
+      where: thumb_t5
+      size: [16, 16]
+      adjust:
+        shift: [11, -14]
+    - what: rectangle
+      where: thumb_t1
+      size: [16, 16]
+      adjust:
+        shift: [-11, -14]
+
+  thumb_south_walls:
+    - what: outline
+      name: case_outer
+    - what: outline
+      name: case_inner
+      operation: subtract
+    - what: outline
+      name: thumb_south_arc
+      operation: intersect
+
   mcu_cover_shape:
     - what: polygon
       points:
@@ -814,11 +848,16 @@ cases:
   bottom:
     - what: outline
       name: case_outer
-      extrude: 5
+      extrude: bottom_h
     - what: outline
       name: case_inner
-      extrude: 2
-      shift: [0, 0, 3]
+      extrude: cavity_h
+      shift: [0, 0, bottom_floor]
+      operation: subtract
+    - what: outline
+      name: thumb_south_walls
+      extrude: thumb_cut_h
+      shift: [0, 0, plate_h]
       operation: subtract
     - what: outline
       name: socket_pockets
