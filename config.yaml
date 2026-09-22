@@ -784,7 +784,7 @@ outlines:
   thumb_south_arc:
     - what: rectangle
       where: /^thumb_/
-      size: [24, 18]
+      size: [23, 18]
       adjust:
         shift: [0, -14]
     - what: rectangle
@@ -807,6 +807,20 @@ outlines:
     - what: outline
       name: thumb_south_arc
       operation: intersect
+
+  thumb_fillet_east:
+    - what: rectangle
+      where: thumb_t5
+      size: [36, 28]
+      adjust:
+        shift: [8, -10]
+
+  thumb_fillet_west:
+    - what: rectangle
+      where: thumb_t1
+      size: [36, 28]
+      adjust:
+        shift: [-8, -10]
 
   mcu_cover_shape:
     - what: polygon

@@ -2,6 +2,8 @@ $fn = 64;
 dxf = "../output/outlines";
 side = "left";
 names = ["n", "s"];
+bottom_h = 14;
+wall_fillet = 3;
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 
@@ -12,9 +14,62 @@ module mcu_cone(name) {
     }
 }
 
+module tall_wall_xy() {
+    difference() {
+        o("case_outer");
+        o("case_inner");
+        o("thumb_south_walls");
+    }
+}
+
+module fillet_clip() {
+    union() {
+        o("thumb_fillet_east");
+        o("thumb_fillet_west");
+    }
+}
+
+module fillet_xy() {
+    intersection() {
+        offset(delta = wall_fillet + 0.2) o("thumb_south_walls");
+        offset(delta = 0.5) tall_wall_xy();
+        fillet_clip();
+    }
+}
+
+module fillet_rabbet() {
+    translate([0, 0, bottom_h - wall_fillet])
+        linear_extrude(wall_fillet + 0.1)
+            fillet_xy();
+}
+
+module fillet_keep() {
+    r = wall_fillet;
+    intersection() {
+        translate([0, 0, bottom_h - r])
+            minkowski() {
+                linear_extrude(0.02)
+                    intersection() {
+                        difference() {
+                            offset(delta = r + 0.03) o("thumb_south_walls");
+                            offset(delta = r - 0.03) o("thumb_south_walls");
+                        }
+                        offset(delta = 0.5) tall_wall_xy();
+                        fillet_clip();
+                    }
+                sphere(r = r, $fn = 64);
+            }
+        fillet_rabbet();
+    }
+}
+
 module part() {
     difference() {
         import("../cases/bottom_left_raw.stl", convexity = 12);
+        difference() {
+            fillet_rabbet();
+            fillet_keep();
+        }
         for (n = names) mcu_cone(n);
     }
 }
