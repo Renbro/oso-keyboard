@@ -897,51 +897,25 @@ pcbs:
           reverse_mount: true
           reversible: false
           P0: ROW0
-          P0_label: P0
           P1: ROW1
-          P1_label: P1
           P2: ROW2
-          P2_label: P2
           P3: ROW3
-          P3_label: P3
           P4: ROW4
-          P4_label: P4
           P5: COL0
-          P5_label: P5
           P6: COL1
-          P6_label: P6
           P7: COL2
-          P7_label: P7
           P8: COL3
-          P8_label: P8
           P9: COL4
-          P9_label: P9
           P10: COL5
-          P10_label: P10
           P20: ROW5
-          P20_label: P20
           P16: MOSI
-          P16_label: P16
           P15: SCK
-          P15_label: P15
           P21: CS
-          P21_label: P21
           P18: UART_TX
-          P18_label: P18
           P14: UART_RX
-          P14_label: P14
-          P19_label: P19
       display:
-        what: ceoloide/display_nice_view
+        what: header_6pin
         where: display
-        params:
-          MOSI: MOSI
-          SCK: SCK
-          VCC: VCC
-          GND: GND
-          CS: CS
-          reversible: false
-          include_traces: false
       trrs:
         what: ceoloide/trrs_pj320a
         where: trrs
