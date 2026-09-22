@@ -376,14 +376,14 @@ outlines:
           shift: [-21, 12]
         - ref: matrix_middle_num
           shift: [9, 12]
-        - ref: matrix_middle_num
-          shift: [12, 4]
+        - ref: matrix_index_num
+          shift: [-10, 10.5]
+        - ref: matrix_index_num
+          shift: [9, 10.5]
         - ref: matrix_inner_num
-          shift: [-9, 17]
+          shift: [-6, 10.5]
         - ref: matrix_inner_num
-          shift: [-7, 12]
-        - ref: mcu_board
-          shift: [-16, 23]
+          shift: [9, 10.5]
         - ref: mcu_board
           shift: [-13.5, 16.7]
         # top-right
@@ -392,7 +392,7 @@ outlines:
         - ref: mcu_board
           shift: [18.5, -14]
         - ref: mcu_board
-          shift: [9, -18]
+          shift: [9, -22]
         - ref: mcu_board
           shift: [9, -52]
         - ref: thumb_t5
@@ -473,7 +473,7 @@ outlines:
         - ref: thumb_t1
           shift: [-11.5, -10]
         - ref: thumb_t1
-          shift: [-14, 4.5]
+          shift: [-11.5, 4.5]
         # bottom-left
         - ref: matrix_outer_bottom
           shift: [-10.5, -10]
