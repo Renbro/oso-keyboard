@@ -4,6 +4,10 @@ side = "left";
 names = ["n", "s"];
 bottom_h = 14;
 wall_fillet = 3;
+mcu_port_keep_h = 6;
+usb_cut_h = 5.2;
+trrs_cut_h = 8;
+reset_cut_h = 5.5;
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 
@@ -63,6 +67,12 @@ module fillet_keep() {
     }
 }
 
+module port_cut(name, h) {
+    translate([0, 0, mcu_port_keep_h - h / 2])
+        linear_extrude(h / 2 + 0.05)
+            o(name);
+}
+
 module part() {
     difference() {
         import("../cases/bottom_left_raw.stl", convexity = 12);
@@ -71,6 +81,9 @@ module part() {
             fillet_keep();
         }
         for (n = names) mcu_cone(n);
+        port_cut("usb_port_cut", usb_cut_h);
+        port_cut("trrs_port_cut", trrs_cut_h);
+        port_cut("reset_port_cut", reset_cut_h);
     }
 }
 

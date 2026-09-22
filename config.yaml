@@ -15,6 +15,19 @@ units:
   mcu_port_cut_h: bottom_h - mcu_port_keep_h
   top_h: plate_h + cover_h
   mcu_port_top_h: top_h - mcu_port_stub_h
+  port_cut_pad: 1
+  port_cut_through: 1
+  port_cut_depth: 16
+  usb_body_w: 9
+  usb_body_h: 3.2
+  usb_cut_w: usb_body_w + 2 * port_cut_pad
+  usb_cut_h: usb_body_h + 2 * port_cut_pad
+  trrs_body: 6
+  trrs_cut: trrs_body + 2 * port_cut_pad
+  reset_body_w: 4.7
+  reset_body_h: 3.5
+  reset_cut_w: reset_body_w + 2 * port_cut_pad
+  reset_cut_h: reset_body_h + 2 * port_cut_pad
 
 points:
   key:
@@ -849,6 +862,60 @@ outlines:
       name: mcu_port_region
       operation: intersect
 
+  mcu_port_bridge:
+    - what: outline
+      name: case_inner
+      expand: 0.5
+    - what: outline
+      name: pcb_smooth
+      operation: subtract
+    - what: outline
+      name: mcu_port_region
+      operation: intersect
+
+  usb_port_cut_raw:
+    - what: outline
+      name: mcu_port_walls
+    - what: rectangle
+      where: mcu_board
+      size: [usb_cut_w, port_cut_depth]
+      adjust:
+        shift: [0, 16.7]
+      operation: intersect
+
+  usb_port_cut:
+    - what: outline
+      name: usb_port_cut_raw
+      expand: port_cut_through
+
+  trrs_port_cut_raw:
+    - what: outline
+      name: mcu_port_walls
+    - what: rectangle
+      where: trrs
+      size: [trrs_cut, port_cut_depth]
+      operation: intersect
+
+  trrs_port_cut:
+    - what: outline
+      name: trrs_port_cut_raw
+      expand: port_cut_through
+
+  reset_port_cut_raw:
+    - what: outline
+      name: mcu_port_walls
+    - what: rectangle
+      where: reset_switch
+      size: [reset_cut_w, port_cut_depth]
+      adjust:
+        shift: [0, -2]
+      operation: intersect
+
+  reset_port_cut:
+    - what: outline
+      name: reset_port_cut_raw
+      expand: port_cut_through
+
   mcu_cover_shape:
     - what: polygon
       points:
@@ -986,6 +1053,26 @@ cases:
       name: mcu_cover_cavity
       extrude: 7.5
       shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
+      name: mcu_port_bridge
+      extrude: mcu_port_top_h
+      shift: [0, 0, mcu_port_stub_h]
+      operation: add
+    - what: outline
+      name: usb_port_cut
+      extrude: usb_cut_h / 2
+      shift: [0, 0, mcu_port_stub_h]
+      operation: subtract
+    - what: outline
+      name: trrs_port_cut
+      extrude: trrs_cut / 2
+      shift: [0, 0, mcu_port_stub_h]
+      operation: subtract
+    - what: outline
+      name: reset_port_cut
+      extrude: reset_cut_h / 2
+      shift: [0, 0, mcu_port_stub_h]
       operation: subtract
     - what: outline
       name: m2_mcu_pillar_insert
