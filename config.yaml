@@ -10,6 +10,11 @@ units:
   bottom_h: bottom_floor + pcb_pocket + plate_h + cover_h
   cavity_h: pcb_pocket + plate_h + cover_h
   thumb_cut_h: bottom_h
+  mcu_port_stub_h: 3
+  mcu_port_keep_h: bottom_floor + mcu_port_stub_h
+  mcu_port_cut_h: bottom_h - mcu_port_keep_h
+  top_h: plate_h + cover_h
+  mcu_port_top_h: top_h - mcu_port_stub_h
 
 points:
   key:
@@ -822,6 +827,28 @@ outlines:
       adjust:
         shift: [-8, -10]
 
+  mcu_port_region:
+    - what: rectangle
+      where: mcu_board
+      size: [33, 16]
+      adjust:
+        shift: [7.5, 20]
+    - what: rectangle
+      where: mcu_board
+      size: [16, 32]
+      adjust:
+        shift: [20, 4]
+
+  mcu_port_walls:
+    - what: outline
+      name: case_outer
+    - what: outline
+      name: case_inner
+      operation: subtract
+    - what: outline
+      name: mcu_port_region
+      operation: intersect
+
   mcu_cover_shape:
     - what: polygon
       points:
@@ -874,6 +901,11 @@ cases:
       shift: [0, 0, plate_h]
       operation: subtract
     - what: outline
+      name: mcu_port_walls
+      extrude: mcu_port_cut_h
+      shift: [0, 0, mcu_port_keep_h]
+      operation: subtract
+    - what: outline
       name: socket_pockets
       extrude: 2
       shift: [0, 0, 1]
@@ -916,6 +948,11 @@ cases:
       name: mcu_cover_solid
       extrude: 7.2
       shift: [0, 0, 1.8]
+      operation: add
+    - what: outline
+      name: mcu_port_walls
+      extrude: mcu_port_top_h
+      shift: [0, 0, mcu_port_stub_h]
       operation: add
     - what: outline
       name: switch_holes
