@@ -417,9 +417,9 @@ outlines:
         - ref: mcu_board
           shift: [18.5, 16.7]
         - ref: mcu_board
-          shift: [18.5, -14]
+          shift: [18.5, -15]
         - ref: mcu_board
-          shift: [9, -22]
+          shift: [9, -23]
         - ref: mcu_board
           shift: [9, -52]
         - ref: thumb_t5
@@ -850,9 +850,9 @@ outlines:
         shift: [7.5, 20]
     - what: rectangle
       where: mcu_board
-      size: [16, 32]
+      size: [16, 33]
       adjust:
-        shift: [20, 4]
+        shift: [20, 3.5]
 
   mcu_port_walls:
     - what: outline
