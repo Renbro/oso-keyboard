@@ -42,7 +42,7 @@ I recommend Ambients Silent switches and MBK keycaps.
 
 ## Source
 
-Ergogen 4.2.1, KiCad 8, [ceoloide/ergogen-footprints](https://github.com/ceoloide/ergogen-footprints), [ImStuBTW/ergogen-v4-footprints](https://github.com/ImStuBTW/ergogen-v4-footprints/tree/main).
+Ergogen 4.2.1, KiCad 8, [ceoloide/ergogen-footprints](https://github.com/ceoloide/ergogen-footprints).
 
 ## License
 

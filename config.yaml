@@ -171,6 +171,28 @@ points:
             height: 4
             name: m2_mcu_s
 
+    screw_extra_mcu_se:
+      anchor:
+        ref: reset_switch
+        shift: [6.5, -4.5]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: screw_extra_mcu_se
+
+    screw_extra_mcu_nw:
+      anchor:
+        ref: mcu_board
+        shift: [-12, 12]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: screw_extra_mcu_nw
+
     fiveway_zone:
       anchor:
         ref: matrix_inner_bottom
@@ -985,6 +1007,12 @@ pcbs:
       m2_plate:
         what: ceoloide/mounting_hole_npth
         where: /^m2_plate_/
+        params:
+          hole_size: 2.2
+          hole_drill: 2.2
+      screw_extra_mcu:
+        what: ceoloide/mounting_hole_npth
+        where: /^screw_extra_mcu_/
         params:
           hole_size: 2.2
           hole_drill: 2.2
