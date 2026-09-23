@@ -1,7 +1,7 @@
 $fn = 64;
 dxf = "../output/outlines";
 side = "left";
-names = ["n", "s"];
+names = ["n", "s", "jst"];
 bottom_h = 14;
 wall_fillet = 3;
 mcu_port_keep_h = 6;
@@ -13,8 +13,8 @@ module o(name) import(str(dxf, "/", name, ".dxf"));
 
 module mcu_cone(name) {
     hull() {
-        linear_extrude(0.02) o(str("m2_mcu_", name, "_csk"));
-        translate([0, 0, 1.2]) linear_extrude(0.02) o(str("m2_mcu_", name, "_hole"));
+        linear_extrude(0.02) o(str("m2_cover_", name, "_csk"));
+        translate([0, 0, 1.2]) linear_extrude(0.02) o(str("m2_cover_", name, "_hole"));
     }
 }
 

@@ -3,7 +3,7 @@ dxf = "../output/outlines";
 plate_h = 1.8;
 csk_h = 0.8;
 side = "left";
-names = ["nw", "n", "s", "se", "sw"];
+names = ["nw", "s", "se", "sw"];
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 

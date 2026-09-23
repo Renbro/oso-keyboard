@@ -176,7 +176,7 @@ points:
             width: 8
             height: 4
 
-    m2_mcu_n:
+    m2_cover_n:
       anchor:
         ref: mcu_board
         shift: [14, 0]
@@ -185,9 +185,9 @@ points:
           key:
             width: 4
             height: 4
-            name: m2_mcu_n
+            name: m2_cover_n
 
-    m2_mcu_s:
+    m2_cover_s:
       anchor:
         ref: display
         shift: [-11, -18]
@@ -196,7 +196,7 @@ points:
           key:
             width: 4
             height: 4
-            name: m2_mcu_s
+            name: m2_cover_s
 
     screw_extra_mcu_se:
       anchor:
@@ -286,7 +286,7 @@ points:
     power_switch_zone:
       anchor:
         ref: matrix_middle_num
-        shift: [-15.5, 10.15]
+        shift: [-18, 12.15]
         rotate: 90
       columns:
         c1:
@@ -298,7 +298,7 @@ points:
     bat_jst:
       anchor:
         ref: matrix_ring_num
-        shift: [3.5, 16.15]
+        shift: [1.14, 17]
         rotate: 270
       columns:
         c1:
@@ -342,16 +342,16 @@ points:
             height: 4
             name: m2_plate_nw
 
-    m2_plate_n:
+    m2_cover_jst:
       anchor:
         ref: matrix_middle_num
-        shift: [-12.5, 2]
+        shift: [-19, 5.5]
       columns:
         c1:
           key:
             width: 4
             height: 4
-            name: m2_plate_n
+            name: m2_cover_jst
 
     m2_plate_s:
       anchor:
@@ -398,11 +398,11 @@ outlines:
         - ref: matrix_ring_num
           shift: [-10, 9]
         - ref: matrix_ring_num
-          shift: [-3, 20.6]
+          shift: [-5.5, 21.6]
         - ref: matrix_middle_num
-          shift: [-21, 12]
+          shift: [-23.5, 14]
         - ref: matrix_middle_num
-          shift: [9, 12]
+          shift: [9, 14]
         - ref: matrix_index_num
           shift: [-10, 10.5]
         - ref: matrix_index_num
@@ -628,12 +628,12 @@ outlines:
       where: matrix_middle_num
       radius: 4.5
       adjust:
-        shift: [-28, 9]
+        shift: [-30.5, 10]
     - what: circle
       where: matrix_middle_num
       radius: 4.5
       adjust:
-        shift: [-13, 10]
+        shift: [8, 12.5]
     - what: circle
       where: mcu_board
       radius: 4.5
@@ -694,10 +694,6 @@ outlines:
     - what: circle
       where: m2_plate_nw
       radius: 2.0
-  m2_plate_n_csk:
-    - what: circle
-      where: m2_plate_n
-      radius: 2.0
   m2_plate_s_csk:
     - what: circle
       where: m2_plate_s
@@ -715,10 +711,6 @@ outlines:
     - what: circle
       where: m2_plate_nw
       radius: 1.1
-  m2_plate_n_hole:
-    - what: circle
-      where: m2_plate_n
-      radius: 1.1
   m2_plate_s_hole:
     - what: circle
       where: m2_plate_s
@@ -732,37 +724,45 @@ outlines:
       where: m2_plate_sw
       radius: 1.1
 
-  m2_mcu_pillar_outer:
+  m2_cover_pillar_outer:
     - what: circle
-      where: /^m2_mcu_/
+      where: /^m2_cover_/
       radius: 3.0
 
-  m2_mcu_pillar_insert:
+  m2_cover_pillar_insert:
     - what: circle
-      where: /^m2_mcu_/
+      where: /^m2_cover_/
       radius: 1.6
 
-  m2_mcu_hole_clear:
+  m2_cover_hole_clear:
     - what: circle
-      where: /^m2_mcu_/
+      where: /^m2_cover_/
       radius: 1.1
 
-  m2_mcu_n_csk:
+  m2_cover_n_csk:
     - what: circle
-      where: m2_mcu_n
+      where: m2_cover_n
       radius: 2.0
-  m2_mcu_s_csk:
+  m2_cover_s_csk:
     - what: circle
-      where: m2_mcu_s
+      where: m2_cover_s
+      radius: 2.0
+  m2_cover_jst_csk:
+    - what: circle
+      where: m2_cover_jst
       radius: 2.0
 
-  m2_mcu_n_hole:
+  m2_cover_n_hole:
     - what: circle
-      where: m2_mcu_n
+      where: m2_cover_n
       radius: 1.1
-  m2_mcu_s_hole:
+  m2_cover_s_hole:
     - what: circle
-      where: m2_mcu_s
+      where: m2_cover_s
+      radius: 1.1
+  m2_cover_jst_hole:
+    - what: circle
+      where: m2_cover_jst
       radius: 1.1
 
   fr4_switch_plate:
@@ -951,7 +951,43 @@ outlines:
       name: mcu_cover_shape
       operation: intersect
     - what: outline
-      name: m2_mcu_pillar_outer
+      name: m2_cover_pillar_outer
+      operation: subtract
+
+  jst_cover_shape:
+    - what: polygon
+      points:
+        - ref: matrix_middle_num
+          shift: [-33.5, 15]
+        - ref: matrix_middle_num
+          shift: [-11.5, 15]
+        - ref: matrix_middle_num
+          shift: [-11.5, 4]
+        - ref: matrix_middle_num
+          shift: [-33.5, 1.35]
+
+  jst_cover_block:
+    - what: outline
+      name: jst_cover_shape
+      expand: 2.5
+      fillet: 2
+
+  jst_cover_solid:
+    - what: outline
+      name: pcb_smooth
+    - what: outline
+      name: jst_cover_block
+      operation: intersect
+
+  jst_cover_cavity:
+    - what: outline
+      name: pcb_smooth
+      expand: 0.5
+    - what: outline
+      name: jst_cover_shape
+      operation: intersect
+    - what: outline
+      name: m2_cover_pillar_outer
       operation: subtract
 
 cases:
@@ -1004,7 +1040,7 @@ cases:
       shift: [0, 0, -0.5]
       operation: subtract
     - what: outline
-      name: m2_mcu_hole_clear
+      name: m2_cover_hole_clear
       extrude: 6
       shift: [0, 0, -0.5]
       operation: subtract
@@ -1015,6 +1051,11 @@ cases:
       extrude: 1.8
     - what: outline
       name: mcu_cover_solid
+      extrude: 7.2
+      shift: [0, 0, 1.8]
+      operation: add
+    - what: outline
+      name: jst_cover_solid
       extrude: 7.2
       shift: [0, 0, 1.8]
       operation: add
@@ -1057,6 +1098,11 @@ cases:
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
+      name: jst_cover_cavity
+      extrude: 7.5
+      shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
       name: mcu_port_bridge
       extrude: mcu_port_top_h
       shift: [0, 0, mcu_port_stub_h]
@@ -1077,7 +1123,7 @@ cases:
       shift: [0, 0, mcu_port_stub_h]
       operation: subtract
     - what: outline
-      name: m2_mcu_pillar_insert
+      name: m2_cover_pillar_insert
       extrude: 6.0
       shift: [0, 0, -1]
       operation: subtract
@@ -1151,9 +1197,9 @@ pcbs:
         params:
           from: RST
           to: GND
-      m2_mcu:
+      m2_cover:
         what: ceoloide/mounting_hole_npth
-        where: /^m2_mcu_/
+        where: /^m2_cover_/
         params:
           hole_size: 2.2
           hole_drill: 2.2
