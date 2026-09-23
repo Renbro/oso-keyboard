@@ -2,14 +2,14 @@
 set -uo pipefail
 cd "$(dirname "$0")"
 
-MODE="${1:-ergogen}"
+MODE="${1:-cases}"
 
 usage() {
   echo "usage: $0 [ergogen|top|bottom|cases]"
-  echo "  ergogen  yaml only (default)"
-  echo "  top      ergogen + left top"
-  echo "  bottom   ergogen + left bottom"
-  echo "  cases    ergogen + left top + left bottom"
+  echo "  cases    left both top + bottom (default)"
+  echo "  top      left both top"
+  echo "  bottom   left both bottom"
+  echo "  ergogen  yaml only"
   exit 1
 }
 

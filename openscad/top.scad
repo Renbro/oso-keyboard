@@ -3,7 +3,10 @@ dxf = "../output/outlines";
 plate_h = 1.8;
 csk_h = 0.8;
 side = "left";
-names = ["nw", "s", "se", "sw"];
+variant = "both";
+plate_names = (variant == "wired")
+    ? ["nw", "s", "se", "sw", "jst"]
+    : ["nw", "s", "se", "sw"];
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 
@@ -18,8 +21,8 @@ module cone(name) {
 
 module part() {
     difference() {
-        import("../cases/top_left_raw.stl", convexity = 16);
-        for (n = names) cone(n);
+        import(str("../cases/", variant, "/top_left_raw.stl"), convexity = 16);
+        for (n = plate_names) cone(n);
     }
 }
 

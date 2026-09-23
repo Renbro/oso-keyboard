@@ -1,7 +1,8 @@
 $fn = 64;
 dxf = "../output/outlines";
 side = "left";
-names = ["n", "s", "jst"];
+variant = "both";
+cover_names = (variant == "wired") ? ["n", "s"] : ["n", "s", "jst"];
 bottom_h = 14;
 wall_fillet = 3;
 mcu_port_keep_h = 6;
@@ -75,14 +76,15 @@ module port_cut(name, h) {
 
 module part() {
     difference() {
-        import("../cases/bottom_left_raw.stl", convexity = 12);
+        import(str("../cases/", variant, "/bottom_left_raw.stl"), convexity = 12);
         difference() {
             fillet_rabbet();
             fillet_keep();
         }
-        for (n = names) mcu_cone(n);
+        for (n = cover_names) mcu_cone(n);
         port_cut("usb_port_cut", usb_cut_h);
-        port_cut("trrs_port_cut", trrs_cut_h);
+        if (variant != "wireless")
+            port_cut("trrs_port_cut", trrs_cut_h);
         port_cut("reset_port_cut", reset_cut_h);
     }
 }
