@@ -237,7 +237,7 @@ points:
     fiveway_d_top_zone:
       anchor:
         ref: fiveway
-        shift: [0, 6.65]
+        shift: [0, 8.8]
       columns:
         c1:
           key:
@@ -247,7 +247,7 @@ points:
     fiveway_d_left_top_zone:
       anchor:
         ref: fiveway
-        shift: [-8.5, 3.075]
+        shift: [-10.8, 3.075]
         rotate: 90
       columns:
         c1:
@@ -258,7 +258,7 @@ points:
     fiveway_d_left_bottom_zone:
       anchor:
         ref: fiveway
-        shift: [-8.5, -3.075]
+        shift: [-10.8, -3.075]
         rotate: 90
       columns:
         c1:
@@ -269,7 +269,7 @@ points:
     fiveway_d_bottom_left_zone:
       anchor:
         ref: fiveway
-        shift: [-3.0, -6.65]
+        shift: [-3.0, -8.8]
       columns:
         c1:
           key:
@@ -279,7 +279,7 @@ points:
     fiveway_d_bottom_right_zone:
       anchor:
         ref: fiveway
-        shift: [3.0, -6.65]
+        shift: [3.0, -8.8]
       columns:
         c1:
           key:
@@ -556,7 +556,7 @@ outlines:
   fiveway_hole:
     - what: rectangle
       where: fiveway
-      size: [10.6, 10.6]
+      size: [13, 13]
 
   pcb_final:
     - what: outline
@@ -655,7 +655,7 @@ outlines:
   fiveway_pocket:
     - what: rectangle
       where: fiveway
-      size: [12, 12]
+      size: [14.4, 14.4]
 
   feet:
     - what: circle
@@ -1539,7 +1539,7 @@ pcbs:
           hole_size: 2.2
           hole_drill: 2.2
       fiveway:
-        what: fiveway_10mm
+        what: js5208
         where: fiveway
         params:
           COM: FIVEWAY_COM

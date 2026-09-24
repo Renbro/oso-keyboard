@@ -6,7 +6,7 @@ Not a sleek beauty, but a functional beast.
 - Choc v1 hotswap
 - 4×6 with 5-key thumb cluster
 - Very low profile due to hotswap and bumper cutouts
-- 10×10mm 5-way navigation switch
+- E-Switch JS-5208 5-way navigation switch
 - 400 mAh battery
 - Aggressive splay on every finger
 - Aggressive stagger on every column
@@ -20,7 +20,7 @@ Not a sleek beauty, but a functional beast.
 - 2× PJ-320A
 - 58× Hotswap sockets (CPG135001S30)
 - 58× 1N4148W SOD-123
-- 2× 10×10×10mm DIP 5-way navigation switch
+- 2× E-Switch JS-5208 (one per half)
 - 2× 602030 LiPo (with JST 2.0 Plug optionally)
 - 2× S2B-PH-K-S (optional)
 - 2× MSK12C02 (power switch)
@@ -35,7 +35,6 @@ I recommend Ambients Silent switches and MBK keycaps.
 
 ## To do
 
-- Five-way switch type check
 - Expand case for a battery pocket
 - Complete MCU cover with  port cutouts
 - nice!view case opening
