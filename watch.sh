@@ -6,9 +6,9 @@ MODE="${1:-cases}"
 
 usage() {
   echo "usage: $0 [ergogen|top|bottom|cases]"
-  echo "  cases    left both top + bottom (default)"
-  echo "  top      left both top"
-  echo "  bottom   left both bottom"
+  echo "  cases    left unsafe_combined top + bottom (default)"
+  echo "  top      left unsafe_combined top"
+  echo "  bottom   left unsafe_combined bottom"
   echo "  ergogen  yaml only"
   exit 1
 }

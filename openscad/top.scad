@@ -3,7 +3,7 @@ dxf = "../output/outlines";
 plate_h = 1.8;
 csk_h = 0.8;
 side = "left";
-variant = "both";
+variant = "unsafe_combined";
 plate_names = (variant == "wired")
     ? ["nw", "s", "se", "sw", "jst"]
     : ["nw", "s", "se", "sw"];

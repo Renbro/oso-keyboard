@@ -30,6 +30,9 @@ units:
   reset_body_h: 3.5
   reset_cut_w: reset_body_w + 2 * port_cut_pad
   reset_cut_h: reset_body_h + 2 * port_cut_pad
+  battery_floor: 2
+  battery_roof: 2.5
+  battery_wall_h: bottom_h - battery_roof
 
 points:
   key:
@@ -386,19 +389,55 @@ points:
             height: 4
             name: m2_plate_sw
 
+    pcb_sw:
+      anchor:
+        ref: matrix_outer_num
+        shift: [-10.5, 15.8]
+      columns:
+        c1:
+          key:
+            name: pcb_sw
+
+    pcb_se:
+      anchor:
+        ref: matrix_ring_num
+        shift: [-10, -2.7]
+      columns:
+        c1:
+          key:
+            name: pcb_se
+
+    pcb_e:
+      anchor:
+        ref: matrix_ring_num
+        shift: [-10, 9]
+      columns:
+        c1:
+          key:
+            name: pcb_e
+
+    pcb_ne:
+      anchor:
+        ref: matrix_ring_num
+        shift: [-5.5, 21.6]
+      columns:
+        c1:
+          key:
+            name: pcb_ne
+
 outlines:
   pcb_outline:
     - what: polygon
       points:
         # top-left
-        - ref: matrix_outer_num
-          shift: [-10.5, 15.8]
-        - ref: matrix_ring_num
-          shift: [-10, -2.7]
-        - ref: matrix_ring_num
-          shift: [-10, 9]
-        - ref: matrix_ring_num
-          shift: [-5.5, 21.6]
+        - ref: pcb_sw
+          shift: [1, 1]
+        - ref: pcb_se
+          shift: [1, -1]
+        - ref: pcb_e
+          shift: [0, -1]
+        - ref: pcb_ne
+          shift: [0, -1]
         - ref: matrix_middle_num
           shift: [-23.5, 14]
         - ref: matrix_middle_num
@@ -1029,8 +1068,35 @@ outlines:
       name: m2_cover_pillar_outer
       operation: subtract
 
+  battery_shape:
+    - what: polygon
+      points:
+        - ref: pcb_sw
+          shift: [10, 25]
+        - ref: pcb_sw
+          shift: [0, 0]
+        - ref: pcb_se
+          shift: [0, 0]
+        - ref: pcb_e
+          shift: [0, 0]
+        - ref: pcb_ne
+          shift: [0, 0]
+
+  battery_block:
+    - what: outline
+      name: battery_shape
+      expand: 2.5
+      fillet: 2
+
+  battery_walls:
+    - what: outline
+      name: battery_block
+    - what: outline
+      name: battery_shape
+      operation: subtract
+
 cases:
-  bottom_both: &bottom_cover
+  bottom_unsafe_combined: &bottom_cover
     - what: outline
       name: case_outer
       extrude: bottom_h
@@ -1070,10 +1136,6 @@ cases:
       shift: [0, 0, 1]
       operation: subtract
     - what: outline
-      name: feet
-      extrude: 1
-      operation: subtract
-    - what: outline
       name: m2_plate_inserts
       extrude: 6
       shift: [0, 0, -0.5]
@@ -1082,6 +1144,22 @@ cases:
       name: m2_cover_hole_clear
       extrude: 6
       shift: [0, 0, -0.5]
+      operation: subtract
+    - what: outline
+      name: battery_block
+      extrude: bottom_h
+      operation: subtract
+    - what: outline
+      name: battery_block
+      extrude: battery_floor
+      operation: add
+    - what: outline
+      name: battery_walls
+      extrude: battery_wall_h
+      operation: add
+    - what: outline
+      name: feet
+      extrude: 1
       operation: subtract
 
   bottom_wireless: *bottom_cover
@@ -1140,7 +1218,7 @@ cases:
       shift: [0, 0, -0.5]
       operation: subtract
 
-  top_both:
+  top_unsafe_combined:
     - what: outline
       name: pcb_smooth
       extrude: 1.8
@@ -1195,6 +1273,11 @@ cases:
     - what: outline
       name: jst_cover_cavity
       extrude: 7.5
+      shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
+      name: battery_shape
+      extrude: 15
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
@@ -1278,6 +1361,11 @@ cases:
     - what: outline
       name: jst_cover_cavity
       extrude: 7.5
+      shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
+      name: battery_shape
+      extrude: 15
       shift: [0, 0, -1]
       operation: subtract
     - what: outline

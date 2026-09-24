@@ -59,28 +59,28 @@ cleanup_raw() {
 
 case "$MODE" in
   all)
-    for variant in both wireless wired; do
+    for variant in unsafe_combined wireless wired; do
       build_top "$variant" both
       build_bottom "$variant" both
     done
     ;;
   top)
-    build_top both left
+    build_top unsafe_combined left
     ;;
   bottom)
-    build_bottom both left
+    build_bottom unsafe_combined left
     ;;
   cases)
-    build_top both left
-    build_bottom both left
+    build_top unsafe_combined left
+    build_bottom unsafe_combined left
     ;;
   *)
     echo "usage: $0 [all|ergogen|top|bottom|cases]"
     echo "  all       every variant, left and right (default)"
     echo "  ergogen   yaml only"
-    echo "  top       left both top"
-    echo "  bottom    left both bottom"
-    echo "  cases     left both top + bottom"
+    echo "  top       left unsafe_combined top"
+    echo "  bottom    left unsafe_combined bottom"
+    echo "  cases     left unsafe_combined top + bottom"
     exit 1
     ;;
 esac
