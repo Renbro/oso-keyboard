@@ -1,7 +1,7 @@
 $fn = 64;
 dxf = "../output/outlines";
 side = "left";
-variant = "both";
+variant = "unsafe_combined";
 cover_names = (variant == "wired") ? ["n", "s"] : ["n", "s", "jst"];
 bottom_h = 14;
 wall_fillet = 3;

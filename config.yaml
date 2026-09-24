@@ -1096,7 +1096,7 @@ outlines:
       operation: subtract
 
 cases:
-  bottom_both: &bottom_cover
+  bottom_unsafe_combined: &bottom_cover
     - what: outline
       name: case_outer
       extrude: bottom_h
@@ -1218,7 +1218,7 @@ cases:
       shift: [0, 0, -0.5]
       operation: subtract
 
-  top_both:
+  top_unsafe_combined:
     - what: outline
       name: pcb_smooth
       extrude: 1.8
