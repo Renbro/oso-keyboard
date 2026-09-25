@@ -1462,7 +1462,6 @@ cases:
       shift: [0, 0, -1]
       operation: subtract
 
-
 pcbs:
   oso_left:
     template: kicad8
@@ -1516,8 +1515,15 @@ pcbs:
           P18: UART_TX
           P14: UART_RX
       display:
-        what: header_6pin
+        what: ceoloide/display_nice_view
         where: display
+      header_extra_pin:
+        what: header_extra_pin
+        where: display
+        adjust:
+          shift: [7.62, -16.7]
+        params:
+          P19: P19
       trrs:
         what: ceoloide/trrs_pj320a
         where: trrs
@@ -1532,6 +1538,7 @@ pcbs:
         params:
           from: RST
           to: GND
+          include_bosses: true
       m2_cover:
         what: ceoloide/mounting_hole_npth
         where: /^m2_cover_/
