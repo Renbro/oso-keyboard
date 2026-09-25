@@ -20,11 +20,11 @@ Not a sleek beauty, but a functional beast.
 - 2× PJ-320A
 - 58× Hotswap sockets (CPG135001S30)
 - 58× 1N4148W SOD-123
-- 2× E-Switch JS-5208 (one per half)
-- 2× 602030 LiPo (with JST 2.0 Plug optionally)
-- 2× S2B-PH-K-S (optional)
+- 2× 602030 LiPo with JST 2.0 Plug
+- 2× S2B-PH-K-S
 - 2× Alps Alpine SSSS811101 (power switch)
 - 2× Panasonic EVQ-PUC02K (reset)
+- 2× E-Switch JS-5208
 - 4× Omron B3F-4050 (1.27 N / 130 gf, ivory) or B3F-4055 (2.55 N / 260 gf, yellow)
 - 4× Omron B32-13x0 key top (ivory B32-1300, black B32-1310, orange B32-1320, yellow B32-1330, blue B32-1340, green B32-1350, white B32-1360, red B32-1380)
 - 14× M2 × 3 mm heat-set inserts
