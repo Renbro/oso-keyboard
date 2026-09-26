@@ -313,7 +313,7 @@ points:
     utility_button_ring_zone:
       anchor:
         ref: matrix_ring_bottom
-        shift: [0, -17]
+        shift: [0, -16.5]
         rotate: 90
       columns:
         c1:
@@ -325,7 +325,7 @@ points:
     utility_button_middle_zone:
       anchor:
         ref: matrix_middle_bottom
-        shift: [0, -17]
+        shift: [0, -16.5]
         rotate: 90
       columns:
         c1:
@@ -556,7 +556,7 @@ outlines:
   fiveway_hole:
     - what: rectangle
       where: fiveway
-      size: [13, 13]
+      size: [12.8, 12.8]
 
   pcb_final:
     - what: outline
@@ -582,19 +582,9 @@ outlines:
       size: [13.8, 13.8]
 
   utility_button_hole:
-    - what: circle
-      where: /^utility_button_/
-      radius: 2.5
     - what: rectangle
       where: /^utility_button_/
-      size: [2.2, 7]
-      adjust:
-        shift: [6.25, 0]
-    - what: rectangle
-      where: /^utility_button_/
-      size: [2.2, 7]
-      adjust:
-        shift: [-6.25, 0]
+      size: [15.2, 12.6]
 
   utility_button_pocket:
     - what: circle
@@ -624,6 +614,38 @@ outlines:
       size: [16.8, 4.9]
       adjust:
         shift: [0, -3.65]
+
+  fiveway_pad_rebates:
+    - what: rectangle
+      where: fiveway
+      size: [2.6, 2.3]
+      adjust:
+        shift: [7.5, 4]
+    - what: rectangle
+      where: fiveway
+      size: [2.6, 2.3]
+      adjust:
+        shift: [7.5, 0]
+    - what: rectangle
+      where: fiveway
+      size: [2.6, 2.3]
+      adjust:
+        shift: [7.5, -4]
+    - what: rectangle
+      where: fiveway
+      size: [2.6, 2.3]
+      adjust:
+        shift: [-7.5, 4]
+    - what: rectangle
+      where: fiveway
+      size: [2.6, 2.3]
+      adjust:
+        shift: [-7.5, 0]
+    - what: rectangle
+      where: fiveway
+      size: [2.6, 2.3]
+      adjust:
+        shift: [-7.5, -4]
 
   socket_pockets:
     - what: rectangle
@@ -1261,6 +1283,10 @@ cases:
       extrude: 0.6
       operation: subtract
     - what: outline
+      name: fiveway_pad_rebates
+      extrude: 0.6
+      operation: subtract
+    - what: outline
       name: m2_plate_holes
       extrude: 15
       shift: [0, 0, -1]
@@ -1349,6 +1375,10 @@ cases:
       extrude: 0.6
       operation: subtract
     - what: outline
+      name: fiveway_pad_rebates
+      extrude: 0.6
+      operation: subtract
+    - what: outline
       name: m2_plate_holes
       extrude: 15
       shift: [0, 0, -1]
@@ -1424,6 +1454,10 @@ cases:
       operation: subtract
     - what: outline
       name: switch_rebates_lower
+      extrude: 0.6
+      operation: subtract
+    - what: outline
+      name: fiveway_pad_rebates
       extrude: 0.6
       operation: subtract
     - what: outline
