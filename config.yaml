@@ -234,16 +234,6 @@ points:
             name: fiveway
             row_net: ROW5
 
-    fiveway_d_top_zone:
-      anchor:
-        ref: fiveway
-        shift: [0, 8.8]
-      columns:
-        c1:
-          key:
-            name: fiveway_d_top
-            row_net: ROW5
-
     fiveway_d_left_top_zone:
       anchor:
         ref: fiveway
@@ -266,24 +256,36 @@ points:
             name: fiveway_d_left_bottom
             row_net: ROW5
 
-    fiveway_d_bottom_left_zone:
+    fiveway_d_right_top_zone:
       anchor:
         ref: fiveway
-        shift: [-3.0, -8.8]
+        shift: [10.8, 3.075]
+        rotate: 90
       columns:
         c1:
           key:
-            name: fiveway_d_bottom_left
+            name: fiveway_d_right_top
             row_net: ROW5
 
-    fiveway_d_bottom_right_zone:
+    fiveway_d_right_bottom_zone:
       anchor:
         ref: fiveway
-        shift: [3.0, -8.8]
+        shift: [10.8, -3.075]
+        rotate: 90
       columns:
         c1:
           key:
-            name: fiveway_d_bottom_right
+            name: fiveway_d_right_bottom
+            row_net: ROW5
+
+    fiveway_d_bottom_zone:
+      anchor:
+        ref: fiveway
+        shift: [0, -8.8]
+      columns:
+        c1:
+          key:
+            name: fiveway_d_bottom
             row_net: ROW5
 
     power_switch_zone:
@@ -586,20 +588,33 @@ outlines:
       where: /^utility_button_/
       size: [12.6, 12.6]
 
-  utility_button_pocket:
-    - what: circle
-      where: /^utility_button_/
-      radius: 2.5
+  utility_pin_pocket_ne:
     - what: rectangle
       where: /^utility_button_/
-      size: [2.4, 8]
+      size: [2.0, 2.0]
       adjust:
-        shift: [6.25, 0]
+        shift: [6.25, 2.5]
+
+  utility_pin_pocket_se:
     - what: rectangle
       where: /^utility_button_/
-      size: [2.4, 8]
+      size: [2.0, 2.0]
       adjust:
-        shift: [-6.25, 0]
+        shift: [6.25, -2.5]
+
+  utility_pin_pocket_nw:
+    - what: rectangle
+      where: /^utility_button_/
+      size: [2.0, 2.0]
+      adjust:
+        shift: [-6.25, 2.5]
+
+  utility_pin_pocket_sw:
+    - what: rectangle
+      where: /^utility_button_/
+      size: [2.0, 2.0]
+      adjust:
+        shift: [-6.25, -2.5]
 
   switch_rebates_upper:
     - what: rectangle
@@ -733,11 +748,6 @@ outlines:
       adjust:
         shift: [12, -17]
     - what: circle
-      where: mcu_board
-      radius: 4.5
-      adjust:
-        shift: [-8, -27]
-    - what: circle
       where: thumb_t5
       radius: 4.5
       adjust:
@@ -757,6 +767,11 @@ outlines:
       radius: 4.5
       adjust:
         shift: [-8, -8]
+    - what: circle
+      where: thumb_t2
+      radius: 4.5
+      adjust:
+        shift: [-28, 15]
     - what: circle
       where: thumb_t2
       radius: 4.5
@@ -1175,7 +1190,22 @@ cases:
       shift: [0, 0, 1]
       operation: subtract
     - what: outline
-      name: utility_button_pocket
+      name: utility_pin_pocket_ne
+      extrude: 2
+      shift: [0, 0, 1]
+      operation: subtract
+    - what: outline
+      name: utility_pin_pocket_se
+      extrude: 2
+      shift: [0, 0, 1]
+      operation: subtract
+    - what: outline
+      name: utility_pin_pocket_nw
+      extrude: 2
+      shift: [0, 0, 1]
+      operation: subtract
+    - what: outline
+      name: utility_pin_pocket_sw
       extrude: 2
       shift: [0, 0, 1]
       operation: subtract
@@ -1243,7 +1273,22 @@ cases:
       shift: [0, 0, 1]
       operation: subtract
     - what: outline
-      name: utility_button_pocket
+      name: utility_pin_pocket_ne
+      extrude: 2
+      shift: [0, 0, 1]
+      operation: subtract
+    - what: outline
+      name: utility_pin_pocket_se
+      extrude: 2
+      shift: [0, 0, 1]
+      operation: subtract
+    - what: outline
+      name: utility_pin_pocket_nw
+      extrude: 2
+      shift: [0, 0, 1]
+      operation: subtract
+    - what: outline
+      name: utility_pin_pocket_sw
       extrude: 2
       shift: [0, 0, 1]
       operation: subtract
