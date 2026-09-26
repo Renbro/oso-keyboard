@@ -227,7 +227,7 @@ points:
       anchor:
         ref: matrix_inner_bottom
         shift: [20.5, -5]
-        rotate: -23
+        rotate: -26
       columns:
         c1:
           key:
@@ -313,7 +313,7 @@ points:
     utility_button_ring_zone:
       anchor:
         ref: matrix_ring_bottom
-        shift: [0, -16.5]
+        shift: [0, -17]
         rotate: 90
       columns:
         c1:
@@ -325,7 +325,7 @@ points:
     utility_button_middle_zone:
       anchor:
         ref: matrix_middle_bottom
-        shift: [0, -16.5]
+        shift: [0, -17]
         rotate: 90
       columns:
         c1:
@@ -584,7 +584,7 @@ outlines:
   utility_button_hole:
     - what: rectangle
       where: /^utility_button_/
-      size: [15.2, 12.6]
+      size: [12.6, 12.6]
 
   utility_button_pocket:
     - what: circle
@@ -646,6 +646,28 @@ outlines:
       size: [2.6, 2.3]
       adjust:
         shift: [-7.5, -4]
+
+  utility_pin_rebates:
+    - what: rectangle
+      where: /^utility_button_/
+      size: [2.5, 2.5]
+      adjust:
+        shift: [6.25, 2.5]
+    - what: rectangle
+      where: /^utility_button_/
+      size: [2.5, 2.5]
+      adjust:
+        shift: [6.25, -2.5]
+    - what: rectangle
+      where: /^utility_button_/
+      size: [2.5, 2.5]
+      adjust:
+        shift: [-6.25, 2.5]
+    - what: rectangle
+      where: /^utility_button_/
+      size: [2.5, 2.5]
+      adjust:
+        shift: [-6.25, -2.5]
 
   socket_pockets:
     - what: rectangle
@@ -1287,6 +1309,10 @@ cases:
       extrude: 0.6
       operation: subtract
     - what: outline
+      name: utility_pin_rebates
+      extrude: 0.6
+      operation: subtract
+    - what: outline
       name: m2_plate_holes
       extrude: 15
       shift: [0, 0, -1]
@@ -1379,6 +1405,10 @@ cases:
       extrude: 0.6
       operation: subtract
     - what: outline
+      name: utility_pin_rebates
+      extrude: 0.6
+      operation: subtract
+    - what: outline
       name: m2_plate_holes
       extrude: 15
       shift: [0, 0, -1]
@@ -1458,6 +1488,10 @@ cases:
       operation: subtract
     - what: outline
       name: fiveway_pad_rebates
+      extrude: 0.6
+      operation: subtract
+    - what: outline
+      name: utility_pin_rebates
       extrude: 0.6
       operation: subtract
     - what: outline
