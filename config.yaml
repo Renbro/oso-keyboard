@@ -291,7 +291,7 @@ points:
     power_switch_zone:
       anchor:
         ref: matrix_middle_num
-        shift: [-18, 12.15]
+        shift: [-19, 12.65]
         rotate: 90
       columns:
         c1:
@@ -303,7 +303,7 @@ points:
     bat_jst:
       anchor:
         ref: matrix_ring_num
-        shift: [2, 17]
+        shift: [1, 18.25]
         rotate: 270
       columns:
         c1:
@@ -350,7 +350,7 @@ points:
     m2_cover_jst:
       anchor:
         ref: matrix_middle_num
-        shift: [-19, 5.5]
+        shift: [-20, 6.0]
       columns:
         c1:
           key:
@@ -394,7 +394,7 @@ points:
     pcb_sw:
       anchor:
         ref: matrix_outer_num
-        shift: [-10.5, 15.8]
+        shift: [-10.5, 16.3]
       columns:
         c1:
           key:
@@ -403,7 +403,7 @@ points:
     pcb_se:
       anchor:
         ref: matrix_ring_num
-        shift: [-10, -2.7]
+        shift: [-11, -2.2]
       columns:
         c1:
           key:
@@ -412,7 +412,7 @@ points:
     pcb_e:
       anchor:
         ref: matrix_ring_num
-        shift: [-10, 9]
+        shift: [-11, 9.5]
       columns:
         c1:
           key:
@@ -421,7 +421,7 @@ points:
     pcb_ne:
       anchor:
         ref: matrix_ring_num
-        shift: [-5.5, 21.6]
+        shift: [-5.5, 23.5]
       columns:
         c1:
           key:
@@ -441,9 +441,9 @@ outlines:
         - ref: pcb_ne
           shift: [0, -1]
         - ref: matrix_middle_num
-          shift: [-23.5, 14]
+          shift: [-23.5, 14.5]
         - ref: matrix_middle_num
-          shift: [9, 14]
+          shift: [9, 14.5]
         - ref: matrix_index_num
           shift: [-10, 10.5]
         - ref: matrix_index_num
@@ -451,7 +451,7 @@ outlines:
         - ref: matrix_inner_num
           shift: [-6, 10.5]
         - ref: matrix_inner_num
-          shift: [9, 10.5]
+          shift: [9.5, 10.5]
         - ref: mcu_board
           shift: [-13.5, 16.7]
         # top-right
@@ -726,7 +726,7 @@ outlines:
       where: matrix_middle_num
       radius: 4.5
       adjust:
-        shift: [-30.5, 10]
+        shift: [-30.5, 11.5]
     - what: circle
       where: matrix_middle_num
       radius: 4.5
@@ -1095,13 +1095,13 @@ outlines:
     - what: polygon
       points:
         - ref: matrix_middle_num
-          shift: [-33.5, 15]
+          shift: [-33.5, 15.5]
         - ref: matrix_middle_num
-          shift: [-11.5, 15]
+          shift: [-13.5, 15.5]
         - ref: matrix_middle_num
-          shift: [-11.5, 4]
+          shift: [-13.5, 5]
         - ref: matrix_middle_num
-          shift: [-33.5, 1.35]
+          shift: [-33.5, 3]
 
   jst_cover_block:
     - what: outline
