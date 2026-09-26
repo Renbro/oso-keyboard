@@ -394,7 +394,7 @@ points:
     pcb_sw:
       anchor:
         ref: matrix_outer_num
-        shift: [-10.5, 16.3]
+        shift: [-11.5, 16.3]
       columns:
         c1:
           key:
@@ -544,7 +544,7 @@ outlines:
           shift: [-11.5, 4.5]
         # bottom-left
         - ref: matrix_outer_bottom
-          shift: [-10.5, -10]
+          shift: [-11.5, -10]
 
   pcb_raw:
     - what: outline
@@ -721,7 +721,7 @@ outlines:
       where: matrix_outer_num
       radius: 4.5
       adjust:
-        shift: [-7.5, 14.7]
+        shift: [-8.5, 14.7]
     - what: circle
       where: matrix_middle_num
       radius: 4.5
@@ -766,7 +766,7 @@ outlines:
       where: matrix_outer_bottom
       radius: 4.5
       adjust:
-        shift: [-8, -8]
+        shift: [-9, -8]
     - what: circle
       where: thumb_t2
       radius: 4.5
@@ -1131,7 +1131,7 @@ outlines:
     - what: polygon
       points:
         - ref: pcb_sw
-          shift: [12, 23]
+          shift: [12, 26]
         - ref: pcb_sw
           shift: [4, 6]
         - ref: pcb_se
