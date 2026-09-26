@@ -137,7 +137,7 @@ points:
     mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [25, 21]
+        shift: [25, 16]
       columns:
         c1:
           key:
@@ -170,7 +170,7 @@ points:
     reset_switch_zone:
       anchor:
         ref: mcu_board
-        shift: [16.5, -7.5]
+        shift: [16.38, -7.5]
         rotate: 270
       columns:
         c1:
@@ -237,7 +237,7 @@ points:
     fiveway_d_top_zone:
       anchor:
         ref: fiveway
-        shift: [0, 6.65]
+        shift: [0, 8.8]
       columns:
         c1:
           key:
@@ -247,7 +247,7 @@ points:
     fiveway_d_left_top_zone:
       anchor:
         ref: fiveway
-        shift: [-8.5, 3.075]
+        shift: [-10.8, 3.075]
         rotate: 90
       columns:
         c1:
@@ -258,7 +258,7 @@ points:
     fiveway_d_left_bottom_zone:
       anchor:
         ref: fiveway
-        shift: [-8.5, -3.075]
+        shift: [-10.8, -3.075]
         rotate: 90
       columns:
         c1:
@@ -269,7 +269,7 @@ points:
     fiveway_d_bottom_left_zone:
       anchor:
         ref: fiveway
-        shift: [-3.0, -6.65]
+        shift: [-3.0, -8.8]
       columns:
         c1:
           key:
@@ -279,7 +279,7 @@ points:
     fiveway_d_bottom_right_zone:
       anchor:
         ref: fiveway
-        shift: [3.0, -6.65]
+        shift: [3.0, -8.8]
       columns:
         c1:
           key:
@@ -301,7 +301,7 @@ points:
     bat_jst:
       anchor:
         ref: matrix_ring_num
-        shift: [1.14, 17]
+        shift: [2, 17]
         rotate: 270
       columns:
         c1:
@@ -313,7 +313,7 @@ points:
     utility_button_ring_zone:
       anchor:
         ref: matrix_ring_bottom
-        shift: [0, -17]
+        shift: [0, -16.5]
         rotate: 90
       columns:
         c1:
@@ -325,7 +325,7 @@ points:
     utility_button_middle_zone:
       anchor:
         ref: matrix_middle_bottom
-        shift: [0, -17]
+        shift: [0, -16.5]
         rotate: 90
       columns:
         c1:
@@ -460,7 +460,7 @@ outlines:
         - ref: mcu_board
           shift: [9, -23]
         - ref: mcu_board
-          shift: [9, -52]
+          shift: [9, -47]
         - ref: thumb_t5
           shift: [13, 11]
         # bottom-right
@@ -556,7 +556,7 @@ outlines:
   fiveway_hole:
     - what: rectangle
       where: fiveway
-      size: [10.6, 10.6]
+      size: [12.8, 12.8]
 
   pcb_final:
     - what: outline
@@ -582,19 +582,9 @@ outlines:
       size: [13.8, 13.8]
 
   utility_button_hole:
-    - what: circle
-      where: /^utility_button_/
-      radius: 2.5
     - what: rectangle
       where: /^utility_button_/
-      size: [2.2, 7]
-      adjust:
-        shift: [6.25, 0]
-    - what: rectangle
-      where: /^utility_button_/
-      size: [2.2, 7]
-      adjust:
-        shift: [-6.25, 0]
+      size: [15.2, 12.6]
 
   utility_button_pocket:
     - what: circle
@@ -625,6 +615,38 @@ outlines:
       adjust:
         shift: [0, -3.65]
 
+  fiveway_pad_rebates:
+    - what: rectangle
+      where: fiveway
+      size: [2.6, 2.3]
+      adjust:
+        shift: [7.5, 4]
+    - what: rectangle
+      where: fiveway
+      size: [2.6, 2.3]
+      adjust:
+        shift: [7.5, 0]
+    - what: rectangle
+      where: fiveway
+      size: [2.6, 2.3]
+      adjust:
+        shift: [7.5, -4]
+    - what: rectangle
+      where: fiveway
+      size: [2.6, 2.3]
+      adjust:
+        shift: [-7.5, 4]
+    - what: rectangle
+      where: fiveway
+      size: [2.6, 2.3]
+      adjust:
+        shift: [-7.5, 0]
+    - what: rectangle
+      where: fiveway
+      size: [2.6, 2.3]
+      adjust:
+        shift: [-7.5, -4]
+
   socket_pockets:
     - what: rectangle
       where: [/matrix_/, /^thumb_/]
@@ -645,9 +667,9 @@ outlines:
         shift: [0, -3]
     - what: rectangle
       where: /^utility_button_/
-      size: [4.2, 2.2]
+      size: [2.2, 4.2]
       adjust:
-        shift: [0, -6]
+        shift: [-3, 0]
     - what: rectangle
       where: /^fiveway_d_/
       size: [4.2, 2.2]
@@ -655,7 +677,7 @@ outlines:
   fiveway_pocket:
     - what: rectangle
       where: fiveway
-      size: [12, 12]
+      size: [14.4, 14.4]
 
   feet:
     - what: circle
@@ -1261,6 +1283,10 @@ cases:
       extrude: 0.6
       operation: subtract
     - what: outline
+      name: fiveway_pad_rebates
+      extrude: 0.6
+      operation: subtract
+    - what: outline
       name: m2_plate_holes
       extrude: 15
       shift: [0, 0, -1]
@@ -1349,6 +1375,10 @@ cases:
       extrude: 0.6
       operation: subtract
     - what: outline
+      name: fiveway_pad_rebates
+      extrude: 0.6
+      operation: subtract
+    - what: outline
       name: m2_plate_holes
       extrude: 15
       shift: [0, 0, -1]
@@ -1427,6 +1457,10 @@ cases:
       extrude: 0.6
       operation: subtract
     - what: outline
+      name: fiveway_pad_rebates
+      extrude: 0.6
+      operation: subtract
+    - what: outline
       name: m2_plate_holes_wired
       extrude: 15
       shift: [0, 0, -1]
@@ -1461,7 +1495,6 @@ cases:
       extrude: 6.0
       shift: [0, 0, -1]
       operation: subtract
-
 
 pcbs:
   oso_left:
@@ -1516,8 +1549,15 @@ pcbs:
           P18: UART_TX
           P14: UART_RX
       display:
-        what: header_6pin
+        what: ceoloide/display_nice_view
         where: display
+      header_extra_pin:
+        what: header_extra_pin
+        where: display
+        adjust:
+          shift: [7.62, -16.7]
+        params:
+          P19: P19
       trrs:
         what: ceoloide/trrs_pj320a
         where: trrs
@@ -1532,6 +1572,7 @@ pcbs:
         params:
           from: RST
           to: GND
+          include_bosses: true
       m2_cover:
         what: ceoloide/mounting_hole_npth
         where: /^m2_cover_/
@@ -1539,7 +1580,7 @@ pcbs:
           hole_size: 2.2
           hole_drill: 2.2
       fiveway:
-        what: fiveway_10mm
+        what: js5208
         where: fiveway
         params:
           COM: FIVEWAY_COM
@@ -1583,7 +1624,8 @@ pcbs:
           reversible: false
           include_tht: false
         adjust:
-          shift: [0, -4]
+          rotate: -90
+          shift: [-3, 0]
       m2_plate:
         what: ceoloide/mounting_hole_npth
         where: /^m2_plate_/
