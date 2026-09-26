@@ -1131,15 +1131,15 @@ outlines:
     - what: polygon
       points:
         - ref: pcb_sw
-          shift: [10, 25]
+          shift: [12, 23]
         - ref: pcb_sw
-          shift: [0, 0]
+          shift: [4, 6]
         - ref: pcb_se
-          shift: [0, 0]
+          shift: [-4, 4]
         - ref: pcb_e
-          shift: [0, 0]
+          shift: [-4, 0]
         - ref: pcb_ne
-          shift: [0, 0]
+          shift: [-5, -2]
 
   battery_block:
     - what: outline
