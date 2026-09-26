@@ -137,7 +137,7 @@ points:
     mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [25, 16]
+        shift: [25, 21]
       columns:
         c1:
           key:
@@ -226,7 +226,7 @@ points:
     fiveway_zone:
       anchor:
         ref: matrix_inner_bottom
-        shift: [20.5, -5]
+        shift: [20.5, 0]
         rotate: -26
       columns:
         c1:
