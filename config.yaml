@@ -227,65 +227,66 @@ points:
       anchor:
         ref: matrix_inner_bottom
         shift: [20.5, 0]
-        rotate: -26
+        rotate: -23
       columns:
         c1:
           key:
             name: fiveway
             row_net: ROW5
 
-    fiveway_d_left_top_zone:
+    fiveway_d_left_zone:
       anchor:
         ref: fiveway
-        shift: [-10.8, 3.075]
+        shift: [-6.4, 10.8]
         rotate: 90
       columns:
         c1:
           key:
-            name: fiveway_d_left_top
+            name: fiveway_d_left
             row_net: ROW5
 
-    fiveway_d_left_bottom_zone:
+    fiveway_d_up_zone:
       anchor:
         ref: fiveway
-        shift: [-10.8, -3.075]
+        shift: [-3.2, 10.8]
         rotate: 90
       columns:
         c1:
           key:
-            name: fiveway_d_left_bottom
+            name: fiveway_d_up
             row_net: ROW5
 
-    fiveway_d_right_top_zone:
+    fiveway_d_center_zone:
       anchor:
         ref: fiveway
-        shift: [10.8, 3.075]
+        shift: [0, 10.8]
         rotate: 90
       columns:
         c1:
           key:
-            name: fiveway_d_right_top
+            name: fiveway_d_center
             row_net: ROW5
 
-    fiveway_d_right_bottom_zone:
+    fiveway_d_down_zone:
       anchor:
         ref: fiveway
-        shift: [10.8, -3.075]
+        shift: [3.2, 10.8]
         rotate: 90
       columns:
         c1:
           key:
-            name: fiveway_d_right_bottom
+            name: fiveway_d_down
             row_net: ROW5
 
-    fiveway_d_bottom_zone:
+    fiveway_d_right_zone:
       anchor:
         ref: fiveway
-        shift: [0, -8.8]
+        shift: [6.4, 10.8]
+        rotate: 90
       columns:
         c1:
           key:
-            name: fiveway_d_bottom
+            name: fiveway_d_right
             row_net: ROW5
 
     power_switch_zone:
@@ -433,7 +434,7 @@ outlines:
       points:
         # top-left
         - ref: pcb_sw
-          shift: [1, 1]
+          shift: [0, 1]
         - ref: pcb_se
           shift: [1, -1]
         - ref: pcb_e
@@ -721,7 +722,7 @@ outlines:
       where: matrix_outer_num
       radius: 4.5
       adjust:
-        shift: [-8.5, 14.7]
+        shift: [-9, 14.7]
     - what: circle
       where: matrix_middle_num
       radius: 4.5
@@ -1101,7 +1102,7 @@ outlines:
         - ref: matrix_middle_num
           shift: [-13.5, 5]
         - ref: matrix_middle_num
-          shift: [-33.5, 3]
+          shift: [-33.5, 2.55]
 
   jst_cover_block:
     - what: outline
