@@ -29,7 +29,7 @@ Not a sleek beauty, but a functional beast.
 - 4× 12×12 [B3F-4000 Series cap](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b32.pdf) — B32-13x0 recommended
 - 14× M2 × 3 mm heat-set inserts
 - 14× M2 × 8 mm countersunk screws (DIN 7991, conical head)
-- 24× 8mm rubber feet (3M SJ-5076 recommended)
+- 26× 8mm rubber feet (3M SJ-5076 recommended)
 
 I recommend Ambients Silent switches and MBK keycaps.
 

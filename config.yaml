@@ -727,12 +727,12 @@ outlines:
       where: matrix_middle_num
       radius: 4.5
       adjust:
-        shift: [-30.5, 11.5]
+        shift: [-30, 11]
     - what: circle
       where: matrix_middle_num
       radius: 4.5
       adjust:
-        shift: [8, 12.5]
+        shift: [7.5, 13]
     - what: circle
       where: mcu_board
       radius: 4.5
@@ -742,12 +742,17 @@ outlines:
       where: mcu_board
       radius: 4.5
       adjust:
-        shift: [14, 15]
+        shift: [16, 15]
     - what: circle
       where: mcu_board
       radius: 4.5
       adjust:
-        shift: [12, -17]
+        shift: [16.5, -14.5]
+    - what: circle
+      where: thumb_t4
+      radius: 4.5
+      adjust:
+        shift: [4, 16]
     - what: circle
       where: thumb_t5
       radius: 4.5
