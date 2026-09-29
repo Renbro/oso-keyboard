@@ -1228,6 +1228,18 @@ outlines:
       adjust:
         shift: [-36.25, 9]
 
+  battery_cover_bridge:
+    - what: polygon
+      points:
+        - ref: matrix_middle_num
+          shift: [-37.5, 4.75]
+        - ref: matrix_middle_num
+          shift: [-33.5, 4.75]
+        - ref: matrix_middle_num
+          shift: [-33, 13.25]
+        - ref: matrix_middle_num
+          shift: [-36.5, 13.2]
+
 cases:
   bottom_unsafe_combined: &bottom_cover
     - what: outline
@@ -1322,6 +1334,11 @@ cases:
       name: battery_jst_cut
       extrude: battery_jst_cut_h
       shift: [0, 0, battery_jst_cut_z]
+      operation: subtract
+    - what: outline
+      name: battery_cover_bridge
+      extrude: battery_roof
+      shift: [0, 0, battery_wall_h]
       operation: subtract
 
   bottom_wireless: *bottom_cover
@@ -1671,6 +1688,10 @@ cases:
       name: jst_cover_solid
       extrude: battery_jst_h
       shift: [0, 0, battery_jst_z]
+      operation: add
+    - what: outline
+      name: battery_cover_bridge
+      extrude: battery_roof
       operation: add
     - what: outline
       name: jst_cover_cavity
