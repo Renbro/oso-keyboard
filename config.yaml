@@ -33,6 +33,8 @@ units:
   battery_floor: 1.5
   battery_roof: 1.5
   battery_wall_h: bottom_h - battery_roof
+  battery_jst_cut_z: bottom_floor + pcb_h
+  battery_jst_cut_h: battery_wall_h - battery_jst_cut_z
 
 points:
   key:
@@ -1181,6 +1183,16 @@ outlines:
       name: battery_shape
       operation: subtract
 
+  battery_jst_cut:
+    - what: rectangle
+      where: bat_jst
+      size: [8.5, 18]
+      adjust:
+        shift: [0, -9]
+    - what: outline
+      name: battery_block
+      operation: intersect
+
 cases:
   bottom_unsafe_combined: &bottom_cover
     - what: outline
@@ -1266,6 +1278,11 @@ cases:
       name: m2_battery_pillar_insert
       extrude: 6
       shift: [0, 0, battery_wall_h - 5.5]
+      operation: subtract
+    - what: outline
+      name: battery_jst_cut
+      extrude: battery_jst_cut_h
+      shift: [0, 0, battery_jst_cut_z]
       operation: subtract
     - what: outline
       name: feet
