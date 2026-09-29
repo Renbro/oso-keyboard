@@ -30,8 +30,8 @@ units:
   reset_body_h: 3.5
   reset_cut_w: reset_body_w + 2 * port_cut_pad
   reset_cut_h: reset_body_h + 2 * port_cut_pad
-  battery_floor: 2
-  battery_roof: 2.5
+  battery_floor: 1.5
+  battery_roof: 1.5
   battery_wall_h: bottom_h - battery_roof
 
 points:
@@ -427,6 +427,17 @@ points:
         c1:
           key:
             name: pcb_ne
+
+    m2_battery_sw:
+      anchor:
+        ref: pcb_sw
+        shift: [5.5, 7]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_battery_sw
 
 outlines:
   pcb_outline:
@@ -867,6 +878,16 @@ outlines:
       where: /^m2_cover_/
       radius: 1.1
 
+  m2_battery_pillar_outer:
+    - what: circle
+      where: /^m2_battery_/
+      radius: 3.0
+
+  m2_battery_pillar_insert:
+    - what: circle
+      where: /^m2_battery_/
+      radius: 1.6
+
   m2_cover_mcu_pillar_outer:
     - what: circle
       where: /^m2_cover_[ns]$/
@@ -1142,10 +1163,10 @@ outlines:
           shift: [4, 6]
         - ref: pcb_se
           shift: [-4, 4]
-        - ref: pcb_e
-          shift: [-4, 0]
-        - ref: pcb_ne
-          shift: [-5, -2]
+        - ref: matrix_middle_num
+          shift: [-36, 2.55]
+        - ref: matrix_middle_num
+          shift: [-36, 15.5]
 
   battery_block:
     - what: outline
@@ -1237,6 +1258,15 @@ cases:
       name: battery_walls
       extrude: battery_wall_h
       operation: add
+    - what: outline
+      name: m2_battery_pillar_outer
+      extrude: battery_wall_h
+      operation: add
+    - what: outline
+      name: m2_battery_pillar_insert
+      extrude: 6
+      shift: [0, 0, battery_wall_h - 5.5]
+      operation: subtract
     - what: outline
       name: feet
       extrude: 1
