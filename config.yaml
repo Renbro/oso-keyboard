@@ -888,6 +888,16 @@ outlines:
       where: /^m2_battery_/
       radius: 1.6
 
+  m2_battery_csk:
+    - what: circle
+      where: /^m2_battery_/
+      radius: 2.0
+
+  m2_battery_hole:
+    - what: circle
+      where: /^m2_battery_/
+      radius: 1.1
+
   m2_cover_mcu_pillar_outer:
     - what: circle
       where: /^m2_cover_[ns]$/
@@ -1623,6 +1633,16 @@ cases:
     - what: outline
       name: m2_cover_mcu_pillar_insert
       extrude: 6.0
+      shift: [0, 0, -1]
+      operation: subtract
+
+  battery_cover:
+    - what: outline
+      name: battery_block
+      extrude: battery_roof
+    - what: outline
+      name: m2_battery_hole
+      extrude: 15
       shift: [0, 0, -1]
       operation: subtract
 

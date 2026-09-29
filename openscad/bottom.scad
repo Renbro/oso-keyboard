@@ -76,7 +76,7 @@ module port_cut(name, h) {
 
 module part() {
     difference() {
-        import(str("../cases/", variant, "/bottom_left_raw.stl"), convexity = 12);
+        import(str("../models/", variant, "/bottom_left_raw.stl"), convexity = 12);
         difference() {
             fillet_rabbet();
             fillet_keep();

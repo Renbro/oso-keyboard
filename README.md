@@ -35,8 +35,8 @@ I recommend Ambients Silent switches and MBK keycaps.
 
 ## 3D printer
 
-- Left and right top, bottom, and battery cover
-- 2× any JS-5208 cap
+- Left and right top, bottom, and battery cover in `models/`
+- 2× any JS-5208 cap from `models/knob/`
 
 ## To do
 
