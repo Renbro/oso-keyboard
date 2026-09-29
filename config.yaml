@@ -455,8 +455,6 @@ outlines:
         - ref: pcb_ne
           shift: [0, -1]
         - ref: matrix_middle_num
-          shift: [-23.5, 14.5]
-        - ref: matrix_middle_num
           shift: [9, 14.5]
         - ref: matrix_index_num
           shift: [-10, 10.5]
