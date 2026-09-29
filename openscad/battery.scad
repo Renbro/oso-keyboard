@@ -17,7 +17,7 @@ module cone() {
 
 module part() {
     difference() {
-        import("../models/battery_cover/cover_left_raw.stl", convexity = 8);
+        import("../models/battery_cover/cover_left_raw.stl", convexity = 16);
         cone();
     }
 }

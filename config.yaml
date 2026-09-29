@@ -35,6 +35,8 @@ units:
   battery_wall_h: bottom_h - battery_roof
   battery_jst_cut_z: bottom_floor + pcb_h
   battery_jst_cut_h: battery_wall_h - battery_jst_cut_z
+  battery_jst_h: cover_h
+  battery_jst_z: battery_roof - cover_h
 
 points:
   key:
@@ -938,6 +940,10 @@ outlines:
     - what: circle
       where: m2_cover_jst
       radius: 1.1
+  m2_cover_jst_insert:
+    - what: circle
+      where: m2_cover_jst
+      radius: 1.6
 
   fr4_switch_plate:
     - what: outline
@@ -1155,13 +1161,24 @@ outlines:
 
   jst_cover_cavity:
     - what: outline
-      name: pcb_smooth
-      expand: 0.5
+      name: jst_cover_shape
+    - what: circle
+      where: m2_cover_jst
+      radius: 3.0
+      operation: subtract
+
+  jst_plate_opening:
     - what: outline
       name: jst_cover_shape
-      operation: intersect
-    - what: outline
-      name: m2_cover_pillar_outer
+    - what: circle
+      where: m2_cover_jst
+      radius: 2.6
+      operation: subtract
+    - what: rectangle
+      where: m2_cover_jst
+      size: [10, 7]
+      adjust:
+        shift: [5, -0.9]
       operation: subtract
 
   battery_shape:
@@ -1378,11 +1395,6 @@ cases:
       shift: [0, 0, 1.8]
       operation: add
     - what: outline
-      name: jst_cover_solid
-      extrude: 7.2
-      shift: [0, 0, 1.8]
-      operation: add
-    - what: outline
       name: mcu_port_walls
       extrude: mcu_port_top_h
       shift: [0, 0, mcu_port_stub_h]
@@ -1429,12 +1441,17 @@ cases:
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
-      name: jst_cover_cavity
-      extrude: 7.5
+      name: battery_shape
+      extrude: 15
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
-      name: battery_shape
+      name: jst_plate_opening
+      extrude: 15
+      shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
+      name: m2_plate_jst_hole
       extrude: 15
       shift: [0, 0, -1]
       operation: subtract
@@ -1459,7 +1476,7 @@ cases:
       shift: [0, 0, mcu_port_stub_h]
       operation: subtract
     - what: outline
-      name: m2_cover_pillar_insert
+      name: m2_cover_mcu_pillar_insert
       extrude: 6.0
       shift: [0, 0, -1]
       operation: subtract
@@ -1470,11 +1487,6 @@ cases:
       extrude: 1.8
     - what: outline
       name: mcu_cover_solid
-      extrude: 7.2
-      shift: [0, 0, 1.8]
-      operation: add
-    - what: outline
-      name: jst_cover_solid
       extrude: 7.2
       shift: [0, 0, 1.8]
       operation: add
@@ -1525,12 +1537,17 @@ cases:
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
-      name: jst_cover_cavity
-      extrude: 7.5
+      name: battery_shape
+      extrude: 15
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
-      name: battery_shape
+      name: jst_plate_opening
+      extrude: 15
+      shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
+      name: m2_plate_jst_hole
       extrude: 15
       shift: [0, 0, -1]
       operation: subtract
@@ -1550,7 +1567,7 @@ cases:
       shift: [0, 0, mcu_port_stub_h]
       operation: subtract
     - what: outline
-      name: m2_cover_pillar_insert
+      name: m2_cover_mcu_pillar_insert
       extrude: 6.0
       shift: [0, 0, -1]
       operation: subtract
@@ -1641,9 +1658,24 @@ cases:
       name: battery_block
       extrude: battery_roof
     - what: outline
+      name: jst_cover_solid
+      extrude: battery_jst_h
+      shift: [0, 0, battery_jst_z]
+      operation: add
+    - what: outline
+      name: jst_cover_cavity
+      extrude: battery_jst_h - battery_roof + 0.4
+      shift: [0, 0, battery_jst_z - 0.2]
+      operation: subtract
+    - what: outline
       name: m2_battery_hole
       extrude: 15
       shift: [0, 0, -1]
+      operation: subtract
+    - what: outline
+      name: m2_cover_jst_insert
+      extrude: 6
+      shift: [0, 0, battery_jst_z - 0.5]
       operation: subtract
 
 pcbs:
