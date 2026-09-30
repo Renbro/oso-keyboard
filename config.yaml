@@ -1166,9 +1166,9 @@ outlines:
     - what: polygon
       points:
         - ref: matrix_middle_num
-          shift: [-36, 14]
+          shift: [-36, 16.3]
         - ref: matrix_middle_num
-          shift: [-13.5, 14]
+          shift: [-13.5, 16.3]
         - ref: matrix_middle_num
           shift: [-13.5, 5]
         - ref: matrix_middle_num
@@ -1187,6 +1187,20 @@ outlines:
       adjust:
         shift: [-35.5, 13]
 
+  jst_north_open:
+    - what: rectangle
+      where: matrix_middle_num
+      size: [28, 8]
+      adjust:
+        shift: [-24, 22]
+
+  jst_west_open:
+    - what: rectangle
+      where: matrix_middle_num
+      size: [6, 16]
+      adjust:
+        shift: [-39, 9]
+
   jst_cover_solid:
     - what: outline
       name: pcb_smooth
@@ -1196,13 +1210,12 @@ outlines:
     - what: outline
       name: jst_nw_clear
       operation: subtract
-
-  jst_cover_lid:
     - what: outline
-      name: jst_cover_block
+      name: jst_north_open
+      operation: subtract
     - what: outline
-      name: case_outer
-      operation: intersect
+      name: jst_west_open
+      operation: subtract
 
   jst_cover_cavity:
     - what: outline
@@ -1216,7 +1229,10 @@ outlines:
     - what: outline
       name: jst_cover_shape
     - what: outline
-      name: jst_nw_clear
+      name: jst_north_open
+      operation: add
+    - what: outline
+      name: jst_west_open
       operation: add
     - what: circle
       where: m2_cover_jst
@@ -1251,6 +1267,20 @@ outlines:
     - what: outline
       name: m2_battery_pillar_outer
       operation: add
+
+  jst_cover_lid:
+    - what: outline
+      name: jst_cover_block
+
+  jst_cover_walls:
+    - what: outline
+      name: jst_cover_block
+    - what: outline
+      name: jst_cover_shape
+      operation: subtract
+    - what: outline
+      name: case_inner
+      operation: subtract
 
   battery_walls:
     - what: outline
@@ -1348,9 +1378,13 @@ cases:
       extrude: battery_wall_h
       operation: add
     - what: outline
+      name: jst_cover_walls
+      extrude: battery_wall_h
+      operation: add
+    - what: outline
       name: m2_battery_pillar_insert
-      extrude: 6
-      shift: [0, 0, battery_wall_h - 5.5]
+      extrude: battery_wall_h - battery_floor
+      shift: [0, 0, battery_floor]
       operation: subtract
     - what: outline
       name: feet
@@ -1365,6 +1399,10 @@ cases:
       name: battery_jst_cut
       extrude: battery_jst_cut_h
       shift: [0, 0, battery_jst_cut_z]
+      operation: subtract
+    - what: outline
+      name: m2_cover_jst_hole
+      extrude: bottom_h
       operation: subtract
 
   bottom_wireless: *bottom_cover
@@ -1721,8 +1759,8 @@ cases:
       operation: add
     - what: outline
       name: jst_cover_cavity
-      extrude: battery_jst_h - battery_roof + 0.4
-      shift: [0, 0, battery_jst_z - 0.2]
+      extrude: battery_jst_h - battery_roof
+      shift: [0, 0, battery_jst_z]
       operation: subtract
     - what: outline
       name: m2_battery_hole
