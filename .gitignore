@@ -1,8 +1,9 @@
-test/
 /plate.stl
 /plate.scad
 
 /output/
+
+test/ergogen/
 
 *-backups/
 *.kicad_prl

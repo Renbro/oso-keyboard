@@ -30,7 +30,7 @@ units:
   reset_body_h: 3.5
   reset_cut_w: reset_body_w + 2 * port_cut_pad
   reset_cut_h: reset_body_h + 2 * port_cut_pad
-  battery_floor: 1.5
+  battery_floor: 2
   battery_roof: 1.5
   battery_wall_h: bottom_h - battery_roof
   battery_jst_cut_z: bottom_floor + pcb_h
@@ -746,12 +746,12 @@ outlines:
       where: matrix_outer_num
       radius: 4.5
       adjust:
-        shift: [-9, 14.7]
+        shift: [-9.8, 14]
     - what: circle
       where: matrix_middle_num
       radius: 4.5
       adjust:
-        shift: [-30, 11]
+        shift: [-32, 13]
     - what: circle
       where: matrix_middle_num
       radius: 4.5
@@ -807,6 +807,11 @@ outlines:
       radius: 4.5
       adjust:
         shift: [-4, 15]
+    - what: circle
+      where: pcb_sw
+      radius: 4.5
+      adjust:
+        shift: [10.5, 24.5]
 
   m2_plate_holes:
     - what: circle
