@@ -33,6 +33,8 @@ units:
   battery_floor: 1.5
   battery_roof: 1.5
   battery_wall_h: bottom_h - battery_roof
+  battery_jst_cut_z: bottom_floor + pcb_h
+  battery_jst_cut_h: bottom_h - battery_jst_cut_z
   battery_jst_h: cover_h
   battery_jst_z: battery_roof - cover_h
 
@@ -440,6 +442,17 @@ points:
             width: 4
             height: 4
             name: m2_battery_sw
+
+    m2_battery_ne:
+      anchor:
+        ref: pcb_ne
+        shift: [-2, 0.5]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: m2_battery_ne
 
 outlines:
   pcb_outline:
@@ -898,6 +911,23 @@ outlines:
       where: /^m2_battery_/
       radius: 1.1
 
+  m2_battery_sw_csk:
+    - what: circle
+      where: m2_battery_sw
+      radius: 2.0
+  m2_battery_sw_hole:
+    - what: circle
+      where: m2_battery_sw
+      radius: 1.1
+  m2_battery_ne_csk:
+    - what: circle
+      where: m2_battery_ne
+      radius: 2.0
+  m2_battery_ne_hole:
+    - what: circle
+      where: m2_battery_ne
+      radius: 1.1
+
   m2_cover_mcu_pillar_outer:
     - what: circle
       where: /^m2_cover_[ns]$/
@@ -1218,6 +1248,9 @@ outlines:
       name: battery_shape
       expand: 2.5
       fillet: 2
+    - what: outline
+      name: m2_battery_pillar_outer
+      operation: add
 
   battery_walls:
     - what: outline
@@ -1225,6 +1258,13 @@ outlines:
     - what: outline
       name: battery_shape
       operation: subtract
+
+  battery_jst_cut:
+    - what: rectangle
+      where: matrix_middle_num
+      size: [11.5, 8]
+      adjust:
+        shift: [-36.25, 8.75]
 
 cases:
   bottom_unsafe_combined: &bottom_cover
@@ -1320,6 +1360,11 @@ cases:
       name: jst_cover_lid
       extrude: battery_roof
       shift: [0, 0, battery_wall_h]
+      operation: subtract
+    - what: outline
+      name: battery_jst_cut
+      extrude: battery_jst_cut_h
+      shift: [0, 0, battery_jst_cut_z]
       operation: subtract
 
   bottom_wireless: *bottom_cover
