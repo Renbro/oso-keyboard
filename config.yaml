@@ -408,7 +408,7 @@ points:
     pcb_se:
       anchor:
         ref: matrix_ring_num
-        shift: [-11, -2.2]
+        shift: [-12, -2.2]
       columns:
         c1:
           key:
@@ -1258,7 +1258,7 @@ outlines:
         - ref: pcb_sw
           shift: [2, 3.73]
         - ref: pcb_se
-          shift: [-2, 1.19]
+          shift: [-1.80, 1.46]
         - ref: pcb_e
           shift: [-2.6, 0]
         - ref: pcb_ne
