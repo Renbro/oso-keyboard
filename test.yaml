@@ -1,6 +1,6 @@
 # Print-test top only. Edit pcb_outline; MCU island vertices stay put.
 #   ergogen test.yaml --output test/ergogen
-#   npx @jscad/cli@1 test/ergogen/cases/top.jscad -of stla -o test/top_left_spacer6.stl
+#   npx @jscad/cli@1 test/ergogen/cases/top.jscad -of stla -o test/top_left.stl
 units:
   kx: cx
   ky: cy

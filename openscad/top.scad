@@ -21,7 +21,7 @@ module cone(name) {
 
 module part() {
     difference() {
-        import(str("../cases/", variant, "/top_left_raw.stl"), convexity = 16);
+        import(str("../models/", variant, "/top_left_raw.stl"), convexity = 16);
         for (n = plate_names) cone(n);
     }
 }

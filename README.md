@@ -27,16 +27,16 @@ Not a sleek beauty, but a functional beast.
 - 2× E-Switch JS-5208
 - 4× [Standard: B3F-4000 Series](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf) (without ground terminal) — 4050 recommended
 - 4× 12×12 [B3F-4000 Series cap](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b32.pdf) — B32-13x0 recommended
-- 14× M2 × 3 mm heat-set inserts
-- 14× M2 × 8 mm countersunk screws (DIN 7991, conical head)
-- 24× 8mm rubber feet (3M SJ-5076 recommended)
+- 14× M2 × 3 mm heat-set inserts — +4 for wireless
+- 14× M2 × 8 mm countersunk screws (DIN 7991, conical head) — +4 for wireless
+- 26× 8mm rubber feet (3M SJ-5076 recommended) — +2 for wireless
 
 I recommend Ambients Silent switches and MBK keycaps.
 
 ## 3D printer
 
-- Left and right top, bottom, and battery cover
-- 2× any JS-5208 cap
+- Left and right top, bottom, and battery cover in `models/`
+- 2× any JS-5208 cap from `models/knob/`
 
 ## To do
 
@@ -48,6 +48,7 @@ I recommend Ambients Silent switches and MBK keycaps.
 - [KiCad](https://github.com/kicad) 8
 - [ceoloide Ergogen footprints](https://github.com/ceoloide/ergogen-footprints)
 - [TOTEM](https://github.com/GEIGEIGEIST/TOTEM)
+- Lots of LLMs
 
 ## License
 
