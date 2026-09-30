@@ -401,45 +401,45 @@ points:
             height: 4
             name: m2_plate_sw
 
-    pcb_sw:
+    battery_sw:
       anchor:
         ref: matrix_outer_num
         shift: [-11.5, 16.3]
       columns:
         c1:
           key:
-            name: pcb_sw
+            name: battery_sw
 
-    pcb_se:
+    battery_se:
       anchor:
         ref: matrix_ring_num
         shift: [-12, -2.2]
       columns:
         c1:
           key:
-            name: pcb_se
+            name: battery_se
 
-    pcb_e:
+    battery_e:
       anchor:
         ref: matrix_ring_num
         shift: [-11, 9.5]
       columns:
         c1:
           key:
-            name: pcb_e
+            name: battery_e
 
-    pcb_ne:
+    battery_ne:
       anchor:
         ref: matrix_ring_num
         shift: [-5.5, 25.5]
       columns:
         c1:
           key:
-            name: pcb_ne
+            name: battery_ne
 
     m2_battery_sw:
       anchor:
-        ref: pcb_sw
+        ref: battery_sw
         shift: [3, 4.5]
       columns:
         c1:
@@ -450,7 +450,7 @@ points:
 
     m2_battery_ne:
       anchor:
-        ref: pcb_ne
+        ref: battery_ne
         shift: [-2, 0.5]
       columns:
         c1:
@@ -464,13 +464,13 @@ outlines:
     - what: polygon
       points:
         # top-left
-        - ref: pcb_sw
+        - ref: battery_sw
           shift: [0, 1]
-        - ref: pcb_se
+        - ref: battery_se
           shift: [1, -1]
-        - ref: pcb_e
+        - ref: battery_e
           shift: [0, -1]
-        - ref: pcb_ne
+        - ref: battery_ne
           shift: [0, -1]
         - ref: matrix_middle_num
           shift: [9, 14.5]
@@ -593,20 +593,6 @@ outlines:
   pcb_final:
     - what: outline
       name: pcb_smooth
-
-  keys_raw:
-    - what: rectangle
-      where: [/matrix_/, /^thumb_/]
-      size: [kx + 1, ky + 1]
-
-  switch_plate_raw:
-    - what: outline
-      name: keys_raw
-
-  switch_plate_smooth:
-    - what: outline
-      name: switch_plate_raw
-      fillet: 2
 
   switch_holes:
     - what: rectangle
@@ -813,7 +799,7 @@ outlines:
       adjust:
         shift: [-4, 15]
     - what: circle
-      where: pcb_sw
+      where: battery_sw
       radius: 4.5
       adjust:
         shift: [10.5, 24.5]
@@ -982,22 +968,6 @@ outlines:
     - what: circle
       where: m2_cover_jst
       radius: 1.6
-
-  fr4_switch_plate:
-    - what: outline
-      name: switch_plate_smooth
-    - what: outline
-      name: switch_holes
-      operation: subtract
-    - what: outline
-      name: fiveway_hole
-      operation: subtract
-    - what: outline
-      name: utility_button_hole
-      operation: subtract
-    - what: outline
-      name: m2_plate_holes
-      operation: subtract
 
   case_inner_raw:
     - what: outline
@@ -1258,15 +1228,15 @@ outlines:
   battery_shape:
     - what: polygon
       points:
-        - ref: pcb_sw
+        - ref: battery_sw
           shift: [8, 28]
-        - ref: pcb_sw
+        - ref: battery_sw
           shift: [2, 3.73]
-        - ref: pcb_se
+        - ref: battery_se
           shift: [-1.80, 1.46]
-        - ref: pcb_e
+        - ref: battery_e
           shift: [-2.6, 0]
-        - ref: pcb_ne
+        - ref: battery_ne
           shift: [-2.4, 1]
 
   battery_block:
