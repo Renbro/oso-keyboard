@@ -435,7 +435,7 @@ points:
     m2_battery_sw:
       anchor:
         ref: pcb_sw
-        shift: [3.5, 7]
+        shift: [3, 4.5]
       columns:
         c1:
           key:
@@ -1251,13 +1251,13 @@ outlines:
         - ref: pcb_sw
           shift: [8, 28]
         - ref: pcb_sw
-          shift: [2, 6]
+          shift: [2, 3.73]
         - ref: pcb_se
-          shift: [-4, 4]
+          shift: [-2, 1.19]
         - ref: pcb_e
-          shift: [-4, 0]
+          shift: [-2.6, 0]
         - ref: pcb_ne
-          shift: [-4, 1]
+          shift: [-2.4, 1]
 
   battery_block:
     - what: outline
