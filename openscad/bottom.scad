@@ -5,10 +5,13 @@ variant = "unsafe_combined";
 cover_names = (variant == "wired") ? ["n", "s"] : ["n", "s", "jst"];
 bottom_h = 14;
 wall_fillet = 3;
-mcu_port_keep_h = 6;
+mcu_port_keep_h = 8;
 usb_cut_h = 5.2;
-trrs_cut_h = 8;
+trrs_cut_h = 7;
 reset_cut_h = 5.5;
+usb_center_z = 9.6;
+trrs_center_z = 7.1;
+reset_center_z = 6.35;
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 
@@ -68,9 +71,11 @@ module fillet_keep() {
     }
 }
 
-module port_cut(name, h) {
-    translate([0, 0, mcu_port_keep_h - h / 2])
-        linear_extrude(h / 2 + 0.05)
+module port_cut(name, h, center) {
+    z0 = center - h / 2;
+    z1 = min(center + h / 2, mcu_port_keep_h);
+    translate([0, 0, z0])
+        linear_extrude(z1 - z0 + 0.05)
             o(name);
 }
 
@@ -82,10 +87,10 @@ module part() {
             fillet_keep();
         }
         for (n = cover_names) mcu_cone(n);
-        port_cut("usb_port_cut", usb_cut_h);
+        port_cut("usb_port_cut", usb_cut_h, usb_center_z);
         if (variant != "wireless")
-            port_cut("trrs_port_cut", trrs_cut_h);
-        port_cut("reset_port_cut", reset_cut_h);
+            port_cut("trrs_port_cut", trrs_cut_h, trrs_center_z);
+        port_cut("reset_port_cut", reset_cut_h, reset_center_z);
     }
 }
 

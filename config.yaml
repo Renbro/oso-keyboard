@@ -13,23 +13,34 @@ units:
   thumb_keep_h: bottom_floor + pcb_h
   thumb_cut_h: bottom_h - thumb_keep_h
   mcu_port_stub_h: 3
-  mcu_port_keep_h: bottom_floor + mcu_port_stub_h
+  mcu_port_keep_h: bottom_floor + pcb_pocket + mcu_port_stub_h
   mcu_port_cut_h: bottom_h - mcu_port_keep_h
   top_h: plate_h + cover_h
   mcu_port_top_h: top_h - mcu_port_stub_h
+  pcb_top: bottom_floor + pcb_h
   port_cut_pad: 1
   port_cut_through: 1
   port_cut_depth: 16
   usb_body_w: 9
   usb_body_h: 3.2
+  usb_socket_h: 1.8
+  usb_mcu_h: 1.6
+  usb_center_z: pcb_top + usb_socket_h + usb_mcu_h + usb_body_h / 2
   usb_cut_w: usb_body_w + 2 * port_cut_pad
   usb_cut_h: usb_body_h + 2 * port_cut_pad
+  usb_top_cut_h: usb_center_z + usb_cut_h / 2 - mcu_port_keep_h
   trrs_body: 6
+  trrs_body_h: 5
+  trrs_center_z: pcb_top + trrs_body_h / 2
   trrs_cut: trrs_body + 2 * port_cut_pad
+  trrs_cut_h: trrs_body_h + 2 * port_cut_pad
+  trrs_top_cut_h: trrs_center_z + trrs_cut_h / 2 - mcu_port_keep_h
   reset_body_w: 4.7
   reset_body_h: 3.5
+  reset_center_z: pcb_top + reset_body_h / 2
   reset_cut_w: reset_body_w + 2 * port_cut_pad
   reset_cut_h: reset_body_h + 2 * port_cut_pad
+  reset_top_cut_h: reset_center_z + reset_cut_h / 2 - mcu_port_keep_h
   battery_floor: 2
   battery_roof: 1.5
   battery_wall_h: bottom_h - battery_roof
@@ -1545,17 +1556,17 @@ cases:
       operation: add
     - what: outline
       name: usb_port_cut
-      extrude: usb_cut_h / 2
+      extrude: usb_top_cut_h
       shift: [0, 0, mcu_port_stub_h]
       operation: subtract
     - what: outline
       name: trrs_port_cut
-      extrude: trrs_cut / 2
+      extrude: trrs_top_cut_h
       shift: [0, 0, mcu_port_stub_h]
       operation: subtract
     - what: outline
       name: reset_port_cut
-      extrude: reset_cut_h / 2
+      extrude: reset_top_cut_h
       shift: [0, 0, mcu_port_stub_h]
       operation: subtract
     - what: outline
@@ -1641,12 +1652,12 @@ cases:
       operation: add
     - what: outline
       name: usb_port_cut
-      extrude: usb_cut_h / 2
+      extrude: usb_top_cut_h
       shift: [0, 0, mcu_port_stub_h]
       operation: subtract
     - what: outline
       name: reset_port_cut
-      extrude: reset_cut_h / 2
+      extrude: reset_top_cut_h
       shift: [0, 0, mcu_port_stub_h]
       operation: subtract
     - what: outline
@@ -1717,17 +1728,17 @@ cases:
       operation: add
     - what: outline
       name: usb_port_cut
-      extrude: usb_cut_h / 2
+      extrude: usb_top_cut_h
       shift: [0, 0, mcu_port_stub_h]
       operation: subtract
     - what: outline
       name: trrs_port_cut
-      extrude: trrs_cut / 2
+      extrude: trrs_top_cut_h
       shift: [0, 0, mcu_port_stub_h]
       operation: subtract
     - what: outline
       name: reset_port_cut
-      extrude: reset_cut_h / 2
+      extrude: reset_top_cut_h
       shift: [0, 0, mcu_port_stub_h]
       operation: subtract
     - what: outline
