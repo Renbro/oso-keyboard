@@ -37,6 +37,11 @@ units:
   battery_jst_cut_h: bottom_h - battery_jst_cut_z
   battery_jst_h: cover_h
   battery_jst_z: battery_roof - cover_h
+  power_body_w: 6.7
+  power_body_h: 1.5
+  power_cut_pad: 1.6
+  power_cut_w: power_body_w + 2 * power_cut_pad
+  power_cut_h: power_body_h + 2 * power_cut_pad
 
 points:
   key:
@@ -1297,9 +1302,16 @@ outlines:
   battery_jst_cut:
     - what: rectangle
       where: matrix_middle_num
-      size: [11.5, 8]
+      size: [11.5, 10]
       adjust:
-        shift: [-36.25, 8.75]
+        shift: [-36.25, 7.75]
+
+  power_switch_cut:
+    - what: rectangle
+      where: power_switch
+      size: [port_cut_depth, power_cut_w]
+      adjust:
+        shift: [8, 0]
 
 cases:
   bottom_unsafe_combined: &bottom_cover
@@ -1408,6 +1420,11 @@ cases:
     - what: outline
       name: m2_cover_jst_hole
       extrude: bottom_h
+      operation: subtract
+    - what: outline
+      name: power_switch_cut
+      extrude: power_cut_h
+      shift: [0, 0, bottom_floor]
       operation: subtract
 
   bottom_wireless: *bottom_cover
