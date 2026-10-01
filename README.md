@@ -50,7 +50,7 @@ I recommend Ambients Silent switches and MBK keycaps.
 ## To do
 
 - Trackpad option
-- Tenting bottom case with a 105080 battery pocket
+- Tenting bottom case with a 105080 battery pocket at the bottom of the case
 
 ## Credits
 
