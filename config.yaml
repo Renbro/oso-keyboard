@@ -333,6 +333,18 @@ points:
             height: 6
             name: bat_jst
 
+    bat_jst_extra:
+      anchor:
+        ref: thumb_t4
+        shift: [6, 12]
+        rotate: 244
+      columns:
+        c1:
+          key:
+            width: 8
+            height: 6
+            name: bat_jst_extra
+
     utility_button_ring_zone:
       anchor:
         ref: matrix_ring_bottom
@@ -1887,6 +1899,13 @@ pcbs:
         what: ceoloide/battery_connector_jst_ph_2
         where: bat_jst
         params:
+          BAT_P: BAT_P
+          BAT_N: GND
+      jst_extra:
+        what: ceoloide/battery_connector_jst_ph_2
+        where: bat_jst_extra
+        params:
+          side: B
           BAT_P: BAT_P
           BAT_N: GND
       utility_buttons:
