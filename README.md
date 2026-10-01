@@ -33,14 +33,15 @@ Not a sleek beauty, but a functional beast.
 
 I recommend Ambients Silent switches and MBK keycaps.
 
-## 3D printer
+## 3D printing
 
-- Left and right top, bottom, and battery cover in `models/`
+- Left and right top, bottom, and battery cove (if wireless) in `models/`
 - 2× any JS-5208 cap from `models/knob/`
 
 ## To do
 
-- nice!view case opening
+- Cirque trackpad support
+- Tenting bottom case with 105080 alternative battery cover
 
 ## Credits
 

@@ -10,7 +10,7 @@ units:
   pcb_h: 1.6
   bottom_h: bottom_floor + pcb_pocket + plate_h + cover_h
   cavity_h: pcb_pocket + plate_h + cover_h
-  thumb_keep_h: bottom_floor + pcb_h
+  thumb_keep_h: bottom_floor + pcb_h + plate_h
   thumb_cut_h: bottom_h - thumb_keep_h
   mcu_port_stub_h: 3
   mcu_port_keep_h: bottom_floor + pcb_pocket + mcu_port_stub_h
