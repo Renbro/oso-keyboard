@@ -1,0 +1,11 @@
+{
+  "battery": false,
+  "trrs": true,
+  "fiveway": true,
+  "utility": true,
+  "mcu_height": 7.2,
+  "mcu_cut": false,
+  "mcu_cut_offset": 0,
+  "sides": ["left", "right"],
+  "crop": null
+}
