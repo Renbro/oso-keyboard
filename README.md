@@ -39,13 +39,14 @@ I recommend Ambients Silent switches and MBK keycaps.
 - 2× any JS-5208 cap from `models/knob/`
 
 ```
-./build.sh                 # all folders
-./build.sh wired           # wired folder only
-./build.sh wireless_no_display  # wireless, no MCU window (dongle)
-./watch.sh                      # PCB only
-./watch.sh default              # PCB + both cases
-./watch.sh default top          # PCB + top
-./watch.sh cropped              # PCB + both cases
+./models/build.sh                      # all folders
+./models/build.sh wired                # one folder
+./models/cases/wired/build.sh          # that folder
+./models/cases/wireless_no_display/build.sh
+./watch.sh                             # PCB only
+./watch.sh default                     # PCB + both cases
+./watch.sh default top                 # PCB + top
+./watch.sh cropped                     # PCB + both cases
 ```
 
 ## To do

@@ -16,6 +16,8 @@ units:
   cavity_h: pcb_pocket + plate_h + cover_h
   thumb_keep_h: bottom_floor + pcb_h + plate_h
   thumb_cut_h: bottom_h - thumb_keep_h
+  thumb_mid_keep_h: thumb_keep_h + 5
+  thumb_mid_cut_h: bottom_h - thumb_mid_keep_h
   mcu_port_stub_h: 3
   mcu_port_keep_h: bottom_floor + pcb_pocket + mcu_port_stub_h
   mcu_port_cut_h: bottom_h - mcu_port_keep_h
@@ -1104,6 +1106,39 @@ outlines:
       adjust:
         shift: [-8, -10]
 
+  thumb_mid_arc:
+    - what: polygon
+      points:
+        - ref: thumb_t1
+          shift: [8, -20]
+        - ref: thumb_t1
+          shift: [-22, -20]
+        - ref: matrix_outer_bottom
+          shift: [-20, -20]
+        - ref: matrix_outer_bottom
+          shift: [-20, -3]
+        - ref: matrix_outer_bottom
+          shift: [10, -3]
+        - ref: thumb_t1
+          shift: [8, 12]
+
+  thumb_mid_walls:
+    - what: outline
+      name: case_outer
+    - what: outline
+      name: case_inner
+      operation: subtract
+    - what: outline
+      name: thumb_mid_arc
+      operation: intersect
+
+  thumb_fillet_sw:
+    - what: rectangle
+      where: matrix_outer_bottom
+      size: [22, 16]
+      adjust:
+        shift: [-12, -8]
+
   mcu_port_region:
     - what: rectangle
       where: mcu_board
@@ -1373,6 +1408,11 @@ cases:
       name: case_inner
       extrude: cavity_h
       shift: [0, 0, bottom_floor]
+      operation: subtract
+    - what: outline
+      name: thumb_mid_walls
+      extrude: thumb_mid_cut_h
+      shift: [0, 0, thumb_mid_keep_h]
       operation: subtract
     - what: outline
       name: thumb_south_walls

@@ -88,9 +88,11 @@ function die(msg) {
 }
 
 function usage() {
-  console.log(`Usage: ./build.sh [name]
+  console.log(`Usage: ./models/build.sh [name]
   (no name)   all folders in models/cases/
   <name>      only models/cases/<name>/
+./models/cases/<name>/build.sh
+  that folder only
 
 ./watch.sh
   (no args)   PCB only
@@ -176,6 +178,7 @@ function parseConfig(raw) {
     mcu_cut_offset: Number(raw.mcu_cut_offset),
     sides: raw.sides,
     crop: parseCrop(raw),
+    thumb_mid: thumbMid(Number(raw.mcu_height)),
   };
 }
 
@@ -219,6 +222,7 @@ function filterOps(ops, feat) {
   if (!feat.utility) UTILITY.forEach((n) => skip.add(n));
   if (!feat.battery) BATTERY.forEach((n) => skip.add(n));
   if (!feat.trrs) TRRS.forEach((n) => skip.add(n));
+  if (!feat.thumb_mid) skip.add("thumb_mid_walls");
 
   const out = [];
   for (const op of ops) {
@@ -300,6 +304,10 @@ function bottomH(coverH) {
   return 3 + 2 + 1.8 + coverH;
 }
 
+function thumbMid(coverH) {
+  return bottomH(coverH) - (6.4 + 5) > 3;
+}
+
 function generate(feat) {
   const name = feat.name;
   const yaml = loadErgogen();
@@ -347,6 +355,7 @@ function buildBottom(feat) {
         battery: feat.battery,
         trrs: feat.trrs,
         bottom_h: h,
+        thumb_mid: feat.thumb_mid,
         ...scadCrop(feat),
       },
       path.join(dir, `bottom_${side}.stl`)

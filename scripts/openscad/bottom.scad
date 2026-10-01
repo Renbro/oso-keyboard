@@ -7,6 +7,9 @@ battery = true;
 trrs = true;
 cover_names = battery ? ["n", "s", "jst"] : ["n", "s"];
 bottom_h = 14;
+thumb_keep_h = 6.4;
+mid_h = min(thumb_keep_h + 5, bottom_h);
+thumb_mid = true;
 wall_fillet = 3;
 mcu_port_keep_h = 8;
 usb_cut_h = 5.2;
@@ -25,52 +28,52 @@ module mcu_cone(name) {
     }
 }
 
-module tall_wall_xy() {
+module taller_xy(cutname) {
     difference() {
         o("case_outer");
         o("case_inner");
-        o("thumb_south_walls");
+        o(cutname);
     }
 }
 
-module fillet_clip() {
-    union() {
-        o("thumb_fillet_east");
-        o("thumb_fillet_west");
-    }
-}
-
-module fillet_xy() {
+module fillet_xy(cutname, clipname) {
     intersection() {
-        offset(delta = wall_fillet + 0.2) o("thumb_south_walls");
-        offset(delta = 0.5) tall_wall_xy();
-        fillet_clip();
+        offset(delta = wall_fillet + 0.2) o(cutname);
+        offset(delta = 0.5) taller_xy(cutname);
+        o(clipname);
     }
 }
 
-module fillet_rabbet() {
-    translate([0, 0, bottom_h - wall_fillet])
+module fillet_rabbet(cutname, clipname, z_top) {
+    translate([0, 0, z_top - wall_fillet])
         linear_extrude(wall_fillet + 0.1)
-            fillet_xy();
+            fillet_xy(cutname, clipname);
 }
 
-module fillet_keep() {
+module fillet_keep(cutname, clipname, z_top) {
     r = wall_fillet;
     intersection() {
-        translate([0, 0, bottom_h - r])
+        translate([0, 0, z_top - r])
             minkowski() {
                 linear_extrude(0.02)
                     intersection() {
                         difference() {
-                            offset(delta = r + 0.03) o("thumb_south_walls");
-                            offset(delta = r - 0.03) o("thumb_south_walls");
+                            offset(delta = r + 0.03) o(cutname);
+                            offset(delta = r - 0.03) o(cutname);
                         }
-                        offset(delta = 0.5) tall_wall_xy();
-                        fillet_clip();
+                        offset(delta = 0.5) taller_xy(cutname);
+                        o(clipname);
                     }
                 sphere(r = r, $fn = 64);
             }
-        fillet_rabbet();
+        fillet_rabbet(cutname, clipname, z_top);
+    }
+}
+
+module fillet_cut(cutname, clipname, z_top) {
+    difference() {
+        fillet_rabbet(cutname, clipname, z_top);
+        fillet_keep(cutname, clipname, z_top);
     }
 }
 
@@ -85,10 +88,10 @@ module port_cut(name, h, center) {
 module part() {
     difference() {
         import(str("../../models/", modeldir, "/bottom_left_raw.stl"), convexity = 12);
-        difference() {
-            fillet_rabbet();
-            fillet_keep();
-        }
+        fillet_cut("thumb_south_walls", "thumb_fillet_east", bottom_h);
+        fillet_cut("thumb_south_walls", "thumb_fillet_west", thumb_mid ? mid_h : bottom_h);
+        if (thumb_mid)
+            fillet_cut("thumb_mid_walls", "thumb_fillet_sw", bottom_h);
         for (n = cover_names) mcu_cone(n);
         port_cut("usb_port_cut", usb_cut_h, usb_center_z);
         if (trrs)
