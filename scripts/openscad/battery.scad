@@ -1,6 +1,8 @@
 $fn = 64;
-dxf = "../output/outlines";
+include <crop.scad>
+dxf = "../../output/outlines";
 side = "left";
+modeldir = "cases/unsafe_combined";
 cover_h = 1.5;
 csk_h = 1.2;
 battery_names = ["sw", "ne"];
@@ -18,10 +20,10 @@ module cone(name) {
 
 module part() {
     difference() {
-        import("../models/battery_cover/cover_left_raw.stl", convexity = 16);
+        import(str("../../models/", modeldir, "/battery_cover_left_raw.stl"), convexity = 16);
         for (n = battery_names) cone(n);
     }
 }
 
-if (side == "right") mirror([1, 0, 0]) part();
-else part();
+if (side == "right") mirror([1, 0, 0]) cropped() part();
+else cropped() part();

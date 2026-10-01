@@ -1,12 +1,14 @@
 $fn = 64;
-dxf = "../output/outlines";
+include <crop.scad>
+dxf = "../../output/outlines";
 plate_h = 1.8;
 csk_h = 0.8;
 side = "left";
-variant = "unsafe_combined";
-plate_names = (variant == "wired")
-    ? ["nw", "s", "se", "sw", "jst"]
-    : ["nw", "s", "se", "sw"];
+modeldir = "cases/unsafe_combined";
+battery = true;
+plate_names = battery
+    ? ["nw", "s", "se", "sw"]
+    : ["nw", "s", "se", "sw", "jst"];
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 
@@ -21,10 +23,10 @@ module cone(name) {
 
 module part() {
     difference() {
-        import(str("../models/", variant, "/top_left_raw.stl"), convexity = 16);
+        import(str("../../models/", modeldir, "/top_left_raw.stl"), convexity = 16);
         for (n = plate_names) cone(n);
     }
 }
 
-if (side == "right") mirror([1, 0, 0]) part();
-else part();
+if (side == "right") mirror([1, 0, 0]) cropped() part();
+else cropped() part();

@@ -35,13 +35,22 @@ I recommend Ambients Silent switches and MBK keycaps.
 
 ## 3D printing
 
-- Left and right top, bottom, and battery cove (if wireless) in `models/`
+- Case STLs in `models/cases/`
 - 2× any JS-5208 cap from `models/knob/`
+
+```
+./build.sh                 # all folders
+./build.sh wired           # wired folder only
+./watch.sh                      # PCB only
+./watch.sh default              # PCB + both cases
+./watch.sh default top          # PCB + top
+./watch.sh cropped              # PCB + both cases
+```
 
 ## To do
 
-- Cirque trackpad support
-- Tenting bottom case with 105080 alternative battery cover
+- Trackpad option
+- Tenting bottom case with a 105080 battery pocket
 
 ## Credits
 

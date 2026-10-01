@@ -1,8 +1,11 @@
 $fn = 64;
-dxf = "../output/outlines";
+include <crop.scad>
+dxf = "../../output/outlines";
 side = "left";
-variant = "unsafe_combined";
-cover_names = (variant == "wired") ? ["n", "s"] : ["n", "s", "jst"];
+modeldir = "cases/unsafe_combined";
+battery = true;
+trrs = true;
+cover_names = battery ? ["n", "s", "jst"] : ["n", "s"];
 bottom_h = 14;
 wall_fillet = 3;
 mcu_port_keep_h = 8;
@@ -81,18 +84,18 @@ module port_cut(name, h, center) {
 
 module part() {
     difference() {
-        import(str("../models/", variant, "/bottom_left_raw.stl"), convexity = 12);
+        import(str("../../models/", modeldir, "/bottom_left_raw.stl"), convexity = 12);
         difference() {
             fillet_rabbet();
             fillet_keep();
         }
         for (n = cover_names) mcu_cone(n);
         port_cut("usb_port_cut", usb_cut_h, usb_center_z);
-        if (variant != "wireless")
+        if (trrs)
             port_cut("trrs_port_cut", trrs_cut_h, trrs_center_z);
         port_cut("reset_port_cut", reset_cut_h, reset_center_z);
     }
 }
 
-if (side == "right") mirror([1, 0, 0]) part();
-else part();
+if (side == "right") mirror([1, 0, 0]) cropped() part();
+else cropped() part();

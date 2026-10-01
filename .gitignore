@@ -1,6 +1,10 @@
 /output/
 
-test/ergogen/
+config.generated.yaml
+config.build.yaml
+node_modules/
+
+models/watch/*/*.stl
 
 *-backups/
 *.kicad_prl

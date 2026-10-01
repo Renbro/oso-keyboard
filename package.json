@@ -1,0 +1,11 @@
+{
+  "name": "oso-keyboard",
+  "private": true,
+  "description": "Ergogen split choc keyboard",
+  "scripts": {
+    "case": "node scripts/js/case.js"
+  },
+  "dependencies": {
+    "yaml": "^2.7.1"
+  }
+}
