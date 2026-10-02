@@ -8,10 +8,16 @@ units:
   bottom_floor: 3
   pcb_pocket: 2
   pcb_h: 1.6
+  mcu_cut_l: 26.5
+  mcu_cut_w: 12
+  mcu_cut_offset: 0
+  mcu_cut_shift_y: 0.75 + mcu_cut_offset
   bottom_h: bottom_floor + pcb_pocket + plate_h + cover_h
   cavity_h: pcb_pocket + plate_h + cover_h
   thumb_keep_h: bottom_floor + pcb_h + plate_h
   thumb_cut_h: bottom_h - thumb_keep_h
+  thumb_mid_keep_h: thumb_keep_h + 5
+  thumb_mid_cut_h: bottom_h - thumb_mid_keep_h
   mcu_port_stub_h: 3
   mcu_port_keep_h: bottom_floor + pcb_pocket + mcu_port_stub_h
   mcu_port_cut_h: bottom_h - mcu_port_keep_h
@@ -221,18 +227,7 @@ points:
             height: 4
             name: m2_cover_s
 
-    screw_extra_mcu_se:
-      anchor:
-        ref: reset_switch
-        shift: [6.5, -4.5]
-      columns:
-        c1:
-          key:
-            width: 4
-            height: 4
-            name: screw_extra_mcu_se
-
-    screw_extra_mcu_nw:
+    screw_extra_nw:
       anchor:
         ref: mcu_board
         shift: [-12, 12]
@@ -241,7 +236,51 @@ points:
           key:
             width: 4
             height: 4
-            name: screw_extra_mcu_nw
+            name: screw_extra_nw
+
+    screw_extra_ne:
+      anchor:
+        ref: mcu_board
+        shift: [11.9, -14]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: screw_extra_ne
+
+    screw_extra_e:
+      anchor:
+        ref: mcu_board
+        shift: [6, -25]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: screw_extra_e
+
+    screw_extra_se:
+      anchor:
+        ref: mcu_board
+        shift: [6, -45]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: screw_extra_se
+
+    screw_extra_sw:
+      anchor:
+        ref: mcu_board
+        shift: [-11, -45]
+      columns:
+        c1:
+          key:
+            width: 4
+            height: 4
+            name: screw_extra_sw
 
     fiveway_zone:
       anchor:
@@ -735,20 +774,34 @@ outlines:
       adjust:
         shift: [5.4, 3.2]
 
-  diode_pockets:
+  diode_pockets_keys:
     - what: rectangle
       where: [/matrix_/, /^thumb_/]
       size: [4.2, 2.2]
       adjust:
         shift: [0, -3]
+
+  diode_pockets_utility:
     - what: rectangle
       where: /^utility_button_/
       size: [2.2, 4.2]
       adjust:
         shift: [-3, 0]
+
+  diode_pockets_fiveway:
     - what: rectangle
       where: /^fiveway_d_/
       size: [4.2, 2.2]
+
+  diode_pockets:
+    - what: outline
+      name: diode_pockets_keys
+    - what: outline
+      name: diode_pockets_utility
+      operation: add
+    - what: outline
+      name: diode_pockets_fiveway
+      operation: add
 
   fiveway_pocket:
     - what: rectangle
@@ -1053,6 +1106,39 @@ outlines:
       adjust:
         shift: [-8, -10]
 
+  thumb_mid_arc:
+    - what: polygon
+      points:
+        - ref: thumb_t1
+          shift: [8, -20]
+        - ref: thumb_t1
+          shift: [-22, -20]
+        - ref: matrix_outer_bottom
+          shift: [-20, -20]
+        - ref: matrix_outer_bottom
+          shift: [-20, -3]
+        - ref: matrix_outer_bottom
+          shift: [10, -3]
+        - ref: thumb_t1
+          shift: [8, 12]
+
+  thumb_mid_walls:
+    - what: outline
+      name: case_outer
+    - what: outline
+      name: case_inner
+      operation: subtract
+    - what: outline
+      name: thumb_mid_arc
+      operation: intersect
+
+  thumb_fillet_sw:
+    - what: rectangle
+      where: matrix_outer_bottom
+      size: [22, 16]
+      adjust:
+        shift: [-12, -8]
+
   mcu_port_region:
     - what: rectangle
       where: mcu_board
@@ -1128,6 +1214,13 @@ outlines:
     - what: outline
       name: reset_port_cut_raw
       expand: port_cut_through
+
+  mcu_cut:
+    - what: rectangle
+      where: display
+      size: [mcu_cut_w, mcu_cut_l]
+      adjust:
+        shift: [0, mcu_cut_shift_y]
 
   mcu_cover_shape:
     - what: polygon
@@ -1307,7 +1400,7 @@ outlines:
         shift: [8, 0]
 
 cases:
-  bottom_unsafe_combined: &bottom_cover
+  bottom:
     - what: outline
       name: case_outer
       extrude: bottom_h
@@ -1315,6 +1408,11 @@ cases:
       name: case_inner
       extrude: cavity_h
       shift: [0, 0, bottom_floor]
+      operation: subtract
+    - what: outline
+      name: thumb_mid_walls
+      extrude: thumb_mid_cut_h
+      shift: [0, 0, thumb_mid_keep_h]
       operation: subtract
     - what: outline
       name: thumb_south_walls
@@ -1332,7 +1430,17 @@ cases:
       shift: [0, 0, 1]
       operation: subtract
     - what: outline
-      name: diode_pockets
+      name: diode_pockets_keys
+      extrude: 1.5
+      shift: [0, 0, 1.5]
+      operation: subtract
+    - what: outline
+      name: diode_pockets_fiveway
+      extrude: 1.5
+      shift: [0, 0, 1.5]
+      operation: subtract
+    - what: outline
+      name: diode_pockets_utility
       extrude: 1.5
       shift: [0, 0, 1.5]
       operation: subtract
@@ -1420,85 +1528,14 @@ cases:
       shift: [0, 0, bottom_floor]
       operation: subtract
 
-  bottom_wireless: *bottom_cover
-
-  bottom_wired:
-    - what: outline
-      name: case_outer
-      extrude: bottom_h
-    - what: outline
-      name: case_inner
-      extrude: cavity_h
-      shift: [0, 0, bottom_floor]
-      operation: subtract
-    - what: outline
-      name: thumb_south_walls
-      extrude: thumb_cut_h
-      shift: [0, 0, thumb_keep_h]
-      operation: subtract
-    - what: outline
-      name: mcu_port_walls
-      extrude: mcu_port_cut_h
-      shift: [0, 0, mcu_port_keep_h]
-      operation: subtract
-    - what: outline
-      name: socket_pockets
-      extrude: 2
-      shift: [0, 0, 1]
-      operation: subtract
-    - what: outline
-      name: diode_pockets
-      extrude: 1.5
-      shift: [0, 0, 1.5]
-      operation: subtract
-    - what: outline
-      name: fiveway_pocket
-      extrude: 2
-      shift: [0, 0, 1]
-      operation: subtract
-    - what: outline
-      name: utility_pin_pocket_ne
-      extrude: 2
-      shift: [0, 0, 1]
-      operation: subtract
-    - what: outline
-      name: utility_pin_pocket_se
-      extrude: 2
-      shift: [0, 0, 1]
-      operation: subtract
-    - what: outline
-      name: utility_pin_pocket_nw
-      extrude: 2
-      shift: [0, 0, 1]
-      operation: subtract
-    - what: outline
-      name: utility_pin_pocket_sw
-      extrude: 2
-      shift: [0, 0, 1]
-      operation: subtract
-    - what: outline
-      name: feet
-      extrude: 1
-      operation: subtract
-    - what: outline
-      name: m2_plate_inserts_wired
-      extrude: 6
-      shift: [0, 0, -0.5]
-      operation: subtract
-    - what: outline
-      name: m2_cover_mcu_hole_clear
-      extrude: 6
-      shift: [0, 0, -0.5]
-      operation: subtract
-
-  top_unsafe_combined:
+  top:
     - what: outline
       name: pcb_smooth
-      extrude: 1.8
+      extrude: plate_h
     - what: outline
       name: mcu_cover_solid
-      extrude: 7.2
-      shift: [0, 0, 1.8]
+      extrude: cover_h
+      shift: [0, 0, plate_h]
       operation: add
     - what: outline
       name: mcu_port_walls
@@ -1543,7 +1580,7 @@ cases:
       operation: subtract
     - what: outline
       name: mcu_cover_cavity
-      extrude: 7.5
+      extrude: cover_h + 0.3
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
@@ -1559,178 +1596,6 @@ cases:
     - what: outline
       name: m2_plate_jst_hole
       extrude: 15
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: mcu_port_bridge
-      extrude: mcu_port_top_h
-      shift: [0, 0, mcu_port_stub_h]
-      operation: add
-    - what: outline
-      name: usb_port_cut
-      extrude: usb_top_cut_h
-      shift: [0, 0, mcu_port_stub_h]
-      operation: subtract
-    - what: outline
-      name: trrs_port_cut
-      extrude: trrs_top_cut_h
-      shift: [0, 0, mcu_port_stub_h]
-      operation: subtract
-    - what: outline
-      name: reset_port_cut
-      extrude: reset_top_cut_h
-      shift: [0, 0, mcu_port_stub_h]
-      operation: subtract
-    - what: outline
-      name: m2_cover_mcu_pillar_insert
-      extrude: 6.0
-      shift: [0, 0, -1]
-      operation: subtract
-
-  top_wireless:
-    - what: outline
-      name: pcb_smooth
-      extrude: 1.8
-    - what: outline
-      name: mcu_cover_solid
-      extrude: 7.2
-      shift: [0, 0, 1.8]
-      operation: add
-    - what: outline
-      name: mcu_port_walls
-      extrude: mcu_port_top_h
-      shift: [0, 0, mcu_port_stub_h]
-      operation: add
-    - what: outline
-      name: switch_holes
-      extrude: 15
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: fiveway_hole
-      extrude: 15
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: utility_button_hole
-      extrude: 15
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: switch_rebates_upper
-      extrude: 0.6
-      operation: subtract
-    - what: outline
-      name: switch_rebates_lower
-      extrude: 0.6
-      operation: subtract
-    - what: outline
-      name: fiveway_pad_rebates
-      extrude: 0.6
-      operation: subtract
-    - what: outline
-      name: utility_pin_rebates
-      extrude: 0.6
-      operation: subtract
-    - what: outline
-      name: m2_plate_holes
-      extrude: 15
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: mcu_cover_cavity
-      extrude: 7.5
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: battery_shape
-      extrude: 15
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: jst_plate_opening
-      extrude: 15
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: m2_plate_jst_hole
-      extrude: 15
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: mcu_port_bridge
-      extrude: mcu_port_top_h
-      shift: [0, 0, mcu_port_stub_h]
-      operation: add
-    - what: outline
-      name: usb_port_cut
-      extrude: usb_top_cut_h
-      shift: [0, 0, mcu_port_stub_h]
-      operation: subtract
-    - what: outline
-      name: reset_port_cut
-      extrude: reset_top_cut_h
-      shift: [0, 0, mcu_port_stub_h]
-      operation: subtract
-    - what: outline
-      name: m2_cover_mcu_pillar_insert
-      extrude: 6.0
-      shift: [0, 0, -1]
-      operation: subtract
-
-  top_wired:
-    - what: outline
-      name: pcb_smooth
-      extrude: 1.8
-    - what: outline
-      name: mcu_cover_solid
-      extrude: 7.2
-      shift: [0, 0, 1.8]
-      operation: add
-    - what: outline
-      name: mcu_port_walls
-      extrude: mcu_port_top_h
-      shift: [0, 0, mcu_port_stub_h]
-      operation: add
-    - what: outline
-      name: switch_holes
-      extrude: 15
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: fiveway_hole
-      extrude: 15
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: utility_button_hole
-      extrude: 15
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: switch_rebates_upper
-      extrude: 0.6
-      operation: subtract
-    - what: outline
-      name: switch_rebates_lower
-      extrude: 0.6
-      operation: subtract
-    - what: outline
-      name: fiveway_pad_rebates
-      extrude: 0.6
-      operation: subtract
-    - what: outline
-      name: utility_pin_rebates
-      extrude: 0.6
-      operation: subtract
-    - what: outline
-      name: m2_plate_holes_wired
-      extrude: 15
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: mcu_cover_cavity
-      extrude: 7.5
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
@@ -1931,9 +1796,9 @@ pcbs:
         params:
           hole_size: 2.2
           hole_drill: 2.2
-      screw_extra_mcu:
+      screw_extra:
         what: ceoloide/mounting_hole_npth
-        where: /^screw_extra_mcu_/
+        where: /^screw_extra_/
         params:
           hole_size: 2.2
           hole_drill: 2.2

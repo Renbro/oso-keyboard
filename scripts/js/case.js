@@ -1,0 +1,476 @@
+#!/usr/bin/env node
+"use strict";
+
+const { spawnSync } = require("child_process");
+const fs = require("fs");
+const path = require("path");
+const YAML = require("yaml");
+
+const ROOT = path.resolve(__dirname, "../..");
+const CONFIG = path.join(ROOT, "config.yaml");
+const GENERATED = path.join(ROOT, "config.generated.yaml");
+const CASES_DIR = path.join(ROOT, "models", "cases");
+const WATCH_DIR = path.join(ROOT, "models", "watch");
+const SCAD = "flatpak run --env=QT_QPA_PLATFORM=xcb org.openscad.OpenSCAD//beta";
+const REQUIRED = [
+  "battery",
+  "trrs",
+  "fiveway",
+  "utility",
+  "mcu_height",
+  "mcu_cut",
+  "mcu_cut_offset",
+  "sides",
+  "crop",
+];
+
+const FIVEWAY = new Set([
+  "fiveway_pocket",
+  "fiveway_hole",
+  "fiveway_pad_rebates",
+  "diode_pockets_fiveway",
+]);
+const UTILITY = new Set([
+  "utility_pin_pocket_ne",
+  "utility_pin_pocket_se",
+  "utility_pin_pocket_nw",
+  "utility_pin_pocket_sw",
+  "utility_button_hole",
+  "utility_pin_rebates",
+  "diode_pockets_utility",
+]);
+const BATTERY = new Set([
+  "battery_block",
+  "battery_walls",
+  "m2_battery_pillar_outer",
+  "m2_battery_pillar_insert",
+  "jst_cover_walls",
+  "jst_cover_lid",
+  "battery_jst_cut",
+  "m2_cover_jst_hole",
+  "power_switch_cut",
+  "battery_shape",
+  "jst_plate_opening",
+  "m2_plate_jst_hole",
+]);
+const TRRS = new Set(["trrs_port_cut"]);
+const WIRED_NAMES = {
+  m2_plate_inserts: "m2_plate_inserts_wired",
+  m2_cover_hole_clear: "m2_cover_mcu_hole_clear",
+  m2_plate_holes: "m2_plate_holes_wired",
+};
+
+const DEFAULTS = {
+  battery: true,
+  trrs: true,
+  fiveway: true,
+  utility: true,
+  mcu_height: 7.2,
+  mcu_cut: [26.5, 12],
+  mcu_cut_offset: 0,
+  sides: ["left", "right"],
+  crop: null,
+};
+
+const CROP_KEYS = ["xmin", "xmax", "ymin", "ymax", "zmin", "zmax"];
+const DEFAULT_CROP = {
+  xmin: -34,
+  xmax: 42,
+  ymin: 58,
+  ymax: 110,
+  zmin: -8,
+  zmax: 16,
+};
+
+function die(msg) {
+  console.error(msg);
+  process.exit(1);
+}
+
+function usage() {
+  console.log(`Usage: ./models/build.sh [name]
+  (no name)   all folders in models/cases/
+  <name>      only models/cases/<name>/
+./models/cases/<name>/build.sh
+  that folder only
+
+./watch.sh
+  (no args)   PCB only
+./watch.sh <folder> [top|bottom]
+  folder      PCB + both cases
+`);
+}
+
+function listCases() {
+  if (!fs.existsSync(CASES_DIR)) return [];
+  return fs
+    .readdirSync(CASES_DIR, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort();
+}
+
+function defaultConfigText() {
+  return JSON.stringify(DEFAULTS, null, 2) + "\n";
+}
+
+function ensureConfigFile(dir) {
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, "config.json");
+  if (!fs.existsSync(file)) {
+    fs.writeFileSync(file, defaultConfigText());
+    console.log(`wrote ${path.relative(ROOT, file)} (default)`);
+  }
+  return file;
+}
+
+function missingKeys(raw) {
+  return REQUIRED.filter((key) => !Object.prototype.hasOwnProperty.call(raw, key));
+}
+
+function formatMissing(file, keys) {
+  const lines = keys.map((key) => {
+    const value = JSON.stringify(DEFAULTS[key]);
+    return `  ${key} needs to be there (default: ${value})`;
+  });
+  return `${path.relative(ROOT, file)} is missing:\n${lines.join("\n")}`;
+}
+
+function cropObjectError() {
+  die(`crop object error\n${JSON.stringify(DEFAULT_CROP, null, 2)}`);
+}
+
+function parseCrop(raw) {
+  if (!Object.prototype.hasOwnProperty.call(raw, "crop")) return null;
+  const crop = raw.crop;
+  if (crop === null || crop === undefined) return null;
+  if (typeof crop !== "object" || Array.isArray(crop)) cropObjectError();
+  const keys = Object.keys(crop);
+  if (keys.length !== CROP_KEYS.length) cropObjectError();
+  const out = {};
+  for (const key of CROP_KEYS) {
+    if (!Object.prototype.hasOwnProperty.call(crop, key)) cropObjectError();
+    const value = crop[key];
+    if (typeof value !== "number" || !Number.isFinite(value)) cropObjectError();
+    out[key] = value;
+  }
+  return out;
+}
+
+function parseConfig(raw) {
+  let l = 0;
+  let w = 0;
+  if (raw.mcu_cut === false || raw.mcu_cut === null) {
+    l = 0;
+    w = 0;
+  } else if (Array.isArray(raw.mcu_cut) && raw.mcu_cut.length >= 2) {
+    l = Number(raw.mcu_cut[0]);
+    w = Number(raw.mcu_cut[1]);
+  }
+  return {
+    battery: !!raw.battery,
+    trrs: !!raw.trrs,
+    fiveway: !!raw.fiveway,
+    utility: !!raw.utility,
+    cover_h: Number(raw.mcu_height),
+    mcu_cut_l: l,
+    mcu_cut_w: w,
+    mcu_cut_offset: Number(raw.mcu_cut_offset),
+    sides: raw.sides,
+    crop: parseCrop(raw),
+    thumb_mid: thumbMid(Number(raw.mcu_height)),
+  };
+}
+
+function loadConfigFile(file) {
+  let raw;
+  try {
+    raw = JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch (err) {
+    die(`${path.relative(ROOT, file)}: ${err.message}`);
+  }
+  const missing = missingKeys(raw);
+  if (missing.length) die(formatMissing(file, missing));
+  return parseConfig(raw);
+}
+
+function loadFromDir(dir, name, modeldir) {
+  const file = ensureConfigFile(dir);
+  return {
+    ...loadConfigFile(file),
+    name,
+    dir: path.relative(ROOT, dir),
+    modeldir,
+  };
+}
+
+function loadCase(name) {
+  const dir = path.join(CASES_DIR, name);
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
+    die(`no folder models/cases/${name}/`);
+  }
+  return loadFromDir(dir, name, path.join("cases", name));
+}
+
+function clone(op) {
+  return YAML.parse(YAML.stringify(op));
+}
+
+function filterOps(ops, feat) {
+  const skip = new Set();
+  if (!feat.fiveway) FIVEWAY.forEach((n) => skip.add(n));
+  if (!feat.utility) UTILITY.forEach((n) => skip.add(n));
+  if (!feat.battery) BATTERY.forEach((n) => skip.add(n));
+  if (!feat.trrs) TRRS.forEach((n) => skip.add(n));
+  if (!feat.thumb_mid) skip.add("thumb_mid_walls");
+
+  const out = [];
+  for (const op of ops) {
+    const name = op.name;
+    if (skip.has(name)) continue;
+    const item = clone(op);
+    if (!feat.battery && WIRED_NAMES[name]) item.name = WIRED_NAMES[name];
+    out.push(item);
+    if (
+      name === "mcu_cover_cavity" &&
+      feat.mcu_cut_l > 0 &&
+      feat.mcu_cut_w > 0
+    ) {
+      out.push({
+        what: "outline",
+        name: "mcu_cut",
+        extrude: "cover_h + 1",
+        shift: [0, 0, "plate_h"],
+        operation: "subtract",
+      });
+    }
+  }
+  return out;
+}
+
+function loadErgogen() {
+  return YAML.parse(fs.readFileSync(CONFIG, "utf8"));
+}
+
+function unquoteExpressions(text) {
+  return text.replace(/: '([A-Za-z][A-Za-z0-9_ +./-]*)'/g, ": $1");
+}
+
+function writeGenerated(data) {
+  let text = YAML.stringify(data, { lineWidth: 0 });
+  text = unquoteExpressions(text);
+  fs.writeFileSync(GENERATED, text);
+}
+
+function applyUnits(data, feat) {
+  data.units.cover_h = feat.cover_h;
+  data.units.mcu_cut_l = feat.mcu_cut_l;
+  data.units.mcu_cut_w = feat.mcu_cut_w;
+  data.units.mcu_cut_offset = feat.mcu_cut_offset;
+}
+
+function run(cmd) {
+  console.log(cmd);
+  const res = spawnSync(cmd, {
+    shell: true,
+    cwd: ROOT,
+    stdio: "inherit",
+  });
+  if (res.status !== 0) process.exit(res.status || 1);
+}
+
+function jscad(src, dst) {
+  fs.mkdirSync(path.dirname(dst), { recursive: true });
+  run(`npx --yes @jscad/cli@1 "${src}" -of stla -o "${dst}"`);
+}
+
+function scadCrop(feat) {
+  if (!feat.crop) return { crop: false };
+  return { crop: true, ...feat.crop };
+}
+
+function scad(file, defines, dest) {
+  const flags = Object.entries(defines)
+    .map(([k, v]) => {
+      if (typeof v === "string") return `-D ${k}=\\"${v}\\"`;
+      if (typeof v === "boolean") return `-D ${k}=${v ? "true" : "false"}`;
+      return `-D ${k}=${v}`;
+    })
+    .join(" ");
+  run(`${SCAD} --backend=Manifold ${flags} -o "${dest}" "${file}"`);
+}
+
+function bottomH(coverH) {
+  return 3 + 2 + 1.8 + coverH;
+}
+
+function thumbMid(coverH) {
+  return bottomH(coverH) - (6.4 + 5) > 3;
+}
+
+function generate(feat) {
+  const name = feat.name;
+  const yaml = loadErgogen();
+  applyUnits(yaml, feat);
+  const batteryCover = yaml.cases.battery_cover;
+  yaml.cases = {
+    [`bottom_${name}`]: filterOps(yaml.cases.bottom, feat),
+    [`top_${name}`]: filterOps(yaml.cases.top, feat),
+  };
+  if (feat.battery) yaml.cases.battery_cover = batteryCover;
+  delete yaml.pcbs;
+  writeGenerated(yaml);
+  run(`ergogen "${GENERATED}" --output output`);
+  fs.rmSync(path.join(ROOT, "output/cases/top.jscad"), { force: true });
+  fs.rmSync(path.join(ROOT, "output/cases/bottom.jscad"), { force: true });
+}
+
+function buildTop(feat) {
+  const dir = feat.dir;
+  fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
+  jscad(`output/cases/top_${feat.name}.jscad`, path.join(dir, "top_left_raw.stl"));
+  for (const side of feat.sides) {
+    scad(
+      "scripts/openscad/top.scad",
+      { modeldir: feat.modeldir, side, battery: feat.battery, ...scadCrop(feat) },
+      path.join(dir, `top_${side}.stl`)
+    );
+  }
+}
+
+function buildBottom(feat) {
+  const dir = feat.dir;
+  fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
+  jscad(
+    `output/cases/bottom_${feat.name}.jscad`,
+    path.join(dir, "bottom_left_raw.stl")
+  );
+  const h = bottomH(feat.cover_h);
+  for (const side of feat.sides) {
+    scad(
+      "scripts/openscad/bottom.scad",
+      {
+        modeldir: feat.modeldir,
+        side,
+        battery: feat.battery,
+        trrs: feat.trrs,
+        bottom_h: h,
+        thumb_mid: feat.thumb_mid,
+        ...scadCrop(feat),
+      },
+      path.join(dir, `bottom_${side}.stl`)
+    );
+  }
+}
+
+function buildCover(feat) {
+  if (!feat.battery) return;
+  const dir = feat.dir;
+  fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
+  jscad("output/cases/battery_cover.jscad", path.join(dir, "battery_cover_left_raw.stl"));
+  for (const side of feat.sides) {
+    scad(
+      "scripts/openscad/battery.scad",
+      { modeldir: feat.modeldir, side, ...scadCrop(feat) },
+      path.join(dir, `battery_cover_${side}.stl`)
+    );
+  }
+}
+
+function cleanupRaw(feat) {
+  for (const f of [
+    path.join(feat.dir, "top_left_raw.stl"),
+    path.join(feat.dir, "bottom_left_raw.stl"),
+    path.join(feat.dir, "battery_cover_left_raw.stl"),
+  ]) {
+    const abs = path.join(ROOT, f);
+    if (fs.existsSync(abs)) fs.unlinkSync(abs);
+  }
+}
+
+function partsFor(mode, feat) {
+  const parts =
+    mode === "top" ? ["top"] : mode === "bottom" ? ["bottom"] : ["top", "bottom"];
+  if (feat.battery) parts.push("cover");
+  return parts;
+}
+
+function buildFeat(feat, parts) {
+  generate(feat);
+  if (parts.includes("top")) buildTop(feat);
+  if (parts.includes("bottom")) buildBottom(feat);
+  if (parts.includes("cover")) buildCover(feat);
+  cleanupRaw(feat);
+}
+
+function loadWatch(folder) {
+  const dir = path.join(WATCH_DIR, folder);
+  return loadFromDir(dir, folder, path.join("watch", folder));
+}
+
+function collectConfigErrors(names) {
+  const errors = [];
+  for (const name of names) {
+    const file = path.join(CASES_DIR, name, "config.json");
+    if (!fs.existsSync(file)) continue;
+    let raw;
+    try {
+      raw = JSON.parse(fs.readFileSync(file, "utf8"));
+    } catch (err) {
+      errors.push(`${path.relative(ROOT, file)}: ${err.message}`);
+      continue;
+    }
+    const missing = missingKeys(raw);
+    if (missing.length) errors.push(formatMissing(file, missing));
+  }
+  if (errors.length) die(errors.join("\n\n"));
+}
+
+function main() {
+  const arg = process.argv[2];
+  if (arg === "-h" || arg === "--help") {
+    usage();
+    return;
+  }
+  if (arg === "--ensure-watch") {
+    const folder = process.argv[3] || "default";
+    ensureConfigFile(path.join(WATCH_DIR, folder));
+    return;
+  }
+  if (arg === "--watch") {
+    const folder = process.argv[3];
+    const part = process.argv[4];
+    if (!folder) {
+      console.log("\n=== watch ergogen ===");
+      run("ergogen .");
+      return;
+    }
+    if (part && part !== "top" && part !== "bottom") {
+      die("watch: top or bottom");
+    }
+    const mode = part || "";
+    console.log(`\n=== watch ${folder} ${mode || "both"} ===`);
+    const feat = loadWatch(folder);
+    buildFeat(feat, partsFor(mode, feat));
+    run("ergogen .");
+    return;
+  }
+
+  const names = arg ? [arg] : listCases();
+  if (!names.length) die("no folders in models/cases/");
+  for (const name of names) {
+    const dir = path.join(CASES_DIR, name);
+    if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
+      die(`no folder models/cases/${name}/`);
+    }
+    ensureConfigFile(dir);
+  }
+  collectConfigErrors(names);
+  for (const name of names) {
+    console.log(`\n=== ${name} ===`);
+    const feat = loadCase(name);
+    buildFeat(feat, partsFor("case", feat));
+  }
+}
+
+main();
