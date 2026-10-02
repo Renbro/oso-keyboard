@@ -2,14 +2,15 @@ $fn = 64;
 include <crop.scad>
 dxf = "../../output/outlines";
 side = "left";
-modeldir = "cases/unsafe_combined";
+modeldir = "models/cases/unsafe_combined";
 battery = true;
 trrs = true;
 cover_names = battery ? ["n", "s", "jst"] : ["n", "s"];
 bottom_h = 14;
 thumb_keep_h = 6.4;
-mid_h = min(thumb_keep_h + 5, bottom_h);
-thumb_mid = true;
+magnetic = false;
+magnet_h = 4.2;
+magnet_cut_h = 4.4;
 wall_fillet = 3;
 mcu_port_keep_h = 8;
 usb_cut_h = 5.2;
@@ -87,16 +88,30 @@ module port_cut(name, h, center) {
 
 module part() {
     difference() {
-        import(str("../../models/", modeldir, "/bottom_left_raw.stl"), convexity = 12);
-        fillet_cut("thumb_south_walls", "thumb_fillet_east", bottom_h);
-        fillet_cut("thumb_south_walls", "thumb_fillet_west", thumb_mid ? mid_h : bottom_h);
-        if (thumb_mid)
-            fillet_cut("thumb_mid_walls", "thumb_fillet_sw", bottom_h);
-        for (n = cover_names) mcu_cone(n);
-        port_cut("usb_port_cut", usb_cut_h, usb_center_z);
-        if (trrs)
-            port_cut("trrs_port_cut", trrs_cut_h, trrs_center_z);
-        port_cut("reset_port_cut", reset_cut_h, reset_center_z);
+        union() {
+            difference() {
+                import(str("../../", modeldir, "/bottom_left_raw.stl"), convexity = 12);
+                fillet_cut("thumb_south_walls", "thumb_fillet_east", bottom_h);
+                fillet_cut("thumb_south_walls", "thumb_fillet_sw", bottom_h);
+                for (n = cover_names) mcu_cone(n);
+                port_cut("usb_port_cut", usb_cut_h, usb_center_z);
+                if (trrs)
+                    port_cut("trrs_port_cut", trrs_cut_h, trrs_center_z);
+                port_cut("reset_port_cut", reset_cut_h, reset_center_z);
+            }
+            if (magnetic) {
+                linear_extrude(bottom_h) o("magnet_boss_high");
+                linear_extrude(thumb_keep_h) o("magnet_boss_low");
+            }
+        }
+        if (magnetic) {
+            translate([0, 0, bottom_h - magnet_h])
+                linear_extrude(magnet_cut_h)
+                    o("magnet_hole_high");
+            translate([0, 0, thumb_keep_h - magnet_h])
+                linear_extrude(magnet_cut_h)
+                    o("magnet_hole_low");
+        }
     }
 }
 

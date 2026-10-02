@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, "../..");
 const CONFIG = path.join(ROOT, "config.yaml");
 const GENERATED = path.join(ROOT, "config.generated.yaml");
 const CASES_DIR = path.join(ROOT, "models", "cases");
-const WATCH_DIR = path.join(ROOT, "models", "watch");
+const WATCH_DIR = path.join(ROOT, "watch");
 const SCAD = "flatpak run --env=QT_QPA_PLATFORM=xcb org.openscad.OpenSCAD//beta";
 const REQUIRED = [
   "battery",
@@ -20,6 +20,7 @@ const REQUIRED = [
   "mcu_height",
   "mcu_cut",
   "mcu_cut_offset",
+  "magnetic",
   "sides",
   "crop",
 ];
@@ -54,6 +55,12 @@ const BATTERY = new Set([
   "m2_plate_jst_hole",
 ]);
 const TRRS = new Set(["trrs_port_cut"]);
+const MAGNETIC = new Set([
+  "magnet_boss_high",
+  "magnet_boss_low",
+  "magnet_hole_high",
+  "magnet_hole_low",
+]);
 const WIRED_NAMES = {
   m2_plate_inserts: "m2_plate_inserts_wired",
   m2_cover_hole_clear: "m2_cover_mcu_hole_clear",
@@ -68,6 +75,7 @@ const DEFAULTS = {
   mcu_height: 7.2,
   mcu_cut: [26.5, 12],
   mcu_cut_offset: 0,
+  magnetic: true,
   sides: ["left", "right"],
   crop: null,
 };
@@ -94,9 +102,9 @@ function usage() {
 ./models/cases/<name>/build.sh
   that folder only
 
-./watch.sh
+./watch/watch.sh
   (no args)   PCB only
-./watch.sh <folder> [top|bottom]
+./watch/watch.sh <folder> [top|bottom]
   folder      PCB + both cases
 `);
 }
@@ -176,9 +184,9 @@ function parseConfig(raw) {
     mcu_cut_l: l,
     mcu_cut_w: w,
     mcu_cut_offset: Number(raw.mcu_cut_offset),
+    magnetic: !!raw.magnetic,
     sides: raw.sides,
     crop: parseCrop(raw),
-    thumb_mid: thumbMid(Number(raw.mcu_height)),
   };
 }
 
@@ -209,7 +217,7 @@ function loadCase(name) {
   if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
     die(`no folder models/cases/${name}/`);
   }
-  return loadFromDir(dir, name, path.join("cases", name));
+  return loadFromDir(dir, name, path.join("models", "cases", name));
 }
 
 function clone(op) {
@@ -222,7 +230,7 @@ function filterOps(ops, feat) {
   if (!feat.utility) UTILITY.forEach((n) => skip.add(n));
   if (!feat.battery) BATTERY.forEach((n) => skip.add(n));
   if (!feat.trrs) TRRS.forEach((n) => skip.add(n));
-  if (!feat.thumb_mid) skip.add("thumb_mid_walls");
+  MAGNETIC.forEach((n) => skip.add(n));
 
   const out = [];
   for (const op of ops) {
@@ -304,10 +312,6 @@ function bottomH(coverH) {
   return 3 + 2 + 1.8 + coverH;
 }
 
-function thumbMid(coverH) {
-  return bottomH(coverH) - (6.4 + 5) > 3;
-}
-
 function generate(feat) {
   const name = feat.name;
   const yaml = loadErgogen();
@@ -355,7 +359,7 @@ function buildBottom(feat) {
         battery: feat.battery,
         trrs: feat.trrs,
         bottom_h: h,
-        thumb_mid: feat.thumb_mid,
+        magnetic: feat.magnetic,
         ...scadCrop(feat),
       },
       path.join(dir, `bottom_${side}.stl`)

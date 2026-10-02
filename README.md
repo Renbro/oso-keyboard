@@ -42,11 +42,12 @@ I recommend Ambients Silent switches and MBK keycaps.
 ./models/build.sh                      # all folders
 ./models/build.sh wired                # one folder
 ./models/cases/wired/build.sh          # that folder
+./models/cases/wireless_magnetic/build.sh
 ./models/cases/wireless_no_display/build.sh
-./watch.sh                             # PCB only
-./watch.sh default                     # PCB + both cases
-./watch.sh default top                 # PCB + top
-./watch.sh cropped                     # PCB + both cases
+./watch/watch.sh                       # PCB only
+./watch/watch.sh default               # PCB + both cases
+./watch/watch.sh default top           # PCB + top
+./watch/watch.sh cropped               # PCB + both cases
 ```
 
 ## To do

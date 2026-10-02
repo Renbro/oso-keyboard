@@ -4,7 +4,7 @@ config.generated.yaml
 config.build.yaml
 node_modules/
 
-models/watch/*/*.stl
+watch/*/*.stl
 
 *-backups/
 *.kicad_prl

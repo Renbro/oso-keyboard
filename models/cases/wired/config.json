@@ -3,6 +3,7 @@
   "trrs": true,
   "fiveway": true,
   "utility": true,
+  "magnetic": false,
   "mcu_height": 13,
   "mcu_cut": [30, 14],
   "mcu_cut_offset": 0,
