@@ -2,7 +2,7 @@ $fn = 64;
 include <crop.scad>
 dxf = "../../output/outlines";
 side = "left";
-modeldir = "cases/unsafe_combined";
+modeldir = "models/cases/unsafe_combined";
 cover_h = 1.5;
 csk_h = 1.2;
 battery_names = ["sw", "ne"];
@@ -20,7 +20,7 @@ module cone(name) {
 
 module part() {
     difference() {
-        import(str("../../models/", modeldir, "/battery_cover_left_raw.stl"), convexity = 16);
+        import(str("../../", modeldir, "/battery_cover_left_raw.stl"), convexity = 16);
         for (n = battery_names) cone(n);
     }
 }

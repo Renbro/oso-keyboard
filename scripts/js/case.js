@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, "../..");
 const CONFIG = path.join(ROOT, "config.yaml");
 const GENERATED = path.join(ROOT, "config.generated.yaml");
 const CASES_DIR = path.join(ROOT, "models", "cases");
-const WATCH_DIR = path.join(ROOT, "models", "watch");
+const WATCH_DIR = path.join(ROOT, "watch");
 const SCAD = "flatpak run --env=QT_QPA_PLATFORM=xcb org.openscad.OpenSCAD//beta";
 const REQUIRED = [
   "battery",
@@ -20,6 +20,7 @@ const REQUIRED = [
   "mcu_height",
   "mcu_cut",
   "mcu_cut_offset",
+  "magnetic_case",
   "sides",
   "crop",
 ];
@@ -54,6 +55,12 @@ const BATTERY = new Set([
   "m2_plate_jst_hole",
 ]);
 const TRRS = new Set(["trrs_port_cut"]);
+const MAGNETIC = new Set([
+  "magnet_boss_high",
+  "magnet_boss_low",
+  "magnet_hole_high",
+  "magnet_hole_low",
+]);
 const WIRED_NAMES = {
   m2_plate_inserts: "m2_plate_inserts_wired",
   m2_cover_hole_clear: "m2_cover_mcu_hole_clear",
@@ -68,6 +75,11 @@ const DEFAULTS = {
   mcu_height: 7.2,
   mcu_cut: [26.5, 12],
   mcu_cut_offset: 0,
+  magnetic_case: {
+    depth_high_wall: 4.2,
+    depth_low_wall: 4.2,
+    depth_closer: 4.2,
+  },
   sides: ["left", "right"],
   crop: null,
 };
@@ -94,9 +106,9 @@ function usage() {
 ./models/cases/<name>/build.sh
   that folder only
 
-./watch.sh
+./watch/watch.sh
   (no args)   PCB only
-./watch.sh <folder> [top|bottom]
+./watch/watch.sh <folder> [top|bottom]
   folder      PCB + both cases
 `);
 }
@@ -140,6 +152,37 @@ function cropObjectError() {
   die(`crop object error\n${JSON.stringify(DEFAULT_CROP, null, 2)}`);
 }
 
+const MAGNETIC_CASE_KEYS = [
+  "depth_high_wall",
+  "depth_low_wall",
+  "depth_closer",
+];
+
+function magneticCaseObjectError() {
+  die(
+    `magnetic_case object error\n${JSON.stringify(DEFAULTS.magnetic_case, null, 2)}`
+  );
+}
+
+function parseMagneticCase(raw) {
+  if (!Object.prototype.hasOwnProperty.call(raw, "magnetic_case")) return null;
+  const mag = raw.magnetic_case;
+  if (mag === null) return null;
+  if (typeof mag !== "object" || Array.isArray(mag)) magneticCaseObjectError();
+  const keys = Object.keys(mag);
+  if (keys.length !== MAGNETIC_CASE_KEYS.length) magneticCaseObjectError();
+  const out = {};
+  for (const key of MAGNETIC_CASE_KEYS) {
+    if (!Object.prototype.hasOwnProperty.call(mag, key))
+      magneticCaseObjectError();
+    const value = mag[key];
+    if (typeof value !== "number" || !Number.isFinite(value))
+      magneticCaseObjectError();
+    out[key] = value;
+  }
+  return out;
+}
+
 function parseCrop(raw) {
   if (!Object.prototype.hasOwnProperty.call(raw, "crop")) return null;
   const crop = raw.crop;
@@ -176,9 +219,9 @@ function parseConfig(raw) {
     mcu_cut_l: l,
     mcu_cut_w: w,
     mcu_cut_offset: Number(raw.mcu_cut_offset),
+    magnetic_case: parseMagneticCase(raw),
     sides: raw.sides,
     crop: parseCrop(raw),
-    thumb_mid: thumbMid(Number(raw.mcu_height)),
   };
 }
 
@@ -209,7 +252,7 @@ function loadCase(name) {
   if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) {
     die(`no folder models/cases/${name}/`);
   }
-  return loadFromDir(dir, name, path.join("cases", name));
+  return loadFromDir(dir, name, path.join("models", "cases", name));
 }
 
 function clone(op) {
@@ -222,7 +265,7 @@ function filterOps(ops, feat) {
   if (!feat.utility) UTILITY.forEach((n) => skip.add(n));
   if (!feat.battery) BATTERY.forEach((n) => skip.add(n));
   if (!feat.trrs) TRRS.forEach((n) => skip.add(n));
-  if (!feat.thumb_mid) skip.add("thumb_mid_walls");
+  MAGNETIC.forEach((n) => skip.add(n));
 
   const out = [];
   for (const op of ops) {
@@ -304,9 +347,7 @@ function bottomH(coverH) {
   return 3 + 2 + 1.8 + coverH;
 }
 
-function thumbMid(coverH) {
-  return bottomH(coverH) - (6.4 + 5) > 3;
-}
+const THUMB_KEEP_H = 3 + 1.6 + 1.8;
 
 function generate(feat) {
   const name = feat.name;
@@ -355,7 +396,13 @@ function buildBottom(feat) {
         battery: feat.battery,
         trrs: feat.trrs,
         bottom_h: h,
-        thumb_mid: feat.thumb_mid,
+        magnetic: !!feat.magnetic_case,
+        magnet_h_high: feat.magnetic_case
+          ? feat.magnetic_case.depth_high_wall
+          : 4.2,
+        magnet_h_low: feat.magnetic_case
+          ? feat.magnetic_case.depth_low_wall
+          : 4.2,
         ...scadCrop(feat),
       },
       path.join(dir, `bottom_${side}.stl`)
@@ -377,6 +424,23 @@ function buildCover(feat) {
   }
 }
 
+function buildCloser(feat) {
+  if (!feat.magnetic_case) return;
+  const dir = feat.dir;
+  fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
+  const cut =
+    Math.round((bottomH(feat.cover_h) - THUMB_KEEP_H) * 1000) / 1000;
+  scad(
+    "scripts/openscad/closer.scad",
+    {
+      thumb_cut_h: cut,
+      magnet_h_closer: feat.magnetic_case.depth_closer,
+      ...scadCrop(feat),
+    },
+    path.join(dir, "magnetic_case_closer.stl")
+  );
+}
+
 function cleanupRaw(feat) {
   for (const f of [
     path.join(feat.dir, "top_left_raw.stl"),
@@ -392,6 +456,7 @@ function partsFor(mode, feat) {
   const parts =
     mode === "top" ? ["top"] : mode === "bottom" ? ["bottom"] : ["top", "bottom"];
   if (feat.battery) parts.push("cover");
+  if (feat.magnetic_case) parts.push("closer");
   return parts;
 }
 
@@ -400,6 +465,7 @@ function buildFeat(feat, parts) {
   if (parts.includes("top")) buildTop(feat);
   if (parts.includes("bottom")) buildBottom(feat);
   if (parts.includes("cover")) buildCover(feat);
+  if (parts.includes("closer")) buildCloser(feat);
   cleanupRaw(feat);
 }
 

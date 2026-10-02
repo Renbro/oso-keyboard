@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -uo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 is_part() {
   case "$1" in
@@ -64,7 +64,7 @@ while true; do
     inotifywait -e close_write,moved_to,create,modify config.yaml || true
   else
     inotifywait -e close_write,moved_to,create,modify \
-      config.yaml "models/watch/${FOLDER}/config.json" || true
+      config.yaml "watch/${FOLDER}/config.json" || true
   fi
   run_watch || true
 done

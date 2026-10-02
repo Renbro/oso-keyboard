@@ -16,8 +16,6 @@ units:
   cavity_h: pcb_pocket + plate_h + cover_h
   thumb_keep_h: bottom_floor + pcb_h + plate_h
   thumb_cut_h: bottom_h - thumb_keep_h
-  thumb_mid_keep_h: thumb_keep_h + 5
-  thumb_mid_cut_h: bottom_h - thumb_mid_keep_h
   mcu_port_stub_h: 3
   mcu_port_keep_h: bottom_floor + pcb_pocket + mcu_port_stub_h
   mcu_port_cut_h: bottom_h - mcu_port_keep_h
@@ -59,6 +57,11 @@ units:
   power_cut_pad: 1.6
   power_cut_w: power_body_w + 2 * power_cut_pad
   power_cut_h: power_body_h + 2 * power_cut_pad
+  magnet_r: 1.6
+  magnet_h: 4.2
+  magnet_cut_h: 4.4
+  magnet_wall: 1.2
+  magnet_outer_r: 2.8
 
 points:
   key:
@@ -163,7 +166,7 @@ points:
     mcu:
       anchor:
         ref: matrix_inner_home
-        shift: [25, 21]
+        shift: [27, 21]
       columns:
         c1:
           key:
@@ -444,7 +447,7 @@ points:
     m2_plate_se:
       anchor:
         ref: thumb_t5
-        shift: [-11.5, 7]
+        shift: [-11.5, 8]
       columns:
         c1:
           key:
@@ -521,6 +524,69 @@ points:
             height: 4
             name: m2_battery_ne
 
+    magnet_high_west:
+      anchor:
+        ref: matrix_outer_num
+        shift: [-14.5, 16.5]
+      columns:
+        c1:
+          key:
+            name: magnet_high_west
+
+    magnet_low_west:
+      anchor:
+        ref: matrix_outer_bottom
+        shift: [-13, -11.75]
+      columns:
+        c1:
+          key:
+            name: magnet_low_west
+
+    magnet_high_north:
+      anchor:
+        ref: matrix_index_num
+        shift: [-7.5, 13.75]
+      columns:
+        c1:
+          key:
+            name: magnet_high_north
+
+    magnet_high_inner:
+      anchor:
+        ref: matrix_inner_num
+        shift: [-3.5, 13.75]
+      columns:
+        c1:
+          key:
+            name: magnet_high_inner
+
+    magnet_high_east:
+      anchor:
+        ref: mcu_board
+        shift: [12.25, -47.75]
+      columns:
+        c1:
+          key:
+            name: magnet_high_east
+
+    magnet_low_t1:
+      anchor:
+        ref: thumb_t1
+        shift: [-15.5, 1]
+      columns:
+        c1:
+          key:
+            name: magnet_low_t1
+
+    magnet_low_t5:
+      anchor:
+        ref: thumb_t5
+        shift: [14.5, -11.5]
+      columns:
+        c1:
+          key:
+            name: magnet_low_t5
+
 outlines:
   pcb_outline:
     - what: polygon
@@ -554,7 +620,7 @@ outlines:
         - ref: mcu_board
           shift: [9, -23]
         - ref: mcu_board
-          shift: [9, -47]
+          shift: [9, -49]
         - ref: thumb_t5
           shift: [13, 11]
         # bottom-right
@@ -1065,6 +1131,48 @@ outlines:
       name: case_outer_raw
       fillet: 2
 
+  magnet_boss_high:
+    - what: circle
+      where: /^magnet_high_/
+      radius: magnet_outer_r
+    - what: outline
+      name: case_inner
+      operation: subtract
+
+  magnet_boss_low:
+    - what: circle
+      where: /^magnet_low_/
+      radius: magnet_outer_r
+    - what: outline
+      name: case_inner
+      operation: subtract
+
+  magnet_hole_high:
+    - what: circle
+      where: /^magnet_high_/
+      radius: magnet_r
+
+  magnet_hole_low:
+    - what: circle
+      where: /^magnet_low_/
+      radius: magnet_r
+
+  thumb_mid_arc:
+    - what: polygon
+      points:
+        - ref: thumb_t1
+          shift: [8, -20]
+        - ref: thumb_t1
+          shift: [-22, -20]
+        - ref: matrix_outer_bottom
+          shift: [-20, -20]
+        - ref: battery_sw
+          shift: [-16, -8]
+        - ref: battery_sw
+          shift: [8, -8]
+        - ref: thumb_t1
+          shift: [8, 12]
+
   thumb_south_arc:
     - what: rectangle
       where: /^thumb_/
@@ -1073,14 +1181,17 @@ outlines:
         shift: [0, -14]
     - what: rectangle
       where: thumb_t5
-      size: [16, 16]
+      size: [16, 26]
       adjust:
-        shift: [11, -14]
+        shift: [11, -9]
     - what: rectangle
       where: thumb_t1
       size: [16, 16]
       adjust:
         shift: [-11, -14]
+    - what: outline
+      name: thumb_mid_arc
+      operation: add
 
   thumb_south_walls:
     - what: outline
@@ -1097,47 +1208,14 @@ outlines:
       where: thumb_t5
       size: [36, 28]
       adjust:
-        shift: [8, -10]
-
-  thumb_fillet_west:
-    - what: rectangle
-      where: thumb_t1
-      size: [36, 28]
-      adjust:
-        shift: [-8, -10]
-
-  thumb_mid_arc:
-    - what: polygon
-      points:
-        - ref: thumb_t1
-          shift: [8, -20]
-        - ref: thumb_t1
-          shift: [-22, -20]
-        - ref: matrix_outer_bottom
-          shift: [-20, -20]
-        - ref: matrix_outer_bottom
-          shift: [-20, -3]
-        - ref: matrix_outer_bottom
-          shift: [10, -3]
-        - ref: thumb_t1
-          shift: [8, 12]
-
-  thumb_mid_walls:
-    - what: outline
-      name: case_outer
-    - what: outline
-      name: case_inner
-      operation: subtract
-    - what: outline
-      name: thumb_mid_arc
-      operation: intersect
+        shift: [8, 0]
 
   thumb_fillet_sw:
     - what: rectangle
-      where: matrix_outer_bottom
+      where: battery_sw
       size: [22, 16]
       adjust:
-        shift: [-12, -8]
+        shift: [-8, -8]
 
   mcu_port_region:
     - what: rectangle
@@ -1410,11 +1488,6 @@ cases:
       shift: [0, 0, bottom_floor]
       operation: subtract
     - what: outline
-      name: thumb_mid_walls
-      extrude: thumb_mid_cut_h
-      shift: [0, 0, thumb_mid_keep_h]
-      operation: subtract
-    - what: outline
       name: thumb_south_walls
       extrude: thumb_cut_h
       shift: [0, 0, thumb_keep_h]
@@ -1505,6 +1578,14 @@ cases:
       shift: [0, 0, battery_floor]
       operation: subtract
     - what: outline
+      name: magnet_boss_high
+      extrude: bottom_h
+      operation: add
+    - what: outline
+      name: magnet_boss_low
+      extrude: thumb_keep_h
+      operation: add
+    - what: outline
       name: feet
       extrude: 1
       operation: subtract
@@ -1526,6 +1607,16 @@ cases:
       name: power_switch_cut
       extrude: power_cut_h
       shift: [0, 0, bottom_floor]
+      operation: subtract
+    - what: outline
+      name: magnet_hole_high
+      extrude: magnet_cut_h
+      shift: [0, 0, bottom_h - magnet_h]
+      operation: subtract
+    - what: outline
+      name: magnet_hole_low
+      extrude: magnet_cut_h
+      shift: [0, 0, thumb_keep_h - magnet_h]
       operation: subtract
 
   top:
