@@ -1,13 +1,12 @@
 $fn = 64;
 include <crop.scad>
 dxf = "../../output/outlines";
-side = "left";
 thumb_cut_h = 7.6;
 magnet_h_closer = 4.2;
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 
-module part() {
+module half() {
     difference() {
         union() {
             linear_extrude(thumb_cut_h) o("thumb_south_walls");
@@ -19,5 +18,13 @@ module part() {
     }
 }
 
-if (side == "right") mirror([1, 0, 0]) cropped() part();
-else cropped() part();
+module part() {
+    union() {
+        half();
+        translate([0, 0, 2 * thumb_cut_h])
+            mirror([0, 0, 1])
+                half();
+    }
+}
+
+cropped() part();

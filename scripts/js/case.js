@@ -430,18 +430,15 @@ function buildCloser(feat) {
   fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
   const cut =
     Math.round((bottomH(feat.cover_h) - THUMB_KEEP_H) * 1000) / 1000;
-  for (const side of feat.sides) {
-    scad(
-      "scripts/openscad/closer.scad",
-      {
-        side,
-        thumb_cut_h: cut,
-        magnet_h_closer: feat.magnetic_case.depth_closer,
-        ...scadCrop(feat),
-      },
-      path.join(dir, `magnetic_case_closer_${side}.stl`)
-    );
-  }
+  scad(
+    "scripts/openscad/closer.scad",
+    {
+      thumb_cut_h: cut,
+      magnet_h_closer: feat.magnetic_case.depth_closer,
+      ...scadCrop(feat),
+    },
+    path.join(dir, "magnetic_case_closer.stl")
+  );
 }
 
 function cleanupRaw(feat) {
