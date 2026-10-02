@@ -1167,9 +1167,9 @@ outlines:
         - ref: matrix_outer_bottom
           shift: [-20, -20]
         - ref: battery_sw
-          shift: [-16, -6]
+          shift: [-16, -8]
         - ref: battery_sw
-          shift: [8, -6]
+          shift: [8, -8]
         - ref: thumb_t1
           shift: [8, 12]
 
@@ -1215,7 +1215,7 @@ outlines:
       where: battery_sw
       size: [22, 16]
       adjust:
-        shift: [-8, -6]
+        shift: [-8, -8]
 
   mcu_port_region:
     - what: rectangle
