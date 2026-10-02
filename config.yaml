@@ -1167,6 +1167,11 @@ outlines:
       adjust:
         shift: [11, -14]
     - what: rectangle
+      where: thumb_t5
+      size: [41, 40]
+      adjust:
+        shift: [0.5, 12]
+    - what: rectangle
       where: thumb_t1
       size: [16, 16]
       adjust:
@@ -1188,9 +1193,9 @@ outlines:
   thumb_fillet_east:
     - what: rectangle
       where: thumb_t5
-      size: [36, 28]
+      size: [22, 16]
       adjust:
-        shift: [8, -10]
+        shift: [-20, 16.5]
 
   thumb_fillet_sw:
     - what: rectangle
