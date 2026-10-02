@@ -3,9 +3,10 @@
   "trrs": true,
   "fiveway": true,
   "utility": true,
-  "magnetic": {
+  "magnetic_case": {
     "depth_high_wall": 4.2,
-    "depth_low_wall": 4.2
+    "depth_low_wall": 4.2,
+    "depth_closer": 4.2
   },
   "mcu_height": 7.2,
   "mcu_cut": [26.5, 12],

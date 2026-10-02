@@ -3,7 +3,7 @@
   "trrs": false,
   "fiveway": true,
   "utility": true,
-  "magnetic": null,
+  "magnetic_case": null,
   "mcu_height": 7.2,
   "mcu_cut": false,
   "mcu_cut_offset": 0,

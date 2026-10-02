@@ -20,7 +20,7 @@ const REQUIRED = [
   "mcu_height",
   "mcu_cut",
   "mcu_cut_offset",
-  "magnetic",
+  "magnetic_case",
   "sides",
   "crop",
 ];
@@ -75,7 +75,11 @@ const DEFAULTS = {
   mcu_height: 7.2,
   mcu_cut: [26.5, 12],
   mcu_cut_offset: 0,
-  magnetic: { depth_high_wall: 4.2, depth_low_wall: 4.2 },
+  magnetic_case: {
+    depth_high_wall: 4.2,
+    depth_low_wall: 4.2,
+    depth_closer: 4.2,
+  },
   sides: ["left", "right"],
   crop: null,
 };
@@ -148,27 +152,32 @@ function cropObjectError() {
   die(`crop object error\n${JSON.stringify(DEFAULT_CROP, null, 2)}`);
 }
 
-const MAGNETIC_KEYS = ["depth_high_wall", "depth_low_wall"];
+const MAGNETIC_CASE_KEYS = [
+  "depth_high_wall",
+  "depth_low_wall",
+  "depth_closer",
+];
 
-function magneticObjectError() {
+function magneticCaseObjectError() {
   die(
-    `magnetic object error\n${JSON.stringify(DEFAULTS.magnetic, null, 2)}`
+    `magnetic_case object error\n${JSON.stringify(DEFAULTS.magnetic_case, null, 2)}`
   );
 }
 
-function parseMagnetic(raw) {
-  if (!Object.prototype.hasOwnProperty.call(raw, "magnetic")) return null;
-  const mag = raw.magnetic;
+function parseMagneticCase(raw) {
+  if (!Object.prototype.hasOwnProperty.call(raw, "magnetic_case")) return null;
+  const mag = raw.magnetic_case;
   if (mag === null) return null;
-  if (typeof mag !== "object" || Array.isArray(mag)) magneticObjectError();
+  if (typeof mag !== "object" || Array.isArray(mag)) magneticCaseObjectError();
   const keys = Object.keys(mag);
-  if (keys.length !== MAGNETIC_KEYS.length) magneticObjectError();
+  if (keys.length !== MAGNETIC_CASE_KEYS.length) magneticCaseObjectError();
   const out = {};
-  for (const key of MAGNETIC_KEYS) {
-    if (!Object.prototype.hasOwnProperty.call(mag, key)) magneticObjectError();
+  for (const key of MAGNETIC_CASE_KEYS) {
+    if (!Object.prototype.hasOwnProperty.call(mag, key))
+      magneticCaseObjectError();
     const value = mag[key];
     if (typeof value !== "number" || !Number.isFinite(value))
-      magneticObjectError();
+      magneticCaseObjectError();
     out[key] = value;
   }
   return out;
@@ -210,7 +219,7 @@ function parseConfig(raw) {
     mcu_cut_l: l,
     mcu_cut_w: w,
     mcu_cut_offset: Number(raw.mcu_cut_offset),
-    magnetic: parseMagnetic(raw),
+    magnetic_case: parseMagneticCase(raw),
     sides: raw.sides,
     crop: parseCrop(raw),
   };
@@ -387,11 +396,13 @@ function buildBottom(feat) {
         battery: feat.battery,
         trrs: feat.trrs,
         bottom_h: h,
-        magnetic: !!feat.magnetic,
-        magnet_h_high: feat.magnetic
-          ? feat.magnetic.depth_high_wall
+        magnetic: !!feat.magnetic_case,
+        magnet_h_high: feat.magnetic_case
+          ? feat.magnetic_case.depth_high_wall
           : 4.2,
-        magnet_h_low: feat.magnetic ? feat.magnetic.depth_low_wall : 4.2,
+        magnet_h_low: feat.magnetic_case
+          ? feat.magnetic_case.depth_low_wall
+          : 4.2,
         ...scadCrop(feat),
       },
       path.join(dir, `bottom_${side}.stl`)
@@ -414,7 +425,7 @@ function buildCover(feat) {
 }
 
 function buildCloser(feat) {
-  if (!feat.magnetic) return;
+  if (!feat.magnetic_case) return;
   const dir = feat.dir;
   fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
   const cut =
@@ -422,7 +433,12 @@ function buildCloser(feat) {
   for (const side of feat.sides) {
     scad(
       "scripts/openscad/closer.scad",
-      { side, thumb_cut_h: cut, ...scadCrop(feat) },
+      {
+        side,
+        thumb_cut_h: cut,
+        magnet_h_closer: feat.magnetic_case.depth_closer,
+        ...scadCrop(feat),
+      },
       path.join(dir, `magnetic_case_closer_${side}.stl`)
     );
   }
@@ -443,7 +459,7 @@ function partsFor(mode, feat) {
   const parts =
     mode === "top" ? ["top"] : mode === "bottom" ? ["bottom"] : ["top", "bottom"];
   if (feat.battery) parts.push("cover");
-  if (feat.magnetic) parts.push("closer");
+  if (feat.magnetic_case) parts.push("closer");
   return parts;
 }
 
