@@ -75,7 +75,7 @@ const DEFAULTS = {
   mcu_height: 7.2,
   mcu_cut: [26.5, 12],
   mcu_cut_offset: 0,
-  magnetic: true,
+  magnetic: { depth_high_wall: 4.2, depth_low_wall: 4.2 },
   sides: ["left", "right"],
   crop: null,
 };
@@ -148,6 +148,32 @@ function cropObjectError() {
   die(`crop object error\n${JSON.stringify(DEFAULT_CROP, null, 2)}`);
 }
 
+const MAGNETIC_KEYS = ["depth_high_wall", "depth_low_wall"];
+
+function magneticObjectError() {
+  die(
+    `magnetic object error\n${JSON.stringify(DEFAULTS.magnetic, null, 2)}`
+  );
+}
+
+function parseMagnetic(raw) {
+  if (!Object.prototype.hasOwnProperty.call(raw, "magnetic")) return null;
+  const mag = raw.magnetic;
+  if (mag === null) return null;
+  if (typeof mag !== "object" || Array.isArray(mag)) magneticObjectError();
+  const keys = Object.keys(mag);
+  if (keys.length !== MAGNETIC_KEYS.length) magneticObjectError();
+  const out = {};
+  for (const key of MAGNETIC_KEYS) {
+    if (!Object.prototype.hasOwnProperty.call(mag, key)) magneticObjectError();
+    const value = mag[key];
+    if (typeof value !== "number" || !Number.isFinite(value))
+      magneticObjectError();
+    out[key] = value;
+  }
+  return out;
+}
+
 function parseCrop(raw) {
   if (!Object.prototype.hasOwnProperty.call(raw, "crop")) return null;
   const crop = raw.crop;
@@ -184,7 +210,7 @@ function parseConfig(raw) {
     mcu_cut_l: l,
     mcu_cut_w: w,
     mcu_cut_offset: Number(raw.mcu_cut_offset),
-    magnetic: !!raw.magnetic,
+    magnetic: parseMagnetic(raw),
     sides: raw.sides,
     crop: parseCrop(raw),
   };
@@ -312,6 +338,8 @@ function bottomH(coverH) {
   return 3 + 2 + 1.8 + coverH;
 }
 
+const THUMB_KEEP_H = 3 + 1.6 + 1.8;
+
 function generate(feat) {
   const name = feat.name;
   const yaml = loadErgogen();
@@ -359,7 +387,11 @@ function buildBottom(feat) {
         battery: feat.battery,
         trrs: feat.trrs,
         bottom_h: h,
-        magnetic: feat.magnetic,
+        magnetic: !!feat.magnetic,
+        magnet_h_high: feat.magnetic
+          ? feat.magnetic.depth_high_wall
+          : 4.2,
+        magnet_h_low: feat.magnetic ? feat.magnetic.depth_low_wall : 4.2,
         ...scadCrop(feat),
       },
       path.join(dir, `bottom_${side}.stl`)
@@ -381,6 +413,21 @@ function buildCover(feat) {
   }
 }
 
+function buildCloser(feat) {
+  if (!feat.magnetic) return;
+  const dir = feat.dir;
+  fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
+  const cut =
+    Math.round((bottomH(feat.cover_h) - THUMB_KEEP_H) * 1000) / 1000;
+  for (const side of feat.sides) {
+    scad(
+      "scripts/openscad/closer.scad",
+      { side, thumb_cut_h: cut, ...scadCrop(feat) },
+      path.join(dir, `magnetic_case_closer_${side}.stl`)
+    );
+  }
+}
+
 function cleanupRaw(feat) {
   for (const f of [
     path.join(feat.dir, "top_left_raw.stl"),
@@ -396,6 +443,7 @@ function partsFor(mode, feat) {
   const parts =
     mode === "top" ? ["top"] : mode === "bottom" ? ["bottom"] : ["top", "bottom"];
   if (feat.battery) parts.push("cover");
+  if (feat.magnetic) parts.push("closer");
   return parts;
 }
 
@@ -404,6 +452,7 @@ function buildFeat(feat, parts) {
   if (parts.includes("top")) buildTop(feat);
   if (parts.includes("bottom")) buildBottom(feat);
   if (parts.includes("cover")) buildCover(feat);
+  if (parts.includes("closer")) buildCloser(feat);
   cleanupRaw(feat);
 }
 

@@ -9,8 +9,8 @@ cover_names = battery ? ["n", "s", "jst"] : ["n", "s"];
 bottom_h = 14;
 thumb_keep_h = 6.4;
 magnetic = false;
-magnet_h = 4.2;
-magnet_cut_h = 4.4;
+magnet_h_high = 4.2;
+magnet_h_low = 4.2;
 wall_fillet = 3;
 mcu_port_keep_h = 8;
 usb_cut_h = 5.2;
@@ -105,11 +105,12 @@ module part() {
             }
         }
         if (magnetic) {
-            translate([0, 0, bottom_h - magnet_h])
-                linear_extrude(magnet_cut_h)
+            linear_extrude(1) o("feet");
+            translate([0, 0, bottom_h - magnet_h_high])
+                linear_extrude(magnet_h_high + 0.2)
                     o("magnet_hole_high");
-            translate([0, 0, thumb_keep_h - magnet_h])
-                linear_extrude(magnet_cut_h)
+            translate([0, 0, thumb_keep_h - magnet_h_low])
+                linear_extrude(magnet_h_low + 0.2)
                     o("magnet_hole_low");
         }
     }

@@ -533,14 +533,32 @@ points:
           key:
             name: magnet_high_west
 
+    magnet_low_west:
+      anchor:
+        ref: matrix_outer_bottom
+        shift: [-13, -11.75]
+      columns:
+        c1:
+          key:
+            name: magnet_low_west
+
     magnet_high_north:
       anchor:
         ref: matrix_index_num
-        shift: [-7.5, 13.5]
+        shift: [-7.5, 13.75]
       columns:
         c1:
           key:
             name: magnet_high_north
+
+    magnet_high_inner:
+      anchor:
+        ref: matrix_inner_num
+        shift: [-3.5, 13.75]
+      columns:
+        c1:
+          key:
+            name: magnet_high_inner
 
     magnet_high_east:
       anchor:
@@ -554,7 +572,7 @@ points:
     magnet_low_t1:
       anchor:
         ref: thumb_t1
-        shift: [-13, -11]
+        shift: [-15.5, 1]
       columns:
         c1:
           key:
@@ -563,7 +581,7 @@ points:
     magnet_low_t5:
       anchor:
         ref: thumb_t5
-        shift: [13, -12.25]
+        shift: [14.5, -11.5]
       columns:
         c1:
           key:
@@ -1565,6 +1583,14 @@ cases:
       shift: [0, 0, battery_floor]
       operation: subtract
     - what: outline
+      name: magnet_boss_high
+      extrude: bottom_h
+      operation: add
+    - what: outline
+      name: magnet_boss_low
+      extrude: thumb_keep_h
+      operation: add
+    - what: outline
       name: feet
       extrude: 1
       operation: subtract
@@ -1587,14 +1613,6 @@ cases:
       extrude: power_cut_h
       shift: [0, 0, bottom_floor]
       operation: subtract
-    - what: outline
-      name: magnet_boss_high
-      extrude: bottom_h
-      operation: add
-    - what: outline
-      name: magnet_boss_low
-      extrude: thumb_keep_h
-      operation: add
     - what: outline
       name: magnet_hole_high
       extrude: magnet_cut_h
