@@ -5,10 +5,11 @@ plate_h = 1.8;
 csk_h = 0.8;
 side = "left";
 modeldir = "models/cases/unsafe_combined";
-battery = true;
-plate_names = battery
-    ? ["nw", "s", "se", "sw"]
-    : ["nw", "s", "se", "sw", "jst"];
+battery_section = true;
+power_switch = true;
+plate_names = (!battery_section && !power_switch)
+    ? ["nw", "s", "se", "sw", "jst"]
+    : ["nw", "s", "se", "sw"];
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 

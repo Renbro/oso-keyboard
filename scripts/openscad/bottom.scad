@@ -3,9 +3,10 @@ include <crop.scad>
 dxf = "../../output/outlines";
 side = "left";
 modeldir = "models/cases/unsafe_combined";
-battery = true;
+battery_section = true;
+power_switch = true;
 trrs = true;
-cover_names = battery ? ["n", "s", "jst"] : ["n", "s"];
+cover_names = (battery_section || power_switch) ? ["n", "s", "jst"] : ["n", "s"];
 bottom_h = 14;
 thumb_keep_h = 6.4;
 magnetic = false;

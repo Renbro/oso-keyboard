@@ -13,7 +13,8 @@ const CASES_DIR = path.join(ROOT, "models", "cases");
 const WATCH_DIR = path.join(ROOT, "watch");
 const SCAD = "flatpak run --env=QT_QPA_PLATFORM=xcb org.openscad.OpenSCAD//beta";
 const REQUIRED = [
-  "battery",
+  "battery_section",
+  "power_switch",
   "trrs",
   "fiveway",
   "utility",
@@ -40,7 +41,7 @@ const UTILITY = new Set([
   "utility_pin_rebates",
   "diode_pockets_utility",
 ]);
-const BATTERY = new Set([
+const BATTERY_SECTION = new Set([
   "battery_block",
   "battery_walls",
   "m2_battery_pillar_outer",
@@ -48,11 +49,15 @@ const BATTERY = new Set([
   "jst_cover_walls",
   "jst_cover_lid",
   "battery_jst_cut",
-  "m2_cover_jst_hole",
-  "power_switch_cut",
   "battery_shape",
   "jst_plate_opening",
   "m2_plate_jst_hole",
+]);
+const POWER_SWITCH = new Set(["power_switch_cut"]);
+const JST_PLATE_COVER = new Set([
+  "jst_plate_cover_solid",
+  "jst_plate_cover_cavity",
+  "m2_cover_jst_insert",
 ]);
 const TRRS = new Set(["trrs_port_cut"]);
 const MAGNETIC = new Set([
@@ -68,7 +73,8 @@ const WIRED_NAMES = {
 };
 
 const DEFAULTS = {
-  battery: true,
+  battery_section: true,
+  power_switch: true,
   trrs: true,
   fiveway: true,
   utility: true,
@@ -211,7 +217,8 @@ function parseConfig(raw) {
     w = Number(raw.mcu_cut[1]);
   }
   return {
-    battery: !!raw.battery,
+    battery_section: !!raw.battery_section,
+    power_switch: !!raw.power_switch,
     trrs: !!raw.trrs,
     fiveway: !!raw.fiveway,
     utility: !!raw.utility,
@@ -259,11 +266,22 @@ function clone(op) {
   return YAML.parse(YAML.stringify(op));
 }
 
+function wiredJst(feat) {
+  return !feat.battery_section && !feat.power_switch;
+}
+
+function plateJstCover(feat) {
+  return !feat.battery_section && feat.power_switch;
+}
+
 function filterOps(ops, feat) {
   const skip = new Set();
   if (!feat.fiveway) FIVEWAY.forEach((n) => skip.add(n));
   if (!feat.utility) UTILITY.forEach((n) => skip.add(n));
-  if (!feat.battery) BATTERY.forEach((n) => skip.add(n));
+  if (!feat.battery_section) BATTERY_SECTION.forEach((n) => skip.add(n));
+  if (!feat.power_switch) POWER_SWITCH.forEach((n) => skip.add(n));
+  if (!plateJstCover(feat)) JST_PLATE_COVER.forEach((n) => skip.add(n));
+  if (wiredJst(feat)) skip.add("m2_cover_jst_hole");
   if (!feat.trrs) TRRS.forEach((n) => skip.add(n));
   MAGNETIC.forEach((n) => skip.add(n));
 
@@ -272,7 +290,7 @@ function filterOps(ops, feat) {
     const name = op.name;
     if (skip.has(name)) continue;
     const item = clone(op);
-    if (!feat.battery && WIRED_NAMES[name]) item.name = WIRED_NAMES[name];
+    if (wiredJst(feat) && WIRED_NAMES[name]) item.name = WIRED_NAMES[name];
     out.push(item);
     if (
       name === "mcu_cover_cavity" &&
@@ -358,7 +376,7 @@ function generate(feat) {
     [`bottom_${name}`]: filterOps(yaml.cases.bottom, feat),
     [`top_${name}`]: filterOps(yaml.cases.top, feat),
   };
-  if (feat.battery) yaml.cases.battery_cover = batteryCover;
+  if (feat.battery_section) yaml.cases.battery_cover = batteryCover;
   delete yaml.pcbs;
   writeGenerated(yaml);
   run(`ergogen "${GENERATED}" --output output`);
@@ -373,7 +391,13 @@ function buildTop(feat) {
   for (const side of feat.sides) {
     scad(
       "scripts/openscad/top.scad",
-      { modeldir: feat.modeldir, side, battery: feat.battery, ...scadCrop(feat) },
+      {
+        modeldir: feat.modeldir,
+        side,
+        battery_section: feat.battery_section,
+        power_switch: feat.power_switch,
+        ...scadCrop(feat),
+      },
       path.join(dir, `top_${side}.stl`)
     );
   }
@@ -393,7 +417,8 @@ function buildBottom(feat) {
       {
         modeldir: feat.modeldir,
         side,
-        battery: feat.battery,
+        battery_section: feat.battery_section,
+        power_switch: feat.power_switch,
         trrs: feat.trrs,
         bottom_h: h,
         magnetic: !!feat.magnetic_case,
@@ -411,7 +436,7 @@ function buildBottom(feat) {
 }
 
 function buildCover(feat) {
-  if (!feat.battery) return;
+  if (!feat.battery_section) return;
   const dir = feat.dir;
   fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
   jscad("output/cases/battery_cover.jscad", path.join(dir, "battery_cover_left_raw.stl"));
@@ -455,7 +480,7 @@ function cleanupRaw(feat) {
 function partsFor(mode, feat) {
   const parts =
     mode === "top" ? ["top"] : mode === "bottom" ? ["bottom"] : ["top", "bottom"];
-  if (feat.battery) parts.push("cover");
+  if (feat.battery_section) parts.push("cover");
   if (feat.magnetic_case) parts.push("closer");
   return parts;
 }
