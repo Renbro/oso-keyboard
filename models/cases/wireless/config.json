@@ -1,5 +1,6 @@
 {
-  "battery": true,
+  "battery_section": true,
+  "power_switch": true,
   "trrs": false,
   "fiveway": true,
   "utility": true,

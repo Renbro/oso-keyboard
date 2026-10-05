@@ -30,6 +30,7 @@ Not a sleek beauty, but a functional beast.
 - 14× M2 × 3 mm heat-set inserts — +4 for wireless
 - 14× M2 × 8 mm countersunk screws (DIN 7991, conical head) — +4 for wireless
 - 26× 8mm rubber feet (3M SJ-5076 recommended) — +2 for wireless
+- 22× 3×4 mm N52 magnet disks for the magnetic case — 7 per half (3 high wall + 4 low wall) and 4 in each closer
 
 I recommend Ambients Silent switches and MBK keycaps.
 
