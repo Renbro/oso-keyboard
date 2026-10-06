@@ -22,8 +22,9 @@ const REQUIRED = [
   "mcu_cut",
   "mcu_cut_offset",
   "magnetic_case",
+  "tilt_degrees",
   "sides",
-  "crop",
+  "test",
 ];
 
 const FIVEWAY = new Set([
@@ -59,6 +60,7 @@ const JST_PLATE_COVER = new Set([
   "jst_plate_cover_cavity",
   "m2_cover_jst_insert",
 ]);
+const FEET = new Set(["feet"]);
 const TRRS = new Set(["trrs_port_cut"]);
 const MAGNETIC = new Set([
   "magnet_boss_high",
@@ -86,8 +88,9 @@ const DEFAULTS = {
     depth_low_wall: 4.2,
     depth_closer: 4.2,
   },
+  tilt_degrees: 0,
   sides: ["left", "right"],
-  crop: null,
+  test: { crop: null },
 };
 
 const CROP_KEYS = ["xmin", "xmax", "ymin", "ymax", "zmin", "zmax"];
@@ -155,7 +158,13 @@ function formatMissing(file, keys) {
 }
 
 function cropObjectError() {
-  die(`crop object error\n${JSON.stringify(DEFAULT_CROP, null, 2)}`);
+  die(
+    `test.crop object error\n${JSON.stringify({ crop: DEFAULT_CROP }, null, 2)}`
+  );
+}
+
+function testObjectError() {
+  die(`test object error\n${JSON.stringify(DEFAULTS.test, null, 2)}`);
 }
 
 const MAGNETIC_CASE_KEYS = [
@@ -189,10 +198,16 @@ function parseMagneticCase(raw) {
   return out;
 }
 
-function parseCrop(raw) {
-  if (!Object.prototype.hasOwnProperty.call(raw, "crop")) return null;
-  const crop = raw.crop;
-  if (crop === null || crop === undefined) return null;
+function parseTiltDegrees(raw) {
+  const tilt = raw.tilt_degrees;
+  if (typeof tilt !== "number" || !Number.isFinite(tilt) || tilt < 0) {
+    die("tilt_degrees must be a number of degrees");
+  }
+  return tilt;
+}
+
+function parseCropValue(crop) {
+  if (crop === null) return null;
   if (typeof crop !== "object" || Array.isArray(crop)) cropObjectError();
   const keys = Object.keys(crop);
   if (keys.length !== CROP_KEYS.length) cropObjectError();
@@ -204,6 +219,15 @@ function parseCrop(raw) {
     out[key] = value;
   }
   return out;
+}
+
+function parseTest(raw) {
+  const test = raw.test;
+  if (test === null || typeof test !== "object" || Array.isArray(test)) {
+    testObjectError();
+  }
+  if (!Object.prototype.hasOwnProperty.call(test, "crop")) testObjectError();
+  return parseCropValue(test.crop);
 }
 
 function parseConfig(raw) {
@@ -227,8 +251,9 @@ function parseConfig(raw) {
     mcu_cut_w: w,
     mcu_cut_offset: Number(raw.mcu_cut_offset),
     magnetic_case: parseMagneticCase(raw),
+    tilt_degrees: parseTiltDegrees(raw),
     sides: raw.sides,
-    crop: parseCrop(raw),
+    crop: parseTest(raw),
   };
 }
 
@@ -283,6 +308,7 @@ function filterOps(ops, feat) {
   if (!plateJstCover(feat)) JST_PLATE_COVER.forEach((n) => skip.add(n));
   if (wiredJst(feat)) skip.add("m2_cover_jst_hole");
   if (!feat.trrs) TRRS.forEach((n) => skip.add(n));
+  if (feat.tilt_degrees) FEET.forEach((n) => skip.add(n));
   MAGNETIC.forEach((n) => skip.add(n));
 
   const out = [];
@@ -343,6 +369,21 @@ function run(cmd) {
 function jscad(src, dst) {
   fs.mkdirSync(path.dirname(dst), { recursive: true });
   run(`npx --yes @jscad/cli@1 "${src}" -of stla -o "${dst}"`);
+}
+
+function dxfXRange(name) {
+  const file = path.join(ROOT, "output", "outlines", `${name}.dxf`);
+  if (!fs.existsSync(file)) die(`missing ${path.relative(ROOT, file)}`);
+  const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+  const xs = [];
+  for (let i = 0; i < lines.length - 1; i++) {
+    if (lines[i].trim() === "10") {
+      const x = Number(lines[i + 1].trim());
+      if (Number.isFinite(x)) xs.push(x);
+    }
+  }
+  if (!xs.length) die(`no vertices in ${path.relative(ROOT, file)}`);
+  return { xmin: Math.min(...xs), xmax: Math.max(...xs) };
 }
 
 function scadCrop(feat) {
@@ -411,6 +452,8 @@ function buildBottom(feat) {
     path.join(dir, "bottom_left_raw.stl")
   );
   const h = bottomH(feat.cover_h);
+  const tilt = feat.tilt_degrees;
+  const range = tilt ? dxfXRange("case_outer") : { xmin: 0, xmax: 0 };
   for (const side of feat.sides) {
     scad(
       "scripts/openscad/bottom.scad",
@@ -428,6 +471,9 @@ function buildBottom(feat) {
         magnet_h_low: feat.magnetic_case
           ? feat.magnetic_case.depth_low_wall
           : 4.2,
+        tilt,
+        tilt_xmin: range.xmin,
+        tilt_xmax: range.xmax,
         ...scadCrop(feat),
       },
       path.join(dir, `bottom_${side}.stl`)

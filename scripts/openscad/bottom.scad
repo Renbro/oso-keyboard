@@ -20,6 +20,11 @@ reset_cut_h = 5.5;
 usb_center_z = 9.6;
 trrs_center_z = 7.1;
 reset_center_z = 6.35;
+tilt = 0;
+tilt_xmin = 0;
+tilt_xmax = 0;
+tilt_well_r = 5;
+cover_hole_r = 1.1;
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 
@@ -87,6 +92,60 @@ module port_cut(name, h, center) {
             o(name);
 }
 
+function tilt_hmax() = (tilt_xmax - tilt_xmin) * tan(tilt) + 2;
+
+module tilt_desk(z0 = 0) {
+    translate([tilt_xmin, -400, 0])
+        rotate([0, tilt, 0])
+            translate([-80, 0, z0])
+                cube([800, 800, 800]);
+}
+
+module tilt_extrude(hmax, ztop) {
+    translate([0, 0, -hmax])
+        linear_extrude(hmax + ztop)
+            children();
+}
+
+module tilt_fill() {
+    union() {
+        o("case_outer");
+        if (battery_section) o("battery_block");
+        if (magnetic) {
+            o("magnet_boss_high");
+            o("magnet_boss_low");
+        }
+    }
+}
+
+module tilt_wedge() {
+    hmax = tilt_hmax();
+    wired_jst = !battery_section && !power_switch;
+    difference() {
+        intersection() {
+            tilt_extrude(hmax, 0.2) tilt_fill();
+            tilt_desk();
+        }
+        tilt_extrude(hmax + 0.1, 0.2)
+            offset(delta = tilt_well_r - cover_hole_r)
+                o(wired_jst ? "m2_cover_mcu_hole_clear" : "m2_cover_hole_clear");
+    }
+}
+
+module magnet_boss(name, ztop) {
+    if (tilt) {
+        hmax = tilt_hmax();
+        intersection() {
+            tilt_extrude(hmax, ztop) o(name);
+            tilt_desk();
+            translate([-400, -400, -hmax - 1])
+                cube([800, 800, hmax + ztop + 1]);
+        }
+    } else {
+        linear_extrude(ztop) o(name);
+    }
+}
+
 module part() {
     difference() {
         union() {
@@ -101,12 +160,14 @@ module part() {
                 port_cut("reset_port_cut", reset_cut_h, reset_center_z);
             }
             if (magnetic) {
-                linear_extrude(bottom_h) o("magnet_boss_high");
-                linear_extrude(thumb_keep_h) o("magnet_boss_low");
+                magnet_boss("magnet_boss_high", bottom_h);
+                magnet_boss("magnet_boss_low", thumb_keep_h);
             }
+            if (tilt) tilt_wedge();
         }
         if (magnetic) {
-            linear_extrude(1) o("feet");
+            if (!tilt)
+                linear_extrude(1) o("feet");
             translate([0, 0, bottom_h - magnet_h_high])
                 linear_extrude(magnet_h_high + 0.2)
                     o("magnet_hole_high");

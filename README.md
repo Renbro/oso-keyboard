@@ -43,18 +43,16 @@ I recommend Ambients Silent switches and MBK keycaps.
 ./models/build.sh                      # all folders
 ./models/build.sh wired                # one folder
 ./models/cases/wired/build.sh          # that folder
-./models/cases/wireless_magnetic_case/build.sh
-./models/cases/wireless_no_display/build.sh
+
 ./watch/watch.sh                       # PCB only
 ./watch/watch.sh default               # PCB + both cases
 ./watch/watch.sh default top           # PCB + top
-./watch/watch.sh cropped               # PCB + both cases
 ```
 
 ## To do
 
 - Trackpad option
-- Tenting bottom case with a 105080 battery pocket at the bottom of the case
+- Bottom alternative battery section for a 105080 when tilted
 
 ## Credits
 
