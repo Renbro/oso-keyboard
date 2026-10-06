@@ -4,6 +4,7 @@ units:
   px: kx + 4
   py: ky + 4
   plate_h: 1.8
+  switch_rebate_h: 0.6
   cover_h: 7.2
   bottom_floor: 3
   pcb_pocket: 2
@@ -1675,19 +1676,19 @@ cases:
       operation: subtract
     - what: outline
       name: switch_rebates_upper
-      extrude: 0.6
+      extrude: switch_rebate_h
       operation: subtract
     - what: outline
       name: switch_rebates_lower
-      extrude: 0.6
+      extrude: switch_rebate_h
       operation: subtract
     - what: outline
       name: fiveway_pad_rebates
-      extrude: 0.6
+      extrude: switch_rebate_h
       operation: subtract
     - what: outline
       name: utility_pin_rebates
-      extrude: 0.6
+      extrude: switch_rebate_h
       operation: subtract
     - what: outline
       name: m2_plate_holes
