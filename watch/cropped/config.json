@@ -22,6 +22,7 @@
       "ymax": 110,
       "zmin": -8,
       "zmax": 16
-    }
+    },
+    "switch_testing_top_plate": false
   }
 }

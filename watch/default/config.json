@@ -15,6 +15,7 @@
   "mcu_cut_offset": 0,
   "sides": ["left"],
   "test": {
-    "crop": null
+    "crop": null,
+    "switch_testing_top_plate": false
   }
 }

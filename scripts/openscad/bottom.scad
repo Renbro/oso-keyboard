@@ -132,6 +132,14 @@ module tilt_wedge() {
     }
 }
 
+module tilt_feet() {
+    translate([tilt_xmin, 0, 0])
+        rotate([0, tilt, 0])
+            translate([-tilt_xmin, 0, 0])
+                linear_extrude(1.05)
+                    o("feet");
+}
+
 module magnet_boss(name, ztop) {
     if (tilt) {
         hmax = tilt_hmax();
@@ -165,6 +173,8 @@ module part() {
             }
             if (tilt) tilt_wedge();
         }
+        if (tilt)
+            tilt_feet();
         if (magnetic) {
             if (!tilt)
                 linear_extrude(1) o("feet");
@@ -178,5 +188,14 @@ module part() {
     }
 }
 
-if (side == "right") mirror([1, 0, 0]) cropped() part();
-else cropped() part();
+module placed() {
+    if (tilt) {
+        translate([tilt_xmin, 0, 0])
+            rotate([0, -tilt, 0])
+                translate([-tilt_xmin, 0, 0])
+                    children();
+    } else children();
+}
+
+if (side == "right") mirror([1, 0, 0]) placed() cropped() part();
+else placed() cropped() part();

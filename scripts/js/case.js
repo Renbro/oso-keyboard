@@ -90,7 +90,7 @@ const DEFAULTS = {
   },
   tilt_degrees: 0,
   sides: ["left", "right"],
-  test: { crop: null },
+  test: { crop: null, switch_testing_top_plate: false },
 };
 
 const CROP_KEYS = ["xmin", "xmax", "ymin", "ymax", "zmin", "zmax"];
@@ -226,8 +226,20 @@ function parseTest(raw) {
   if (test === null || typeof test !== "object" || Array.isArray(test)) {
     testObjectError();
   }
-  if (!Object.prototype.hasOwnProperty.call(test, "crop")) testObjectError();
-  return parseCropValue(test.crop);
+  const keys = Object.keys(test);
+  if (
+    keys.length !== 2 ||
+    !Object.prototype.hasOwnProperty.call(test, "crop") ||
+    !Object.prototype.hasOwnProperty.call(test, "switch_testing_top_plate")
+  ) {
+    testObjectError();
+  }
+  const flag = test.switch_testing_top_plate;
+  if (typeof flag !== "boolean") testObjectError();
+  return {
+    crop: parseCropValue(test.crop),
+    switch_testing_top_plate: flag,
+  };
 }
 
 function parseConfig(raw) {
@@ -240,6 +252,10 @@ function parseConfig(raw) {
     l = Number(raw.mcu_cut[0]);
     w = Number(raw.mcu_cut[1]);
   }
+  const test = parseTest(raw);
+  const plateH = 1.8;
+  const rebateH = 0.6;
+  const testRebateH = 6;
   return {
     battery_section: !!raw.battery_section,
     power_switch: !!raw.power_switch,
@@ -253,7 +269,12 @@ function parseConfig(raw) {
     magnetic_case: parseMagneticCase(raw),
     tilt_degrees: parseTiltDegrees(raw),
     sides: raw.sides,
-    crop: parseTest(raw),
+    crop: test.crop,
+    switch_testing_top_plate: test.switch_testing_top_plate,
+    plate_h: test.switch_testing_top_plate
+      ? plateH - rebateH + testRebateH
+      : plateH,
+    switch_rebate_h: test.switch_testing_top_plate ? testRebateH : rebateH,
   };
 }
 
@@ -351,6 +372,8 @@ function writeGenerated(data) {
 
 function applyUnits(data, feat) {
   data.units.cover_h = feat.cover_h;
+  data.units.plate_h = feat.plate_h;
+  data.units.switch_rebate_h = feat.switch_rebate_h;
   data.units.mcu_cut_l = feat.mcu_cut_l;
   data.units.mcu_cut_w = feat.mcu_cut_w;
   data.units.mcu_cut_offset = feat.mcu_cut_offset;
@@ -413,11 +436,17 @@ function generate(feat) {
   const yaml = loadErgogen();
   applyUnits(yaml, feat);
   const batteryCover = yaml.cases.battery_cover;
+  const top = filterOps(yaml.cases.top, feat);
+  const bottom = filterOps(yaml.cases.bottom, feat);
   yaml.cases = {
-    [`bottom_${name}`]: filterOps(yaml.cases.bottom, feat),
-    [`top_${name}`]: filterOps(yaml.cases.top, feat),
+    [`top_${name}`]: top,
   };
-  if (feat.battery_section) yaml.cases.battery_cover = batteryCover;
+  if (!feat.switch_testing_top_plate) {
+    yaml.cases[`bottom_${name}`] = bottom;
+  }
+  if (feat.battery_section && !feat.switch_testing_top_plate) {
+    yaml.cases.battery_cover = batteryCover;
+  }
   delete yaml.pcbs;
   writeGenerated(yaml);
   run(`ergogen "${GENERATED}" --output output`);
@@ -437,6 +466,7 @@ function buildTop(feat) {
         side,
         battery_section: feat.battery_section,
         power_switch: feat.power_switch,
+        plate_h: feat.plate_h,
         ...scadCrop(feat),
       },
       path.join(dir, `top_${side}.stl`)
@@ -524,6 +554,7 @@ function cleanupRaw(feat) {
 }
 
 function partsFor(mode, feat) {
+  if (feat.switch_testing_top_plate) return ["top"];
   const parts =
     mode === "top" ? ["top"] : mode === "bottom" ? ["bottom"] : ["top", "bottom"];
   if (feat.battery_section) parts.push("cover");
