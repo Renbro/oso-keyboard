@@ -5,9 +5,12 @@
   "fiveway": true,
   "utility": true,
   "magnetic_case": null,
+  "tilt_degrees": 0,
   "mcu_height": 7.2,
   "mcu_cut": false,
   "mcu_cut_offset": 0,
   "sides": ["left", "right"],
-  "crop": null
+  "test": {
+    "crop": null
+  }
 }

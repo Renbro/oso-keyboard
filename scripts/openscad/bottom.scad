@@ -20,6 +20,11 @@ reset_cut_h = 5.5;
 usb_center_z = 9.6;
 trrs_center_z = 7.1;
 reset_center_z = 6.35;
+tilt = 0;
+tilt_xmin = 0;
+tilt_xmax = 0;
+tilt_well_r = 5;
+cover_hole_r = 1.1;
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 
@@ -87,6 +92,30 @@ module port_cut(name, h, center) {
             o(name);
 }
 
+module tilt_wedge() {
+    hmax = (tilt_xmax - tilt_xmin) * tan(tilt) + 2;
+    wired_jst = !battery_section && !power_switch;
+    difference() {
+        intersection() {
+            translate([0, 0, -hmax])
+                linear_extrude(hmax)
+                    o("case_outer");
+            translate([tilt_xmin, -400, 0])
+                rotate([0, tilt, 0])
+                    translate([-80, 0, 0])
+                        cube([800, 800, 800]);
+        }
+        translate([0, 0, -hmax - 0.1])
+            linear_extrude(hmax + 0.3)
+                offset(delta = tilt_well_r - cover_hole_r)
+                    o(wired_jst ? "m2_cover_mcu_hole_clear" : "m2_cover_hole_clear");
+        if (battery_section)
+            translate([0, 0, -hmax - 0.1])
+                linear_extrude(hmax + 0.2)
+                    o("battery_shape");
+    }
+}
+
 module part() {
     difference() {
         union() {
@@ -104,9 +133,11 @@ module part() {
                 linear_extrude(bottom_h) o("magnet_boss_high");
                 linear_extrude(thumb_keep_h) o("magnet_boss_low");
             }
+            if (tilt) tilt_wedge();
         }
         if (magnetic) {
-            linear_extrude(1) o("feet");
+            if (!tilt)
+                linear_extrude(1) o("feet");
             translate([0, 0, bottom_h - magnet_h_high])
                 linear_extrude(magnet_h_high + 0.2)
                     o("magnet_hole_high");
