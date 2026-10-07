@@ -1219,17 +1219,23 @@ outlines:
       adjust:
         shift: [-8, -8]
 
-  mcu_port_region:
-    - what: rectangle
-      where: mcu_board
-      size: [33, 16]
-      adjust:
-        shift: [7.5, 20]
-    - what: rectangle
-      where: mcu_board
-      size: [16, 33]
-      adjust:
-        shift: [20, 3.5]
+  mcu_cover_shape:
+    - what: polygon
+      points:
+        - ref: mcu_board
+          shift: [-12, 23]
+        - ref: mcu_board
+          shift: [20, 23]
+        - ref: mcu_board
+          shift: [20, -21.5]
+        - ref: mcu_board
+          shift: [-12, -21.5]
+
+  mcu_cover_block:
+    - what: outline
+      name: mcu_cover_shape
+      expand: 2.5
+      fillet: 2
 
   mcu_port_walls:
     - what: outline
@@ -1238,7 +1244,8 @@ outlines:
       name: case_inner
       operation: subtract
     - what: outline
-      name: mcu_port_region
+      name: mcu_cover_block
+      expand: 2
       operation: intersect
 
   mcu_port_bridge:
@@ -1249,7 +1256,7 @@ outlines:
       name: pcb_smooth
       operation: subtract
     - what: outline
-      name: mcu_port_region
+      name: mcu_cover_block
       operation: intersect
 
   usb_port_cut_raw:
@@ -1301,24 +1308,6 @@ outlines:
       size: [mcu_cut_w, mcu_cut_l]
       adjust:
         shift: [0, mcu_cut_shift_y]
-
-  mcu_cover_shape:
-    - what: polygon
-      points:
-        - ref: mcu_board
-          shift: [-12, 23]
-        - ref: mcu_board
-          shift: [20, 23]
-        - ref: mcu_board
-          shift: [20, -21.5]
-        - ref: mcu_board
-          shift: [-12, -21.5]
-
-  mcu_cover_block:
-    - what: outline
-      name: mcu_cover_shape
-      expand: 2.5
-      fillet: 2
 
   mcu_cover_solid:
     - what: outline
