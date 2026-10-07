@@ -1225,9 +1225,9 @@ outlines:
         - ref: mcu_board
           shift: [-12, 23]
         - ref: mcu_board
-          shift: [20, 23]
+          shift: [20.3, 23]
         - ref: mcu_board
-          shift: [20, -21.5]
+          shift: [20.3, -21.5]
         - ref: mcu_board
           shift: [-12, -21.5]
 
@@ -1245,7 +1245,6 @@ outlines:
       operation: subtract
     - what: outline
       name: mcu_cover_block
-      expand: 2
       operation: intersect
 
   mcu_port_bridge:
