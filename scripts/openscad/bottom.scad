@@ -28,6 +28,16 @@ cover_hole_r = 1.1;
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 
+module mcu_wall_xy() {
+    intersection() {
+        difference() {
+            offset(delta = 0.2) o("case_outer");
+            offset(delta = -0.2) o("case_inner");
+        }
+        offset(delta = 0.2) o("mcu_cover_block");
+    }
+}
+
 module mcu_cone(name) {
     hull() {
         linear_extrude(0.02) o(str("m2_cover_", name, "_csk"));
@@ -89,7 +99,7 @@ module port_cut(name, h, center) {
     z1 = min(center + h / 2, mcu_port_keep_h);
     translate([0, 0, z0])
         linear_extrude(z1 - z0 + 0.05)
-            o(name);
+            offset(delta = 0.2) o(name);
 }
 
 function tilt_hmax() = (tilt_xmax - tilt_xmin) * tan(tilt) + 2;
@@ -162,6 +172,9 @@ module part() {
                 fillet_cut("thumb_south_walls", "thumb_fillet_east", bottom_h);
                 fillet_cut("thumb_south_walls", "thumb_fillet_sw", bottom_h);
                 for (n = cover_names) mcu_cone(n);
+                translate([0, 0, mcu_port_keep_h])
+                    linear_extrude(bottom_h - mcu_port_keep_h + 0.05)
+                        mcu_wall_xy();
                 port_cut("usb_port_cut", usb_cut_h, usb_center_z);
                 if (trrs)
                     port_cut("trrs_port_cut", trrs_cut_h, trrs_center_z);

@@ -1223,9 +1223,9 @@ outlines:
     - what: polygon
       points:
         - ref: mcu_board
-          shift: [-12, 23]
+          shift: [-12, 18.5]
         - ref: mcu_board
-          shift: [20.3, 23]
+          shift: [20.3, 18.5]
         - ref: mcu_board
           shift: [20.3, -21.5]
         - ref: mcu_board
@@ -1235,7 +1235,6 @@ outlines:
     - what: outline
       name: mcu_cover_shape
       expand: 2.5
-      fillet: 2
 
   mcu_port_walls:
     - what: outline
@@ -1502,11 +1501,6 @@ cases:
       shift: [0, 0, thumb_keep_h]
       operation: subtract
     - what: outline
-      name: mcu_port_walls
-      extrude: mcu_port_cut_h
-      shift: [0, 0, mcu_port_keep_h]
-      operation: subtract
-    - what: outline
       name: socket_pockets
       extrude: 2
       shift: [0, 0, 1]
@@ -1641,11 +1635,6 @@ cases:
       name: jst_plate_cover_solid
       extrude: jst_cover_h
       shift: [0, 0, plate_h]
-      operation: add
-    - what: outline
-      name: mcu_port_walls
-      extrude: mcu_port_top_h
-      shift: [0, 0, mcu_port_stub_h]
       operation: add
     - what: outline
       name: switch_holes
