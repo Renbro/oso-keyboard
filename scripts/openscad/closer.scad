@@ -44,9 +44,9 @@ function outward(a, b, inside) =
     )
     unit2(dot2(p, pin) > 0 ? mul2(p, -1) : p);
 
-// 4 mm end caps of thumb_south_walls (east T5, west battery).
+// 4 mm end caps of thumb_south_walls (east MCU south, west battery).
 end_segs = [
-    [[138.3956771, -33.9112516], [136.1013713, -30.6346434]],
+    [[127.4262522, 25.4962234], [123.4359960, 25.7752493]],
     [[-31.5332299, 52.6477483], [-27.6881831, 53.7502977]]
 ];
 end_inside = [70, -12];

@@ -38,6 +38,10 @@ module mcu_wall_xy() {
     }
 }
 
+module thumb_low_xy() {
+    offset(delta = 0.2) o("thumb_south_walls");
+}
+
 module mcu_cone(name) {
     hull() {
         linear_extrude(0.02) o(str("m2_cover_", name, "_csk"));
@@ -169,6 +173,9 @@ module part() {
         union() {
             difference() {
                 import(str("../../", modeldir, "/bottom_left_raw.stl"), convexity = 12);
+                translate([0, 0, thumb_keep_h])
+                    linear_extrude(bottom_h - thumb_keep_h + 0.05)
+                        thumb_low_xy();
                 fillet_cut("thumb_south_walls", "thumb_fillet_east", bottom_h);
                 fillet_cut("thumb_south_walls", "thumb_fillet_sw", bottom_h);
                 for (n = cover_names) mcu_cone(n);

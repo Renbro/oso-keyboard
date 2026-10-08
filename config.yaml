@@ -565,14 +565,14 @@ points:
           key:
             name: magnet_high_inner
 
-    magnet_high_east:
+    magnet_low_east:
       anchor:
         ref: mcu_board
         shift: [12.25, -47.75]
       columns:
         c1:
           key:
-            name: magnet_high_east
+            name: magnet_low_east
 
     magnet_low_t1:
       anchor:
@@ -1190,6 +1190,11 @@ outlines:
       adjust:
         shift: [11, -9]
     - what: rectangle
+      where: mcu_board
+      size: [44, 72]
+      adjust:
+        shift: [20, -68]
+    - what: rectangle
       where: thumb_t1
       size: [16, 16]
       adjust:
@@ -1210,10 +1215,10 @@ outlines:
 
   thumb_fillet_east:
     - what: rectangle
-      where: thumb_t5
-      size: [36, 28]
+      where: mcu_board
+      size: [18, 16]
       adjust:
-        shift: [8, 0]
+        shift: [11.3, -32]
 
   thumb_fillet_sw:
     - what: rectangle
@@ -1475,11 +1480,6 @@ cases:
       name: case_inner
       extrude: cavity_h
       shift: [0, 0, bottom_floor]
-      operation: subtract
-    - what: outline
-      name: thumb_south_walls
-      extrude: thumb_cut_h
-      shift: [0, 0, thumb_keep_h]
       operation: subtract
     - what: outline
       name: socket_pockets
