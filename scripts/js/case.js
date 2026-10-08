@@ -466,7 +466,13 @@ function buildTop(feat) {
         side,
         battery_section: feat.battery_section,
         power_switch: feat.power_switch,
+        trrs: feat.trrs,
         plate_h: feat.plate_h,
+        cover_h: feat.cover_h,
+        mcu_port_stub_h: 3,
+        usb_top_cut_h: 4.2,
+        trrs_top_cut_h: 2.6,
+        reset_top_cut_h: 1.1,
         ...scadCrop(feat),
       },
       path.join(dir, `top_${side}.stl`)
