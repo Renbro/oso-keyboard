@@ -99,7 +99,7 @@ module port_cut(name, h, center) {
     z1 = min(center + h / 2, mcu_port_keep_h);
     translate([0, 0, z0])
         linear_extrude(z1 - z0 + 0.05)
-            offset(delta = 0.2) o(name);
+            o(name);
 }
 
 function tilt_hmax() = (tilt_xmax - tilt_xmin) * tan(tilt) + 2;

@@ -42,7 +42,7 @@ module cone(name) {
 module port_slot(name, h) {
     translate([0, 0, mcu_port_stub_h])
         linear_extrude(h + 0.05)
-            offset(delta = 0.2) o(name);
+            o(name);
 }
 
 module part() {

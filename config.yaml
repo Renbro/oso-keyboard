@@ -26,6 +26,9 @@ units:
   port_cut_pad: 1
   port_cut_through: 1
   port_cut_depth: 16
+  port_cut_in: 2
+  port_cut_out: 1
+  port_cut_len: port_cut_depth + port_cut_in + port_cut_out
   usb_body_w: 9
   usb_body_h: 3.2
   usb_socket_h: 1.8
@@ -1257,48 +1260,26 @@ outlines:
       name: mcu_cover_block
       operation: intersect
 
-  usb_port_cut_raw:
-    - what: outline
-      name: mcu_port_walls
+  usb_port_cut:
     - what: rectangle
       where: mcu_board
-      size: [usb_cut_w, port_cut_depth]
+      size: [usb_cut_w, port_cut_len]
       adjust:
-        shift: [0, 16.7]
-      operation: intersect
-
-  usb_port_cut:
-    - what: outline
-      name: usb_port_cut_raw
-      expand: port_cut_through
-
-  trrs_port_cut_raw:
-    - what: outline
-      name: mcu_port_walls
-    - what: rectangle
-      where: trrs
-      size: [trrs_cut, port_cut_depth]
-      operation: intersect
+        shift: [0, 16.7 - (port_cut_in - port_cut_out) / 2]
 
   trrs_port_cut:
-    - what: outline
-      name: trrs_port_cut_raw
-      expand: port_cut_through
-
-  reset_port_cut_raw:
-    - what: outline
-      name: mcu_port_walls
     - what: rectangle
-      where: reset_switch
-      size: [reset_cut_w, port_cut_depth]
+      where: trrs
+      size: [trrs_cut, port_cut_len]
       adjust:
-        shift: [0, -2]
-      operation: intersect
+        shift: [0, -(port_cut_in - port_cut_out) / 2]
 
   reset_port_cut:
-    - what: outline
-      name: reset_port_cut_raw
-      expand: port_cut_through
+    - what: rectangle
+      where: reset_switch
+      size: [reset_cut_w, port_cut_len]
+      adjust:
+        shift: [0, -2 - (port_cut_in - port_cut_out) / 2]
 
   mcu_cut:
     - what: rectangle
