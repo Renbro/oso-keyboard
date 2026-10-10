@@ -75,6 +75,7 @@ points:
   zones:
     matrix:
       anchor:
+        shift: [60, -180]
         rotate: 16
       rows:
         bottom:
@@ -1773,23 +1774,29 @@ pcbs:
         params:
           reverse_mount: true
           reversible: false
-          P0: ROW0
-          P1: ROW1
-          P2: ROW2
-          P3: ROW3
-          P4: ROW4
-          P5: COL0
-          P6: COL1
-          P7: COL2
-          P8: COL3
-          P9: COL4
-          P10: COL5
-          P20: ROW5
-          P16: MOSI
-          P15: SCK
-          P21: CS
-          P18: UART_TX
-          P14: UART_RX
+          # Face-down on sockets, USB up. nice!view adapter: CS=D1 MOSI=D2 SCK=D3.
+          # Left:  RAW GND RST VCC | TX COL0 COL1 COL2 COL3 COL4 COL5 P10
+          # Right: CS  RX  GND GND | MOSI SCK ROW0 ROW1 ROW2 ROW3 ROW4 ROW5
+          P10: P10
+          P1: CS
+          P2: MOSI
+          P3: SCK
+          P0: UART_RX
+          P0_label: RX
+          P21: UART_TX
+          P21_label: TX
+          P4: ROW0
+          P5: ROW1
+          P6: ROW2
+          P7: ROW3
+          P8: ROW4
+          P9: ROW5
+          P20: COL0
+          P19: COL1
+          P18: COL2
+          P15: COL3
+          P14: COL4
+          P16: COL5
       display:
         what: ceoloide/display_nice_view
         where: display
@@ -1799,7 +1806,7 @@ pcbs:
         adjust:
           shift: [7.62, -16.7]
         params:
-          P19: P19
+          net: P10
       trrs:
         what: ceoloide/trrs_pj320a
         where: trrs
