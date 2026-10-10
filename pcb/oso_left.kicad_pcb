@@ -124,7 +124,7 @@
 (net 40 "ROW1")
 (net 41 "ROW2")
 (net 42 "ROW3")
-(net 43 "ROW4")
+(net 43 "ROW5")
 (net 44 "RAW")
 (net 45 "RST")
 (net 46 "VCC")
@@ -134,7 +134,7 @@
 (net 50 "UART_RX")
 (net 51 "MOSI")
 (net 52 "SCK")
-(net 53 "ROW5")
+(net 53 "ROW4")
 (net 54 "P101")
 (net 55 "P102")
 (net 56 "P107")
@@ -188,12 +188,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 16) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 16) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -208,7 +208,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 16) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 16) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 1 "outer_bottom"))
     
     
     
@@ -231,15 +231,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 211) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 2 "COL0"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 1 "outer_bottom"))
+    (pad "" smd roundrect (at -3.248 -5.95 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 2 "COL0"))
+    (pad "" smd roundrect (at 8.2475 -3.75 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 1 "outer_bottom"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 2 "COL0"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 211) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -258,12 +259,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 16) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 16) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -278,7 +279,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 16) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 16) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 6 "outer_home"))
     
     
     
@@ -301,15 +302,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 211) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 2 "COL0"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 6 "outer_home"))
+    (pad "" smd roundrect (at -3.248 -5.95 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 2 "COL0"))
+    (pad "" smd roundrect (at 8.2475 -3.75 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 6 "outer_home"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 2 "COL0"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 211) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -328,12 +330,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 16) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 16) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -348,7 +350,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 16) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 16) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 7 "outer_top"))
     
     
     
@@ -371,15 +373,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 211) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 2 "COL0"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 7 "outer_top"))
+    (pad "" smd roundrect (at -3.248 -5.95 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 2 "COL0"))
+    (pad "" smd roundrect (at 8.2475 -3.75 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 7 "outer_top"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 2 "COL0"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 211) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -398,12 +401,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 16) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 16) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -418,7 +421,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 16) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 16) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 8 "outer_num"))
     
     
     
@@ -441,15 +444,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 211) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 2 "COL0"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 8 "outer_num"))
+    (pad "" smd roundrect (at -3.248 -5.95 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 2 "COL0"))
+    (pad "" smd roundrect (at 8.2475 -3.75 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 8 "outer_num"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 2 "COL0"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 211) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -468,12 +472,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 16) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 16) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -488,7 +492,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 16) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 16) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 9 "pinky_bottom"))
     
     
     
@@ -511,15 +515,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 211) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 10 "COL1"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 9 "pinky_bottom"))
+    (pad "" smd roundrect (at -3.248 -5.95 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 10 "COL1"))
+    (pad "" smd roundrect (at 8.2475 -3.75 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 9 "pinky_bottom"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 10 "COL1"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 211) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -538,12 +543,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 16) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 16) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -558,7 +563,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 16) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 16) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 11 "pinky_home"))
     
     
     
@@ -581,15 +586,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 211) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 10 "COL1"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 11 "pinky_home"))
+    (pad "" smd roundrect (at -3.248 -5.95 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 10 "COL1"))
+    (pad "" smd roundrect (at 8.2475 -3.75 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 11 "pinky_home"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 10 "COL1"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 211) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -608,12 +614,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 16) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 16) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -628,7 +634,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 16) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 16) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 12 "pinky_top"))
     
     
     
@@ -651,15 +657,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 211) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 10 "COL1"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 12 "pinky_top"))
+    (pad "" smd roundrect (at -3.248 -5.95 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 10 "COL1"))
+    (pad "" smd roundrect (at 8.2475 -3.75 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 12 "pinky_top"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 10 "COL1"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 211) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -678,12 +685,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 16) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 16) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -698,7 +705,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 16) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 16) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 13 "pinky_num"))
     
     
     
@@ -721,15 +728,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 211) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 10 "COL1"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 13 "pinky_num"))
+    (pad "" smd roundrect (at -3.248 -5.95 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 10 "COL1"))
+    (pad "" smd roundrect (at 8.2475 -3.75 16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 13 "pinky_num"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 10 "COL1"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 211) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -748,12 +756,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 7) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 7) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 7) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 7) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 7) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 7) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -768,7 +776,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 7) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 7) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 14 "ring_bottom"))
     
     
     
@@ -791,15 +799,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 202) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 15 "COL2"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 7) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 14 "ring_bottom"))
+    (pad "" smd roundrect (at -3.248 -5.95 7) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 7) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 15 "COL2"))
+    (pad "" smd roundrect (at 8.2475 -3.75 7) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 7) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 14 "ring_bottom"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 7) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 15 "COL2"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 202) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -818,12 +827,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 7) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 7) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 7) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 7) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 7) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 7) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -838,7 +847,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 7) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 7) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 16 "ring_home"))
     
     
     
@@ -861,15 +870,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 202) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 15 "COL2"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 7) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 16 "ring_home"))
+    (pad "" smd roundrect (at -3.248 -5.95 7) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 7) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 15 "COL2"))
+    (pad "" smd roundrect (at 8.2475 -3.75 7) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 7) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 16 "ring_home"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 7) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 15 "COL2"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 202) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -888,12 +898,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 7) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 7) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 7) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 7) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 7) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 7) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -908,7 +918,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 7) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 7) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 17 "ring_top"))
     
     
     
@@ -931,15 +941,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 202) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 15 "COL2"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 7) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 17 "ring_top"))
+    (pad "" smd roundrect (at -3.248 -5.95 7) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 7) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 15 "COL2"))
+    (pad "" smd roundrect (at 8.2475 -3.75 7) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 7) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 17 "ring_top"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 7) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 15 "COL2"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 202) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -958,12 +969,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 7) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 7) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 7) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 7) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 7) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 7) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -978,7 +989,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 7) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 7) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 18 "ring_num"))
     
     
     
@@ -1001,15 +1012,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 202) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 15 "COL2"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 7) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 18 "ring_num"))
+    (pad "" smd roundrect (at -3.248 -5.95 7) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 7) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 15 "COL2"))
+    (pad "" smd roundrect (at 8.2475 -3.75 7) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 7) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 18 "ring_num"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 7) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 15 "COL2"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 202) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -1028,12 +1040,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 0) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 0) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 0) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 0) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 0) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 0) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1048,7 +1060,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 0) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 0) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 19 "middle_bottom"))
     
     
     
@@ -1071,15 +1083,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 195) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 20 "COL3"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 0) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 19 "middle_bottom"))
+    (pad "" smd roundrect (at -3.248 -5.95 0) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 0) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 20 "COL3"))
+    (pad "" smd roundrect (at 8.2475 -3.75 0) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 0) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 19 "middle_bottom"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 0) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 20 "COL3"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 195) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -1098,12 +1111,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 0) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 0) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 0) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 0) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 0) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 0) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1118,7 +1131,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 0) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 0) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 21 "middle_home"))
     
     
     
@@ -1141,15 +1154,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 195) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 20 "COL3"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 0) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 21 "middle_home"))
+    (pad "" smd roundrect (at -3.248 -5.95 0) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 0) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 20 "COL3"))
+    (pad "" smd roundrect (at 8.2475 -3.75 0) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 0) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 21 "middle_home"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 0) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 20 "COL3"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 195) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -1168,12 +1182,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 0) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 0) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 0) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 0) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 0) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 0) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1188,7 +1202,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 0) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 0) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 22 "middle_top"))
     
     
     
@@ -1211,15 +1225,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 195) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 20 "COL3"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 0) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 22 "middle_top"))
+    (pad "" smd roundrect (at -3.248 -5.95 0) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 0) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 20 "COL3"))
+    (pad "" smd roundrect (at 8.2475 -3.75 0) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 0) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 22 "middle_top"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 0) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 20 "COL3"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 195) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -1238,12 +1253,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 0) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 0) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 0) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 0) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 0) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 0) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1258,7 +1273,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 0) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 0) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 23 "middle_num"))
     
     
     
@@ -1281,15 +1296,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 195) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 20 "COL3"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 0) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 23 "middle_num"))
+    (pad "" smd roundrect (at -3.248 -5.95 0) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 0) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 20 "COL3"))
+    (pad "" smd roundrect (at 8.2475 -3.75 0) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 0) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 23 "middle_num"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 0) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 20 "COL3"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 195) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -1308,12 +1324,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -4) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 -4) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1328,7 +1344,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -4) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 -4) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 24 "index_bottom"))
     
     
     
@@ -1351,15 +1367,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 191) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 25 "COL4"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 24 "index_bottom"))
+    (pad "" smd roundrect (at -3.248 -5.95 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 25 "COL4"))
+    (pad "" smd roundrect (at 8.2475 -3.75 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 24 "index_bottom"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 25 "COL4"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 191) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -1378,12 +1395,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -4) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 -4) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1398,7 +1415,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -4) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 -4) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 26 "index_home"))
     
     
     
@@ -1421,15 +1438,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 191) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 25 "COL4"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 26 "index_home"))
+    (pad "" smd roundrect (at -3.248 -5.95 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 25 "COL4"))
+    (pad "" smd roundrect (at 8.2475 -3.75 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 26 "index_home"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 25 "COL4"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 191) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -1448,12 +1466,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -4) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 -4) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1468,7 +1486,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -4) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 -4) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 27 "index_top"))
     
     
     
@@ -1491,15 +1509,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 191) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 25 "COL4"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 27 "index_top"))
+    (pad "" smd roundrect (at -3.248 -5.95 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 25 "COL4"))
+    (pad "" smd roundrect (at 8.2475 -3.75 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 27 "index_top"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 25 "COL4"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 191) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -1518,12 +1537,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -4) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 -4) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1538,7 +1557,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -4) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 -4) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 28 "index_num"))
     
     
     
@@ -1561,15 +1580,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 191) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 25 "COL4"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 28 "index_num"))
+    (pad "" smd roundrect (at -3.248 -5.95 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 25 "COL4"))
+    (pad "" smd roundrect (at 8.2475 -3.75 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 28 "index_num"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 25 "COL4"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 191) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -1588,12 +1608,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -4) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 -4) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1608,7 +1628,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -4) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 -4) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 29 "inner_bottom"))
     
     
     
@@ -1631,15 +1651,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 191) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 30 "COL5"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 29 "inner_bottom"))
+    (pad "" smd roundrect (at -3.248 -5.95 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 30 "COL5"))
+    (pad "" smd roundrect (at 8.2475 -3.75 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 29 "inner_bottom"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 30 "COL5"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 191) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -1658,12 +1679,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -4) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 -4) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1678,7 +1699,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -4) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 -4) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 31 "inner_home"))
     
     
     
@@ -1701,15 +1722,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 191) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 30 "COL5"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 31 "inner_home"))
+    (pad "" smd roundrect (at -3.248 -5.95 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 30 "COL5"))
+    (pad "" smd roundrect (at 8.2475 -3.75 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 31 "inner_home"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 30 "COL5"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 191) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -1728,12 +1750,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -4) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 -4) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1748,7 +1770,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -4) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 -4) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 32 "inner_top"))
     
     
     
@@ -1771,15 +1793,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 191) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 30 "COL5"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 32 "inner_top"))
+    (pad "" smd roundrect (at -3.248 -5.95 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 30 "COL5"))
+    (pad "" smd roundrect (at 8.2475 -3.75 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 32 "inner_top"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 30 "COL5"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 191) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -1798,12 +1821,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -4) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 -4) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -4) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 -4) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1818,7 +1841,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -4) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 -4) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 33 "inner_num"))
     
     
     
@@ -1841,15 +1864,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 191) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 30 "COL5"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 33 "inner_num"))
+    (pad "" smd roundrect (at -3.248 -5.95 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 -4) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 30 "COL5"))
+    (pad "" smd roundrect (at 8.2475 -3.75 -4) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 33 "inner_num"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 -4) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 30 "COL5"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 191) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -1868,12 +1892,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 23) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 23) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 23) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 23) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 23) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 23) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1888,7 +1912,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 23) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 23) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 34 "t1_default"))
     
     
     
@@ -1911,15 +1935,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 218) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 10 "COL1"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 23) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 34 "t1_default"))
+    (pad "" smd roundrect (at -3.248 -5.95 23) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 23) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 10 "COL1"))
+    (pad "" smd roundrect (at 8.2475 -3.75 23) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 23) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 34 "t1_default"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 23) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 2 "COL0"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 218) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -1938,12 +1963,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 2) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 2) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 2) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 2) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 2) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 2) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -1958,7 +1983,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 2) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 2) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 35 "t2_default"))
     
     
     
@@ -1981,15 +2006,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 197) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 15 "COL2"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 2) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 35 "t2_default"))
+    (pad "" smd roundrect (at -3.248 -5.95 2) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 2) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 15 "COL2"))
+    (pad "" smd roundrect (at 8.2475 -3.75 2) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 2) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 35 "t2_default"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 2) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 10 "COL1"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 197) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -2008,12 +2034,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -16) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 -16) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -16) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 -16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 -16) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -2028,7 +2054,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -16) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 -16) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 36 "t3_default"))
     
     
     
@@ -2051,15 +2077,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 179) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 20 "COL3"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 -16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 36 "t3_default"))
+    (pad "" smd roundrect (at -3.248 -5.95 -16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 -16) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 20 "COL3"))
+    (pad "" smd roundrect (at 8.2475 -3.75 -16) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 -16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 36 "t3_default"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 -16) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 15 "COL2"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 179) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -2078,12 +2105,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -34) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 -34) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -34) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -34) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 -34) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 -34) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -2098,7 +2125,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -34) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 -34) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 37 "t4_default"))
     
     
     
@@ -2121,15 +2148,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 161) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 25 "COL4"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 -34) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 37 "t4_default"))
+    (pad "" smd roundrect (at -3.248 -5.95 -34) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 -34) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 25 "COL4"))
+    (pad "" smd roundrect (at 8.2475 -3.75 -34) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 -34) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 37 "t4_default"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 -34) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 20 "COL3"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 161) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -2148,12 +2176,12 @@
 
     
     
-    (pad "" np_thru_hole circle (at 0 0 -55) (size 3.4 3.4) (drill 3.4) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 0 0 -55) (size 3.6999999999999997 3.6999999999999997) (drill 3.4) (layers "*.Cu" "*.Mask") )
     
     
     
-    (pad "" np_thru_hole circle (at 5.5 0 -55) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
-    (pad "" np_thru_hole circle (at -5.5 0 -55) (size 1.9 1.9) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at 5.5 0 -55) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
+    (pad "" thru_hole circle (at -5.5 0 -55) (size 2.1999999999999997 2.1999999999999997) (drill 1.9) (layers "*.Cu" "*.Mask"))
     
     
     
@@ -2168,7 +2196,7 @@
     
     
     
-    (pad "" np_thru_hole circle (at 0 -5.95 -55) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+    (pad "1" thru_hole circle (at 0 -5.95 -55) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 38 "t5_default"))
     
     
     
@@ -2191,15 +2219,16 @@
 
     
     
+      
+      (pad "2" thru_hole circle (at 5 -3.75 140) (size 3.3 3.3) (drill 3) (layers "*.Cu" "*.Mask") (net 30 "COL5"))
+      
+      
+    (pad "1" smd roundrect (at -2.648 -5.95 -55) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 38 "t5_default"))
+    (pad "" smd roundrect (at -3.248 -5.95 -55) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
+    (pad "2" smd roundrect (at 7.6475 -3.75 -55) (size 3.8 2.15) (layers "B.Cu") (roundrect_rratio 0.1) (net 30 "COL5"))
+    (pad "" smd roundrect (at 8.2475 -3.75 -55) (size 2.6 2.15) (layers "B.Paste" "B.Mask") (roundrect_rratio 0.1))
     
-    (pad "1" smd rect (at -3.275 -5.95 -55) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 38 "t5_default"))
-    
-
-    
-    (pad "2" smd rect (at 8.275 -3.75 -55) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask") (net 25 "COL4"))
-
-    
-    (pad "" np_thru_hole circle (at 5 -3.75 140) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask"))
+      
     
     
   )
@@ -2799,7 +2828,7 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 23) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 43 "ROW4"))
+      (pad "1" smd rect (at -1.65 0 23) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 43 "ROW5"))
       (pad "2" smd rect (at 1.65 0 23) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 34 "t1_default"))
         
     )
@@ -2823,7 +2852,7 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 2) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 43 "ROW4"))
+      (pad "1" smd rect (at -1.65 0 2) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 43 "ROW5"))
       (pad "2" smd rect (at 1.65 0 2) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 35 "t2_default"))
         
     )
@@ -2847,7 +2876,7 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 -16) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 43 "ROW4"))
+      (pad "1" smd rect (at -1.65 0 -16) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 43 "ROW5"))
       (pad "2" smd rect (at 1.65 0 -16) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 36 "t3_default"))
         
     )
@@ -2871,7 +2900,7 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 -34) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 43 "ROW4"))
+      (pad "1" smd rect (at -1.65 0 -34) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 43 "ROW5"))
       (pad "2" smd rect (at 1.65 0 -34) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 37 "t4_default"))
         
     )
@@ -2895,7 +2924,7 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 -55) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 43 "ROW4"))
+      (pad "1" smd rect (at -1.65 0 -55) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 43 "ROW5"))
       (pad "2" smd rect (at 1.65 0 -55) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 38 "t5_default"))
         
     )
@@ -3049,7 +3078,7 @@
             
     
     (pad "14" thru_hole circle (at -7.62 12.7 -4) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 30 "COL5"))
-    (pad "11" thru_hole circle (at 7.62 12.7 -4) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 43 "ROW4"))
+    (pad "11" thru_hole circle (at 7.62 12.7 -4) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 53 "ROW4"))
       
     (fp_text user "COL5" (at -4.47 12.7 -4) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
@@ -3061,7 +3090,7 @@
             
     
     (pad "13" thru_hole circle (at -7.62 15.240000000000002 -4) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 48 "P10"))
-    (pad "12" thru_hole circle (at 7.62 15.240000000000002 -4) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 53 "ROW5"))
+    (pad "12" thru_hole circle (at 7.62 15.240000000000002 -4) (size 1.7 1.7) (drill 1) (layers "*.Cu" "*.Mask") (net 43 "ROW5"))
       
     (fp_text user "P10" (at -4.47 15.240000000000002 -4) (layer "F.SilkS")
       (effects (font (size 1 1) (thickness 0.15)))
@@ -3324,23 +3353,23 @@
     
     (pad "1" smd rect (at -7.5 -4 -27) (size 2 1.9) (layers "F.Cu" "F.Paste" "F.Mask") (net 85 "FIVEWAY_COM"))
     
-    (pad "2" smd rect (at -7.5 0 -27) (size 2 1.9) (layers "F.Cu" "F.Paste" "F.Mask") (net 20 "COL3"))
+    (pad "2" smd rect (at -7.5 0 -27) (size 2 1.9) (layers "F.Cu" "F.Paste" "F.Mask") (net 10 "COL1"))
     
-    (pad "3" smd rect (at -7.5 4 -27) (size 2 1.9) (layers "F.Cu" "F.Paste" "F.Mask") (net 2 "COL0"))
+    (pad "3" smd rect (at -7.5 4 -27) (size 2 1.9) (layers "F.Cu" "F.Paste" "F.Mask") (net 15 "COL2"))
     
-    (pad "4" smd rect (at 7.5 -4 -27) (size 2 1.9) (layers "F.Cu" "F.Paste" "F.Mask") (net 10 "COL1"))
+    (pad "4" smd rect (at 7.5 -4 -27) (size 2 1.9) (layers "F.Cu" "F.Paste" "F.Mask") (net 30 "COL5"))
     
     (pad "5" smd rect (at 7.5 0 -27) (size 2 1.9) (layers "F.Cu" "F.Paste" "F.Mask") (net 25 "COL4"))
     
-    (pad "6" smd rect (at 7.5 4 -27) (size 2 1.9) (layers "F.Cu" "F.Paste" "F.Mask") (net 15 "COL2"))
+    (pad "6" smd rect (at 7.5 4 -27) (size 2 1.9) (layers "F.Cu" "F.Paste" "F.Mask") (net 20 "COL3"))
   )
     
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
-        (at 166.4566007 146.5795731 63)
+        (at 171.3418596 151.0889241 -27)
         (property "Reference" "D30"
-            (at 0 0 63)
+            (at 0 0 -27)
             (layer "B.SilkS")
             hide
             (effects (font (size 1 1) (thickness 0.15)))
@@ -3354,104 +3383,8 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 63) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 53 "ROW5"))
-      (pad "2" smd rect (at 1.65 0 63) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 85 "FIVEWAY_COM"))
-        
-    )
-        
-
-    (footprint "ceoloide:diode_tht_sod123"
-        (layer "B.Cu")
-        (at 169.30782159999998 148.03234270000002 63)
-        (property "Reference" "D31"
-            (at 0 0 63)
-            (layer "B.SilkS")
-            hide
-            (effects (font (size 1 1) (thickness 0.15)))
-        )
-        
-      (fp_line (start 0.25 0) (end 0.75 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start 0.25 0.4) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start 0.25 -0.4) (end 0.25 0.4) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.35 0) (end 0.25 -0.4) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.35 0) (end -0.35 0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-        
-      (pad "1" smd rect (at -1.65 0 63) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 53 "ROW5"))
-      (pad "2" smd rect (at 1.65 0 63) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 85 "FIVEWAY_COM"))
-        
-    )
-        
-
-    (footprint "ceoloide:diode_tht_sod123"
-        (layer "B.Cu")
-        (at 172.1590425 149.4851123 63)
-        (property "Reference" "D32"
-            (at 0 0 63)
-            (layer "B.SilkS")
-            hide
-            (effects (font (size 1 1) (thickness 0.15)))
-        )
-        
-      (fp_line (start 0.25 0) (end 0.75 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start 0.25 0.4) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start 0.25 -0.4) (end 0.25 0.4) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.35 0) (end 0.25 -0.4) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.35 0) (end -0.35 0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-        
-      (pad "1" smd rect (at -1.65 0 63) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 53 "ROW5"))
-      (pad "2" smd rect (at 1.65 0 63) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 85 "FIVEWAY_COM"))
-        
-    )
-        
-
-    (footprint "ceoloide:diode_tht_sod123"
-        (layer "B.Cu")
-        (at 175.01026339999999 150.9378819 63)
-        (property "Reference" "D33"
-            (at 0 0 63)
-            (layer "B.SilkS")
-            hide
-            (effects (font (size 1 1) (thickness 0.15)))
-        )
-        
-      (fp_line (start 0.25 0) (end 0.75 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start 0.25 0.4) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start 0.25 -0.4) (end 0.25 0.4) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.35 0) (end 0.25 -0.4) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.35 0) (end -0.35 0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-        
-      (pad "1" smd rect (at -1.65 0 63) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 53 "ROW5"))
-      (pad "2" smd rect (at 1.65 0 63) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 85 "FIVEWAY_COM"))
-        
-    )
-        
-
-    (footprint "ceoloide:diode_tht_sod123"
-        (layer "B.Cu")
-        (at 177.8614843 152.3906515 63)
-        (property "Reference" "D34"
-            (at 0 0 63)
-            (layer "B.SilkS")
-            hide
-            (effects (font (size 1 1) (thickness 0.15)))
-        )
-        
-      (fp_line (start 0.25 0) (end 0.75 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start 0.25 0.4) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start 0.25 -0.4) (end 0.25 0.4) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.35 0) (end 0.25 -0.4) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.35 0) (end -0.35 0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-      (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
-        
-      (pad "1" smd rect (at -1.65 0 63) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 53 "ROW5"))
-      (pad "2" smd rect (at 1.65 0 63) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 85 "FIVEWAY_COM"))
+      (pad "1" smd rect (at -1.65 0 -27) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 53 "ROW4"))
+      (pad "2" smd rect (at 1.65 0 -27) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 85 "FIVEWAY_COM"))
         
     )
         
@@ -3627,11 +3560,11 @@
     
     (pad "1" thru_hole rect (at -6.25 -2.5 97) (size 1.875 1.875) (drill 1.25) (layers "*.Cu" "*.Mask") (net 91 "c1_default"))
     
-    (pad "2" thru_hole circle (at 6.25 -2.5 97) (size 1.875 1.875) (drill 1.25) (layers "*.Cu" "*.Mask") (net 30 "COL5"))
+    (pad "2" thru_hole circle (at 6.25 -2.5 97) (size 1.875 1.875) (drill 1.25) (layers "*.Cu" "*.Mask") (net 2 "COL0"))
     
     (pad "3" thru_hole circle (at -6.25 2.5 97) (size 1.875 1.875) (drill 1.25) (layers "*.Cu" "*.Mask") (net 91 "c1_default"))
     
-    (pad "4" thru_hole circle (at 6.25 2.5 97) (size 1.875 1.875) (drill 1.25) (layers "*.Cu" "*.Mask") (net 30 "COL5"))
+    (pad "4" thru_hole circle (at 6.25 2.5 97) (size 1.875 1.875) (drill 1.25) (layers "*.Cu" "*.Mask") (net 2 "COL0"))
   )
     
 
@@ -3662,18 +3595,18 @@
     
     (pad "1" thru_hole rect (at -6.25 -2.5 90) (size 1.875 1.875) (drill 1.25) (layers "*.Cu" "*.Mask") (net 91 "c1_default"))
     
-    (pad "2" thru_hole circle (at 6.25 -2.5 90) (size 1.875 1.875) (drill 1.25) (layers "*.Cu" "*.Mask") (net 30 "COL5"))
+    (pad "2" thru_hole circle (at 6.25 -2.5 90) (size 1.875 1.875) (drill 1.25) (layers "*.Cu" "*.Mask") (net 2 "COL0"))
     
     (pad "3" thru_hole circle (at -6.25 2.5 90) (size 1.875 1.875) (drill 1.25) (layers "*.Cu" "*.Mask") (net 91 "c1_default"))
     
-    (pad "4" thru_hole circle (at 6.25 2.5 90) (size 1.875 1.875) (drill 1.25) (layers "*.Cu" "*.Mask") (net 30 "COL5"))
+    (pad "4" thru_hole circle (at 6.25 2.5 90) (size 1.875 1.875) (drill 1.25) (layers "*.Cu" "*.Mask") (net 2 "COL0"))
   )
     
 
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
         (at 94.2922373 171.9913018 7)
-        (property "Reference" "D35"
+        (property "Reference" "D31"
             (at 0 0 7)
             (layer "B.SilkS")
             hide
@@ -3688,7 +3621,7 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 7) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 43 "ROW4"))
+      (pad "1" smd rect (at -1.65 0 7) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 53 "ROW4"))
       (pad "2" smd rect (at 1.65 0 7) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 91 "c1_default"))
         
     )
@@ -3697,7 +3630,7 @@
     (footprint "ceoloide:diode_tht_sod123"
         (layer "B.Cu")
         (at 109.970704 163.3672178 0)
-        (property "Reference" "D36"
+        (property "Reference" "D32"
             (at 0 0 0)
             (layer "B.SilkS")
             hide
@@ -3712,7 +3645,7 @@
       (fp_line (start -0.35 0) (end -0.35 -0.55) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
       (fp_line (start -0.75 0) (end -0.35 0) (layer "B.SilkS") (stroke (width 0.1) (type solid)))
         
-      (pad "1" smd rect (at -1.65 0 0) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 53 "ROW5"))
+      (pad "1" smd rect (at -1.65 0 0) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 43 "ROW5"))
       (pad "2" smd rect (at 1.65 0 0) (size 0.9 1.2) (layers "B.Cu" "B.Paste" "B.Mask") (net 91 "c1_default"))
         
     )

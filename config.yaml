@@ -138,36 +138,36 @@ points:
         t1:
           key:
             name: thumb_t1
-            column_net: COL0
-            row_net: ROW4
+            column_net: COL1
+            row_net: ROW5
         t2:
           key:
             splay: -21
             shift: [2.85, -3]
             name: thumb_t2
-            column_net: COL1
-            row_net: ROW4
+            column_net: COL2
+            row_net: ROW5
         t3:
           key:
             splay: -18
             shift: [5.8, -4.63]
             name: thumb_t3
-            column_net: COL2
-            row_net: ROW4
+            column_net: COL3
+            row_net: ROW5
         t4:
           key:
             name: thumb_t4
             splay: -18
             shift: [9.2, -5.28]
-            column_net: COL3
-            row_net: ROW4
+            column_net: COL4
+            row_net: ROW5
         t5:
           key:
             name: thumb_t5
             splay: -21
             shift: [13.25, -4.6]
-            column_net: COL4
-            row_net: ROW4
+            column_net: COL5
+            row_net: ROW5
 
     mcu:
       anchor:
@@ -289,62 +289,18 @@ points:
         c1:
           key:
             name: fiveway
-            row_net: ROW5
+            row_net: ROW4
 
-    fiveway_d_left_zone:
+    fiveway_d_zone:
       anchor:
         ref: fiveway
-        shift: [-6.4, 10.8]
-        rotate: 90
+        shift: [0, 9]
+        rotate: 0
       columns:
         c1:
           key:
-            name: fiveway_d_left
-            row_net: ROW5
-
-    fiveway_d_up_zone:
-      anchor:
-        ref: fiveway
-        shift: [-3.2, 10.8]
-        rotate: 90
-      columns:
-        c1:
-          key:
-            name: fiveway_d_up
-            row_net: ROW5
-
-    fiveway_d_center_zone:
-      anchor:
-        ref: fiveway
-        shift: [0, 10.8]
-        rotate: 90
-      columns:
-        c1:
-          key:
-            name: fiveway_d_center
-            row_net: ROW5
-
-    fiveway_d_down_zone:
-      anchor:
-        ref: fiveway
-        shift: [3.2, 10.8]
-        rotate: 90
-      columns:
-        c1:
-          key:
-            name: fiveway_d_down
-            row_net: ROW5
-
-    fiveway_d_right_zone:
-      anchor:
-        ref: fiveway
-        shift: [6.4, 10.8]
-        rotate: 90
-      columns:
-        c1:
-          key:
-            name: fiveway_d_right
-            row_net: ROW5
+            name: fiveway_d
+            row_net: ROW4
 
     power_switch_zone:
       anchor:
@@ -402,7 +358,7 @@ points:
         c1:
           key:
             name: utility_button_ring
-            column_net: COL5
+            column_net: COL0
             row_net: ROW4
 
     utility_button_middle_zone:
@@ -414,7 +370,7 @@ points:
         c1:
           key:
             name: utility_button_middle
-            column_net: COL5
+            column_net: COL0
             row_net: ROW5
 
     m2_plate_nw:
@@ -862,7 +818,7 @@ outlines:
 
   diode_pockets_fiveway:
     - what: rectangle
-      where: /^fiveway_d_/
+      where: fiveway_d
       size: [4.2, 2.2]
 
   diode_pockets:
@@ -1755,6 +1711,7 @@ pcbs:
           hotswap: true
           solder: false
           reversible: false
+          include_plated_holes: true
           choc_v1_support: true
           choc_v2_support: false
           include_corner_marks: true
@@ -1833,17 +1790,17 @@ pcbs:
         where: fiveway
         params:
           COM: FIVEWAY_COM
-          CENTER: COL0
-          UP: COL1
-          DOWN: COL2
-          LEFT: COL3
+          LEFT: COL1
+          CENTER: COL2
+          DOWN: COL3
           RIGHT: COL4
+          UP: COL5
       diode_fiveway:
         what: ceoloide/diode_tht_sod123
-        where: /^fiveway_d_/
+        where: fiveway_d
         params:
           from: FIVEWAY_COM
-          to: ROW5
+          to: ROW4
           reversible: false
           include_tht: false
       power:
