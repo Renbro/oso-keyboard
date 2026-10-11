@@ -11,6 +11,7 @@ watch/*/*.stl
 fp-info-cache
 *.kicad_pcb-bak
 *.lck
+pcb/.history/
 \#auto_saved_files\#
 
 .DS_Store

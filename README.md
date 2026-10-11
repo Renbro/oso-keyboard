@@ -17,22 +17,35 @@ Not a sleek beauty, but a functional beast.
 - 2× nice!nano
 - 4× BBL-112-T-E Samtec
 - 4× 315-43-112-41-003000 Mill-Max
-- 2× PJ-320A
 - 58× Hotswap sockets (CPG135001S30)
 - 58× 1N4148W SOD-123
-- 2× 602030 LiPo with JST 2.0 Plug
-- 2× S2B-PH-K-S
-- 2× Alps Alpine SSSS811101 (power switch)
 - 2× Panasonic EVQ-PUC02K (reset)
 - 2× E-Switch JS-5208
 - 4× [Standard: B3F-4000 Series](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf) (without ground terminal) — 4050 recommended
-- 4× 12×12 [B3F-4000 Series cap](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b32.pdf) — B32-13x0 recommended
-- 14× M2 × 3 mm heat-set inserts — +4 for wireless
-- 14× M2 × 8 mm countersunk screws (DIN 7991, conical head) — +4 for wireless
-- 26× 8mm rubber feet (3M SJ-5076 recommended) — +2 for wireless
-- 22× 3×4 mm N52 magnet disks for the magnetic case — 7 per half (3 high wall + 4 low wall) and 4 in each closer
+- 4× 12×12 [B3F-4000 Series cap](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b32.pdf)
+- Ambients Silent switches and MBK keycaps recommended
 
-I recommend Ambients Silent switches and MBK keycaps.
+### Wired
+
+- 2× 0.91" 128×32 SSD1306 OLED
+- 2× PJ-320A
+- 14× M2 × 3 mm heat-set inserts
+- 14× M2 × 8 mm countersunk screws (DIN 7991, conical head)
+- 26× 8mm rubber feet (3M SJ-5076 recommended)
+
+### Wireless
+
+- 2× nice!view
+- 2× 602030 LiPo with JST 2.0 Plug
+- 2× S2B-PH-K-S
+- 2× Alps Alpine SSSS811101 (power switch)
+- 18× M2 × 3 mm heat-set inserts
+- 18× M2 × 8 mm countersunk screws (DIN 7991, conical head)
+- 28× 8mm rubber feet (3M SJ-5076 recommended)
+
+### Magnetic case
+
+- 22× 3×4 mm N52 magnet disks
 
 ## 3D printing
 
@@ -48,11 +61,6 @@ I recommend Ambients Silent switches and MBK keycaps.
 ./watch/watch.sh default               # PCB + both cases
 ./watch/watch.sh default top           # PCB + top
 ```
-
-## To do
-
-- Trackpad option
-- Bottom alternative battery section for a 105080 when tilted
 
 ## Credits
 
