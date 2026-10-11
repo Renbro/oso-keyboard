@@ -36,7 +36,7 @@
 		(33 "B.Fab" user)
 	)
 	(setup
-		(pad_to_mask_clearance 0.05)
+		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting
 			(front yes)
@@ -53,7 +53,7 @@
 		(capping no)
 		(filling no)
 		(pcbplotparams
-			(layerselection 0x00000000_00000000_55555555_5755f5ff)
+			(layerselection 0x00000000_00000000_55555555_575555ff)
 			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
 			(disableapertmacros no)
 			(usegerberextensions no)
@@ -84,9 +84,9 @@
 			(subtractmaskfromsilk no)
 			(outputformat 1)
 			(mirror no)
-			(drillshape 1)
+			(drillshape 0)
 			(scaleselection 1)
-			(outputdirectory "")
+			(outputdirectory "../gerbers/")
 		)
 	)
 	(footprint "ceoloide:mcu_nice_nano"
@@ -4009,7 +4009,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -4018,7 +4018,7 @@
 			(uuid "ea3816ee-502c-434b-ae5e-59a15de59998")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -4048,7 +4048,7 @@
 			(uuid "bda75a55-9865-4ea4-906e-a9a6df718c81")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -4059,7 +4059,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -4345,7 +4345,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -4354,7 +4354,7 @@
 			(uuid "297404f4-97e2-476f-b018-aa2dcd2c8dac")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -4384,7 +4384,7 @@
 			(uuid "f40b0414-0350-441e-b690-f15d69bb6c67")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -4395,7 +4395,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -5959,7 +5959,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -5968,7 +5968,7 @@
 			(uuid "408ea18f-8ea4-4da6-9e30-59f30ee22dae")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -5998,7 +5998,7 @@
 			(uuid "1e873100-ec83-4e76-bac6-8a5a11a76678")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -6009,7 +6009,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -6798,7 +6798,7 @@
 		)
 		(fp_line
 			(start 0.25 -0.4)
-			(end 0.250003 0.4)
+			(end 0.250005 0.4)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -6817,7 +6817,7 @@
 			(uuid "f6f44a9a-b868-42b9-ac55-1a98da735b76")
 		)
 		(fp_line
-			(start 0.250003 0.4)
+			(start 0.250005 0.4)
 			(end -0.35 0)
 			(stroke
 				(width 0.1)
@@ -7169,7 +7169,7 @@
 			(uuid "308c8448-fd28-4df8-a904-88df3eb3aa42")
 		)
 		(pad "2" smd roundrect
-			(at 7.6475 -3.750003 2)
+			(at 7.6475 -3.750004 2)
 			(size 3.8 2.15)
 			(layers "B.Cu")
 			(roundrect_rratio 0.1)
@@ -7507,7 +7507,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -7516,7 +7516,7 @@
 			(uuid "5f1a35c0-dde0-4bbb-84be-fd64a630ab4c")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -7546,7 +7546,7 @@
 			(uuid "743c4488-3cd6-40da-b351-7a10243ee49b")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -7557,7 +7557,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -9121,7 +9121,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -9130,7 +9130,7 @@
 			(uuid "8e8fa93e-9b1c-4f3e-b2d9-e99a76064a17")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -9160,7 +9160,7 @@
 			(uuid "c25c1b10-d461-4438-9f6c-4584a27c44c9")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -9171,7 +9171,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -11746,7 +11746,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -11755,7 +11755,7 @@
 			(uuid "3e0cfed8-6d83-4686-934c-7ec2a10123fc")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -11785,7 +11785,7 @@
 			(uuid "7ea34eb4-cce6-4230-981c-38cefce61e14")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -11796,7 +11796,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -13729,7 +13729,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -13738,7 +13738,7 @@
 			(uuid "0ff72e73-9f45-4345-bab3-3b81a209096e")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -13768,7 +13768,7 @@
 			(uuid "25c0ac7a-7394-4ac8-beab-ca5da0f91dcd")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -13779,7 +13779,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -17227,7 +17227,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -17236,7 +17236,7 @@
 			(uuid "bba157c5-1b4c-4cb1-89ef-9b862bfe2c64")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -17266,7 +17266,7 @@
 			(uuid "05140772-90b0-4f1d-8b49-caede8124aaa")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -17277,7 +17277,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)

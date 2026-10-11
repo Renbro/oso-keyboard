@@ -36,7 +36,7 @@
 		(33 "B.Fab" user)
 	)
 	(setup
-		(pad_to_mask_clearance 0.05)
+		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting
 			(front yes)
@@ -53,7 +53,7 @@
 		(capping no)
 		(filling no)
 		(pcbplotparams
-			(layerselection 0x00000000_00000000_55555555_5755f5ff)
+			(layerselection 0x00000000_00000000_55555555_575555ff)
 			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
 			(disableapertmacros no)
 			(usegerberextensions no)
@@ -84,9 +84,9 @@
 			(subtractmaskfromsilk no)
 			(outputformat 1)
 			(mirror no)
-			(drillshape 1)
+			(drillshape 0)
 			(scaleselection 1)
-			(outputdirectory "")
+			(outputdirectory "../gerbers/")
 		)
 	)
 	(footprint "ceoloide:mcu_nice_nano"
@@ -6757,7 +6757,7 @@
 		)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start -0.250004 0.4)
+			(start -0.250007 0.4)
 			(end 0.35 0)
 			(stroke
 				(width 0.1)
@@ -6778,7 +6778,7 @@
 		)
 		(fp_line
 			(start -0.25 -0.4)
-			(end -0.250004 0.4)
+			(end -0.250007 0.4)
 			(stroke
 				(width 0.1)
 				(type solid)
