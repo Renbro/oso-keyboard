@@ -355,7 +355,7 @@ points:
         shift: [0, -17]
         rotate: 90
       columns:
-        c1:
+        utility_ring:
           key:
             name: utility_button_ring
             column_net: COL0
@@ -367,7 +367,7 @@ points:
         shift: [0, -17]
         rotate: 90
       columns:
-        c1:
+        utility_middle:
           key:
             name: utility_button_middle
             column_net: COL0
