@@ -14,9 +14,8 @@ Not a sleek beauty, but a functional beast.
 
 ## Parts
 
-- 2× nice!nano
 - 4× BBL-112-T-E Samtec
-- 4× 315-43-112-41-003000 Mill-Max
+- 1x 315-43-164-41-003000 Mill-Max
 - 58× Hotswap sockets (CPG135001S30)
 - 58× 1N4148W SOD-123
 - 2× Panasonic EVQ-PUC02K (reset)
@@ -27,6 +26,7 @@ Not a sleek beauty, but a functional beast.
 
 ### Wired
 
+- Pro Micro (like KB2040)
 - 2× 0.91" 128×32 SSD1306 OLED
 - 2× PJ-320A
 - 14× M2 × 3 mm heat-set inserts
@@ -35,6 +35,7 @@ Not a sleek beauty, but a functional beast.
 
 ### Wireless
 
+- 2× nice!nano
 - 2× nice!view
 - 2× 602030 LiPo with JST 2.0 Plug
 - 2× S2B-PH-K-S
