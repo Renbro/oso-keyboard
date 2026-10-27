@@ -17,13 +17,13 @@ const REQUIRED = [
   "power_switch",
   "trrs",
   "fiveway",
-  "utility",
+  "utility_buttons",
   "mcu_height",
   "mcu_cut",
   "mcu_cut_offset",
   "magnetic_case",
   "tilt_degrees",
-  "wristRestAnchor",
+  "wrist_rest",
   "sides",
   "test",
 ];
@@ -94,7 +94,7 @@ const DEFAULTS = {
   power_switch: true,
   trrs: true,
   fiveway: true,
-  utility: true,
+  utility_buttons: true,
   mcu_height: 7.2,
   mcu_cut: [26.5, 12],
   mcu_cut_offset: 0,
@@ -104,7 +104,7 @@ const DEFAULTS = {
     depth_closer: 4.2,
   },
   tilt_degrees: 0,
-  wristRestAnchor: null,
+  wrist_rest: null,
   sides: ["left", "right"],
   test: { crop: null, switch_testing_top_plate: false },
 };
@@ -191,7 +191,7 @@ const MAGNETIC_CASE_KEYS = [
 
 // Bare tubes for this far from the north face, then the honeycomb.
 const WRIST_BRACE_GAP = 6;
-const WRIST_ANCHOR_MIN = 20;
+const WRIST_REST_MIN = 20;
 // Distance between hex centers. The opening across the flats is pitch - wall.
 const WRIST_BRACE_PITCH = 6.5;
 const WRIST_BRACE_WALL = 1.5;
@@ -221,13 +221,13 @@ function parseMagneticCase(raw) {
   return out;
 }
 
-function parseWristRestAnchor(raw) {
-  if (!Object.prototype.hasOwnProperty.call(raw, "wristRestAnchor")) return null;
-  const wrist = raw.wristRestAnchor;
+function parseWristRest(raw) {
+  if (!Object.prototype.hasOwnProperty.call(raw, "wrist_rest")) return null;
+  const wrist = raw.wrist_rest;
   if (wrist === null) return null;
-  if (!Number.isInteger(wrist) || wrist < WRIST_ANCHOR_MIN) {
+  if (!Number.isInteger(wrist) || wrist < WRIST_REST_MIN) {
     die(
-      `wristRestAnchor must be null or an integer length of at least ${WRIST_ANCHOR_MIN}`
+      `wrist_rest must be null or an integer length of at least ${WRIST_REST_MIN}`
     );
   }
   return wrist;
@@ -296,14 +296,14 @@ function parseConfig(raw) {
     power_switch: !!raw.power_switch,
     trrs: !!raw.trrs,
     fiveway: !!raw.fiveway,
-    utility: !!raw.utility,
+    utility_buttons: !!raw.utility_buttons,
     cover_h: Number(raw.mcu_height),
     mcu_cut_l: l,
     mcu_cut_w: w,
     mcu_cut_offset: Number(raw.mcu_cut_offset),
     magnetic_case: parseMagneticCase(raw),
     tilt_degrees: parseTiltDegrees(raw),
-    wristRestAnchor: parseWristRestAnchor(raw),
+    wrist_rest: parseWristRest(raw),
     sides: raw.sides,
     crop: test.crop,
     switch_testing_top_plate: test.switch_testing_top_plate,
@@ -359,14 +359,14 @@ function plateJstCover(feat) {
 function filterOps(ops, feat) {
   const skip = new Set();
   if (!feat.fiveway) FIVEWAY.forEach((n) => skip.add(n));
-  if (!feat.utility) UTILITY.forEach((n) => skip.add(n));
+  if (!feat.utility_buttons) UTILITY.forEach((n) => skip.add(n));
   if (!feat.battery_section) BATTERY_SECTION.forEach((n) => skip.add(n));
   if (!feat.power_switch) POWER_SWITCH.forEach((n) => skip.add(n));
   if (!plateJstCover(feat)) JST_PLATE_COVER.forEach((n) => skip.add(n));
   if (wiredJst(feat)) skip.add("m2_cover_jst_hole");
   if (!feat.trrs) TRRS.forEach((n) => skip.add(n));
   if (feat.tilt_degrees) FEET.forEach((n) => skip.add(n));
-  if (!feat.wristRestAnchor) WRIST.forEach((n) => skip.add(n));
+  if (!feat.wrist_rest) WRIST.forEach((n) => skip.add(n));
   MAGNETIC.forEach((n) => skip.add(n));
 
   const out = [];
@@ -414,8 +414,8 @@ function applyUnits(data, feat) {
   data.units.mcu_cut_l = feat.mcu_cut_l;
   data.units.mcu_cut_w = feat.mcu_cut_w;
   data.units.mcu_cut_offset = feat.mcu_cut_offset;
-  if (feat.wristRestAnchor) {
-    data.units.wrist_anchor_len = feat.wristRestAnchor;
+  if (feat.wrist_rest) {
+    data.units.wrist_anchor_len = feat.wrist_rest;
   }
 }
 
@@ -489,7 +489,7 @@ function generate(feat) {
   if (!feat.switch_testing_top_plate) {
     yaml.cases[`bottom_${name}`] = bottom;
   }
-  if (feat.wristRestAnchor && !feat.switch_testing_top_plate) {
+  if (feat.wrist_rest && !feat.switch_testing_top_plate) {
     yaml.cases.wrist_rest_anchor = wristAnchor;
   }
   if (feat.battery_section && !feat.switch_testing_top_plate) {
@@ -615,7 +615,7 @@ function anchorBrace(feat) {
   if (Math.abs(west.y - east.y) > 0.05) {
     die("wrist rest tubes are not in a straight row");
   }
-  const length = feat.wristRestAnchor;
+  const length = feat.wrist_rest;
   const height = length - WRIST_BRACE_GAP;
   const width = east.x - west.x;
   return {
@@ -632,7 +632,7 @@ function anchorBrace(feat) {
 function buildAnchor(feat) {
   const dir = feat.dir;
   const stale = ["wrist_rest_anchor_left.stl", "wrist_rest_anchor_right.stl"];
-  if (!feat.wristRestAnchor) {
+  if (!feat.wrist_rest) {
     removeFiles(dir, ["wrist_rest_anchor.stl", ...stale]);
     return;
   }
