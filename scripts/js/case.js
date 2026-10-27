@@ -23,6 +23,7 @@ const REQUIRED = [
   "mcu_cut_offset",
   "magnetic_case",
   "tilt_degrees",
+  "wristRestAnchor",
   "sides",
   "test",
 ];
@@ -68,6 +69,20 @@ const MAGNETIC = new Set([
   "magnet_hole_high",
   "magnet_hole_low",
 ]);
+const WRIST = new Set([
+  "wrist_boss_w0",
+  "wrist_boss_w1",
+  "wrist_boss_w2",
+  "wrist_boss_e0",
+  "wrist_boss_e1",
+  "wrist_boss_e2",
+  "wrist_hole_w0",
+  "wrist_hole_w1",
+  "wrist_hole_w2",
+  "wrist_hole_e0",
+  "wrist_hole_e1",
+  "wrist_hole_e2",
+]);
 const WIRED_NAMES = {
   m2_plate_inserts: "m2_plate_inserts_wired",
   m2_cover_hole_clear: "m2_cover_mcu_hole_clear",
@@ -89,6 +104,7 @@ const DEFAULTS = {
     depth_closer: 4.2,
   },
   tilt_degrees: 0,
+  wristRestAnchor: null,
   sides: ["left", "right"],
   test: { crop: null, switch_testing_top_plate: false },
 };
@@ -173,6 +189,13 @@ const MAGNETIC_CASE_KEYS = [
   "depth_closer",
 ];
 
+// Bare tubes for this far from the north face, then the honeycomb.
+const WRIST_BRACE_GAP = 6;
+const WRIST_ANCHOR_MIN = 20;
+// Distance between hex centers. The opening across the flats is pitch - wall.
+const WRIST_BRACE_PITCH = 6.5;
+const WRIST_BRACE_WALL = 1.5;
+
 function magneticCaseObjectError() {
   die(
     `magnetic_case object error\n${JSON.stringify(DEFAULTS.magnetic_case, null, 2)}`
@@ -196,6 +219,18 @@ function parseMagneticCase(raw) {
     out[key] = value;
   }
   return out;
+}
+
+function parseWristRestAnchor(raw) {
+  if (!Object.prototype.hasOwnProperty.call(raw, "wristRestAnchor")) return null;
+  const wrist = raw.wristRestAnchor;
+  if (wrist === null) return null;
+  if (!Number.isInteger(wrist) || wrist < WRIST_ANCHOR_MIN) {
+    die(
+      `wristRestAnchor must be null or an integer length of at least ${WRIST_ANCHOR_MIN}`
+    );
+  }
+  return wrist;
 }
 
 function parseTiltDegrees(raw) {
@@ -268,6 +303,7 @@ function parseConfig(raw) {
     mcu_cut_offset: Number(raw.mcu_cut_offset),
     magnetic_case: parseMagneticCase(raw),
     tilt_degrees: parseTiltDegrees(raw),
+    wristRestAnchor: parseWristRestAnchor(raw),
     sides: raw.sides,
     crop: test.crop,
     switch_testing_top_plate: test.switch_testing_top_plate,
@@ -330,6 +366,7 @@ function filterOps(ops, feat) {
   if (wiredJst(feat)) skip.add("m2_cover_jst_hole");
   if (!feat.trrs) TRRS.forEach((n) => skip.add(n));
   if (feat.tilt_degrees) FEET.forEach((n) => skip.add(n));
+  if (!feat.wristRestAnchor) WRIST.forEach((n) => skip.add(n));
   MAGNETIC.forEach((n) => skip.add(n));
 
   const out = [];
@@ -377,16 +414,23 @@ function applyUnits(data, feat) {
   data.units.mcu_cut_l = feat.mcu_cut_l;
   data.units.mcu_cut_w = feat.mcu_cut_w;
   data.units.mcu_cut_offset = feat.mcu_cut_offset;
+  if (feat.wristRestAnchor) {
+    data.units.wrist_anchor_len = feat.wristRestAnchor;
+  }
 }
 
-function run(cmd) {
+function run(cmd, optional = false) {
   console.log(cmd);
   const res = spawnSync(cmd, {
     shell: true,
     cwd: ROOT,
     stdio: "inherit",
   });
-  if (res.status !== 0) process.exit(res.status || 1);
+  if (res.status !== 0) {
+    if (optional) return false;
+    process.exit(res.status || 1);
+  }
+  return true;
 }
 
 function jscad(src, dst) {
@@ -414,7 +458,7 @@ function scadCrop(feat) {
   return { crop: true, ...feat.crop };
 }
 
-function scad(file, defines, dest) {
+function scad(file, defines, dest, optional = false) {
   const flags = Object.entries(defines)
     .map(([k, v]) => {
       if (typeof v === "string") return `-D ${k}=\\"${v}\\"`;
@@ -422,7 +466,7 @@ function scad(file, defines, dest) {
       return `-D ${k}=${v}`;
     })
     .join(" ");
-  run(`${SCAD} --backend=Manifold ${flags} -o "${dest}" "${file}"`);
+  return run(`${SCAD} --backend=Manifold ${flags} -o "${dest}" "${file}"`, optional);
 }
 
 function bottomH(coverH) {
@@ -436,6 +480,7 @@ function generate(feat) {
   const yaml = loadErgogen();
   applyUnits(yaml, feat);
   const batteryCover = yaml.cases.battery_cover;
+  const wristAnchor = yaml.cases.wrist_rest_anchor;
   const top = filterOps(yaml.cases.top, feat);
   const bottom = filterOps(yaml.cases.bottom, feat);
   yaml.cases = {
@@ -443,6 +488,9 @@ function generate(feat) {
   };
   if (!feat.switch_testing_top_plate) {
     yaml.cases[`bottom_${name}`] = bottom;
+  }
+  if (feat.wristRestAnchor && !feat.switch_testing_top_plate) {
+    yaml.cases.wrist_rest_anchor = wristAnchor;
   }
   if (feat.battery_section && !feat.switch_testing_top_plate) {
     yaml.cases.battery_cover = batteryCover;
@@ -523,12 +571,82 @@ function buildCover(feat) {
   fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
   jscad("output/cases/battery_cover.jscad", path.join(dir, "battery_cover_left_raw.stl"));
   for (const side of feat.sides) {
-    scad(
+    const dest = path.join(dir, `battery_cover_${side}.stl`);
+    const ok = scad(
       "scripts/openscad/battery.scad",
       { modeldir: feat.modeldir, side, ...scadCrop(feat) },
-      path.join(dir, `battery_cover_${side}.stl`)
+      dest,
+      !!feat.crop
     );
+    if (!ok) fs.rmSync(path.join(ROOT, dest), { force: true });
   }
+}
+
+function removeFiles(dir, names) {
+  for (const name of names) {
+    const abs = path.join(ROOT, dir, name);
+    if (fs.existsSync(abs)) fs.unlinkSync(abs);
+  }
+}
+
+function mm(n) {
+  return Math.round(n * 1000) / 1000;
+}
+
+function ergogenModel(data) {
+  const src = path.dirname(fs.realpathSync("/usr/local/bin/ergogen"));
+  const prepare = require(path.join(src, "prepare.js"));
+  const unitsLib = require(path.join(src, "units.js"));
+  const pointsLib = require(path.join(src, "points.js"));
+  let config = structuredClone(data);
+  config = prepare.unnest(config);
+  config = prepare.inherit(config);
+  config = prepare.parameterize(config);
+  const units = unitsLib.parse(config);
+  const points = pointsLib.parse(config.points, units);
+  return { units, points };
+}
+
+function anchorBrace(feat) {
+  const { units, points } = ergogenModel(loadErgogen());
+  const west = points.wrist_w2;
+  const east = points.wrist_e0;
+  if (!west || !east) die("wrist rest tubes are missing");
+  if (Math.abs(west.y - east.y) > 0.05) {
+    die("wrist rest tubes are not in a straight row");
+  }
+  const length = feat.wristRestAnchor;
+  const height = length - WRIST_BRACE_GAP;
+  const width = east.x - west.x;
+  return {
+    honey_cx: mm((west.x + east.x) / 2),
+    honey_cy: mm(west.y - (length + WRIST_BRACE_GAP) / 2),
+    honey_w: mm(width),
+    honey_h: mm(height),
+    honey_pitch: WRIST_BRACE_PITCH,
+    honey_wall: WRIST_BRACE_WALL,
+    honey_z: mm(2 * units.magnet_outer_r),
+  };
+}
+
+function buildAnchor(feat) {
+  const dir = feat.dir;
+  const stale = ["wrist_rest_anchor_left.stl", "wrist_rest_anchor_right.stl"];
+  if (!feat.wristRestAnchor) {
+    removeFiles(dir, ["wrist_rest_anchor.stl", ...stale]);
+    return;
+  }
+  fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
+  jscad(
+    "output/cases/wrist_rest_anchor.jscad",
+    path.join(dir, "wrist_rest_anchor_raw.stl")
+  );
+  scad(
+    "scripts/openscad/wrist_rest_anchor.scad",
+    { modeldir: feat.modeldir, ...anchorBrace(feat), ...scadCrop(feat) },
+    path.join(dir, "wrist_rest_anchor.stl")
+  );
+  removeFiles(dir, stale);
 }
 
 function buildCloser(feat) {
@@ -537,15 +655,18 @@ function buildCloser(feat) {
   fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
   const cut =
     Math.round((bottomH(feat.cover_h) - THUMB_KEEP_H) * 1000) / 1000;
-  scad(
+  const dest = path.join(dir, "magnetic_case_closer.stl");
+  const ok = scad(
     "scripts/openscad/closer.scad",
     {
       thumb_cut_h: cut,
       magnet_h_closer: feat.magnetic_case.depth_closer,
       ...scadCrop(feat),
     },
-    path.join(dir, "magnetic_case_closer.stl")
+    dest,
+    !!feat.crop
   );
+  if (!ok) fs.rmSync(path.join(ROOT, dest), { force: true });
 }
 
 function cleanupRaw(feat) {
@@ -553,6 +674,7 @@ function cleanupRaw(feat) {
     path.join(feat.dir, "top_left_raw.stl"),
     path.join(feat.dir, "bottom_left_raw.stl"),
     path.join(feat.dir, "battery_cover_left_raw.stl"),
+    path.join(feat.dir, "wrist_rest_anchor_raw.stl"),
   ]) {
     const abs = path.join(ROOT, f);
     if (fs.existsSync(abs)) fs.unlinkSync(abs);
@@ -565,6 +687,7 @@ function partsFor(mode, feat) {
     mode === "top" ? ["top"] : mode === "bottom" ? ["bottom"] : ["top", "bottom"];
   if (feat.battery_section) parts.push("cover");
   if (feat.magnetic_case) parts.push("closer");
+  if (mode !== "top") parts.push("anchor");
   return parts;
 }
 
@@ -574,6 +697,7 @@ function buildFeat(feat, parts) {
   if (parts.includes("bottom")) buildBottom(feat);
   if (parts.includes("cover")) buildCover(feat);
   if (parts.includes("closer")) buildCloser(feat);
+  if (parts.includes("anchor")) buildAnchor(feat);
   cleanupRaw(feat);
 }
 

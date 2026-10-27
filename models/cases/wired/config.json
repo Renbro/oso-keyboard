@@ -6,6 +6,7 @@
   "utility": true,
   "magnetic_case": null,
   "tilt_degrees": 0,
+  "wristRestAnchor": null,
   "mcu_height": 13,
   "mcu_cut": [30, 14],
   "mcu_cut_offset": 0,
