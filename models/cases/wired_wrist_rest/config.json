@@ -1,0 +1,18 @@
+{
+  "battery_section": false,
+  "power_switch": false,
+  "trrs": true,
+  "fiveway": true,
+  "utility_buttons": true,
+  "magnetic_case": null,
+  "tilt_degrees": 0,
+  "wrist_rest": 40,
+  "mcu_height": 13,
+  "mcu_cut": [30, 14],
+  "mcu_cut_offset": 0,
+  "sides": ["left", "right"],
+  "test": {
+    "crop": null,
+    "switch_testing_top_plate": false
+  }
+}

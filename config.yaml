@@ -67,6 +67,17 @@ units:
   magnet_cut_h: 4.4
   magnet_wall: 1.2
   magnet_outer_r: 2.8
+  # Wrist-rest cups, measured from matrix_middle_bottom.
+  # wrist_x is mirrored: one trio at +wrist_x and one at -wrist_x.
+  # wrist_y is the same for both. Negative is south, the mating face.
+  # wrist_anchor_len is set from the case config. It is how far the anchor tubes run south.
+  # Each tube is round on top and flat underneath, flush with the bottom of the case.
+  # The anchor brace is added in the case build: a honeycomb between the two rows.
+  wrist_x: 26
+  wrist_y: -49.4
+  wrist_pitch: 2 * magnet_r + magnet_wall
+  wrist_len: 7
+  wrist_anchor_len: 40
 
 points:
   key:
@@ -548,6 +559,55 @@ points:
         c1:
           key:
             name: magnet_low_t5
+
+    wrist_w0:
+      anchor:
+        ref: matrix_middle_bottom
+        shift: [-wrist_x - wrist_pitch, wrist_y]
+      columns:
+        c1:
+          key:
+            name: wrist_w0
+    wrist_w1:
+      anchor:
+        ref: matrix_middle_bottom
+        shift: [-wrist_x, wrist_y]
+      columns:
+        c1:
+          key:
+            name: wrist_w1
+    wrist_w2:
+      anchor:
+        ref: matrix_middle_bottom
+        shift: [-wrist_x + wrist_pitch, wrist_y]
+      columns:
+        c1:
+          key:
+            name: wrist_w2
+    wrist_e0:
+      anchor:
+        ref: matrix_middle_bottom
+        shift: [wrist_x - wrist_pitch, wrist_y]
+      columns:
+        c1:
+          key:
+            name: wrist_e0
+    wrist_e1:
+      anchor:
+        ref: matrix_middle_bottom
+        shift: [wrist_x, wrist_y]
+      columns:
+        c1:
+          key:
+            name: wrist_e1
+    wrist_e2:
+      anchor:
+        ref: matrix_middle_bottom
+        shift: [wrist_x + wrist_pitch, wrist_y]
+      columns:
+        c1:
+          key:
+            name: wrist_e2
 
 outlines:
   pcb_outline:
@@ -1119,6 +1179,154 @@ outlines:
       where: /^magnet_low_/
       radius: magnet_r
 
+  # Case tubes rotate -90 around X, so +Y here is down. The rectangle
+  # fills that lower half out to a flat face. The upper half stays round.
+  wrist_boss_w0:
+    - what: circle
+      where: wrist_w0
+      radius: magnet_outer_r
+    - what: rectangle
+      where: wrist_w0
+      size: [2 * magnet_outer_r, magnet_outer_r]
+      adjust:
+        shift: [0, magnet_outer_r / 2]
+      operation: add
+  wrist_boss_w1:
+    - what: circle
+      where: wrist_w1
+      radius: magnet_outer_r
+    - what: rectangle
+      where: wrist_w1
+      size: [2 * magnet_outer_r, magnet_outer_r]
+      adjust:
+        shift: [0, magnet_outer_r / 2]
+      operation: add
+  wrist_boss_w2:
+    - what: circle
+      where: wrist_w2
+      radius: magnet_outer_r
+    - what: rectangle
+      where: wrist_w2
+      size: [2 * magnet_outer_r, magnet_outer_r]
+      adjust:
+        shift: [0, magnet_outer_r / 2]
+      operation: add
+  wrist_boss_e0:
+    - what: circle
+      where: wrist_e0
+      radius: magnet_outer_r
+    - what: rectangle
+      where: wrist_e0
+      size: [2 * magnet_outer_r, magnet_outer_r]
+      adjust:
+        shift: [0, magnet_outer_r / 2]
+      operation: add
+  wrist_boss_e1:
+    - what: circle
+      where: wrist_e1
+      radius: magnet_outer_r
+    - what: rectangle
+      where: wrist_e1
+      size: [2 * magnet_outer_r, magnet_outer_r]
+      adjust:
+        shift: [0, magnet_outer_r / 2]
+      operation: add
+  wrist_boss_e2:
+    - what: circle
+      where: wrist_e2
+      radius: magnet_outer_r
+    - what: rectangle
+      where: wrist_e2
+      size: [2 * magnet_outer_r, magnet_outer_r]
+      adjust:
+        shift: [0, magnet_outer_r / 2]
+      operation: add
+  # Anchor tubes rotate +90 around X, so -Y here is down.
+  wrist_anchor_boss_w0:
+    - what: circle
+      where: wrist_w0
+      radius: magnet_outer_r
+    - what: rectangle
+      where: wrist_w0
+      size: [2 * magnet_outer_r, magnet_outer_r]
+      adjust:
+        shift: [0, -magnet_outer_r / 2]
+      operation: add
+  wrist_anchor_boss_w1:
+    - what: circle
+      where: wrist_w1
+      radius: magnet_outer_r
+    - what: rectangle
+      where: wrist_w1
+      size: [2 * magnet_outer_r, magnet_outer_r]
+      adjust:
+        shift: [0, -magnet_outer_r / 2]
+      operation: add
+  wrist_anchor_boss_w2:
+    - what: circle
+      where: wrist_w2
+      radius: magnet_outer_r
+    - what: rectangle
+      where: wrist_w2
+      size: [2 * magnet_outer_r, magnet_outer_r]
+      adjust:
+        shift: [0, -magnet_outer_r / 2]
+      operation: add
+  wrist_anchor_boss_e0:
+    - what: circle
+      where: wrist_e0
+      radius: magnet_outer_r
+    - what: rectangle
+      where: wrist_e0
+      size: [2 * magnet_outer_r, magnet_outer_r]
+      adjust:
+        shift: [0, -magnet_outer_r / 2]
+      operation: add
+  wrist_anchor_boss_e1:
+    - what: circle
+      where: wrist_e1
+      radius: magnet_outer_r
+    - what: rectangle
+      where: wrist_e1
+      size: [2 * magnet_outer_r, magnet_outer_r]
+      adjust:
+        shift: [0, -magnet_outer_r / 2]
+      operation: add
+  wrist_anchor_boss_e2:
+    - what: circle
+      where: wrist_e2
+      radius: magnet_outer_r
+    - what: rectangle
+      where: wrist_e2
+      size: [2 * magnet_outer_r, magnet_outer_r]
+      adjust:
+        shift: [0, -magnet_outer_r / 2]
+      operation: add
+  wrist_hole_w0:
+    - what: circle
+      where: wrist_w0
+      radius: magnet_r
+  wrist_hole_w1:
+    - what: circle
+      where: wrist_w1
+      radius: magnet_r
+  wrist_hole_w2:
+    - what: circle
+      where: wrist_w2
+      radius: magnet_r
+  wrist_hole_e0:
+    - what: circle
+      where: wrist_e0
+      radius: magnet_r
+  wrist_hole_e1:
+    - what: circle
+      where: wrist_e1
+      radius: magnet_r
+  wrist_hole_e2:
+    - what: circle
+      where: wrist_e2
+      radius: magnet_r
+
   thumb_mid_arc:
     - what: polygon
       points:
@@ -1434,6 +1642,42 @@ cases:
       name: case_outer
       extrude: bottom_h
     - what: outline
+      name: wrist_boss_w0
+      extrude: wrist_len
+      rotate: [-90, 0, 0]
+      shift: [0, 0, magnet_outer_r]
+      operation: add
+    - what: outline
+      name: wrist_boss_w1
+      extrude: wrist_len
+      rotate: [-90, 0, 0]
+      shift: [0, 0, magnet_outer_r]
+      operation: add
+    - what: outline
+      name: wrist_boss_w2
+      extrude: wrist_len
+      rotate: [-90, 0, 0]
+      shift: [0, 0, magnet_outer_r]
+      operation: add
+    - what: outline
+      name: wrist_boss_e0
+      extrude: wrist_len
+      rotate: [-90, 0, 0]
+      shift: [0, 0, magnet_outer_r]
+      operation: add
+    - what: outline
+      name: wrist_boss_e1
+      extrude: wrist_len
+      rotate: [-90, 0, 0]
+      shift: [0, 0, magnet_outer_r]
+      operation: add
+    - what: outline
+      name: wrist_boss_e2
+      extrude: wrist_len
+      rotate: [-90, 0, 0]
+      shift: [0, 0, magnet_outer_r]
+      operation: add
+    - what: outline
       name: case_inner
       extrude: cavity_h
       shift: [0, 0, bottom_floor]
@@ -1559,6 +1803,42 @@ cases:
       extrude: magnet_cut_h
       shift: [0, 0, thumb_keep_h - magnet_h]
       operation: subtract
+    - what: outline
+      name: wrist_hole_w0
+      extrude: magnet_cut_h
+      rotate: [-90, 0, 0]
+      shift: [0, magnet_h - magnet_cut_h, magnet_outer_r]
+      operation: subtract
+    - what: outline
+      name: wrist_hole_w1
+      extrude: magnet_cut_h
+      rotate: [-90, 0, 0]
+      shift: [0, magnet_h - magnet_cut_h, magnet_outer_r]
+      operation: subtract
+    - what: outline
+      name: wrist_hole_w2
+      extrude: magnet_cut_h
+      rotate: [-90, 0, 0]
+      shift: [0, magnet_h - magnet_cut_h, magnet_outer_r]
+      operation: subtract
+    - what: outline
+      name: wrist_hole_e0
+      extrude: magnet_cut_h
+      rotate: [-90, 0, 0]
+      shift: [0, magnet_h - magnet_cut_h, magnet_outer_r]
+      operation: subtract
+    - what: outline
+      name: wrist_hole_e1
+      extrude: magnet_cut_h
+      rotate: [-90, 0, 0]
+      shift: [0, magnet_h - magnet_cut_h, magnet_outer_r]
+      operation: subtract
+    - what: outline
+      name: wrist_hole_e2
+      extrude: magnet_cut_h
+      rotate: [-90, 0, 0]
+      shift: [0, magnet_h - magnet_cut_h, magnet_outer_r]
+      operation: subtract
 
   top:
     - what: outline
@@ -1664,6 +1944,79 @@ cases:
       name: m2_cover_jst_insert
       extrude: jst_cover_h + 0.3
       shift: [0, 0, -1]
+      operation: subtract
+
+  wrist_rest_anchor:
+    - what: outline
+      name: wrist_anchor_boss_w0
+      extrude: wrist_anchor_len
+      rotate: [90, 0, 0]
+      shift: [0, 0, magnet_outer_r]
+    - what: outline
+      name: wrist_anchor_boss_w1
+      extrude: wrist_anchor_len
+      rotate: [90, 0, 0]
+      shift: [0, 0, magnet_outer_r]
+      operation: add
+    - what: outline
+      name: wrist_anchor_boss_w2
+      extrude: wrist_anchor_len
+      rotate: [90, 0, 0]
+      shift: [0, 0, magnet_outer_r]
+      operation: add
+    - what: outline
+      name: wrist_anchor_boss_e0
+      extrude: wrist_anchor_len
+      rotate: [90, 0, 0]
+      shift: [0, 0, magnet_outer_r]
+      operation: add
+    - what: outline
+      name: wrist_anchor_boss_e1
+      extrude: wrist_anchor_len
+      rotate: [90, 0, 0]
+      shift: [0, 0, magnet_outer_r]
+      operation: add
+    - what: outline
+      name: wrist_anchor_boss_e2
+      extrude: wrist_anchor_len
+      rotate: [90, 0, 0]
+      shift: [0, 0, magnet_outer_r]
+      operation: add
+    - what: outline
+      name: wrist_hole_w0
+      extrude: magnet_cut_h
+      rotate: [90, 0, 0]
+      shift: [0, magnet_cut_h - magnet_h, magnet_outer_r]
+      operation: subtract
+    - what: outline
+      name: wrist_hole_w1
+      extrude: magnet_cut_h
+      rotate: [90, 0, 0]
+      shift: [0, magnet_cut_h - magnet_h, magnet_outer_r]
+      operation: subtract
+    - what: outline
+      name: wrist_hole_w2
+      extrude: magnet_cut_h
+      rotate: [90, 0, 0]
+      shift: [0, magnet_cut_h - magnet_h, magnet_outer_r]
+      operation: subtract
+    - what: outline
+      name: wrist_hole_e0
+      extrude: magnet_cut_h
+      rotate: [90, 0, 0]
+      shift: [0, magnet_cut_h - magnet_h, magnet_outer_r]
+      operation: subtract
+    - what: outline
+      name: wrist_hole_e1
+      extrude: magnet_cut_h
+      rotate: [90, 0, 0]
+      shift: [0, magnet_cut_h - magnet_h, magnet_outer_r]
+      operation: subtract
+    - what: outline
+      name: wrist_hole_e2
+      extrude: magnet_cut_h
+      rotate: [90, 0, 0]
+      shift: [0, magnet_cut_h - magnet_h, magnet_outer_r]
       operation: subtract
 
   battery_cover:
