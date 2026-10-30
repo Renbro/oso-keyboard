@@ -5,9 +5,11 @@
 //   bosses NPTH 1.85 at 0, ±4.5
 //   pin 1 rectangular, bottom-left
 //
-//   3        4
-//   1        2
-// Internally 1–3 (left, from) and 2–4 (right, to).
+//   3 (from) 4 (from)   right pair at the +90° left-half placement, diode side
+//   1 (to)   2 (to)     left pair at the +90° left-half placement, column
+// The switch joins pads 1–2 together and pads 3–4 together.
+// The right half is a mirror of this placement: column on the right pair,
+// diode on the left pair. Do not copy the left-half sides across.
 
 module.exports = {
   params: {
@@ -44,10 +46,10 @@ module.exports = {
     (fp_rect (start -7.45 -6.25) (end 7.45 6.25) (layer "${p.side}.CrtYd") (stroke (width 0.05) (type solid)) (fill none))
     ${boss(0, -4.5)}
     ${boss(0, 4.5)}
-    ${pin(1, -6.25, -2.5, 'rect', p.from.str)}
+    ${pin(1, -6.25, -2.5, 'rect', p.to.str)}
     ${pin(2, 6.25, -2.5, 'circle', p.to.str)}
     ${pin(3, -6.25, 2.5, 'circle', p.from.str)}
-    ${pin(4, 6.25, 2.5, 'circle', p.to.str)}
+    ${pin(4, 6.25, 2.5, 'circle', p.from.str)}
   )
     `
   }
