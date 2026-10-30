@@ -5,7 +5,7 @@
 
 // --- Customizable Parameters ---
 outer_bowl_diameter     = 14.0; // Overall outer diameter of the top disc
-inner_bowl_diameter     = 8.0;  // Diameter of the central flat region before stairs begin
+inner_bowl_diameter     = 2.0;  // Diameter of the central flat region before stairs begin
 bowl_depth              = 2.0;  // Total depth of the concave dish
 rim_radius              = 0.6;  // Radius of the smooth rounded lip following the bowl rim
 extra_base_height       = 0.0;  // Additional solid height above the mandatory 1mm stem roof
@@ -15,7 +15,7 @@ inner_slope_step_angle  = 90;   // Angle of step risers in degrees (0 = smooth s
 inner_slope_step_count  = 4;    // Number of concentric stair tiers on the inner finger surface
 
 // Flat Floor Ring Texture
-floor_ring_count        = 7;    // Number of protruding concentric rings on the bowl floor
+floor_ring_count        = 0;    // Number of protruding concentric rings on the bowl floor
 floor_ring_start_radius = 1.0;  // Distance from center before the first ring starts
 floor_ring_width        = 0.4;  // Base thickness of the protruding ring line
 floor_ring_height       = 0.5;  // How high the ring sticks up from the floor
