@@ -15,6 +15,7 @@ Not a sleek beauty, but a functional beast.
 ## Parts
 
 - 4× BBL-112-T-E Samtec
+- 2× CES-106-01-L-S Samtec (display header socket)
 - 1x 315-43-164-41-003000 Mill-Max
 - 58× Hotswap sockets (CPG135001S30)
 - 58× 1N4148W SOD-123
