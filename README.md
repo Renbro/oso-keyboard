@@ -43,7 +43,7 @@ Not a sleek beauty, but a functional beast.
 - 2× Alps Alpine SSSS811101 (power switch)
 - 18× M2 × 3 mm heat-set inserts
 - 18× M2 × 8 mm countersunk screws (DIN 7991, conical head)
-- 28× 8mm rubber feet (3M SJ-5076 recommended)
+- 26× 8mm rubber feet (3M SJ-5076 recommended)
 
 ### Magnetic case
 

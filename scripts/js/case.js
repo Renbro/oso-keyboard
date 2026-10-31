@@ -641,11 +641,14 @@ function buildAnchor(feat) {
     "output/cases/wrist_rest_anchor.jscad",
     path.join(dir, "wrist_rest_anchor_raw.stl")
   );
-  scad(
+  const dest = path.join(dir, "wrist_rest_anchor.stl");
+  const ok = scad(
     "scripts/openscad/wrist_rest_anchor.scad",
     { modeldir: feat.modeldir, ...anchorBrace(feat), ...scadCrop(feat) },
-    path.join(dir, "wrist_rest_anchor.stl")
+    dest,
+    !!feat.crop
   );
+  if (!ok) fs.rmSync(path.join(ROOT, dest), { force: true });
   removeFiles(dir, stale);
 }
 

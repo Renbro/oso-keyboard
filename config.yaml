@@ -9,6 +9,12 @@ units:
   bottom_floor: 3
   pcb_pocket: 2
   pcb_h: 1.6
+  # Pin tails into the 3 mm floor. Header rows stay tight to the pads.
+  # Snipped tails only need a shallow pocket.
+  pin_strip_h: 2
+  pin_snip_h: 1
+  pin_strip_z: bottom_floor - pin_strip_h
+  pin_snip_z: bottom_floor - pin_snip_h
   mcu_cut_l: 26.5
   mcu_cut_w: 12
   mcu_cut_offset: 0
@@ -865,21 +871,21 @@ outlines:
   diode_pockets_keys:
     - what: rectangle
       where: [/matrix_/, /^thumb_/]
-      size: [4.2, 2.2]
+      size: [5.2, 5.4]
       adjust:
-        shift: [0, -3]
+        shift: [0, -1.9]
 
   diode_pockets_utility:
     - what: rectangle
       where: /^utility_button_/
-      size: [2.2, 4.2]
+      size: [3.2, 5.2]
       adjust:
         shift: [-3, 0]
 
   diode_pockets_fiveway:
     - what: rectangle
       where: fiveway_d
-      size: [4.2, 2.2]
+      size: [5.2, 3.2]
 
   diode_pockets:
     - what: outline
@@ -890,6 +896,53 @@ outlines:
     - what: outline
       name: diode_pockets_fiveway
       operation: add
+
+  # nice!nano socket rows. Pads are 1.7 mm, x = ±7.62, twelve pins.
+  # Ergogen y runs 12.7 to -15.24. 0.25 mm past the copper.
+  mcu_pin_strips:
+    - what: rectangle
+      where: mcu_board
+      size: [2.2, 30.14]
+      adjust:
+        shift: [-7.62, -1.27]
+    - what: rectangle
+      where: mcu_board
+      size: [2.2, 30.14]
+      adjust:
+        shift: [7.62, -1.27]
+
+  # nice!view header plus the extra pin beside it. Same row, ergogen y -16.7.
+  header_pin_strip:
+    - what: rectangle
+      where: display
+      size: [14.9, 2.2]
+      adjust:
+        shift: [1.27, -16.7]
+
+  # PJ-320A tails: three pins at x 2.3 and R1 at x -2.3.
+  trrs_pin_pocket:
+    - what: rectangle
+      where: trrs
+      size: [7.2, 11.3]
+      adjust:
+        shift: [0, -7.25]
+
+  # JST PH pins, 0.5 mm past the 3.2 x 1.75 pad box.
+  jst_pin_pocket:
+    - what: rectangle
+      where: bat_jst
+      size: [4.2, 2.8]
+
+  jst_mcu_pin_pocket:
+    - what: rectangle
+      where: bat_jst_holes
+      size: [4.2, 2.8]
+
+  # Optional jack above thumb 4, soldered on the back. Tails exit upward.
+  jst_extra_pin_pocket:
+    - what: rectangle
+      where: bat_jst_extra
+      size: [4.2, 2.8]
 
   fiveway_pocket:
     - what: rectangle
@@ -912,11 +965,6 @@ outlines:
       radius: 4.5
       adjust:
         shift: [7.5, 13]
-    - what: circle
-      where: mcu_board
-      radius: 4.5
-      adjust:
-        shift: [-8, 15]
     - what: circle
       where: mcu_board
       radius: 4.5
@@ -1703,6 +1751,31 @@ cases:
       shift: [0, 0, 1.5]
       operation: subtract
     - what: outline
+      name: mcu_pin_strips
+      extrude: pin_strip_h
+      shift: [0, 0, pin_strip_z]
+      operation: subtract
+    - what: outline
+      name: header_pin_strip
+      extrude: pin_strip_h
+      shift: [0, 0, pin_strip_z]
+      operation: subtract
+    - what: outline
+      name: trrs_pin_pocket
+      extrude: pin_snip_h
+      shift: [0, 0, pin_snip_z]
+      operation: subtract
+    - what: outline
+      name: jst_pin_pocket
+      extrude: pin_snip_h
+      shift: [0, 0, pin_snip_z]
+      operation: subtract
+    - what: outline
+      name: jst_mcu_pin_pocket
+      extrude: pin_snip_h
+      shift: [0, 0, pin_snip_z]
+      operation: subtract
+    - what: outline
       name: fiveway_pocket
       extrude: 2
       shift: [0, 0, 1]
@@ -1884,6 +1957,10 @@ cases:
     - what: outline
       name: utility_pin_rebates
       extrude: switch_rebate_h
+      operation: subtract
+    - what: outline
+      name: jst_extra_pin_pocket
+      extrude: pin_snip_h
       operation: subtract
     - what: outline
       name: m2_plate_holes
