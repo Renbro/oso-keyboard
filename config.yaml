@@ -989,12 +989,14 @@ outlines:
       adjust:
         shift: [-6.25, -2.5]
 
+  # Left square reaches the same south edge as the lower right (hotswap) square
+  # so the choc v1 stem at (-5.5, 0) clears. North edge stays put. Pocket is 2 mm deep.
   socket_pockets:
     - what: rectangle
       where: [/^matrix_/, /^thumb_/]
-      size: [8.4, 8.4]
+      size: [8.4, 10.2]
       adjust:
-        shift: [-3.0, 5.0]
+        shift: [-3.0, 4.1]
     - what: rectangle
       where: [/^matrix_/, /^thumb_/]
       size: [8.4, 8.4]
