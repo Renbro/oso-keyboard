@@ -62,6 +62,9 @@ Not a sleek beauty, but a functional beast.
 ./watch/watch.sh                       # PCB only
 ./watch/watch.sh default               # PCB + both cases
 ./watch/watch.sh default top           # PCB + top
+./watch/default/watch.sh               # that folder
+./watch/cropped/watch.sh               # that folder
+./watch/default/watch.sh top           # that folder, top only
 ```
 
 ## Credits

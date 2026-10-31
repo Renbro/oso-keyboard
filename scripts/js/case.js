@@ -135,6 +135,8 @@ function usage() {
   (no args)   PCB only
 ./watch/watch.sh <folder> [top|bottom]
   folder      PCB + both cases
+./watch/<folder>/watch.sh [top|bottom]
+  that folder
 `);
 }
 

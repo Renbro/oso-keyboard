@@ -1,6 +1,22 @@
 #!/usr/bin/env bash
 set -uo pipefail
-cd "$(dirname "$0")/.."
+
+SOURCE="${BASH_SOURCE[0]}"
+INVOKED_DIR="$(cd "$(dirname "$SOURCE")" && pwd)"
+
+while [ -L "$SOURCE" ]; do
+  DIR="$(cd "$(dirname "$SOURCE")" && pwd)"
+  LINK="$(readlink "$SOURCE")"
+  if [[ "$LINK" == /* ]]; then
+    SOURCE="$LINK"
+  else
+    SOURCE="$DIR/$LINK"
+  fi
+done
+
+PHYS_DIR="$(cd "$(dirname "$SOURCE")" && pwd)"
+REPO="$(cd "$PHYS_DIR/.." && pwd)"
+cd "$REPO"
 
 is_part() {
   case "$1" in
@@ -12,25 +28,40 @@ is_part() {
 usage() {
   echo "usage: $0"
   echo "       $0 <folder> [top|bottom]"
+  echo "       watch/<folder>/watch.sh [top|bottom]"
   echo "  (no args)  PCB only"
   echo "  folder     PCB + both cases"
   echo "  top        PCB + top"
   echo "  bottom     PCB + bottom"
+  echo "  in a watch folder, that folder is used"
   echo "examples:"
   echo "  $0"
   echo "  $0 default"
   echo "  $0 default top"
+  echo "  watch/default/watch.sh"
+  echo "  watch/cropped/watch.sh top"
   exit 1
 }
 
-if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ] || [ "${1:-}" = "help" ]; then
   usage
 fi
 
 FOLDER=""
 PART=""
 
-if [ $# -eq 0 ]; then
+if [[ "$(dirname "$INVOKED_DIR")" == "$REPO/watch" ]]; then
+  FOLDER="$(basename "$INVOKED_DIR")"
+  if [ $# -gt 1 ]; then
+    usage
+  fi
+  if [ $# -eq 1 ]; then
+    PART="$1"
+    if ! is_part "$PART"; then
+      usage
+    fi
+  fi
+elif [ $# -eq 0 ]; then
   :
 elif [ $# -eq 1 ]; then
   FOLDER="$1"
