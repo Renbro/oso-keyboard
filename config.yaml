@@ -86,6 +86,8 @@ units:
   wrist_anchor_len: 40
 
 points:
+  # Mirror about x=0. Footprints stay the real part; only position and rotation flip.
+  mirror: 0
   key:
     width: kx
     height: ky
@@ -750,9 +752,140 @@ outlines:
     - what: outline
       name: pcb_smooth
 
+  pcb_outline_right:
+    - what: polygon
+      points:
+        # top-left
+        - ref: mirror_battery_sw
+          shift: [0, 1]
+        - ref: mirror_battery_se
+          shift: [1, -1]
+        - ref: mirror_battery_e
+          shift: [0, -1]
+        - ref: mirror_battery_ne
+          shift: [0, -1]
+        - ref: mirror_matrix_middle_num
+          shift: [9, 14.5]
+        - ref: mirror_matrix_index_num
+          shift: [-10, 10.5]
+        - ref: mirror_matrix_index_num
+          shift: [9, 10.5]
+        - ref: mirror_matrix_inner_num
+          shift: [-6, 10.5]
+        - ref: mirror_matrix_inner_num
+          shift: [9.5, 10.5]
+        - ref: mirror_mcu_board
+          shift: [-13.5, 16.7]
+        # top-right
+        - ref: mirror_mcu_board
+          shift: [18.5, 16.7]
+        - ref: mirror_mcu_board
+          shift: [18.5, -15]
+        - ref: mirror_mcu_board
+          shift: [9, -23]
+        - ref: mirror_mcu_board
+          shift: [9, -49]
+        - ref: mirror_thumb_t5
+          shift: [13, 11]
+        # bottom-right
+        - ref: mirror_thumb_t5
+          shift: [13, -10]
+        - ref: mirror_thumb_t5
+          shift: [6, -10]
+        - ref: mirror_thumb_t5
+          shift: [4, -10]
+        - ref: mirror_thumb_t5
+          shift: [2, -10]
+        - ref: mirror_thumb_t5
+          shift: [0, -10]
+        - ref: mirror_thumb_t5
+          shift: [-2, -10]
+        - ref: mirror_thumb_t5
+          shift: [-4, -10]
+        - ref: mirror_thumb_t5
+          shift: [-6, -10]
+        - ref: mirror_thumb_t4
+          shift: [6, -10]
+        - ref: mirror_thumb_t4
+          shift: [4, -10]
+        - ref: mirror_thumb_t4
+          shift: [2, -10]
+        - ref: mirror_thumb_t4
+          shift: [0, -10]
+        - ref: mirror_thumb_t4
+          shift: [-2, -10]
+        - ref: mirror_thumb_t4
+          shift: [-4, -10]
+        - ref: mirror_thumb_t4
+          shift: [-6, -10]
+        - ref: mirror_thumb_t3
+          shift: [6, -10]
+        - ref: mirror_thumb_t3
+          shift: [4, -10]
+        - ref: mirror_thumb_t3
+          shift: [2, -10]
+        - ref: mirror_thumb_t3
+          shift: [0, -10]
+        - ref: mirror_thumb_t3
+          shift: [-2, -10]
+        - ref: mirror_thumb_t3
+          shift: [-4, -10]
+        - ref: mirror_thumb_t3
+          shift: [-6, -10]
+        - ref: mirror_thumb_t2
+          shift: [6, -10]
+        - ref: mirror_thumb_t2
+          shift: [4, -10]
+        - ref: mirror_thumb_t2
+          shift: [2, -10]
+        - ref: mirror_thumb_t2
+          shift: [0, -10]
+        - ref: mirror_thumb_t2
+          shift: [-2, -10]
+        - ref: mirror_thumb_t2
+          shift: [-4, -10]
+        - ref: mirror_thumb_t2
+          shift: [-6, -10]
+        - ref: mirror_thumb_t1
+          shift: [6, -10]
+        - ref: mirror_thumb_t1
+          shift: [4, -10]
+        - ref: mirror_thumb_t1
+          shift: [2, -10]
+        - ref: mirror_thumb_t1
+          shift: [0, -10]
+        - ref: mirror_thumb_t1
+          shift: [-2, -10]
+        - ref: mirror_thumb_t1
+          shift: [-4, -10]
+        - ref: mirror_thumb_t1
+          shift: [-6, -10]
+        - ref: mirror_thumb_t1
+          shift: [-11.5, -10]
+        - ref: mirror_thumb_t1
+          shift: [-11.5, 4.5]
+        # bottom-left
+        - ref: mirror_matrix_outer_bottom
+          shift: [-11.5, -10]
+
+
+  pcb_raw_right:
+    - what: outline
+      name: pcb_outline_right
+
+  pcb_smooth_right:
+    - what: outline
+      name: pcb_raw_right
+      fillet: 3
+
+  pcb_final_right:
+    - what: outline
+      name: pcb_smooth_right
+
+
   switch_holes:
     - what: rectangle
-      where: [/matrix_/, /^thumb_/]
+      where: [/^matrix_/, /^thumb_/]
       size: [13.8, 13.8]
 
   utility_button_hole:
@@ -790,14 +923,14 @@ outlines:
 
   switch_rebates_upper:
     - what: rectangle
-      where: [/matrix_/, /^thumb_/]
+      where: [/^matrix_/, /^thumb_/]
       size: [16.8, 4.9]
       adjust:
         shift: [0, 3.65]
 
   switch_rebates_lower:
     - what: rectangle
-      where: [/matrix_/, /^thumb_/]
+      where: [/^matrix_/, /^thumb_/]
       size: [16.8, 4.9]
       adjust:
         shift: [0, -3.65]
@@ -858,19 +991,19 @@ outlines:
 
   socket_pockets:
     - what: rectangle
-      where: [/matrix_/, /^thumb_/]
+      where: [/^matrix_/, /^thumb_/]
       size: [8.4, 8.4]
       adjust:
         shift: [-3.0, 5.0]
     - what: rectangle
-      where: [/matrix_/, /^thumb_/]
+      where: [/^matrix_/, /^thumb_/]
       size: [8.4, 8.4]
       adjust:
         shift: [5.4, 3.2]
 
   diode_pockets_keys:
     - what: rectangle
-      where: [/matrix_/, /^thumb_/]
+      where: [/^matrix_/, /^thumb_/]
       size: [5.2, 5.4]
       adjust:
         shift: [0, -1.9]
@@ -911,13 +1044,14 @@ outlines:
       adjust:
         shift: [7.62, -1.27]
 
-  # nice!view header plus the extra pin beside it. Same row, ergogen y -16.7.
+  # nice!view header. Five pins, x -5.08 to 5.08, ergogen y -16.7.
+  # Pads are 1.7 mm, 0.25 mm past the copper.
   header_pin_strip:
     - what: rectangle
       where: display
-      size: [14.9, 2.2]
+      size: [12.36, 2.2]
       adjust:
-        shift: [1.27, -16.7]
+        shift: [0, -16.7]
 
   # PJ-320A tails: three pins at x 2.3 and R1 at x -2.3.
   trrs_pin_pocket:
@@ -2134,7 +2268,7 @@ pcbs:
     footprints:
       choc:
         what: ceoloide/switch_choc_v1_v2
-        where: [/matrix_/, /^thumb_/]
+        where: [/^matrix_/, /^thumb_/]
         params:
           from: "{{colrow}}"
           to: "{{column_net}}"
@@ -2147,7 +2281,7 @@ pcbs:
           include_corner_marks: true
       diode:
         what: ceoloide/diode_tht_sod123
-        where: [/matrix_/, /^thumb_/]
+        where: [/^matrix_/, /^thumb_/]
         params:
           from: "{{colrow}}"
           to: "{{row_net}}"
@@ -2187,13 +2321,6 @@ pcbs:
       display:
         what: ceoloide/display_nice_view
         where: display
-      header_extra_pin:
-        what: header_extra_pin
-        where: display
-        adjust:
-          shift: [7.62, -16.7]
-        params:
-          net: P10
       trrs:
         what: ceoloide/trrs_pj320a
         where: trrs
@@ -2284,6 +2411,162 @@ pcbs:
       screw_extra:
         what: ceoloide/mounting_hole_npth
         where: /^screw_extra_/
+        params:
+          hole_size: 2.2
+          hole_drill: 2.2
+
+  oso_right:
+    template: kicad8
+    outlines:
+      main:
+        outline: pcb_final_right
+    footprints:
+      choc:
+        what: ceoloide/switch_choc_v1_v2
+        where: [/^mirror_matrix_/, /^mirror_thumb_/]
+        params:
+          from: "{{colrow}}"
+          to: "{{column_net}}"
+          hotswap: true
+          solder: false
+          reversible: false
+          include_plated_holes: true
+          choc_v1_support: true
+          choc_v2_support: false
+          include_corner_marks: true
+      diode:
+        what: ceoloide/diode_tht_sod123
+        where: [/^mirror_matrix_/, /^mirror_thumb_/]
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+          reversible: false
+          include_tht: false
+        adjust:
+          shift: [0, -3]
+      mcu:
+        what: ceoloide/mcu_nice_nano
+        where: mirror_mcu_board
+        params:
+          reverse_mount: true
+          reversible: false
+          # Face-down on sockets, USB up. nice!view adapter: CS=D1 MOSI=D2 SCK=D3.
+          # Left:  RAW GND RST VCC | TX COL0 COL1 COL2 COL3 COL4 COL5 P10
+          # Right: CS  RX  GND GND | MOSI SCK ROW0 ROW1 ROW2 ROW3 ROW4 ROW5
+          P10: P10
+          P1: CS
+          P2: MOSI
+          P3: SCK
+          P0: UART_RX
+          P0_label: RX
+          P21: UART_TX
+          P21_label: TX
+          P4: ROW0
+          P5: ROW1
+          P6: ROW2
+          P7: ROW3
+          P8: ROW4
+          P9: ROW5
+          P20: COL0
+          P19: COL1
+          P18: COL2
+          P15: COL3
+          P14: COL4
+          P16: COL5
+      display:
+        what: ceoloide/display_nice_view
+        where: mirror_display
+      trrs:
+        what: ceoloide/trrs_pj320a
+        where: mirror_trrs
+        params:
+          TP: VCC
+          SL: GND
+          R2: UART_TX
+          R1: UART_RX
+      reset:
+        what: ceoloide/reset_switch_smd_side
+        where: mirror_reset_switch
+        params:
+          from: RST
+          to: GND
+          include_bosses: true
+      m2_cover:
+        what: ceoloide/mounting_hole_npth
+        where: /^mirror_m2_cover_/
+        params:
+          hole_size: 2.2
+          hole_drill: 2.2
+      fiveway:
+        what: js5208
+        where: mirror_fiveway
+        params:
+          COM: FIVEWAY_COM
+          LEFT: COL1
+          CENTER: COL2
+          DOWN: COL3
+          RIGHT: COL4
+          UP: COL5
+      diode_fiveway:
+        what: ceoloide/diode_tht_sod123
+        where: mirror_fiveway_d
+        params:
+          from: FIVEWAY_COM
+          to: ROW4
+          reversible: false
+          include_tht: false
+      power:
+        what: ceoloide/power_switch_smd_side
+        where: mirror_power_switch
+        params:
+          from: BAT_P
+          to: RAW
+      jst:
+        what: ceoloide/battery_connector_jst_ph_2
+        where: mirror_bat_jst
+        params:
+          BAT_P: BAT_P
+          BAT_N: GND
+      jst_extra:
+        what: ceoloide/battery_connector_jst_ph_2
+        where: mirror_bat_jst_extra
+        params:
+          side: B
+          BAT_P: BAT_P
+          BAT_N: GND
+      jst_holes:
+        what: jst_ph_2_holes
+        where: mirror_bat_jst_holes
+        params:
+          BAT_P: BAT_P
+          BAT_N: GND
+      utility_buttons:
+        what: b3f_4050
+        where: /^mirror_utility_button_/
+        params:
+          from: "{{colrow}}"
+          to: "{{column_net}}"
+      diode_utility:
+        what: ceoloide/diode_tht_sod123
+        where: /^mirror_utility_button_/
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+          reversible: false
+          include_tht: false
+        adjust:
+          resist: true
+          rotate: -90
+          shift: [-3, 0]
+      m2_plate:
+        what: ceoloide/mounting_hole_npth
+        where: /^mirror_m2_plate_/
+        params:
+          hole_size: 2.2
+          hole_drill: 2.2
+      screw_extra:
+        what: ceoloide/mounting_hole_npth
+        where: /^mirror_screw_extra_/
         params:
           hole_size: 2.2
           hole_drill: 2.2

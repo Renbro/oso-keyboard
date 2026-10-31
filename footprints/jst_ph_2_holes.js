@@ -20,6 +20,18 @@ module.exports = {
         )
         (pad "1" thru_hole roundrect (at -1 0 ${p.r}) (size 1.2 1.75) (drill 0.75) (layers "*.Cu" "*.Mask") (roundrect_rratio 0.20) ${p.BAT_N.str})
         (pad "2" thru_hole oval (at 1 0 ${p.r}) (size 1.2 1.75) (drill 0.75) (layers "*.Cu" "*.Mask") ${p.BAT_P.str})
+        (fp_text user "-" (at -1 1.7 ${p.r}) (layer "F.SilkS")
+            (effects (font (size 1 1) (thickness 0.15)))
+        )
+        (fp_text user "+" (at 1 1.7 ${p.r}) (layer "F.SilkS")
+            (effects (font (size 1 1) (thickness 0.15)))
+        )
+        (fp_text user "-" (at -1 1.7 ${p.r}) (layer "B.SilkS")
+            (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
+        )
+        (fp_text user "+" (at 1 1.7 ${p.r}) (layer "B.SilkS")
+            (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
+        )
     )
   `
 }

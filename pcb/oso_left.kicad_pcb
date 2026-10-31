@@ -1235,80 +1235,6 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "header_extra_pin"
-		(layer "F.Cu")
-		(uuid "805da431-367a-48e2-8aa0-0006a40875aa")
-		(at 182.694825 140.740202 -4)
-		(property "Reference" "H1"
-			(at 0 -2.2 356)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "d82baf80-fc01-414f-8479-9d45adf2b9ab")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" ""
-			(at 0 0 356)
-			(layer "F.Fab")
-			(uuid "a7dca6f3-925e-4a31-a2a3-fc71b938f68e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 356)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4094a289-05d8-4ea6-b681-21fe38dc0d35")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 356)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1adc82a3-12d0-4fa8-a0d4-20a1fd90fae0")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr through_hole)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_text user "P10"
-			(at 0 1.8 86)
-			(unlocked yes)
-			(layer "F.SilkS")
-			(uuid "22ecd263-84af-471c-ae3c-266898d2ef82")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify right)
-			)
-		)
-		(pad "1" thru_hole oval
-			(at 0 0 356)
-			(size 1.7 1.7)
-			(drill 1)
-			(layers "*.Cu" "*.Mask")
-			(remove_unused_layers no)
-			(net "P10")
-			(uuid "262058a5-0118-420d-9872-c40b13834bbc")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "ceoloide:mounting_hole_npth"
 		(layer "F.Cu")
 		(uuid "85f69434-85d0-47fc-bd79-6eabbd87fa39")
@@ -6798,7 +6724,7 @@
 		)
 		(fp_line
 			(start 0.25 -0.4)
-			(end 0.250007 0.4)
+			(end 0.250008 0.4)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -6817,7 +6743,7 @@
 			(uuid "f6f44a9a-b868-42b9-ac55-1a98da735b76")
 		)
 		(fp_line
-			(start 0.250007 0.4)
+			(start 0.250008 0.4)
 			(end -0.35 0)
 			(stroke
 				(width 0.1)
@@ -20330,6 +20256,28 @@
 		(layer "Edge.Cuts")
 		(uuid "95a0a5d8-336d-47e0-a6fa-5f520e900b70")
 	)
+	(gr_text "-"
+		(at 187.004872 138.360487 356)
+		(layer "F.SilkS")
+		(uuid "a6acd81d-0cd3-4cd5-b34e-b1954ef83be2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "+"
+		(at 189 138.5 356)
+		(layer "F.SilkS")
+		(uuid "ed5a1137-adcc-49fe-91c1-325edd469ad0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
 	(gr_text "Oso v1.0.1 by Renbro"
 		(at 77 184.5 14)
 		(layer "F.SilkS")
@@ -22447,38 +22395,6 @@
 		(layer "B.Cu")
 		(net "ROW5")
 		(uuid "fa103587-59c0-4f28-9254-c7e5f74d9ad1")
-	)
-	(segment
-		(start 182.694825 140.740202)
-		(end 181.451551 141.983476)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "P10")
-		(uuid "0e6284e1-d780-461c-8cf3-0738f71b474a")
-	)
-	(segment
-		(start 169.397228 141.983476)
-		(end 167.726331 140.312579)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "P10")
-		(uuid "3f384fd2-924d-4b29-b323-8db5ecde1b48")
-	)
-	(segment
-		(start 167.726331 140.312579)
-		(end 167.726331 136.325298)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "P10")
-		(uuid "bf4b091a-4ff8-4873-acf2-f6635b46f161")
-	)
-	(segment
-		(start 181.451551 141.983476)
-		(end 169.397228 141.983476)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "P10")
-		(uuid "d996a138-38b8-45fc-ade4-1fb2ae857645")
 	)
 	(segment
 		(start 157.3 123.187972)
