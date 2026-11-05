@@ -17,10 +17,10 @@
   "sides": ["left"],
   "test": {
     "crop": {
-      "xmin": 99.97,
-      "xmax": 120.57,
-      "ymin": -152.87,
-      "ymax": -82.17,
+      "xmin": 100,
+      "xmax": 182.66,
+      "ymin": -199.19,
+      "ymax": -135.5,
       "zmin": -2,
       "zmax": 16
     },

@@ -291,7 +291,7 @@ points:
     screw_extra_sw:
       anchor:
         ref: mcu_board
-        shift: [-11, -45]
+        shift: [-11, -46]
       columns:
         c1:
           key:
@@ -303,7 +303,7 @@ points:
       anchor:
         ref: matrix_inner_bottom
         shift: [20.5, 0]
-        rotate: -23
+        rotate: -17
       columns:
         c1:
           key:
