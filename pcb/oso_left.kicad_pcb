@@ -36,7 +36,7 @@
 		(33 "B.Fab" user)
 	)
 	(setup
-		(pad_to_mask_clearance 0.05)
+		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting
 			(front yes)
@@ -53,10 +53,10 @@
 		(capping no)
 		(filling no)
 		(pcbplotparams
-			(layerselection 0x00000000_00000000_55555555_5755f5ff)
-			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
+			(layerselection 0x00000000_00000000_55555555_575555ff)
+			(plot_on_all_layers_selection 0x00000000_00000000_00000000_02000000)
 			(disableapertmacros no)
-			(usegerberextensions no)
+			(usegerberextensions yes)
 			(usegerberattributes yes)
 			(usegerberadvancedattributes yes)
 			(creategerberjobfile yes)
@@ -81,12 +81,12 @@
 			(hidednponfab no)
 			(sketchdnponfab yes)
 			(crossoutdnponfab yes)
-			(subtractmaskfromsilk no)
+			(subtractmaskfromsilk yes)
 			(outputformat 1)
 			(mirror no)
-			(drillshape 1)
+			(drillshape 0)
 			(scaleselection 1)
-			(outputdirectory "")
+			(outputdirectory "../gerbers/left/")
 		)
 	)
 	(footprint "ceoloide:mcu_nice_nano"
@@ -6823,7 +6823,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -6832,7 +6832,7 @@
 			(uuid "824e9da0-d95e-4e17-ad71-97a22b2865d7")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -6862,7 +6862,7 @@
 			(uuid "aa5f1e9a-a930-4a47-abfb-6ec8445a0d52")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -6873,7 +6873,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -7294,7 +7294,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -7303,7 +7303,7 @@
 			(uuid "5f0c9469-436d-4ede-bfd3-c19b0fdc8a2e")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -7333,7 +7333,7 @@
 			(uuid "363267bc-f34b-4ff8-bdff-cc6082a8111d")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -7344,7 +7344,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -8572,7 +8572,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -8581,7 +8581,7 @@
 			(uuid "64f36dc1-6b3f-4e88-80ba-1290ebb4897f")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -8611,7 +8611,7 @@
 			(uuid "71aab6f6-8adc-4c01-8b52-77bf40d053b9")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -8622,7 +8622,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -11398,7 +11398,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -11407,7 +11407,7 @@
 			(uuid "2bacb719-d290-432f-a8fe-888b678e5433")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -11437,7 +11437,7 @@
 			(uuid "493d8e6e-7d8a-4389-97e5-9a8ec3894753")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -11448,7 +11448,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -12070,7 +12070,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -12079,7 +12079,7 @@
 			(uuid "09e923e1-6c84-486a-ba2f-a4f4043e3693")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -12109,7 +12109,7 @@
 			(uuid "3c6634f6-40dc-47b8-a1ee-6c727751035b")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -12120,7 +12120,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -13753,7 +13753,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -13762,7 +13762,7 @@
 			(uuid "61dbbc27-2b21-4a84-9dc5-090256eac4b3")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -13792,7 +13792,7 @@
 			(uuid "7a5c4a41-5b69-4983-8af1-f499f49272ca")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -13803,7 +13803,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -14995,7 +14995,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -15004,7 +15004,7 @@
 			(uuid "5f37aec8-eb4b-4339-9392-a3199d12bab5")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -15034,7 +15034,7 @@
 			(uuid "4254cca2-a4f4-4fe4-b50a-62cf2895285d")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -15045,7 +15045,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -15633,7 +15633,7 @@
 		)
 		(fp_line
 			(start 0.25 -0.4)
-			(end 0.250003 0.4)
+			(end 0.250005 0.4)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -15652,7 +15652,7 @@
 			(uuid "575ca971-2dfd-40fd-8282-fabc659fec86")
 		)
 		(fp_line
-			(start 0.250003 0.4)
+			(start 0.250005 0.4)
 			(end -0.35 0)
 			(stroke
 				(width 0.1)
@@ -16139,7 +16139,7 @@
 			(uuid "951c972e-2d1b-4c88-95ad-ae6a1882bccc")
 		)
 		(pad "2" smd roundrect
-			(at 7.6475 -3.750003 2)
+			(at 7.6475 -3.750004 2)
 			(size 3.8 2.15)
 			(layers "B.Cu")
 			(roundrect_rratio 0.1)
@@ -16813,7 +16813,7 @@
 		)
 		(fp_line
 			(start -7 7)
-			(end -6 7.000003)
+			(end -6 7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -16822,7 +16822,7 @@
 			(uuid "1a3501a1-5e13-4295-99df-71e94db14c6a")
 		)
 		(fp_line
-			(start -7.000003 -6)
+			(start -7.000004 -6)
 			(end -7 -7)
 			(stroke
 				(width 0.15)
@@ -16852,7 +16852,7 @@
 			(uuid "aee293cb-0af3-4a98-ab5d-c97614c19a20")
 		)
 		(fp_line
-			(start 7.000003 6)
+			(start 7.000004 6)
 			(end 7 7)
 			(stroke
 				(width 0.15)
@@ -16863,7 +16863,7 @@
 		)
 		(fp_line
 			(start 7 -7)
-			(end 6 -7.000003)
+			(end 6 -7.000004)
 			(stroke
 				(width 0.15)
 				(type solid)
@@ -20597,6 +20597,7 @@
 				(face "Montserrat Black")
 				(size 1.5 1.5)
 				(thickness 0.3)
+				(bold yes)
 			)
 			(justify left bottom)
 		)
