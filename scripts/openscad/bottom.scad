@@ -6,6 +6,7 @@ modeldir = "models/cases/unsafe_combined";
 battery_section = true;
 power_switch = true;
 trrs = true;
+utility_buttons = true;
 cover_names = (battery_section || power_switch) ? ["n", "s", "jst"] : ["n", "s"];
 bottom_h = 14;
 thumb_keep_h = 6.4;
@@ -217,5 +218,23 @@ module placed() {
     } else children();
 }
 
-if (side == "right") mirror([1, 0, 0]) placed() cropped() part();
-else placed() cropped() part();
+module utility_diode_pocket() {
+    translate([0, 0, 1.5])
+        linear_extrude(1.5)
+            o(side == "right" ? "diode_pockets_utility_right" : "diode_pockets_utility");
+}
+
+module with_utility_diode() {
+    if (utility_buttons) {
+        difference() {
+            children();
+            utility_diode_pocket();
+        }
+    } else children();
+}
+
+// Right solid is an X mirror of the left. The right diode footprint does not
+// follow that mirror (resist keeps it north of the button), so its pocket is
+// cut from the right-hand outline after the mirror.
+if (side == "right") with_utility_diode() mirror([1, 0, 0]) placed() cropped() part();
+else with_utility_diode() placed() cropped() part();

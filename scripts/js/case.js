@@ -549,6 +549,7 @@ function buildBottom(feat) {
         battery_section: feat.battery_section,
         power_switch: feat.power_switch,
         trrs: feat.trrs,
+        utility_buttons: feat.utility_buttons,
         bottom_h: h,
         magnetic: !!feat.magnetic_case,
         magnet_h_high: feat.magnetic_case

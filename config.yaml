@@ -1017,6 +1017,17 @@ outlines:
       adjust:
         shift: [-3, 0]
 
+  # Right diode footprint uses resist, so the part stays north of the button.
+  # Mirroring the left pocket would put the recess on the south side.
+  # This outline is cut after the right-case mirror.
+  diode_pockets_utility_right:
+    - what: rectangle
+      where: /^mirror_utility_button_/
+      size: [3.2, 5.2]
+      adjust:
+        resist: true
+        shift: [-3, 0]
+
   diode_pockets_fiveway:
     - what: rectangle
       where: fiveway_d
@@ -1813,12 +1824,15 @@ outlines:
       adjust:
         shift: [-36.25, 7.75]
 
+  # Lever is the footprint's +X. At rotate 90 that is the opposite
+  # direction from this point's +X, because KiCad flips Y on export.
+  # Negative shift puts the slot on the lever.
   power_switch_cut:
     - what: rectangle
       where: power_switch
       size: [port_cut_depth, power_cut_w]
       adjust:
-        shift: [8, 0]
+        shift: [-8, 0]
 
 cases:
   bottom:
@@ -1878,11 +1892,6 @@ cases:
       operation: subtract
     - what: outline
       name: diode_pockets_fiveway
-      extrude: 1.5
-      shift: [0, 0, 1.5]
-      operation: subtract
-    - what: outline
-      name: diode_pockets_utility
       extrude: 1.5
       shift: [0, 0, 1.5]
       operation: subtract
@@ -2523,6 +2532,10 @@ pcbs:
         params:
           from: BAT_P
           to: RAW
+        adjust:
+          # Mirror turns the left's 90 into -90, so the lever points south.
+          resist: true
+          rotate: 180
       jst:
         what: ceoloide/battery_connector_jst_ph_2
         where: mirror_bat_jst
