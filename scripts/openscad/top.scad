@@ -14,6 +14,8 @@ mcu_port_top_h = plate_h + cover_h - mcu_port_stub_h;
 usb_top_cut_h = 4.2;
 trrs_top_cut_h = 2.6;
 reset_top_cut_h = 1.1;
+mcu_cut = true;
+mcu_cut_depth = 2.5;
 plate_names = (!battery_section && !power_switch)
     ? ["nw", "s", "se", "sw", "jst"]
     : ["nw", "s", "se", "sw"];
@@ -57,6 +59,11 @@ module part() {
         port_slot("usb_port_cut", usb_top_cut_h);
         if (trrs) port_slot("trrs_port_cut", trrs_top_cut_h);
         port_slot("reset_port_cut", reset_top_cut_h);
+        // Down from the top face. Past the 2.5 mm ceiling this enters the walls.
+        if (mcu_cut)
+            translate([0, 0, plate_h + cover_h - mcu_cut_depth])
+                linear_extrude(mcu_cut_depth + 0.3)
+                    o("mcu_cut");
     }
 }
 

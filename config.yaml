@@ -17,8 +17,11 @@ units:
   pin_snip_z: bottom_floor - pin_snip_h
   mcu_cut_l: 26.5
   mcu_cut_w: 12
-  mcu_cut_offset: 0
-  mcu_cut_shift_y: 0.75 + mcu_cut_offset
+  mcu_cut_offset_l: 0
+  mcu_cut_offset_w: 0
+  # 0.75 seats the window on the display, along its length.
+  # Config offset matches dimensions: [length, width].
+  mcu_cut_shift_y: 0.75 + mcu_cut_offset_l
   bottom_h: bottom_floor + pcb_pocket + plate_h + cover_h
   cavity_h: pcb_pocket + plate_h + cover_h
   thumb_keep_h: bottom_floor + pcb_h + plate_h
@@ -1651,7 +1654,7 @@ outlines:
       where: display
       size: [mcu_cut_w, mcu_cut_l]
       adjust:
-        shift: [0, mcu_cut_shift_y]
+        shift: [mcu_cut_offset_w, mcu_cut_shift_y]
 
   mcu_cover_solid:
     - what: outline

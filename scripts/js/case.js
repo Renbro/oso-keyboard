@@ -20,7 +20,6 @@ const REQUIRED = [
   "utility_buttons",
   "mcu_height",
   "mcu_cut",
-  "mcu_cut_offset",
   "magnetic_case",
   "tilt_degrees",
   "wrist_rest",
@@ -89,6 +88,10 @@ const WIRED_NAMES = {
   m2_plate_holes: "m2_plate_holes_wired",
 };
 
+const MCU_CUT_KEYS = ["dimensions", "offset", "depth"];
+// Roof left above the MCU cavity. Depth is measured down from that top face.
+const MCU_CEILING_H = 2.5;
+
 const DEFAULTS = {
   battery_section: true,
   power_switch: true,
@@ -96,8 +99,11 @@ const DEFAULTS = {
   fiveway: true,
   utility_buttons: true,
   mcu_height: 7.2,
-  mcu_cut: [26.5, 12],
-  mcu_cut_offset: 0,
+  mcu_cut: {
+    dimensions: [26.5, 12],
+    offset: [0, 0],
+    depth: MCU_CEILING_H,
+  },
   magnetic_case: {
     depth_high_wall: 4.2,
     depth_low_wall: 4.2,
@@ -235,6 +241,57 @@ function parseWristRest(raw) {
   return wrist;
 }
 
+function mcuCutObjectError() {
+  die(`mcu_cut object error\n${JSON.stringify(DEFAULTS.mcu_cut, null, 2)}`);
+}
+
+function parseMcuOffset(offset) {
+  if (!Array.isArray(offset) || offset.length !== 2) mcuCutObjectError();
+  const alongLength = offset[0];
+  const alongWidth = offset[1];
+  if (typeof alongLength !== "number" || !Number.isFinite(alongLength)) {
+    mcuCutObjectError();
+  }
+  if (typeof alongWidth !== "number" || !Number.isFinite(alongWidth)) {
+    mcuCutObjectError();
+  }
+  return [alongLength, alongWidth];
+}
+
+function parseMcuCut(raw) {
+  const cut = raw.mcu_cut;
+  if (cut === null || cut === false) return null;
+  if (typeof cut !== "object" || Array.isArray(cut)) mcuCutObjectError();
+  const keys = Object.keys(cut);
+  if (keys.length !== MCU_CUT_KEYS.length) mcuCutObjectError();
+  for (const key of MCU_CUT_KEYS) {
+    if (!Object.prototype.hasOwnProperty.call(cut, key)) mcuCutObjectError();
+  }
+  const dims = cut.dimensions;
+  if (!Array.isArray(dims) || dims.length !== 2) mcuCutObjectError();
+  const length = dims[0];
+  const width = dims[1];
+  if (typeof length !== "number" || !Number.isFinite(length) || length < 0) {
+    mcuCutObjectError();
+  }
+  if (typeof width !== "number" || !Number.isFinite(width) || width < 0) {
+    mcuCutObjectError();
+  }
+  const offset = parseMcuOffset(cut.offset);
+  const depth = cut.depth;
+  if (typeof depth !== "number" || !Number.isFinite(depth) || depth < 0) {
+    mcuCutObjectError();
+  }
+  if (length === 0 || width === 0) return null;
+  return {
+    l: length,
+    w: width,
+    offset_l: offset[0],
+    offset_w: offset[1],
+    depth,
+  };
+}
+
 function parseTiltDegrees(raw) {
   const tilt = raw.tilt_degrees;
   if (typeof tilt !== "number" || !Number.isFinite(tilt) || tilt < 0) {
@@ -280,15 +337,7 @@ function parseTest(raw) {
 }
 
 function parseConfig(raw) {
-  let l = 0;
-  let w = 0;
-  if (raw.mcu_cut === false || raw.mcu_cut === null) {
-    l = 0;
-    w = 0;
-  } else if (Array.isArray(raw.mcu_cut) && raw.mcu_cut.length >= 2) {
-    l = Number(raw.mcu_cut[0]);
-    w = Number(raw.mcu_cut[1]);
-  }
+  const cut = parseMcuCut(raw);
   const test = parseTest(raw);
   const plateH = 1.8;
   const rebateH = 0.6;
@@ -300,9 +349,12 @@ function parseConfig(raw) {
     fiveway: !!raw.fiveway,
     utility_buttons: !!raw.utility_buttons,
     cover_h: Number(raw.mcu_height),
-    mcu_cut_l: l,
-    mcu_cut_w: w,
-    mcu_cut_offset: Number(raw.mcu_cut_offset),
+    mcu_cut: !!cut,
+    mcu_cut_l: cut ? cut.l : 0,
+    mcu_cut_w: cut ? cut.w : 0,
+    mcu_cut_offset_l: cut ? cut.offset_l : 0,
+    mcu_cut_offset_w: cut ? cut.offset_w : 0,
+    mcu_cut_depth: cut ? cut.depth : MCU_CEILING_H,
     magnetic_case: parseMagneticCase(raw),
     tilt_degrees: parseTiltDegrees(raw),
     wrist_rest: parseWristRest(raw),
@@ -378,19 +430,6 @@ function filterOps(ops, feat) {
     const item = clone(op);
     if (wiredJst(feat) && WIRED_NAMES[name]) item.name = WIRED_NAMES[name];
     out.push(item);
-    if (
-      name === "mcu_cover_cavity" &&
-      feat.mcu_cut_l > 0 &&
-      feat.mcu_cut_w > 0
-    ) {
-      out.push({
-        what: "outline",
-        name: "mcu_cut",
-        extrude: "cover_h + 1",
-        shift: [0, 0, "plate_h"],
-        operation: "subtract",
-      });
-    }
   }
   return out;
 }
@@ -413,9 +452,12 @@ function applyUnits(data, feat) {
   data.units.cover_h = feat.cover_h;
   data.units.plate_h = feat.plate_h;
   data.units.switch_rebate_h = feat.switch_rebate_h;
-  data.units.mcu_cut_l = feat.mcu_cut_l;
-  data.units.mcu_cut_w = feat.mcu_cut_w;
-  data.units.mcu_cut_offset = feat.mcu_cut_offset;
+  if (feat.mcu_cut) {
+    data.units.mcu_cut_l = feat.mcu_cut_l;
+    data.units.mcu_cut_w = feat.mcu_cut_w;
+    data.units.mcu_cut_offset_l = feat.mcu_cut_offset_l;
+    data.units.mcu_cut_offset_w = feat.mcu_cut_offset_w;
+  }
   if (feat.wrist_rest) {
     data.units.wrist_anchor_len = feat.wrist_rest;
   }
@@ -523,6 +565,8 @@ function buildTop(feat) {
         usb_top_cut_h: 4.2,
         trrs_top_cut_h: 2.6,
         reset_top_cut_h: 1.1,
+        mcu_cut: feat.mcu_cut,
+        mcu_cut_depth: feat.mcu_cut_depth,
         ...scadCrop(feat),
       },
       path.join(dir, `top_${side}.stl`)

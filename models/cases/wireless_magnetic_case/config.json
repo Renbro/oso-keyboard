@@ -12,8 +12,11 @@
   "tilt_degrees": 0,
   "wrist_rest": 40,
   "mcu_height": 13,
-  "mcu_cut": [26.5, 12],
-  "mcu_cut_offset": 0,
+  "mcu_cut": {
+    "dimensions": [26.5, 12],
+    "offset": [0, 0],
+    "depth": 2.5
+  },
   "sides": ["left", "right"],
   "test": {
     "crop": null,

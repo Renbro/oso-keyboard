@@ -8,8 +8,7 @@
   "tilt_degrees": 0,
   "wrist_rest": null,
   "mcu_height": 7.2,
-  "mcu_cut": false,
-  "mcu_cut_offset": 0,
+  "mcu_cut": null,
   "sides": ["left", "right"],
   "test": {
     "crop": null,
