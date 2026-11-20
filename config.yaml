@@ -22,6 +22,20 @@ units:
   # 0.75 seats the window on the display, along its length.
   # Config offset matches dimensions: [length, width].
   mcu_cut_shift_y: 0.75 + mcu_cut_offset_l
+  # The display module is the same part on both halves, so it is not mirrored.
+  # The right case is an X mirror, so its cuts take the opposite X shift.
+  mcu_cut_shift_x_right: 0 - mcu_cut_offset_w
+  # Pocket under the window for the rest of the display module. Each value is
+  # how far it reaches past the window on that side of the module.
+  mcu_pocket_north: 0
+  mcu_pocket_east: 0
+  mcu_pocket_south: 0
+  mcu_pocket_west: 0
+  mcu_pocket_l: mcu_cut_l + mcu_pocket_north + mcu_pocket_south
+  mcu_pocket_w: mcu_cut_w + mcu_pocket_east + mcu_pocket_west
+  mcu_pocket_shift_x: mcu_cut_offset_w + (mcu_pocket_east - mcu_pocket_west) / 2
+  mcu_pocket_shift_x_right: 0 - mcu_pocket_shift_x
+  mcu_pocket_shift_y: mcu_cut_shift_y + (mcu_pocket_north - mcu_pocket_south) / 2
   bottom_h: bottom_floor + pcb_pocket + plate_h + cover_h
   cavity_h: pcb_pocket + plate_h + cover_h
   thumb_keep_h: bottom_floor + pcb_h + plate_h
@@ -1171,10 +1185,11 @@ outlines:
       where: /^m2_plate_/
       radius: 1.1
 
+  # M2 x 3.5 mm heat-set inserts. 3.35 mm across: 3.2 was too tight.
   m2_plate_inserts:
     - what: circle
       where: /^m2_plate_/
-      radius: 1.6
+      radius: 1.675
 
   m2_plate_nw_csk:
     - what: circle
@@ -1220,7 +1235,7 @@ outlines:
   m2_plate_jst_insert:
     - what: circle
       where: m2_cover_jst
-      radius: 1.6
+      radius: 1.675
 
   m2_plate_holes_wired:
     - what: outline
@@ -1242,7 +1257,7 @@ outlines:
   m2_cover_pillar_insert:
     - what: circle
       where: /^m2_cover_/
-      radius: 1.6
+      radius: 1.675
 
   m2_cover_hole_clear:
     - what: circle
@@ -1257,7 +1272,7 @@ outlines:
   m2_battery_pillar_insert:
     - what: circle
       where: /^m2_battery_/
-      radius: 1.6
+      radius: 1.675
 
   m2_battery_csk:
     - what: circle
@@ -1294,7 +1309,7 @@ outlines:
   m2_cover_mcu_pillar_insert:
     - what: circle
       where: /^m2_cover_[ns]$/
-      radius: 1.6
+      radius: 1.675
 
   m2_cover_mcu_hole_clear:
     - what: circle
@@ -1329,7 +1344,7 @@ outlines:
   m2_cover_jst_insert:
     - what: circle
       where: m2_cover_jst
-      radius: 1.6
+      radius: 1.675
 
   case_inner_raw:
     - what: outline
@@ -1655,6 +1670,27 @@ outlines:
       size: [mcu_cut_w, mcu_cut_l]
       adjust:
         shift: [mcu_cut_offset_w, mcu_cut_shift_y]
+
+  mcu_cut_right:
+    - what: rectangle
+      where: display
+      size: [mcu_cut_w, mcu_cut_l]
+      adjust:
+        shift: [mcu_cut_shift_x_right, mcu_cut_shift_y]
+
+  mcu_pocket:
+    - what: rectangle
+      where: display
+      size: [mcu_pocket_w, mcu_pocket_l]
+      adjust:
+        shift: [mcu_pocket_shift_x, mcu_pocket_shift_y]
+
+  mcu_pocket_right:
+    - what: rectangle
+      where: display
+      size: [mcu_pocket_w, mcu_pocket_l]
+      adjust:
+        shift: [mcu_pocket_shift_x_right, mcu_pocket_shift_y]
 
   mcu_cover_solid:
     - what: outline

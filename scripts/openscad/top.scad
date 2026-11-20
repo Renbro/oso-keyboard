@@ -16,6 +16,7 @@ trrs_top_cut_h = 2.6;
 reset_top_cut_h = 1.1;
 mcu_cut = true;
 mcu_cut_depth = 2.5;
+mcu_pocket = false;
 plate_names = (!battery_section && !power_switch)
     ? ["nw", "s", "se", "sw", "jst"]
     : ["nw", "s", "se", "sw"];
@@ -59,11 +60,21 @@ module part() {
         port_slot("usb_port_cut", usb_top_cut_h);
         if (trrs) port_slot("trrs_port_cut", trrs_top_cut_h);
         port_slot("reset_port_cut", reset_top_cut_h);
-        // Down from the top face. Past the 2.5 mm ceiling this enters the walls.
+        // The display module is not mirrored on the right half. Its outlines
+        // are pre-flipped in X so the mirror below puts them back.
+        // Window: down from the top face. Past the 2.5 mm ceiling this enters
+        // the walls.
         if (mcu_cut)
             translate([0, 0, plate_h + cover_h - mcu_cut_depth])
                 linear_extrude(mcu_cut_depth + 0.3)
-                    o("mcu_cut");
+                    o(side == "right" ? "mcu_cut_right" : "mcu_cut");
+        // Pocket: from the bottom of the window down through the whole part,
+        // walls included, so the module's header end and the north overhang
+        // over the USB port have room.
+        if (mcu_cut && mcu_pocket)
+            translate([0, 0, -1])
+                linear_extrude(plate_h + cover_h - mcu_cut_depth + 1.01)
+                    o(side == "right" ? "mcu_pocket_right" : "mcu_pocket");
     }
 }
 

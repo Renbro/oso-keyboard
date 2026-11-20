@@ -88,7 +88,8 @@ const WIRED_NAMES = {
   m2_plate_holes: "m2_plate_holes_wired",
 };
 
-const MCU_CUT_KEYS = ["dimensions", "offset", "depth"];
+const MCU_CUT_KEYS = ["dimensions", "offset", "depth", "pocket"];
+const POCKET_SIDES = ["north", "east", "south", "west"];
 // Roof left above the MCU cavity. Depth is measured down from that top face.
 const MCU_CEILING_H = 2.5;
 
@@ -103,6 +104,7 @@ const DEFAULTS = {
     dimensions: [26.5, 12],
     offset: [0, 0],
     depth: MCU_CEILING_H,
+    pocket: null,
   },
   magnetic_case: {
     depth_high_wall: 4.2,
@@ -258,6 +260,21 @@ function parseMcuOffset(offset) {
   return [alongLength, alongWidth];
 }
 
+// [north, east, south, west]: how far the pocket under the window reaches past
+// it on each side of the display module. null leaves only the window.
+function parseMcuPocket(pocket) {
+  if (pocket === null) return null;
+  if (!Array.isArray(pocket) || pocket.length !== POCKET_SIDES.length) {
+    mcuCutObjectError();
+  }
+  for (const value of pocket) {
+    if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+      mcuCutObjectError();
+    }
+  }
+  return Object.fromEntries(POCKET_SIDES.map((side, i) => [side, pocket[i]]));
+}
+
 function parseMcuCut(raw) {
   const cut = raw.mcu_cut;
   if (cut === null || cut === false) return null;
@@ -282,8 +299,10 @@ function parseMcuCut(raw) {
   if (typeof depth !== "number" || !Number.isFinite(depth) || depth < 0) {
     mcuCutObjectError();
   }
+  const pocket = parseMcuPocket(cut.pocket);
   if (length === 0 || width === 0) return null;
   return {
+    pocket,
     l: length,
     w: width,
     offset_l: offset[0],
@@ -355,6 +374,7 @@ function parseConfig(raw) {
     mcu_cut_offset_l: cut ? cut.offset_l : 0,
     mcu_cut_offset_w: cut ? cut.offset_w : 0,
     mcu_cut_depth: cut ? cut.depth : MCU_CEILING_H,
+    mcu_pocket: cut ? cut.pocket : null,
     magnetic_case: parseMagneticCase(raw),
     tilt_degrees: parseTiltDegrees(raw),
     wrist_rest: parseWristRest(raw),
@@ -457,6 +477,11 @@ function applyUnits(data, feat) {
     data.units.mcu_cut_w = feat.mcu_cut_w;
     data.units.mcu_cut_offset_l = feat.mcu_cut_offset_l;
     data.units.mcu_cut_offset_w = feat.mcu_cut_offset_w;
+  }
+  if (feat.mcu_pocket) {
+    for (const side of POCKET_SIDES) {
+      data.units[`mcu_pocket_${side}`] = feat.mcu_pocket[side];
+    }
   }
   if (feat.wrist_rest) {
     data.units.wrist_anchor_len = feat.wrist_rest;
@@ -567,6 +592,7 @@ function buildTop(feat) {
         reset_top_cut_h: 1.1,
         mcu_cut: feat.mcu_cut,
         mcu_cut_depth: feat.mcu_cut_depth,
+        mcu_pocket: !!feat.mcu_pocket,
         ...scadCrop(feat),
       },
       path.join(dir, `top_${side}.stl`)

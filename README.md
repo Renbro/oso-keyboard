@@ -16,7 +16,7 @@ Not a sleek beauty, but a functional beast.
 
 - 4× BBL-112-T-E Samtec
 - 2× CES-105-01-L-S Samtec (display header socket)
-- 1x 315-43-164-41-003000 Mill-Max
+- 4× 315-43-112-41-003000 Mill-Max
 - 58× Hotswap sockets (CPG135001S30)
 - 58× 1N4148W SOD-123
 - 2× Panasonic EVQ-PUC02K (reset)
@@ -30,7 +30,7 @@ Not a sleek beauty, but a functional beast.
 - Pro Micro (like KB2040)
 - 2× 0.91" 128×32 SSD1306 OLED
 - 2× PJ-320A
-- 14× M2 × 3 mm heat-set inserts
+- 14× M2×3×3.5 heat-set inserts (3 mm height, 3.5 mm width)
 - 14× M2 × 8 mm countersunk screws (DIN 7991, conical head)
 - 26× 8mm rubber feet (3M SJ-5076 recommended)
 
@@ -41,7 +41,7 @@ Not a sleek beauty, but a functional beast.
 - 2× 602030 LiPo with JST 2.0 Plug
 - 2× S2B-PH-K-S
 - 2× Alps Alpine SSSS811101 (power switch)
-- 18× M2 × 3 mm heat-set inserts
+- 18× M2×3×3.5 heat-set inserts (3 mm height, 3.5 mm width)
 - 18× M2 × 8 mm countersunk screws (DIN 7991, conical head)
 - 26× 8mm rubber feet (3M SJ-5076 recommended)
 

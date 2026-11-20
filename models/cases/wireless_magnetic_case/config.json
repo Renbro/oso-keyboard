@@ -15,7 +15,8 @@
   "mcu_cut": {
     "dimensions": [26.5, 12],
     "offset": [0, 0],
-    "depth": 2.5
+    "depth": 2.5,
+    "pocket": null
   },
   "sides": ["left", "right"],
   "test": {

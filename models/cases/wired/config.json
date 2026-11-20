@@ -7,11 +7,12 @@
   "magnetic_case": null,
   "tilt_degrees": 0,
   "wrist_rest": null,
-  "mcu_height": 11,
+  "mcu_height": 9,
   "mcu_cut": {
-    "dimensions": [40, 13],
-    "offset": [0, -0.5],
-    "depth": 2.5
+    "dimensions": [26, 12],
+    "offset": [0, -1],
+    "depth": 1,
+    "pocket": [7, 1, 7, 0]
   },
   "sides": ["left", "right"],
   "test": {
