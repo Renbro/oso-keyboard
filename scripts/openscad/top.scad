@@ -1,5 +1,6 @@
 $fn = 64;
 include <crop.scad>
+include <ports.scad>
 dxf = "../../output/outlines";
 plate_h = 1.8;
 cover_h = 7.2;
@@ -11,9 +12,10 @@ power_switch = true;
 trrs = true;
 mcu_port_stub_h = 3;
 mcu_port_top_h = plate_h + cover_h - mcu_port_stub_h;
-usb_top_cut_h = 4.2;
-trrs_top_cut_h = 2.6;
-reset_top_cut_h = 1.1;
+// Wall seam, from the desk. The bottom keeps its walls up to here.
+mcu_port_keep_h = 7.6;
+// Desk height of this part's z = 0.
+top_base_z = mcu_port_keep_h - mcu_port_stub_h;
 mcu_cut = true;
 mcu_cut_depth = 2.5;
 mcu_pocket = false;
@@ -42,12 +44,6 @@ module cone(name) {
     }
 }
 
-module port_slot(name, h) {
-    translate([0, 0, mcu_port_stub_h])
-        linear_extrude(h + 0.05)
-            o(name);
-}
-
 module part() {
     difference() {
         union() {
@@ -57,9 +53,9 @@ module part() {
                     mcu_wall_xy();
         }
         for (n = plate_names) cone(n);
-        port_slot("usb_port_cut", usb_top_cut_h);
-        if (trrs) port_slot("trrs_port_cut", trrs_top_cut_h);
-        port_slot("reset_port_cut", reset_top_cut_h);
+        // The part of each port opening above the seam.
+        translate([0, 0, -top_base_z])
+            port_slices(mcu_port_keep_h - 0.05, 100, trrs);
         // The display module is not mirrored on the right half. Its outlines
         // are pre-flipped in X so the mirror below puts them back.
         // Window: down from the top face. Past the 2.5 mm ceiling this enters

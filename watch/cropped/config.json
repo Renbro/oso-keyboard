@@ -1,16 +1,12 @@
 {
-  "battery_section": true,
-  "power_switch": true,
+  "battery_section": false,
+  "power_switch": false,
   "trrs": true,
   "fiveway": true,
   "utility_buttons": true,
-  "magnetic_case": {
-    "depth_high_wall": 4.2,
-    "depth_low_wall": 4.2,
-    "depth_closer": 4.2
-  },
+  "magnetic_case": null,
   "tilt_degrees": 0,
-  "wrist_rest": 40,
+  "wrist_rest": null,
   "mcu_height": 9,
   "mcu_cut": {
     "dimensions": [26, 12],
@@ -24,9 +20,9 @@
       "xmin": 158.42,
       "xmax": 202.43,
       "ymin": -149.02,
-      "ymax": -97.86,
+      "ymax": -94,
       "zmin": -2,
-      "zmax": 14.8
+      "zmax": 20
     },
     "switch_testing_top_plate": false
   }

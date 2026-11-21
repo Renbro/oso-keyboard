@@ -41,7 +41,9 @@ units:
   thumb_keep_h: bottom_floor + pcb_h + plate_h
   thumb_cut_h: bottom_h - thumb_keep_h
   mcu_port_stub_h: 3
-  mcu_port_keep_h: bottom_floor + pcb_pocket + mcu_port_stub_h
+  # The top's cylinders rest on the PCB, so the split sits stub_h above the
+  # PCB top, not above the pocket.
+  mcu_port_keep_h: bottom_floor + pcb_h + mcu_port_stub_h
   mcu_port_cut_h: bottom_h - mcu_port_keep_h
   top_h: plate_h + cover_h
   mcu_port_top_h: top_h - mcu_port_stub_h
@@ -52,26 +54,19 @@ units:
   port_cut_in: 2
   port_cut_out: 1
   port_cut_len: port_cut_depth + port_cut_in + port_cut_out
+  # Port widths only. Heights, centres and corner rounding live in PORTS in
+  # scripts/js/case.js, which hands them to the OpenSCAD passes.
   usb_body_w: 9
-  usb_body_h: 3.2
-  usb_socket_h: 1.8
-  usb_mcu_h: 1.6
-  usb_center_z: pcb_top + usb_socket_h + usb_mcu_h + usb_body_h / 2
-  usb_cut_w: usb_body_w + 2 * port_cut_pad
-  usb_cut_h: usb_body_h + 2 * port_cut_pad
-  usb_top_cut_h: usb_center_z + usb_cut_h / 2 - mcu_port_keep_h
+  # 1 mm extra each side so a USB-C plug fits.
+  usb_cut_w: usb_body_w + 2 * port_cut_pad + 2
   trrs_body: 6
-  trrs_body_h: 5
-  trrs_center_z: pcb_top + trrs_body_h / 2
   trrs_cut: trrs_body + 2 * port_cut_pad
-  trrs_cut_h: trrs_body_h + 2 * port_cut_pad
-  trrs_top_cut_h: trrs_center_z + trrs_cut_h / 2 - mcu_port_keep_h
   reset_body_w: 4.7
-  reset_body_h: 3.5
-  reset_center_z: pcb_top + reset_body_h / 2
-  reset_cut_w: reset_body_w + 2 * port_cut_pad
-  reset_cut_h: reset_body_h + 2 * port_cut_pad
-  reset_top_cut_h: reset_center_z + reset_cut_h / 2 - mcu_port_keep_h
+  # Seen from outside the left half: 3 mm wider to the left (south) and
+  # 5 mm to the right (north), so the centre moves 1 mm north.
+  reset_cut_w: reset_body_w + 2 * port_cut_pad + 3 + 5
+  # Negative: the reset point's local x points south.
+  reset_cut_shift: -1
   battery_floor: 2
   battery_roof: 1.5
   battery_wall_h: bottom_h - battery_roof
@@ -1662,7 +1657,7 @@ outlines:
       where: reset_switch
       size: [reset_cut_w, port_cut_len]
       adjust:
-        shift: [0, -2 - (port_cut_in - port_cut_out) / 2]
+        shift: [reset_cut_shift, -2 - (port_cut_in - port_cut_out) / 2]
 
   mcu_cut:
     - what: rectangle
@@ -2181,21 +2176,6 @@ cases:
       extrude: mcu_port_top_h
       shift: [0, 0, mcu_port_stub_h]
       operation: add
-    - what: outline
-      name: usb_port_cut
-      extrude: usb_top_cut_h
-      shift: [0, 0, mcu_port_stub_h]
-      operation: subtract
-    - what: outline
-      name: trrs_port_cut
-      extrude: trrs_top_cut_h
-      shift: [0, 0, mcu_port_stub_h]
-      operation: subtract
-    - what: outline
-      name: reset_port_cut
-      extrude: reset_top_cut_h
-      shift: [0, 0, mcu_port_stub_h]
-      operation: subtract
     - what: outline
       name: m2_cover_mcu_pillar_insert
       extrude: 6.0

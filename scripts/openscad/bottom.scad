@@ -1,5 +1,6 @@
 $fn = 64;
 include <crop.scad>
+include <ports.scad>
 dxf = "../../output/outlines";
 side = "left";
 modeldir = "models/cases/unsafe_combined";
@@ -14,13 +15,7 @@ magnetic = false;
 magnet_h_high = 4.2;
 magnet_h_low = 4.2;
 wall_fillet = 3;
-mcu_port_keep_h = 8;
-usb_cut_h = 5.2;
-trrs_cut_h = 7;
-reset_cut_h = 5.5;
-usb_center_z = 9.6;
-trrs_center_z = 7.1;
-reset_center_z = 6.35;
+mcu_port_keep_h = 7.6;
 tilt = 0;
 tilt_xmin = 0;
 tilt_xmax = 0;
@@ -99,14 +94,6 @@ module fillet_cut(cutname, clipname, z_top) {
     }
 }
 
-module port_cut(name, h, center) {
-    z0 = center - h / 2;
-    z1 = min(center + h / 2, mcu_port_keep_h);
-    translate([0, 0, z0])
-        linear_extrude(z1 - z0 + 0.05)
-            o(name);
-}
-
 function tilt_hmax() = (tilt_xmax - tilt_xmin) * tan(tilt) + 2;
 
 module tilt_desk(z0 = 0) {
@@ -183,10 +170,8 @@ module part() {
                 translate([0, 0, mcu_port_keep_h])
                     linear_extrude(bottom_h - mcu_port_keep_h + 0.05)
                         mcu_wall_xy();
-                port_cut("usb_port_cut", usb_cut_h, usb_center_z);
-                if (trrs)
-                    port_cut("trrs_port_cut", trrs_cut_h, trrs_center_z);
-                port_cut("reset_port_cut", reset_cut_h, reset_center_z);
+                // The part of each port opening below the seam.
+                port_slices(-1, mcu_port_keep_h + 0.05, trrs);
             }
             if (magnetic) {
                 magnet_boss("magnet_boss_high", bottom_h);

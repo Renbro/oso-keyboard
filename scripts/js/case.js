@@ -88,6 +88,39 @@ const WIRED_NAMES = {
   m2_plate_holes: "m2_plate_holes_wired",
 };
 
+// Port openings. Each is centred on its part, measured from the top of the
+// PCB, with the same room above and below. cut_h is the full opening height.
+const PORT_R = 1;
+const PORTS = {
+  // KB2040 is face-down; the middle of the USB-C receptacle is 3 mm above the PCB.
+  usb: { above_pcb: 3, cut_h: 8 },
+  // PJ-320A body is 5 mm tall on the PCB. The top edge sits 2 mm above an
+  // even fit.
+  trrs: { above_pcb: 3.5, cut_h: 9 },
+  // Bottom edge 1.5 mm below the PCB top, just above the floor.
+  reset: { above_pcb: 3, cut_h: 9 },
+};
+
+// Height of the PCB top above the underside of the bottom case.
+function pcbTopZ() {
+  const units = loadErgogen().units;
+  return units.bottom_floor + units.pcb_h;
+}
+
+// Height of the top's MCU walls below the plate. Its cylinders are as long, so
+// with them on the PCB, the split sits this far above the PCB top.
+const MCU_PORT_STUB_H = 3;
+
+function portDefines() {
+  const out = { port_r: PORT_R };
+  const pcbTop = pcbTopZ();
+  for (const [name, port] of Object.entries(PORTS)) {
+    out[`${name}_center_z`] = mm(pcbTop + port.above_pcb);
+    out[`${name}_cut_h`] = port.cut_h;
+  }
+  return out;
+}
+
 const MCU_CUT_KEYS = ["dimensions", "offset", "depth", "pocket"];
 const POCKET_SIDES = ["north", "east", "south", "west"];
 // Roof left above the MCU cavity. Depth is measured down from that top face.
@@ -586,10 +619,9 @@ function buildTop(feat) {
         trrs: feat.trrs,
         plate_h: feat.plate_h,
         cover_h: feat.cover_h,
-        mcu_port_stub_h: 3,
-        usb_top_cut_h: 4.2,
-        trrs_top_cut_h: 2.6,
-        reset_top_cut_h: 1.1,
+        mcu_port_stub_h: MCU_PORT_STUB_H,
+        mcu_port_keep_h: mm(pcbTopZ() + MCU_PORT_STUB_H),
+        ...portDefines(),
         mcu_cut: feat.mcu_cut,
         mcu_cut_depth: feat.mcu_cut_depth,
         mcu_pocket: !!feat.mcu_pocket,
@@ -631,6 +663,8 @@ function buildBottom(feat) {
         tilt,
         tilt_xmin: range.xmin,
         tilt_xmax: range.xmax,
+        mcu_port_keep_h: mm(pcbTopZ() + MCU_PORT_STUB_H),
+        ...portDefines(),
         ...scadCrop(feat),
       },
       path.join(dir, `bottom_${side}.stl`)
