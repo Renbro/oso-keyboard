@@ -94,12 +94,24 @@ const PORT_R = 1;
 const PORTS = {
   // KB2040 is face-down; the middle of the USB-C receptacle is 3 mm above the PCB.
   usb: { above_pcb: 3, cut_h: 8 },
-  // PJ-320A body is 5 mm tall on the PCB. The top edge sits 2 mm above an
+  // PJ-320A body is 5 mm tall on the PCB. The top edge sits 1 mm above an
   // even fit.
-  trrs: { above_pcb: 3.5, cut_h: 9 },
-  // Bottom edge 1.5 mm below the PCB top, just above the floor.
-  reset: { above_pcb: 3, cut_h: 9 },
+  trrs: { above_pcb: 3, cut_h: 8 },
+  // Bottom edge 2.5 mm below the PCB top on the outside. The taper lifts it
+  // clear of the floor inside.
+  reset: { above_pcb: 2.5, cut_h: 10 },
 };
+
+// The reset opening narrows toward the button so a finger can reach through
+// the 4 mm wall. The outside keeps the full opening. At the inside face each
+// edge has moved in by these amounts, reached RESET_CONE_STOP before the
+// inside face so the last bit of wall is a straight hole, not a sharp edge. Sides are as seen from outside the left
+// half: right is north, where the finger has room; left is near the wall.
+const RESET_TAPER = { right: 4, top: 3, left: 2, bottom: 1.5 };
+// Inner and outer wall faces, measured out from the reset_switch point along
+// its axis (case_inner and case_outer outlines).
+const RESET_WALL = { inside: 2.42, outside: 6.42 };
+const RESET_CONE_STOP = 0.5;
 
 // Height of the PCB top above the underside of the bottom case.
 function pcbTopZ() {
@@ -111,6 +123,34 @@ function pcbTopZ() {
 // with them on the PCB, the split sits this far above the PCB top.
 const MCU_PORT_STUB_H = 3;
 
+let resetCache = null;
+
+// Where the reset opening sits and how wide it is, from the ergogen points
+// and the reset_cut_w / reset_cut_shift units.
+function resetDefines() {
+  if (!resetCache) {
+    const { units, points } = ergogenModel(loadErgogen());
+    const p = points.reset_switch;
+    if (!p) die("reset_switch point is missing");
+    resetCache = {
+      reset_x: mm(p.x),
+      reset_y: mm(p.y),
+      reset_rot: mm(p.r),
+      // Point's local +x is the left edge (seen from outside), -x the right.
+      reset_left: mm(units.reset_cut_w / 2 + units.reset_cut_shift),
+      reset_right: mm(units.reset_cut_w / 2 - units.reset_cut_shift),
+      reset_face_in: RESET_WALL.inside,
+      reset_face_out: RESET_WALL.outside,
+      reset_cone_stop: RESET_CONE_STOP,
+      reset_taper_right: RESET_TAPER.right,
+      reset_taper_top: RESET_TAPER.top,
+      reset_taper_left: RESET_TAPER.left,
+      reset_taper_bottom: RESET_TAPER.bottom,
+    };
+  }
+  return resetCache;
+}
+
 function portDefines() {
   const out = { port_r: PORT_R };
   const pcbTop = pcbTopZ();
@@ -118,7 +158,7 @@ function portDefines() {
     out[`${name}_center_z`] = mm(pcbTop + port.above_pcb);
     out[`${name}_cut_h`] = port.cut_h;
   }
-  return out;
+  return { ...out, ...resetDefines() };
 }
 
 const MCU_CUT_KEYS = ["dimensions", "offset", "depth", "pocket"];
