@@ -31,7 +31,8 @@ Not a sleek beauty, but a functional beast.
 - 2× 0.91" 128×32 SSD1306 OLED
 - 2× PJ-320A
 - 14× M2×3×3.5 heat-set inserts (3 mm height, 3.5 mm width)
-- 14× M2 × 8 mm countersunk screws (DIN 7991, conical head)
+- 10× M2 × 6 mm countersunk screws
+- 4× M2 × 8 mm countersunk screws
 - 26× 8mm rubber feet (3M SJ-5076 recommended)
 
 ### Wireless
@@ -42,7 +43,8 @@ Not a sleek beauty, but a functional beast.
 - 2× S2B-PH-K-S
 - 2× Alps Alpine SSSS811101 (power switch)
 - 18× M2×3×3.5 heat-set inserts (3 mm height, 3.5 mm width)
-- 18× M2 × 8 mm countersunk screws (DIN 7991, conical head)
+- 8× M2 × 6 mm countersunk screws
+- 10× M2 × 8 mm countersunk screws
 - 26× 8mm rubber feet (3M SJ-5076 recommended)
 
 ### Magnetic case
