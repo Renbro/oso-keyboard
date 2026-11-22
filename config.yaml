@@ -5,6 +5,9 @@ units:
   py: ky + 4
   plate_h: 1.8
   switch_rebate_h: 0.6
+  # Under the 5-way's gull-wing pads. Leads are about 0.3 mm thick, so this
+  # leaves room for a generous solder joint. 0.6 mm of plate stays on top.
+  fiveway_pad_rebate_h: 1.2
   cover_h: 7.2
   bottom_floor: 3
   pcb_pocket: 2
@@ -1003,22 +1006,26 @@ outlines:
 
   # Left square reaches the same south edge as the lower right (hotswap) square
   # so the choc v1 stem at (-5.5, 0) clears. North edge stays put. Pocket is 2 mm deep.
+  # The taller left square reaches 1.5 mm into the right one, so the socket
+  # body does not rest on the step between them. The right square is 0.5 mm
+  # wider to the east.
   socket_pockets:
     - what: rectangle
       where: [/^matrix_/, /^thumb_/]
-      size: [8.4, 10.2]
+      size: [9.9, 10.2]
       adjust:
-        shift: [-3.0, 4.1]
+        shift: [-2.25, 4.1]
     - what: rectangle
       where: [/^matrix_/, /^thumb_/]
-      size: [8.4, 8.4]
+      size: [8.9, 8.4]
       adjust:
-        shift: [5.4, 3.2]
+        shift: [5.65, 3.2]
 
+  # 0.5 mm extra on both sides across the diode.
   diode_pockets_keys:
     - what: rectangle
       where: [/^matrix_/, /^thumb_/]
-      size: [5.2, 5.4]
+      size: [6.2, 5.4]
       adjust:
         shift: [0, -1.9]
 
@@ -2131,7 +2138,7 @@ cases:
       operation: subtract
     - what: outline
       name: fiveway_pad_rebates
-      extrude: switch_rebate_h
+      extrude: fiveway_pad_rebate_h
       operation: subtract
     - what: outline
       name: utility_pin_rebates
