@@ -6,12 +6,12 @@
 // reaches in and out) comes from the <name>.dxf outline.
 //
 // Defaults match PORTS in scripts/js/case.js, which passes them in.
-port_r = 1;              // corner rounding as seen from outside
+port_r = 2;              // corner rounding as seen from outside
 port_in = 1;             // how far a cut reaches into the case
 usb_center_z = 7.6;      // centre of the USB-C receptacle
 usb_cut_h = 8;
-trrs_center_z = 7.6;     // centre of the TRRS jack
-trrs_cut_h = 8;
+trrs_center_z = 7.35;    // centre of the TRRS opening
+trrs_cut_h = 7.5;
 reset_center_z = 7.1;
 reset_cut_h = 10;
 // Reset opening, in the reset_switch point's frame: local +x is the left
@@ -25,9 +25,20 @@ reset_face_in = 2.42;
 reset_face_out = 6.42;
 reset_cone_stop = 0.5;     // straight part at the inside face
 reset_taper_right = 4;
-reset_taper_top = 3;
+reset_taper_top = 4.5;
 reset_taper_left = 2;
 reset_taper_bottom = 1.5;
+// TRRS opening, in the trrs point's frame (same axes as the reset one).
+trrs_x = 191.009;
+trrs_y = -106.136;
+trrs_rot = -4;
+trrs_left = 4;
+trrs_right = 4;
+trrs_face_in = 0.5;
+trrs_face_out = 4.5;
+trrs_hug = 1.6;          // depth of the round part at the inside face
+trrs_hole_r = 2.8;
+trrs_hole_z = 7.1;
 
 // Full opening, with every edge rounded by port_r.
 module port_cutter(name, center, h) {
@@ -39,13 +50,20 @@ module port_cutter(name, center, h) {
     }
 }
 
-// Rounded rectangle across the reset axis at distance y, thickness t.
-module reset_profile(y, t, right, left, z0, z1) {
+// Rounded rectangle across a port axis at distance y, thickness t. The
+// rounding shrinks if the opening is too small for port_r. With
+// round_top = false only the bottom corners are rounded.
+module reset_profile(y, t, right, left, z0, z1, round_top = true) {
+    r = min(port_r, (right + left) / 2 - 0.05, (z1 - z0) / 2 - 0.05);
     translate([0, y, 0]) rotate([-90, 0, 0])
         linear_extrude(t)
-            offset(r = port_r) offset(delta = -port_r)
-                // rotate([-90,0,0]) maps 2D y to -z.
-                translate([-right, -z1]) square([right + left, z1 - z0]);
+            // rotate([-90,0,0]) maps 2D y to -z.
+            union() {
+                offset(r = r) offset(delta = -r)
+                    translate([-right, -z1]) square([right + left, z1 - z0]);
+                if (!round_top)
+                    translate([-right, -z1]) square([right + left, (z1 - z0) / 2]);
+            }
 }
 
 // Full opening on the outside face, narrowing until reset_cone_stop before
@@ -59,12 +77,27 @@ module reset_cutter() {
     zi1 = z1 - reset_taper_top;
     translate([reset_x, reset_y, 0]) rotate([0, 0, reset_rot]) {
         hull() {
-            reset_profile(reset_face_in + reset_cone_stop, 0.01, ri, li, zi0, zi1);
+            reset_profile(reset_face_in + reset_cone_stop, 0.01, ri, li, zi0, zi1, false);
             reset_profile(reset_face_out, 0.01, reset_right, reset_left, z0, z1);
         }
+        // Square top corners: the inner top edge sits on the wall seam, and
+        // rounding there left a thin point on the bottom half.
         reset_profile(reset_face_in - port_in, port_in + reset_cone_stop + 0.01,
-                      ri, li, zi0, zi1);
+                      ri, li, zi0, zi1, false);
         reset_profile(reset_face_out, 2, reset_right, reset_left, z0, z1);
+    }
+}
+
+// Full opening from the outside face in to trrs_hug short of the inside
+// face. The rest is a round hole around the jack's nose.
+module trrs_cutter() {
+    z0 = trrs_center_z - trrs_cut_h / 2;
+    z1 = trrs_center_z + trrs_cut_h / 2;
+    y_hug = trrs_face_in + trrs_hug;
+    translate([trrs_x, trrs_y, 0]) rotate([0, 0, trrs_rot]) {
+        reset_profile(y_hug, trrs_face_out + 2 - y_hug, trrs_right, trrs_left, z0, z1);
+        translate([0, trrs_face_in - port_in, trrs_hole_z]) rotate([-90, 0, 0])
+            cylinder(r = trrs_hole_r, h = port_in + trrs_hug + 0.01, $fn = 64);
     }
 }
 
@@ -74,6 +107,7 @@ module port_slice(name, center, h, z0, z1) {
     difference() {
         intersection() {
             if (name == "reset_port_cut") reset_cutter();
+            else if (name == "trrs_port_cut") trrs_cutter();
             else port_cutter(name, center, h);
             translate([-1000, -1000, z0]) cube([2000, 2000, z1 - z0]);
         }

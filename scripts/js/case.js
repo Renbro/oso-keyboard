@@ -90,13 +90,13 @@ const WIRED_NAMES = {
 
 // Port openings. Each is centred on its part, measured from the top of the
 // PCB, with the same room above and below. cut_h is the full opening height.
-const PORT_R = 1;
+const PORT_R = 2;
 const PORTS = {
   // KB2040 is face-down; the middle of the USB-C receptacle is 3 mm above the PCB.
   usb: { above_pcb: 3, cut_h: 8 },
-  // PJ-320A body is 5 mm tall on the PCB. The top edge sits 1 mm above an
+  // PJ-320A body is 5 mm tall on the PCB. The top edge sits 0.5 mm above an
   // even fit.
-  trrs: { above_pcb: 3, cut_h: 8 },
+  trrs: { above_pcb: 2.75, cut_h: 7.5 },
   // Bottom edge 2.5 mm below the PCB top on the outside. The taper lifts it
   // clear of the floor inside.
   reset: { above_pcb: 2.5, cut_h: 10 },
@@ -105,13 +105,27 @@ const PORTS = {
 // The reset opening narrows toward the button so a finger can reach through
 // the 4 mm wall. The outside keeps the full opening. At the inside face each
 // edge has moved in by these amounts, reached RESET_CONE_STOP before the
-// inside face so the last bit of wall is a straight hole, not a sharp edge. Sides are as seen from outside the left
-// half: right is north, where the finger has room; left is near the wall.
-const RESET_TAPER = { right: 4, top: 3, left: 2, bottom: 1.5 };
+// inside face so the last bit of wall is a straight hole, not a sharp edge.
+// Sides are as seen from outside the left half: right is north, where the
+// finger has room; left is near the wall.
+const RESET_TAPER = { right: 4, top: 4.5, left: 2, bottom: 1.5 };
 // Inner and outer wall faces, measured out from the reset_switch point along
 // its axis (case_inner and case_outer outlines).
 const RESET_WALL = { inside: 2.42, outside: 6.42 };
 const RESET_CONE_STOP = 0.5;
+
+// The PJ-320A's round nose reaches 2 mm past the trrs point, 1.5 mm into the
+// wall. The inner `hug` of the wall gets a round hole around it instead of
+// the full opening. Nose is 5 mm across, centred 2.5 mm above the PCB; the
+// hole adds `clearance` all round. The outer opening is centred on it.
+const TRRS_SHAPE = {
+  hug: 1.6,
+  nose_d: 5,
+  nose_above_pcb: 2.5,
+  clearance: 0.3,
+};
+// Inner and outer wall faces, out from the trrs point along its axis.
+const TRRS_WALL = { inside: 0.5, outside: 4.5 };
 
 // Height of the PCB top above the underside of the bottom case.
 function pcbTopZ() {
@@ -147,6 +161,20 @@ function resetDefines() {
       reset_taper_left: RESET_TAPER.left,
       reset_taper_bottom: RESET_TAPER.bottom,
     };
+    const t = points.trrs;
+    if (!t) die("trrs point is missing");
+    Object.assign(resetCache, {
+      trrs_x: mm(t.x),
+      trrs_y: mm(t.y),
+      trrs_rot: mm(t.r),
+      trrs_left: mm(units.trrs_cut / 2),
+      trrs_right: mm(units.trrs_cut / 2),
+      trrs_face_in: TRRS_WALL.inside,
+      trrs_face_out: TRRS_WALL.outside,
+      trrs_hug: TRRS_SHAPE.hug,
+      trrs_hole_r: mm(TRRS_SHAPE.nose_d / 2 + TRRS_SHAPE.clearance),
+      trrs_hole_z: mm(pcbTopZ() + TRRS_SHAPE.nose_above_pcb),
+    });
   }
   return resetCache;
 }
