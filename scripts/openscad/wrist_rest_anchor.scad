@@ -1,4 +1,5 @@
 include <crop.scad>
+include <magnet.scad>
 modeldir = "models/cases/unsafe_combined";
 
 // Hex honeycomb between the two rows of tubes. The case build passes the box.
@@ -43,9 +44,12 @@ module wrist_brace() {
 }
 
 module part() {
-    union() {
-        import(str("../../", modeldir, "/wrist_rest_anchor_raw.stl"), convexity = 8);
-        wrist_brace();
+    difference() {
+        union() {
+            import(str("../../", modeldir, "/wrist_rest_anchor_raw.stl"), convexity = 8);
+            wrist_brace();
+        }
+        wrist_mouths(1);
     }
 }
 

@@ -1,6 +1,7 @@
 $fn = 64;
 include <crop.scad>
 include <ports.scad>
+include <magnet.scad>
 dxf = "../../output/outlines";
 side = "left";
 modeldir = "models/cases/unsafe_combined";
@@ -206,7 +207,10 @@ module part() {
             translate([0, 0, thumb_keep_h - magnet_h_low])
                 linear_extrude(magnet_h_low + 0.2)
                     o("magnet_hole_low");
+            translate([0, 0, bottom_h]) magnet_mouths("magnet_hole_high");
+            translate([0, 0, thumb_keep_h]) magnet_mouths("magnet_hole_low");
         }
+        wrist_mouths(-1);
     }
 }
 

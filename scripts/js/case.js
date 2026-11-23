@@ -633,6 +633,7 @@ function scad(file, defines, dest, optional = false) {
     .map(([k, v]) => {
       if (typeof v === "string") return `-D ${k}=\\"${v}\\"`;
       if (typeof v === "boolean") return `-D ${k}=${v ? "true" : "false"}`;
+      if (Array.isArray(v)) return `-D '${k}=${JSON.stringify(v)}'`;
       return `-D ${k}=${v}`;
     })
     .join(" ");
@@ -732,6 +733,7 @@ function buildBottom(feat) {
         tilt_xmin: range.xmin,
         tilt_xmax: range.xmax,
         mcu_port_keep_h: mm(pcbTopZ() + MCU_PORT_STUB_H),
+        ...wristHoles(feat),
         ...portDefines(),
         ...scadCrop(feat),
       },
@@ -782,6 +784,22 @@ function ergogenModel(data) {
   return { units, points };
 }
 
+// The wrist rest tubes' axes in the plan, where each magnet goes in.
+function wristHoles(feat) {
+  if (!feat.wrist_rest) return { wrist_holes: [] };
+  const { units, points } = ergogenModel(loadErgogen());
+  const names = ["w0", "w1", "w2", "e0", "e1", "e2"];
+  return {
+    wrist_holes: names.map((n) => {
+      const p = points[`wrist_${n}`];
+      if (!p) die("wrist rest tubes are missing");
+      return [mm(p.x), mm(p.y)];
+    }),
+    magnet_r: units.magnet_r,
+    wrist_tube_z: units.magnet_outer_r,
+  };
+}
+
 function anchorBrace(feat) {
   const { units, points } = ergogenModel(loadErgogen());
   const west = points.wrist_w2;
@@ -819,7 +837,12 @@ function buildAnchor(feat) {
   const dest = path.join(dir, "wrist_rest_anchor.stl");
   const ok = scad(
     "scripts/openscad/wrist_rest_anchor.scad",
-    { modeldir: feat.modeldir, ...anchorBrace(feat), ...scadCrop(feat) },
+    {
+      modeldir: feat.modeldir,
+      ...anchorBrace(feat),
+      ...wristHoles(feat),
+      ...scadCrop(feat),
+    },
     dest,
     !!feat.crop
   );

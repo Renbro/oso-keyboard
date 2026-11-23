@@ -1,5 +1,6 @@
 $fn = 64;
 include <crop.scad>
+include <magnet.scad>
 dxf = "../../output/outlines";
 thumb_cut_h = 7.6;
 magnet_h_closer = 4.2;
@@ -16,6 +17,7 @@ module half() {
         translate([0, 0, -0.1])
             linear_extrude(magnet_h_closer + 0.2)
                 o("magnet_hole_low");
+        mirror([0, 0, 1]) magnet_mouths("magnet_hole_low");
     }
 }
 
