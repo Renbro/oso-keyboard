@@ -5,7 +5,7 @@ Not a sleek beauty, but a functional beast.
 - Wired and wireless split ergo
 - Choc v1 hotswap
 - 4×6 with 5-key thumb cluster
-- Very low profile due to hotswap and bumper cutouts
+- Extra low profile due to hotswap and bumper cutouts
 - 5-way navigation switch
 - nice!view / OLED
 - 400 mAh battery
@@ -23,17 +23,6 @@ Not a sleek beauty, but a functional beast.
 - 2× E-Switch JS-5208
 - 4× [Standard: B3F-4000 Series](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf) (without ground terminal) — 4050 recommended
 - 4× 12×12 [B3F-4000 Series cap](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b32.pdf)
-- Ambients Silent switches and MBK keycaps recommended
-
-### Wired
-
-- Pro Micro (like KB2040)
-- 2× 0.91" 128×32 SSD1306 OLED
-- 2× PJ-320A
-- 14× M2×3×3.5 heat-set inserts (3 mm height, 3.5 mm width)
-- 10× M2 × 6 mm countersunk screws
-- 4× M2 × 8 mm countersunk screws
-- 26× 8mm rubber feet (3M SJ-5076 recommended)
 
 ### Wireless
 
@@ -45,6 +34,16 @@ Not a sleek beauty, but a functional beast.
 - 18× M2×3×3.5 heat-set inserts (3 mm height, 3.5 mm width)
 - 8× M2 × 6 mm countersunk screws
 - 10× M2 × 8 mm countersunk screws
+- 26× 8mm rubber feet (3M SJ-5076 recommended)
+
+### Wired
+
+- Pro Micro (like KB2040)
+- 2× 0.91" 128×32 SSD1306 OLED
+- 2× PJ-320A
+- 14× M2×3×3.5 heat-set inserts (3 mm height, 3.5 mm width)
+- 10× M2 × 6 mm countersunk screws
+- 4× M2 × 8 mm countersunk screws
 - 26× 8mm rubber feet (3M SJ-5076 recommended)
 
 ### Magnetic case
