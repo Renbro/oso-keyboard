@@ -336,9 +336,9 @@ function parseWristRest(raw) {
   if (!Object.prototype.hasOwnProperty.call(raw, "wrist_rest")) return null;
   const wrist = raw.wrist_rest;
   if (wrist === null) return null;
-  if (!Number.isInteger(wrist) || wrist < WRIST_REST_MIN) {
+  if (typeof wrist !== "number" || !Number.isFinite(wrist) || wrist < WRIST_REST_MIN) {
     die(
-      `wrist_rest must be null or an integer length of at least ${WRIST_REST_MIN}`
+      `wrist_rest must be null or a length in mm of at least ${WRIST_REST_MIN}`
     );
   }
   return wrist;

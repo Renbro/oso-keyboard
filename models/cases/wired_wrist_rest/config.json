@@ -6,7 +6,7 @@
   "utility_buttons": true,
   "magnetic_case": null,
   "tilt_degrees": 0,
-  "wrist_rest": 40,
+  "wrist_rest": 41.5,
   "mcu_height": 10,
   "mcu_cut": {
     "dimensions": [26.5, 12],
