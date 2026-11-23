@@ -1021,6 +1021,24 @@ outlines:
       adjust:
         shift: [5.65, 3.2]
 
+  # The right PCB places the same switch footprint at the mirrored points
+  # without mirroring it, so the socket keeps its side of the switch. resist
+  # keeps the shift unmirrored. The right case pre-flips this outline in X
+  # so the whole-case mirror puts it back.
+  socket_pockets_right:
+    - what: rectangle
+      where: [/^mirror_matrix_/, /^mirror_thumb_/]
+      size: [9.9, 10.2]
+      adjust:
+        resist: true
+        shift: [-2.25, 4.1]
+    - what: rectangle
+      where: [/^mirror_matrix_/, /^mirror_thumb_/]
+      size: [8.9, 8.4]
+      adjust:
+        resist: true
+        shift: [5.65, 3.2]
+
   # 0.5 mm extra on both sides across the diode.
   diode_pockets_keys:
     - what: rectangle
@@ -1920,11 +1938,6 @@ cases:
       name: case_inner
       extrude: cavity_h
       shift: [0, 0, bottom_floor]
-      operation: subtract
-    - what: outline
-      name: socket_pockets
-      extrude: 2
-      shift: [0, 0, 1]
       operation: subtract
     - what: outline
       name: diode_pockets_keys

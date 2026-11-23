@@ -156,6 +156,21 @@ module magnet_boss(name, ztop) {
     }
 }
 
+// The right PCB uses the same footprints at mirrored points without
+// mirroring them, so hotswap sockets and the utility diodes keep their side.
+// Their right-hand outlines are pre-flipped in X so the mirror of the whole
+// right case puts them back.
+module side_xy(name) {
+    if (side == "right") mirror([1, 0, 0]) o(str(name, "_right"));
+    else o(name);
+}
+
+module side_pockets() {
+    translate([0, 0, 1]) linear_extrude(2) side_xy("socket_pockets");
+    if (utility_buttons)
+        translate([0, 0, 1.5]) linear_extrude(1.5) side_xy("diode_pockets_utility");
+}
+
 module part() {
     difference() {
         union() {
@@ -172,6 +187,7 @@ module part() {
                         mcu_wall_xy();
                 // The part of each port opening below the seam.
                 port_slices(-1, mcu_port_keep_h + 0.05, trrs);
+                side_pockets();
             }
             if (magnetic) {
                 magnet_boss("magnet_boss_high", bottom_h);
@@ -203,23 +219,5 @@ module placed() {
     } else children();
 }
 
-module utility_diode_pocket() {
-    translate([0, 0, 1.5])
-        linear_extrude(1.5)
-            o(side == "right" ? "diode_pockets_utility_right" : "diode_pockets_utility");
-}
-
-module with_utility_diode() {
-    if (utility_buttons) {
-        difference() {
-            children();
-            utility_diode_pocket();
-        }
-    } else children();
-}
-
-// Right solid is an X mirror of the left. The right diode footprint does not
-// follow that mirror (resist keeps it north of the button), so its pocket is
-// cut from the right-hand outline after the mirror.
-if (side == "right") with_utility_diode() mirror([1, 0, 0]) placed() cropped() part();
-else with_utility_diode() placed() cropped() part();
+if (side == "right") mirror([1, 0, 0]) placed() cropped() part();
+else placed() cropped() part();
