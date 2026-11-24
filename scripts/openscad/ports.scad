@@ -1,4 +1,4 @@
-// Port openings for USB, TRRS and reset, shared by top.scad and bottom.scad.
+// Port openings for USB, TRRS, reset and the power switch, shared by top.scad and bottom.scad.
 //
 // Heights are measured from the underside of the bottom case, so both halves
 // cut from the same opening. Each half takes the part of it on
@@ -28,6 +28,19 @@ reset_taper_right = 4;
 reset_taper_top = 4.5;
 reset_taper_left = 2;
 reset_taper_bottom = 1.5;
+// Power switch opening, in the power_switch point's frame turned so local
+// +y points out through the wall. Inside-face size; the outside is larger
+// by the tapers on every edge.
+power_x = 90.971;
+power_y = -79.717;
+power_rot = 0;
+power_half_w = 3.4;
+power_z0 = 3.7;
+power_z1 = 6.8;
+power_face_in = 2.15;
+power_face_out = 6.15;
+power_taper_side = 2.5;
+power_taper_vertical = 2.1;
 // TRRS opening, in the trrs point's frame (same axes as the reset one).
 trrs_x = 191.009;
 trrs_y = -106.136;
@@ -85,6 +98,25 @@ module reset_cutter() {
         reset_profile(reset_face_in - port_in, port_in + reset_cone_stop + 0.01,
                       ri, li, zi0, zi1, false);
         reset_profile(reset_face_out, 2, reset_right, reset_left, z0, z1);
+    }
+}
+
+// Like the reset opening, but the same on every side and all in the bottom
+// case: full size on the outside face, narrowing to the inside size
+// reset_cone_stop before the inside face, then straight through it.
+module power_cutter() {
+    w = power_half_w + power_taper_side;
+    z0 = power_z0 - power_taper_vertical;
+    z1 = power_z1 + power_taper_vertical;
+    translate([power_x, power_y, 0]) rotate([0, 0, power_rot]) {
+        hull() {
+            reset_profile(power_face_in + reset_cone_stop, 0.01,
+                          power_half_w, power_half_w, power_z0, power_z1);
+            reset_profile(power_face_out, 0.01, w, w, z0, z1);
+        }
+        reset_profile(power_face_in - port_in, port_in + reset_cone_stop + 0.01,
+                      power_half_w, power_half_w, power_z0, power_z1);
+        reset_profile(power_face_out, 2, w, w, z0, z1);
     }
 }
 

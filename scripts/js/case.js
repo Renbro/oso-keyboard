@@ -54,7 +54,6 @@ const BATTERY_SECTION = new Set([
   "jst_plate_opening",
   "m2_plate_jst_hole",
 ]);
-const POWER_SWITCH = new Set(["power_switch_cut"]);
 const JST_PLATE_COVER = new Set([
   "jst_plate_cover_solid",
   "jst_plate_cover_cavity",
@@ -114,6 +113,20 @@ const RESET_TAPER = { right: 4, top: 4.5, left: 2, bottom: 1.5 };
 const RESET_WALL = { inside: 2.42, outside: 6.42 };
 const RESET_CONE_STOP = 0.5;
 
+// The power switch opening goes straight through the wall, all in the bottom
+// case. Only the lever of the Alps SSSS811101 reaches into the wall: 1.3 mm
+// wide, sliding 1.5 mm, so it sweeps 2.8 mm. It is 1.1 mm thick, from 0.1 to
+// 1.2 mm above the PCB. At the inside face the opening clears that by `side`
+// on each side and `vertical` above and below. Toward the outside every edge
+// moves out by the tapers, so a finger reaches the lever through the 4 mm
+// wall. Like the reset opening, the last RESET_CONE_STOP before the inside
+// face is straight.
+const POWER_LEVER = { sweep: 2.8, bottom: 0.1, top: 1.2 };
+const POWER_CLEAR = { side: 2, vertical: 1 };
+const POWER_TAPER = { side: 2.5, vertical: 2.1 };
+// Inner and outer wall faces, out from the power_switch point along the lever.
+const POWER_WALL = { inside: 2.15, outside: 6.15 };
+
 // The PJ-320A's round nose reaches 2 mm past the trrs point, 1.5 mm into the
 // wall. The inner `hug` of the wall gets a round hole around it instead of
 // the full opening. Nose is 5 mm across, centred 2.5 mm above the PCB; the
@@ -161,6 +174,22 @@ function resetDefines() {
       reset_taper_left: RESET_TAPER.left,
       reset_taper_bottom: RESET_TAPER.bottom,
     };
+    const s = points.power_switch;
+    if (!s) die("power_switch point is missing");
+    Object.assign(resetCache, {
+      // The lever is the point's +x (north on both halves). The opening's
+      // local +y points out through the wall.
+      power_x: mm(s.x),
+      power_y: mm(s.y),
+      power_rot: mm(s.r - 90),
+      power_half_w: mm(POWER_LEVER.sweep / 2 + POWER_CLEAR.side),
+      power_z0: mm(pcbTopZ() + POWER_LEVER.bottom - POWER_CLEAR.vertical),
+      power_z1: mm(pcbTopZ() + POWER_LEVER.top + POWER_CLEAR.vertical),
+      power_face_in: POWER_WALL.inside,
+      power_face_out: POWER_WALL.outside,
+      power_taper_side: POWER_TAPER.side,
+      power_taper_vertical: POWER_TAPER.vertical,
+    });
     const t = points.trrs;
     if (!t) die("trrs point is missing");
     Object.assign(resetCache, {
@@ -536,7 +565,6 @@ function filterOps(ops, feat) {
   if (!feat.fiveway) FIVEWAY.forEach((n) => skip.add(n));
   if (!feat.utility_buttons) UTILITY.forEach((n) => skip.add(n));
   if (!feat.battery_section) BATTERY_SECTION.forEach((n) => skip.add(n));
-  if (!feat.power_switch) POWER_SWITCH.forEach((n) => skip.add(n));
   if (!plateJstCover(feat)) JST_PLATE_COVER.forEach((n) => skip.add(n));
   if (wiredJst(feat)) skip.add("m2_cover_jst_hole");
   if (!feat.trrs) TRRS.forEach((n) => skip.add(n));

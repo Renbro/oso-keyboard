@@ -188,6 +188,7 @@ module part() {
                         mcu_wall_xy();
                 // The part of each port opening below the seam.
                 port_slices(-1, mcu_port_keep_h + 0.05, trrs);
+                if (power_switch) power_cutter();
                 side_pockets();
             }
             if (magnetic) {

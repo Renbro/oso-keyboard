@@ -78,11 +78,6 @@ units:
   battery_jst_h: cover_h
   battery_jst_z: battery_roof - cover_h
   jst_cover_h: 4
-  power_body_w: 6.7
-  power_body_h: 1.5
-  power_cut_pad: 1.6
-  power_cut_w: power_body_w + 2 * power_cut_pad
-  power_cut_h: power_body_h + 2 * power_cut_pad
   magnet_r: 1.6
   magnet_h: 4.2
   magnet_cut_h: 4.4
@@ -1883,16 +1878,6 @@ outlines:
       adjust:
         shift: [-36.25, 7.75]
 
-  # Lever is the footprint's +X. At rotate 90 that is the opposite
-  # direction from this point's +X, because KiCad flips Y on export.
-  # Negative shift puts the slot on the lever.
-  power_switch_cut:
-    - what: rectangle
-      where: power_switch
-      size: [port_cut_depth, power_cut_w]
-      adjust:
-        shift: [-8, 0]
-
 cases:
   bottom:
     - what: outline
@@ -2059,11 +2044,6 @@ cases:
     - what: outline
       name: m2_cover_jst_hole
       extrude: bottom_h
-      operation: subtract
-    - what: outline
-      name: power_switch_cut
-      extrude: power_cut_h
-      shift: [0, 0, bottom_floor]
       operation: subtract
     - what: outline
       name: magnet_hole_high
