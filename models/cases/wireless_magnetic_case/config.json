@@ -12,12 +12,12 @@
   },
   "tilt_degrees": 0,
   "wrist_rest": 37,
-  "mcu_height": 13,
+  "mcu_height": 10,
   "mcu_cut": {
     "dimensions": [26.5, 12],
-    "offset": [0, 0],
-    "depth": 2.5,
-    "pocket": null
+    "offset": [-1.5, 0],
+    "depth": 1.4,
+    "pocket": [8.25, 1.5, 5.25, 1.5]
   },
   "sides": ["left", "right"],
   "test": {
