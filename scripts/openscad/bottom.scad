@@ -12,6 +12,7 @@ utility_buttons = true;
 cover_names = (battery_section || power_switch) ? ["n", "s", "jst"] : ["n", "s"];
 bottom_h = 14;
 thumb_keep_h = 6.4;
+omit_high_walls = false;
 magnetic = false;
 magnet_h_high = 4.2;
 magnet_h_low = 4.2;
@@ -37,6 +38,15 @@ module mcu_wall_xy() {
 
 module thumb_low_xy() {
     offset(delta = 0.2) o("thumb_south_walls");
+}
+
+// With omit_high_walls: every wall above the switch plate goes, except at
+// the MCU cover, which keeps the same walls as the high-wall case.
+module low_walls_xy() {
+    difference() {
+        offset(delta = 1) o("case_outer");
+        offset(delta = 0.2) o("mcu_cover_block");
+    }
 }
 
 module mcu_cone(name) {
@@ -179,9 +189,19 @@ module part() {
                 import(str("../../", modeldir, "/bottom_left_raw.stl"), convexity = 12);
                 translate([0, 0, thumb_keep_h])
                     linear_extrude(bottom_h - thumb_keep_h + 0.05)
-                        thumb_low_xy();
-                fillet_cut("thumb_south_walls", "thumb_fillet_east", bottom_h);
-                fillet_cut("thumb_south_walls", "thumb_fillet_sw", bottom_h);
+                        if (omit_high_walls) low_walls_xy();
+                        else thumb_low_xy();
+                // Nothing stands above the MCU walls without the high walls.
+                // A sliver at the cover's south edge was left otherwise.
+                if (omit_high_walls)
+                    translate([0, 0, mcu_port_keep_h])
+                        linear_extrude(bottom_h - mcu_port_keep_h + 0.05)
+                            offset(delta = 1) o("case_outer");
+                // Rounded steps where the high walls drop to the thumbs.
+                if (!omit_high_walls) {
+                    fillet_cut("thumb_south_walls", "thumb_fillet_east", bottom_h);
+                    fillet_cut("thumb_south_walls", "thumb_fillet_sw", bottom_h);
+                }
                 for (n = cover_names) mcu_cone(n);
                 translate([0, 0, mcu_port_keep_h])
                     linear_extrude(bottom_h - mcu_port_keep_h + 0.05)

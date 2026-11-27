@@ -4,6 +4,7 @@
   "trrs": true,
   "fiveway": true,
   "utility_buttons": true,
+  "omit_high_walls": false,
   "magnetic_case": null,
   "tilt_degrees": 0,
   "wrist_rest": null,

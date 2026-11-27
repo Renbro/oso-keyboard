@@ -20,6 +20,7 @@ const REQUIRED = [
   "utility_buttons",
   "mcu_height",
   "mcu_cut",
+  "omit_high_walls",
   "magnetic_case",
   "tilt_degrees",
   "wrist_rest",
@@ -236,6 +237,7 @@ const DEFAULTS = {
     depth: MCU_CEILING_H,
     pocket: null,
   },
+  omit_high_walls: false,
   magnetic_case: {
     depth_high_wall: 4.2,
     depth_low_wall: 4.2,
@@ -441,6 +443,24 @@ function parseMcuCut(raw) {
   };
 }
 
+// The case walls normally run up past the switch plate. omit_high_walls
+// stops every wall at the top of the switch plate, except at the MCU cover.
+// The battery section, the power switch and the magnetic case are all built
+// into the high walls, so they can't be used with it.
+function parseOmitHighWalls(raw) {
+  const omit = raw.omit_high_walls;
+  if (typeof omit !== "boolean") die("omit_high_walls must be true or false");
+  if (!omit) return false;
+  const need = ["battery_section", "power_switch"].filter((k) => raw[k]);
+  if (raw.magnetic_case !== null) need.push("magnetic_case");
+  if (need.length) {
+    die(
+      `omit_high_walls does not work with ${need.join(", ")}, which ${need.length > 1 ? "need" : "needs"} the high walls. Turn ${need.length > 1 ? "them" : "it"} off, or set omit_high_walls to false`
+    );
+  }
+  return true;
+}
+
 function parseTiltDegrees(raw) {
   const tilt = raw.tilt_degrees;
   if (typeof tilt !== "number" || !Number.isFinite(tilt) || tilt < 0) {
@@ -505,6 +525,7 @@ function parseConfig(raw) {
     mcu_cut_offset_w: cut ? cut.offset_w : 0,
     mcu_cut_depth: cut ? cut.depth : MCU_CEILING_H,
     mcu_pocket: cut ? cut.pocket : null,
+    omit_high_walls: parseOmitHighWalls(raw),
     magnetic_case: parseMagneticCase(raw),
     tilt_degrees: parseTiltDegrees(raw),
     wrist_rest: parseWristRest(raw),
@@ -750,6 +771,7 @@ function buildBottom(feat) {
         trrs: feat.trrs,
         utility_buttons: feat.utility_buttons,
         bottom_h: h,
+        omit_high_walls: feat.omit_high_walls,
         magnetic: !!feat.magnetic_case,
         magnet_h_high: feat.magnetic_case
           ? feat.magnetic_case.depth_high_wall
