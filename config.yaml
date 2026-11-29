@@ -1759,6 +1759,29 @@ outlines:
       adjust:
         shift: [-35.5, 13]
 
+  # With omit_high_walls, a power switch and no battery section, the walls
+  # stay up only beside the JST cover on the plate: the west and north walls
+  # across the cover's span, cut square across the wall at both ends. Each
+  # end reaches 3 mm (wall_fillet in bottom.scad) past the cover, so the wall
+  # is full height across the whole cover and rounds down after it.
+  jst_wall_keep:
+    - what: rectangle
+      where: matrix_middle_num
+      size: [34, 28]
+      adjust:
+        shift: [-25, 11.05]
+
+  # The rest of the walls, which drop to the plate.
+  jst_wall_cut:
+    - what: outline
+      name: case_outer
+    - what: outline
+      name: case_inner
+      operation: subtract
+    - what: outline
+      name: jst_wall_keep
+      operation: subtract
+
   jst_north_open:
     - what: rectangle
       where: matrix_middle_num

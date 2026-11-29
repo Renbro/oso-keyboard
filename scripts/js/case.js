@@ -445,13 +445,14 @@ function parseMcuCut(raw) {
 
 // The case walls normally run up past the switch plate. omit_high_walls
 // stops every wall at the top of the switch plate, except at the MCU cover.
-// The battery section, the power switch and the magnetic case are all built
-// into the high walls, so they can't be used with it.
+// The battery section and the magnetic case are built into the high walls,
+// so they can't be used with it. A power switch can: its wall stays up
+// beside the JST cover, at the cover's height.
 function parseOmitHighWalls(raw) {
   const omit = raw.omit_high_walls;
   if (typeof omit !== "boolean") die("omit_high_walls must be true or false");
   if (!omit) return false;
-  const need = ["battery_section", "power_switch"].filter((k) => raw[k]);
+  const need = ["battery_section"].filter((k) => raw[k]);
   if (raw.magnetic_case !== null) need.push("magnetic_case");
   if (need.length) {
     die(
@@ -772,6 +773,8 @@ function buildBottom(feat) {
         utility_buttons: feat.utility_buttons,
         bottom_h: h,
         omit_high_walls: feat.omit_high_walls,
+        jst_walls: feat.omit_high_walls && plateJstCover(feat),
+        jst_wall_h: mm(THUMB_KEEP_H + Number(loadErgogen().units.jst_cover_h)),
         magnetic: !!feat.magnetic_case,
         magnet_h_high: feat.magnetic_case
           ? feat.magnetic_case.depth_high_wall

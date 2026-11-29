@@ -13,6 +13,10 @@ cover_names = (battery_section || power_switch) ? ["n", "s", "jst"] : ["n", "s"]
 bottom_h = 14;
 thumb_keep_h = 6.4;
 omit_high_walls = false;
+// With omit_high_walls and the JST cover on the plate, the walls beside the
+// cover stay up to its top.
+jst_walls = false;
+jst_wall_h = 10.4;
 magnetic = false;
 magnet_h_high = 4.2;
 magnet_h_low = 4.2;
@@ -46,6 +50,7 @@ module low_walls_xy() {
     difference() {
         offset(delta = 1) o("case_outer");
         offset(delta = 0.2) o("mcu_cover_block");
+        if (jst_walls) o("jst_wall_keep");
     }
 }
 
@@ -193,10 +198,21 @@ module part() {
                         else thumb_low_xy();
                 // Nothing stands above the MCU walls without the high walls.
                 // A sliver at the cover's south edge was left otherwise.
-                if (omit_high_walls)
+                if (omit_high_walls) {
                     translate([0, 0, mcu_port_keep_h])
                         linear_extrude(bottom_h - mcu_port_keep_h + 0.05)
-                            offset(delta = 1) o("case_outer");
+                            difference() {
+                                offset(delta = 1) o("case_outer");
+                                if (jst_walls) o("jst_wall_keep");
+                            }
+                    if (jst_walls) {
+                        translate([0, 0, jst_wall_h])
+                            linear_extrude(bottom_h - jst_wall_h + 0.05)
+                                offset(delta = 1) o("case_outer");
+                        // Rounded steps down at both ends of the JST walls.
+                        fillet_cut("jst_wall_cut", "jst_wall_keep", jst_wall_h);
+                    }
+                }
                 // Rounded steps where the high walls drop to the thumbs.
                 if (!omit_high_walls) {
                     fillet_cut("thumb_south_walls", "thumb_fillet_east", bottom_h);

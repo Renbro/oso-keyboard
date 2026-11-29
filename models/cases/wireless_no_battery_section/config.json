@@ -1,0 +1,23 @@
+{
+  "battery_section": false,
+  "power_switch": true,
+  "trrs": false,
+  "fiveway": true,
+  "utility_buttons": true,
+  "omit_high_walls": true,
+  "magnetic_case": null,
+  "tilt_degrees": 0,
+  "wrist_rest": null,
+  "mcu_height": 10,
+  "mcu_cut": {
+    "dimensions": [26.5, 12],
+    "offset": [-1.5, 0],
+    "depth": 1.4,
+    "pocket": [8.25, 1.5, 5.25, 1.5]
+  },
+  "sides": ["left", "right"],
+  "test": {
+    "crop": null,
+    "switch_testing_top_plate": false
+  }
+}
