@@ -19,6 +19,7 @@ const REQUIRED = [
   "fiveway",
   "utility_buttons",
   "mcu_height",
+  "usb_cutout_height",
   "mcu_cut",
   "omit_high_walls",
   "magnetic_case",
@@ -92,8 +93,8 @@ const WIRED_NAMES = {
 // PCB, with the same room above and below. cut_h is the full opening height.
 const PORT_R = 2;
 const PORTS = {
-  // KB2040 is face-down; the middle of the USB-C receptacle is 3 mm above the PCB.
-  usb: { above_pcb: 3, cut_h: 8 },
+  // Its centre comes from usb_cutout_height in the case config.
+  usb: { cut_h: 8 },
   // PJ-320A body is 5 mm tall on the PCB. The top edge sits 0.5 mm above an
   // even fit.
   trrs: { above_pcb: 2.75, cut_h: 7.5 },
@@ -209,11 +210,12 @@ function resetDefines() {
   return resetCache;
 }
 
-function portDefines() {
+function portDefines(feat) {
   const out = { port_r: PORT_R };
   const pcbTop = pcbTopZ();
   for (const [name, port] of Object.entries(PORTS)) {
-    out[`${name}_center_z`] = mm(pcbTop + port.above_pcb);
+    const above = name === "usb" ? feat.usb_cutout_height : port.above_pcb;
+    out[`${name}_center_z`] = mm(pcbTop + above);
     out[`${name}_cut_h`] = port.cut_h;
   }
   return { ...out, ...resetDefines() };
@@ -231,6 +233,7 @@ const DEFAULTS = {
   fiveway: true,
   utility_buttons: true,
   mcu_height: 7.2,
+  usb_cutout_height: 3,
   mcu_cut: {
     dimensions: [26.5, 12],
     offset: [0, 0],
@@ -462,6 +465,28 @@ function parseOmitHighWalls(raw) {
   return true;
 }
 
+// Centre of the USB cutout, in mm above the PCB top. The MCU-face-down
+// receptacle's middle is 3 mm up, which is also the split between the bottom
+// and the top at the MCU walls. Raise it when the MCU sits higher. The
+// cutout keeps its size, so part of it must stay on each side of the split.
+const USB_SPLIT_MIN = 0.5;
+
+function parseUsbCutoutHeight(raw) {
+  const c = raw.usb_cutout_height;
+  if (typeof c !== "number" || !Number.isFinite(c)) {
+    die("usb_cutout_height must be a number of mm above the PCB");
+  }
+  const half = PORTS.usb.cut_h / 2;
+  const lo = mm(MCU_PORT_STUB_H - half + USB_SPLIT_MIN);
+  const hi = mm(MCU_PORT_STUB_H + half - USB_SPLIT_MIN);
+  if (c < lo || c > hi) {
+    die(
+      `usb_cutout_height must be between ${lo} and ${hi}. The ${PORTS.usb.cut_h} mm USB cutout has to cross the split between the bottom and the top, ${MCU_PORT_STUB_H} mm above the PCB, by at least ${USB_SPLIT_MIN} mm on each side`
+    );
+  }
+  return c;
+}
+
 function parseTiltDegrees(raw) {
   const tilt = raw.tilt_degrees;
   if (typeof tilt !== "number" || !Number.isFinite(tilt) || tilt < 0) {
@@ -519,6 +544,7 @@ function parseConfig(raw) {
     fiveway: !!raw.fiveway,
     utility_buttons: !!raw.utility_buttons,
     cover_h: Number(raw.mcu_height),
+    usb_cutout_height: parseUsbCutoutHeight(raw),
     mcu_cut: !!cut,
     mcu_cut_l: cut ? cut.l : 0,
     mcu_cut_w: cut ? cut.w : 0,
@@ -740,7 +766,7 @@ function buildTop(feat) {
         cover_h: feat.cover_h,
         mcu_port_stub_h: MCU_PORT_STUB_H,
         mcu_port_keep_h: mm(pcbTopZ() + MCU_PORT_STUB_H),
-        ...portDefines(),
+        ...portDefines(feat),
         mcu_cut: feat.mcu_cut,
         mcu_cut_depth: feat.mcu_cut_depth,
         mcu_pocket: !!feat.mcu_pocket,
@@ -787,7 +813,7 @@ function buildBottom(feat) {
         tilt_xmax: range.xmax,
         mcu_port_keep_h: mm(pcbTopZ() + MCU_PORT_STUB_H),
         ...wristHoles(feat),
-        ...portDefines(),
+        ...portDefines(feat),
         ...scadCrop(feat),
       },
       path.join(dir, `bottom_${side}.stl`)

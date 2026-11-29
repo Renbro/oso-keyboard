@@ -8,7 +8,8 @@
   "magnetic_case": null,
   "tilt_degrees": 0,
   "wrist_rest": null,
-  "mcu_height": 10,
+  "mcu_height": 13,
+  "usb_cutout_height": 6,
   "mcu_cut": {
     "dimensions": [26.5, 12],
     "offset": [-1.5, 0],

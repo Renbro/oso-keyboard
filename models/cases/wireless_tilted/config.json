@@ -9,6 +9,7 @@
   "tilt_degrees": 8,
   "wrist_rest": null,
   "mcu_height": 10,
+  "usb_cutout_height": 3,
   "mcu_cut": {
     "dimensions": [26.5, 12],
     "offset": [-1.5, 0],

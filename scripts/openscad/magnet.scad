@@ -1,6 +1,6 @@
 // A 45° cone at the mouth of each magnet hole, so the magnets go in
 // more easily.
-magnet_cone = 0.8;
+magnet_cone = 0.4;
 magnet_r = 1.6;
 // The wrist rest tubes: [x, y] of each axis in the plan, where the magnet
 // goes in, and the height of the axis. The case build passes these.
