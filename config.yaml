@@ -1361,10 +1361,19 @@ outlines:
       where: m2_cover_jst
       radius: 1.675
 
+  # The switch plate's edge: 0.4 mm past the PCB, so 0.3 mm from the wall.
+  # The MCU and JST covers stay on the PCB outline.
+  plate_outline:
+    - what: outline
+      name: pcb_smooth
+      expand: 0.4
+
+  # Room around the PCB edge, per side. A printed pocket comes out a bit
+  # small and the PCB outline can be a bit large, so the PCB still drops in.
   case_inner_raw:
     - what: outline
       name: pcb_smooth
-      expand: 0.3
+      expand: 0.7
 
   case_inner:
     - what: outline
@@ -2094,7 +2103,7 @@ cases:
 
   top:
     - what: outline
-      name: pcb_smooth
+      name: plate_outline
       extrude: plate_h
     - what: outline
       name: mcu_cover_solid
