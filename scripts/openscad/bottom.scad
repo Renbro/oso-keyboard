@@ -9,14 +9,14 @@ battery_section = true;
 power_switch = true;
 trrs = true;
 utility_buttons = true;
-cover_names = (battery_section || power_switch) ? ["n", "s", "jst"] : ["n", "s"];
+// Without a battery section the JST screw comes from the top instead.
+cover_names = battery_section ? ["n", "s", "jst"] : ["n", "s"];
 bottom_h = 14;
 thumb_keep_h = 6.4;
 omit_high_walls = false;
-// With omit_high_walls and the JST cover on the plate, the walls beside the
-// cover stay up to its top.
-jst_walls = false;
-jst_wall_h = 10.4;
+// With omit_high_walls and the power switch's housing on the plate, the wall
+// beside the switch stays up to the housing's top (power_wall_h).
+power_walls = false;
 magnetic = false;
 magnet_h_high = 4.2;
 magnet_h_low = 4.2;
@@ -50,7 +50,7 @@ module low_walls_xy() {
     difference() {
         offset(delta = 1) o("case_outer");
         offset(delta = 0.2) o("mcu_cover_block");
-        if (jst_walls) o("jst_wall_keep");
+        if (power_walls) o("power_wall_keep");
     }
 }
 
@@ -138,7 +138,7 @@ module tilt_fill() {
 
 module tilt_wedge() {
     hmax = tilt_hmax();
-    wired_jst = !battery_section && !power_switch;
+    wired_jst = !battery_section;
     difference() {
         intersection() {
             tilt_extrude(hmax, 0.2) tilt_fill();
@@ -203,14 +203,14 @@ module part() {
                         linear_extrude(bottom_h - mcu_port_keep_h + 0.05)
                             difference() {
                                 offset(delta = 1) o("case_outer");
-                                if (jst_walls) o("jst_wall_keep");
+                                if (power_walls) o("power_wall_keep");
                             }
-                    if (jst_walls) {
-                        translate([0, 0, jst_wall_h])
-                            linear_extrude(bottom_h - jst_wall_h + 0.05)
+                    if (power_walls) {
+                        translate([0, 0, power_wall_h])
+                            linear_extrude(bottom_h - power_wall_h + 0.05)
                                 offset(delta = 1) o("case_outer");
-                        // Rounded steps down at both ends of the JST walls.
-                        fillet_cut("jst_wall_cut", "jst_wall_keep", jst_wall_h);
+                        // Rounded steps down at both ends.
+                        fillet_cut("power_wall_cut", "power_wall_keep", power_wall_h);
                     }
                 }
                 // Rounded steps where the high walls drop to the thumbs.

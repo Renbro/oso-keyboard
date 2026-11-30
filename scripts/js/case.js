@@ -56,11 +56,6 @@ const BATTERY_SECTION = new Set([
   "jst_plate_opening",
   "m2_plate_jst_hole",
 ]);
-const JST_PLATE_COVER = new Set([
-  "jst_plate_cover_solid",
-  "jst_plate_cover_cavity",
-  "m2_cover_jst_insert",
-]);
 const FEET = new Set(["feet"]);
 const TRRS = new Set(["trrs_port_cut"]);
 const MAGNETIC = new Set([
@@ -126,6 +121,36 @@ const RESET_CONE_STOP = 0.5;
 const POWER_LEVER = { sweep: 2.8, bottom: 0.1, top: 1.2 };
 const POWER_CLEAR = { side: 2, vertical: 1 };
 const POWER_TAPER = { side: 2.5, vertical: 2.1 };
+// The housing over the switch on the plate, when there is no battery section.
+// From the footprint: the tab pads reach 4.15 mm each side of the switch
+// point, the terminal pads 2.485 mm behind it, and the body is 1.4 mm tall.
+// The cavity clears those by `clear`, its walls are `wall` thick, and its top
+// sits `above_port` over the outside of the power port. The wall beside it
+// matches that height.
+const POWER_HOUSING = {
+  half_len: 4.15,
+  back: 2.485,
+  body_h: 1.4,
+  clear: 0.5,
+  wall: 1.5,
+  above_port: 0.5,
+};
+
+function powerHousingDefines() {
+  const h = POWER_HOUSING;
+  const pcbTop = pcbTopZ();
+  const portTop =
+    pcbTop + POWER_LEVER.top + POWER_CLEAR.vertical + POWER_TAPER.vertical;
+  return {
+    power_cavity_half_w: mm(h.half_len + h.clear),
+    power_cavity_back: mm(h.back + h.clear),
+    power_cavity_top: mm(pcbTop + h.body_h + h.clear),
+    power_housing_half_w: mm(h.half_len + h.clear + h.wall),
+    power_housing_back: mm(h.back + h.clear + h.wall),
+    power_wall_h: mm(portTop + h.above_port),
+  };
+}
+
 // Inner and outer wall faces, out from the power_switch point along the lever.
 const POWER_WALL = { inside: 2.55, outside: 6.15 };
 
@@ -191,6 +216,7 @@ function resetDefines() {
       power_face_out: POWER_WALL.outside,
       power_taper_side: POWER_TAPER.side,
       power_taper_vertical: POWER_TAPER.vertical,
+      ...powerHousingDefines(),
     });
     const t = points.trrs;
     if (!t) die("trrs point is missing");
@@ -600,11 +626,14 @@ function clone(op) {
   return YAML.parse(YAML.stringify(op));
 }
 
+// Without a battery section the JST screw goes down through the plate into
+// an insert in the bottom, as on the wired case.
 function wiredJst(feat) {
-  return !feat.battery_section && !feat.power_switch;
+  return !feat.battery_section;
 }
 
-function plateJstCover(feat) {
+// A power switch without a battery section sits under a housing on the plate.
+function powerHousing(feat) {
   return !feat.battery_section && feat.power_switch;
 }
 
@@ -613,7 +642,6 @@ function filterOps(ops, feat) {
   if (!feat.fiveway) FIVEWAY.forEach((n) => skip.add(n));
   if (!feat.utility_buttons) UTILITY.forEach((n) => skip.add(n));
   if (!feat.battery_section) BATTERY_SECTION.forEach((n) => skip.add(n));
-  if (!plateJstCover(feat)) JST_PLATE_COVER.forEach((n) => skip.add(n));
   if (wiredJst(feat)) skip.add("m2_cover_jst_hole");
   if (!feat.trrs) TRRS.forEach((n) => skip.add(n));
   if (feat.tilt_degrees) FEET.forEach((n) => skip.add(n));
@@ -799,8 +827,7 @@ function buildBottom(feat) {
         utility_buttons: feat.utility_buttons,
         bottom_h: h,
         omit_high_walls: feat.omit_high_walls,
-        jst_walls: feat.omit_high_walls && plateJstCover(feat),
-        jst_wall_h: mm(THUMB_KEEP_H + Number(loadErgogen().units.jst_cover_h)),
+        power_walls: feat.omit_high_walls && powerHousing(feat),
         magnetic: !!feat.magnetic_case,
         magnet_h_high: feat.magnetic_case
           ? feat.magnetic_case.depth_high_wall

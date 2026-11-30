@@ -41,6 +41,15 @@ power_face_in = 2.55;
 power_face_out = 6.15;
 power_taper_side = 2.5;
 power_taper_vertical = 2.1;
+// Housing over the power switch on the plate, without a battery section. In
+// the same frame; heights from the underside of the bottom case.
+power_cavity_half_w = 4.65;
+power_cavity_back = 2.985;
+power_cavity_top = 6.5;
+power_housing_half_w = 6.15;
+power_housing_back = 4.485;
+power_wall_h = 9.4;
+power_fillet = 3;          // the rounding at both ends, as wall_fillet
 // TRRS opening, in the trrs point's frame (same axes as the reset one).
 trrs_x = 191.009;
 trrs_y = -106.136;

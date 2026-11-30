@@ -19,9 +19,11 @@ top_base_z = mcu_port_keep_h - mcu_port_stub_h;
 mcu_cut = true;
 mcu_cut_depth = 2.5;
 mcu_pocket = false;
-plate_names = (!battery_section && !power_switch)
+// Without a battery section the JST screw comes down through the plate.
+plate_names = !battery_section
     ? ["nw", "s", "se", "sw", "jst"]
     : ["nw", "s", "se", "sw"];
+power_housing = !battery_section && power_switch;
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 
@@ -44,6 +46,37 @@ module cone(name) {
     }
 }
 
+// A raised housing over the power switch, with both ends rounded down to the
+// plate. Its north side stops at the plate's edge, next to the wall that is
+// raised to the same height in the bottom.
+module power_housing_solid() {
+    w = power_housing_half_w;
+    r = power_fillet;
+    h = power_wall_h - top_base_z;
+    len = 20;
+    intersection() {
+        translate([power_x, power_y, 0]) rotate([0, 0, power_rot])
+            translate([0, len - power_housing_back, 0]) rotate([90, 0, 0])
+                linear_extrude(len)
+                    union() {
+                        translate([-w, 0]) square([2 * w, h]);
+                        for (s = [-1, 1])
+                            intersection() {
+                                translate([s * w, plate_h]) circle(r = r);
+                                translate([s > 0 ? w : -w - r, 0]) square([r, h]);
+                            }
+                    }
+        translate([0, 0, -1]) linear_extrude(h + 2) o("plate_outline");
+    }
+}
+
+// Room for the switch body, its tabs and its terminal pads, open to the wall.
+module power_housing_cavity() {
+    translate([power_x, power_y, 0]) rotate([0, 0, power_rot])
+        translate([-power_cavity_half_w, -power_cavity_back, -1])
+            cube([2 * power_cavity_half_w, 20, power_cavity_top - top_base_z + 1]);
+}
+
 module part() {
     difference() {
         union() {
@@ -51,7 +84,9 @@ module part() {
             translate([0, 0, mcu_port_stub_h])
                 linear_extrude(mcu_port_top_h)
                     mcu_wall_xy();
+            if (power_housing) power_housing_solid();
         }
+        if (power_housing) power_housing_cavity();
         for (n = plate_names) cone(n);
         // The part of each port opening above the seam.
         translate([0, 0, -top_base_z])

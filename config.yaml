@@ -1770,27 +1770,27 @@ outlines:
       adjust:
         shift: [-35.5, 13]
 
-  # With omit_high_walls, a power switch and no battery section, the walls
-  # stay up only beside the JST cover on the plate: the west and north walls
-  # across the cover's span, cut square across the wall at both ends. Each
-  # end reaches 3 mm (wall_fillet in bottom.scad) past the cover, so the wall
-  # is full height across the whole cover and rounds down after it.
-  jst_wall_keep:
+  # With omit_high_walls, a power switch and no battery section, the wall
+  # beside the power switch stays up, level with the switch's housing on the
+  # plate. Local x is the lever, north. The span is the housing's 6.15 mm
+  # each side plus the 3 mm rounding (wall_fillet in bottom.scad), so the
+  # wall is full height across the housing and rounds down after it.
+  power_wall_keep:
     - what: rectangle
-      where: matrix_middle_num
-      size: [34, 28]
+      where: power_switch
+      size: [10, 18.3]
       adjust:
-        shift: [-25, 11.05]
+        shift: [5, 0]
 
   # The rest of the walls, which drop to the plate.
-  jst_wall_cut:
+  power_wall_cut:
     - what: outline
       name: case_outer
     - what: outline
       name: case_inner
       operation: subtract
     - what: outline
-      name: jst_wall_keep
+      name: power_wall_keep
       operation: subtract
 
   jst_north_open:
@@ -1826,25 +1826,6 @@ outlines:
   jst_cover_cavity:
     - what: outline
       name: jst_cover_shape
-    - what: circle
-      where: m2_cover_jst
-      radius: 3.0
-      operation: subtract
-
-  jst_plate_cover_solid:
-    - what: outline
-      name: pcb_smooth
-    - what: outline
-      name: jst_cover_block
-      operation: intersect
-
-  jst_plate_cover_cavity:
-    - what: outline
-      name: pcb_smooth
-      expand: 0.5
-    - what: outline
-      name: jst_cover_shape
-      operation: intersect
     - what: circle
       where: m2_cover_jst
       radius: 3.0
@@ -2145,11 +2126,6 @@ cases:
       shift: [0, 0, plate_h]
       operation: add
     - what: outline
-      name: jst_plate_cover_solid
-      extrude: jst_cover_h
-      shift: [0, 0, plate_h]
-      operation: add
-    - what: outline
       name: switch_holes
       extrude: 15
       shift: [0, 0, -1]
@@ -2195,11 +2171,6 @@ cases:
       shift: [0, 0, -1]
       operation: subtract
     - what: outline
-      name: jst_plate_cover_cavity
-      extrude: jst_cover_h + 0.3
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
       name: battery_shape
       extrude: 15
       shift: [0, 0, -1]
@@ -2222,11 +2193,6 @@ cases:
     - what: outline
       name: m2_cover_mcu_pillar_insert
       extrude: 6.0
-      shift: [0, 0, -1]
-      operation: subtract
-    - what: outline
-      name: m2_cover_jst_insert
-      extrude: jst_cover_h + 0.3
       shift: [0, 0, -1]
       operation: subtract
 
