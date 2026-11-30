@@ -242,9 +242,9 @@ const DEFAULTS = {
   },
   omit_high_walls: false,
   magnetic_case: {
-    depth_high_wall: 4.2,
-    depth_low_wall: 4.2,
-    depth_closer: 4.2,
+    depth_high_wall: 4.4,
+    depth_low_wall: 4.4,
+    depth_closer: 4.4,
   },
   tilt_degrees: 0,
   wrist_rest: null,

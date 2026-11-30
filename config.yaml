@@ -79,8 +79,10 @@ units:
   battery_jst_z: battery_roof - cover_h
   jst_cover_h: 4
   magnet_r: 1.6
-  magnet_h: 4.2
-  magnet_cut_h: 4.4
+  # Wrist rest tube holes: a 4 mm magnet plus 0.4 mm for glue. The cut runs
+  # 0.2 mm past the face.
+  magnet_h: 4.4
+  magnet_cut_h: 4.6
   magnet_wall: 1.2
   magnet_outer_r: 2.8
   # Wrist-rest cups, measured from matrix_middle_bottom.
@@ -1390,12 +1392,21 @@ outlines:
       name: case_outer_raw
       fillet: 2
 
+  # The magnet bosses stand 0.1 mm proud of the inner wall face, so at least
+  # 1 mm of wall stays between a magnet hole and the PCB cavity. The PCB
+  # still has 0.6 mm there.
+  magnet_boss_clear:
+    - what: outline
+      name: pcb_smooth
+      expand: 0.6
+      fillet: 1.5
+
   magnet_boss_high:
     - what: circle
       where: /^magnet_high_/
       radius: magnet_outer_r
     - what: outline
-      name: case_inner
+      name: magnet_boss_clear
       operation: subtract
 
   magnet_boss_low:
@@ -1403,7 +1414,7 @@ outlines:
       where: /^magnet_low_/
       radius: magnet_outer_r
     - what: outline
-      name: case_inner
+      name: magnet_boss_clear
       operation: subtract
 
   magnet_hole_high:
