@@ -38,7 +38,7 @@ Not a sleek beauty, but a functional beast.
 
 ### Wired
 
-- Pro Micro (like KB2040)
+- 2× Pro Micro (I use KB2040)
 - 2× 0.91" 128×32 SSD1306 OLED
 - 2× PJ-320A
 - 14× M2×3×3.5 heat-set inserts (3 mm height, 3.5 mm width)
@@ -54,6 +54,13 @@ Not a sleek beauty, but a functional beast.
 
 - Case STLs in `models/cases/`
 - 2× any JS-5208 cap from `models/knob/`
+- Optional: wrist rests from `models/wrist_rest/`
+- Optional: magnetic case closer, `models/cases/wireless_magnetic_case/magnetic_case_closer.stl`
+
+The case is generated from `config.yaml`, so you can change it and make your own. Two scripts help with that:
+
+- **build** writes the STLs into `models/cases/`, for all case folders or just one.
+- **watch** is for designing. It regenerates the PCB, and optionally a case from a `watch/` folder, every time you save `config.yaml`, so you can keep a viewer open and see changes right away. Needs `inotifywait`.
 
 ```
 ./models/build.sh                      # all folders
