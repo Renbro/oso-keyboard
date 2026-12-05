@@ -10,3 +10,5 @@ case. This specific case is untested.
 - Choose the nice!nano sockets and headers yourself, so the battery fits
   under it. Then set `mcu_height` and `usb_cutout_height` in `config.json`
   to match.
+- To test print only the MCU section first, use the crop feature
+  (`test.crop` in `config.json`). `watch/cropped/config.json` has an example.
