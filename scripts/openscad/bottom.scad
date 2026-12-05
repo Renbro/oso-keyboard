@@ -213,11 +213,6 @@ module part() {
                         fillet_cut("power_wall_cut", "power_wall_keep", power_wall_h);
                     }
                 }
-                // Rounded steps where the high walls drop to the thumbs.
-                if (!omit_high_walls) {
-                    fillet_cut("thumb_south_walls", "thumb_fillet_east", bottom_h);
-                    fillet_cut("thumb_south_walls", "thumb_fillet_sw", bottom_h);
-                }
                 for (n = cover_names) mcu_cone(n);
                 translate([0, 0, mcu_port_keep_h])
                     linear_extrude(bottom_h - mcu_port_keep_h + 0.05)

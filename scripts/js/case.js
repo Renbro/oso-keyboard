@@ -507,15 +507,14 @@ function parseOmitHighWalls(raw) {
 // It has no effect with omit_high_walls, which has no high walls, or with a
 // magnetic case, whose walls stay at mcu_height.
 //
-// At its lowest, the step down to the thumb walls is as tall as the rounding
-// there (WALL_FILLET), and with a battery section the battery cover's hood
-// still clears the JST plug (JST_PLUG). At its highest, the walls are level
-// with the MCU cover.
+// At its lowest, the high walls still stand above the thumb walls, and with
+// a battery section the battery cover's hood still clears the JST plug
+// (JST_PLUG). At its highest, the walls are level with the MCU cover.
 function highWallMin(raw) {
   const limits = [
     [
-      mm(THUMB_KEEP_H + WALL_FILLET - bottomH(0)),
-      `the step down to the thumb walls is shorter than its ${WALL_FILLET} mm rounding`,
+      mm(THUMB_KEEP_H - bottomH(0)),
+      "the high walls are no taller than the thumb walls",
     ],
   ];
   if (raw.battery_section) {
@@ -816,7 +815,7 @@ function bottomH(wallH) {
 }
 
 const THUMB_KEEP_H = 3 + 1.6 + 1.8;
-// Radius of the rounded steps where the high walls drop to the thumb walls.
+// Radius of the rounded steps at the ends of the power switch walls.
 const WALL_FILLET = 3;
 
 function generate(feat) {

@@ -521,14 +521,14 @@ points:
             height: 4
             name: m2_battery_ne
 
-    magnet_high_west:
+    magnet_low_nw:
       anchor:
         ref: matrix_outer_num
         shift: [-14.5, 16.5]
       columns:
         c1:
           key:
-            name: magnet_high_west
+            name: magnet_low_nw
 
     magnet_low_west:
       anchor:
@@ -1619,30 +1619,18 @@ outlines:
     - what: outline
       name: thumb_mid_arc
       operation: add
-
-  thumb_south_walls:
-    - what: outline
-      name: case_outer
-    - what: outline
-      name: case_inner
-      operation: subtract
-    - what: outline
-      name: thumb_south_arc
-      operation: intersect
-
-  thumb_fillet_east:
-    - what: rectangle
-      where: mcu_board
-      size: [18, 16]
-      adjust:
-        shift: [11.3, -32]
-
-  thumb_fillet_sw:
+    # The west wall up to the battery section and the east wall up to the
+    # MCU cover. thumb_south_walls stops at both blocks.
     - what: rectangle
       where: battery_sw
-      size: [22, 16]
+      size: [20, 20]
       adjust:
-        shift: [-8, -8]
+        shift: [-6, -4]
+    - what: rectangle
+      where: mcu_board
+      size: [18, 24]
+      adjust:
+        shift: [11.3, -22]
 
   mcu_cover_shape:
     - what: polygon
@@ -1877,6 +1865,24 @@ outlines:
     - what: outline
       name: m2_battery_pillar_outer
       operation: add
+
+  # The walls that stay low, up to the plate. Only the north walls between
+  # the battery section and the MCU cover rise higher.
+  thumb_south_walls:
+    - what: outline
+      name: case_outer
+    - what: outline
+      name: case_inner
+      operation: subtract
+    - what: outline
+      name: thumb_south_arc
+      operation: intersect
+    - what: outline
+      name: battery_block
+      operation: subtract
+    - what: outline
+      name: mcu_cover_block
+      operation: subtract
 
   jst_cover_lid:
     - what: outline
