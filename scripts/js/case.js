@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 "use strict";
 
-const { spawnSync } = require("child_process");
+const { execSync, spawnSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const YAML = require("yaml");
@@ -947,7 +947,8 @@ function mm(n) {
 }
 
 function ergogenModel(data) {
-  const src = path.dirname(fs.realpathSync("/usr/local/bin/ergogen"));
+  const bin = execSync("command -v ergogen", { encoding: "utf8" }).trim();
+  const src = path.dirname(fs.realpathSync(bin));
   const prepare = require(path.join(src, "prepare.js"));
   const unitsLib = require(path.join(src, "units.js"));
   const pointsLib = require(path.join(src, "points.js"));
