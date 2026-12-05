@@ -28,7 +28,7 @@ Not a sleek beauty, but a functional beast.
 
 - 2× nice!nano
 - 2× nice!view
-- 2× 602030 LiPo with JST 2.0 Plug
+- 2× 802030 LiPo with JST 2.0 Plug
 - 2× S2B-PH-K-S
 - 2× Alps Alpine SSSS811101 (power switch)
 - 18× M2×3×3.5 heat-set inserts (3 mm height, 3.5 mm width)
@@ -57,10 +57,28 @@ Not a sleek beauty, but a functional beast.
 - Optional: wrist rests from `models/wrist_rest/`
 - Optional: magnetic case closer, `models/cases/wireless_magnetic_case/magnetic_case_closer.stl`
 
-The case is generated from `config.yaml`, so you can change it and make your own. Two scripts help with that:
+The case is generated from `config.yaml`, so you can change it and make your own.
+
+### Requirements
+
+- [Ergogen](https://github.com/ergogen/ergogen) 4.2.1, installed globally so `ergogen` is on your PATH.
+- [Node.js](https://nodejs.org/), then `npm install` in this folder. The first build also downloads the JSCAD CLI through `npx`.
+- The [OpenSCAD](https://openscad.org/) development snapshot, for its Manifold backend. The scripts run the Flatpak from Flathub's beta channel:
+
+  ```
+  flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+  flatpak remote-add --user --if-not-exists flathub-beta https://flathub.org/beta-repo/flathub-beta.flatpakrepo
+  flatpak install --user flathub-beta org.openscad.OpenSCAD//beta
+  ```
+
+- `inotifywait`, from inotify-tools, only for watch.
+
+[KiCad](https://github.com/kicad) 8 is only needed to change the PCB itself.
+
+### Build and watch
 
 - **build** writes the STLs into `models/cases/`, for all case folders or just one.
-- **watch** is for designing. It regenerates the PCB, and optionally a case from a `watch/` folder, every time you save `config.yaml`, so you can keep a viewer open and see changes right away. Needs `inotifywait`.
+- **watch** is for designing. It regenerates the PCB, and optionally a case from a `watch/` folder, every time you save `config.yaml`, so you can keep a viewer open and see changes right away.
 
 ```
 ./models/build.sh                      # all folders
