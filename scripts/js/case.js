@@ -137,11 +137,16 @@ const POWER_HOUSING = {
   above_port: 0.5,
 };
 
+// Top of the power switch opening on the outside of the wall, above the
+// underside of the bottom case.
+function powerPortTop() {
+  return pcbTopZ() + POWER_LEVER.top + POWER_CLEAR.vertical + POWER_TAPER.vertical;
+}
+
 function powerHousingDefines() {
   const h = POWER_HOUSING;
   const pcbTop = pcbTopZ();
-  const portTop =
-    pcbTop + POWER_LEVER.top + POWER_CLEAR.vertical + POWER_TAPER.vertical;
+  const portTop = powerPortTop();
   return {
     power_cavity_half_w: mm(h.half_len + h.clear),
     power_cavity_back: mm(h.back + h.clear),
@@ -507,25 +512,41 @@ function parseOmitHighWalls(raw) {
 // It has no effect with omit_high_walls, which has no high walls, or with a
 // magnetic case, whose walls stay at mcu_height.
 //
-// At its lowest, the high walls still stand above the thumb walls, and with
-// a battery section the battery cover's hood still clears the JST plug
-// (JST_PLUG). At its highest, the walls are level with the MCU cover.
+// At its lowest, the high walls still reach the MCU cover's walls, and with a
+// power switch, whose opening is in the north wall, they keep as much wall
+// over it as beside the switch's housing without a battery section
+// (POWER_HOUSING.above_port). At its highest, the walls are level with the
+// MCU cover.
 function highWallMin(raw) {
   const limits = [
     [
-      mm(THUMB_KEEP_H - bottomH(0)),
-      "the high walls are no taller than the thumb walls",
+      mm(pcbTopZ() + MCU_PORT_STUB_H - bottomH(0)),
+      "the high walls are lower than the bottom of the MCU cover's walls",
     ],
   ];
-  if (raw.battery_section) {
-    // The hood's ceiling is the underside of the battery cover.
-    const ceiling = pcbTopZ() + JST_PLUG.mated_h + JST_PLUG.clearance;
+  if (raw.power_switch) {
     limits.push([
-      mm(ceiling + loadErgogen().units.battery_roof - bottomH(0)),
-      `the battery cover's hood is lower than the ${JST_PLUG.part} with its plug in (${JST_PLUG.mated_h} mm above the PCB) plus ${JST_PLUG.clearance} mm`,
+      mm(powerPortTop() + POWER_HOUSING.above_port - bottomH(0)),
+      `less than ${POWER_HOUSING.above_port} mm of wall stays over the power switch opening`,
     ]);
   }
   return limits.reduce((a, b) => (b[0] > a[0] ? b : a));
+}
+
+// With a battery section, the battery cover's hood clears the JST plug
+// (JST_PLUG) down to this height. Lower only warns: a battery soldered
+// straight to the PCB has no plug.
+function highWallJstMin() {
+  // The hood's ceiling is the underside of the battery cover.
+  const ceiling = pcbTopZ() + JST_PLUG.mated_h + JST_PLUG.clearance;
+  return mm(ceiling + loadErgogen().units.battery_roof - bottomH(0));
+}
+
+// Height of the battery's space, from the battery section's floor to the
+// underside of its cover.
+function batteryPocketH(wallH) {
+  const u = loadErgogen().units;
+  return mm(bottomH(wallH) - u.battery_roof - u.battery_floor);
 }
 
 function parseHighWallHeight(raw, coverH) {
@@ -548,6 +569,11 @@ function parseHighWallHeight(raw, coverH) {
   if (h < lo || h > coverH) {
     die(
       `high_wall_height must be between ${lo} and mcu_height (${coverH}). Lower, ${why}. Higher, the walls stand above the MCU cover`
+    );
+  }
+  if (raw.battery_section && h < highWallJstMin()) {
+    console.warn(
+      `Warning: high_wall_height ${h} is below ${highWallJstMin()}, so the battery cover's hood no longer clears the ${JST_PLUG.part} with its plug in (${JST_PLUG.mated_h} mm above the PCB) plus ${JST_PLUG.clearance} mm. Only use this with the battery soldered straight to the PCB. The battery's space is ${batteryPocketH(h)} mm tall.`
     );
   }
   return h;
