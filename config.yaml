@@ -9,6 +9,9 @@ units:
   # leaves room for a generous solder joint. 0.6 mm of plate stays on top.
   fiveway_pad_rebate_h: 1.2
   cover_h: 7.2
+  # The high walls and the battery section, measured like cover_h. case.js
+  # sets it from high_wall_height in the case config.
+  high_wall_h: cover_h
   bottom_floor: 3
   pcb_pocket: 2
   pcb_h: 1.6
@@ -39,7 +42,7 @@ units:
   mcu_pocket_shift_x: mcu_cut_offset_w + (mcu_pocket_east - mcu_pocket_west) / 2
   mcu_pocket_shift_x_right: 0 - mcu_pocket_shift_x
   mcu_pocket_shift_y: mcu_cut_shift_y + (mcu_pocket_north - mcu_pocket_south) / 2
-  bottom_h: bottom_floor + pcb_pocket + plate_h + cover_h
+  bottom_h: bottom_floor + pcb_pocket + plate_h + high_wall_h
   cavity_h: pcb_pocket + plate_h + cover_h
   thumb_keep_h: bottom_floor + pcb_h + plate_h
   thumb_cut_h: bottom_h - thumb_keep_h
@@ -75,8 +78,9 @@ units:
   battery_wall_h: bottom_h - battery_roof
   battery_jst_cut_z: bottom_floor + pcb_h
   battery_jst_cut_h: bottom_h - battery_jst_cut_z
-  battery_jst_h: cover_h
-  battery_jst_z: battery_roof - cover_h
+  # The JST hood hangs from the battery cover down to the plate.
+  battery_jst_h: high_wall_h
+  battery_jst_z: battery_roof - high_wall_h
   jst_cover_h: 4
   magnet_r: 1.6
   # Wrist rest tube holes: a 4 mm magnet plus 0.4 mm for glue. The cut runs

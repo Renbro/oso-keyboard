@@ -22,6 +22,7 @@ const REQUIRED = [
   "usb_cutout_height",
   "mcu_cut",
   "omit_high_walls",
+  "high_wall_height",
   "magnetic_case",
   "tilt_degrees",
   "wrist_rest",
@@ -167,6 +168,11 @@ const TRRS_SHAPE = {
 // Inner and outer wall faces, out from the trrs point along its axis.
 const TRRS_WALL = { inside: 0.9, outside: 4.5 };
 
+// The battery's JST socket sits under the hood of the battery cover. JST PH
+// datasheet, side entry: 4.8 mm above the PCB with the plug in. The hood's
+// ceiling stays `clearance` above that.
+const JST_PLUG = { part: "S2B-PH-K-S", mated_h: 4.8, clearance: 1 };
+
 // Height of the PCB top above the underside of the bottom case.
 function pcbTopZ() {
   const units = loadErgogen().units;
@@ -267,6 +273,7 @@ const DEFAULTS = {
     pocket: null,
   },
   omit_high_walls: false,
+  high_wall_height: null,
   magnetic_case: {
     depth_high_wall: 4.4,
     depth_low_wall: 4.4,
@@ -491,6 +498,62 @@ function parseOmitHighWalls(raw) {
   return true;
 }
 
+// The high walls are the bottom's walls above the switch plate, away from the
+// MCU cover. high_wall_height sets how far they rise, measured like
+// mcu_height, and the battery section follows them. null, or the same value
+// as mcu_height, keeps them as before. The MCU cover keeps mcu_height and
+// steps straight down to lower walls, as with omit_high_walls.
+//
+// It has no effect with omit_high_walls, which has no high walls, or with a
+// magnetic case, whose walls stay at mcu_height.
+//
+// At its lowest, the step down to the thumb walls is as tall as the rounding
+// there (WALL_FILLET), and with a battery section the battery cover's hood
+// still clears the JST plug (JST_PLUG). At its highest, the walls are level
+// with the MCU cover.
+function highWallMin(raw) {
+  const limits = [
+    [
+      mm(THUMB_KEEP_H + WALL_FILLET - bottomH(0)),
+      `the step down to the thumb walls is shorter than its ${WALL_FILLET} mm rounding`,
+    ],
+  ];
+  if (raw.battery_section) {
+    // The hood's ceiling is the underside of the battery cover.
+    const ceiling = pcbTopZ() + JST_PLUG.mated_h + JST_PLUG.clearance;
+    limits.push([
+      mm(ceiling + loadErgogen().units.battery_roof - bottomH(0)),
+      `the battery cover's hood is lower than the ${JST_PLUG.part} with its plug in (${JST_PLUG.mated_h} mm above the PCB) plus ${JST_PLUG.clearance} mm`,
+    ]);
+  }
+  return limits.reduce((a, b) => (b[0] > a[0] ? b : a));
+}
+
+function parseHighWallHeight(raw, coverH) {
+  const h = raw.high_wall_height;
+  if (h !== null && (typeof h !== "number" || !Number.isFinite(h))) {
+    die("high_wall_height must be null or a number of mm, measured like mcu_height");
+  }
+  const ignoredBy = raw.omit_high_walls
+    ? "omit_high_walls"
+    : raw.magnetic_case !== null
+      ? "magnetic_case"
+      : null;
+  if (h === null || ignoredBy) {
+    if (h !== null) {
+      console.log(`high_wall_height is ignored with ${ignoredBy}; the walls use mcu_height`);
+    }
+    return coverH;
+  }
+  const [lo, why] = highWallMin(raw);
+  if (h < lo || h > coverH) {
+    die(
+      `high_wall_height must be between ${lo} and mcu_height (${coverH}). Lower, ${why}. Higher, the walls stand above the MCU cover`
+    );
+  }
+  return h;
+}
+
 // Centre of the USB cutout, in mm above the PCB top. The MCU-face-down
 // receptacle's middle is 3 mm up, which is also the split between the bottom
 // and the top at the MCU walls. Raise it when the MCU sits higher. The
@@ -580,6 +643,7 @@ function parseConfig(raw) {
     mcu_pocket: cut ? cut.pocket : null,
     omit_high_walls: parseOmitHighWalls(raw),
     magnetic_case: parseMagneticCase(raw),
+    high_wall_h: parseHighWallHeight(raw, Number(raw.mcu_height)),
     tilt_degrees: parseTiltDegrees(raw),
     wrist_rest: parseWristRest(raw),
     sides: raw.sides,
@@ -675,6 +739,7 @@ function writeGenerated(data) {
 
 function applyUnits(data, feat) {
   data.units.cover_h = feat.cover_h;
+  data.units.high_wall_h = feat.high_wall_h;
   data.units.plate_h = feat.plate_h;
   data.units.switch_rebate_h = feat.switch_rebate_h;
   if (feat.mcu_cut) {
@@ -744,11 +809,15 @@ function scad(file, defines, dest, optional = false) {
   return run(`${SCAD} --backend=Manifold ${flags} -o "${dest}" "${file}"`, optional);
 }
 
-function bottomH(coverH) {
-  return 3 + 2 + 1.8 + coverH;
+// Top of the bottom case's high walls, for a wall height measured like
+// mcu_height.
+function bottomH(wallH) {
+  return 3 + 2 + 1.8 + wallH;
 }
 
 const THUMB_KEEP_H = 3 + 1.6 + 1.8;
+// Radius of the rounded steps where the high walls drop to the thumb walls.
+const WALL_FILLET = 3;
 
 function generate(feat) {
   const name = feat.name;
@@ -812,7 +881,7 @@ function buildBottom(feat) {
     `output/cases/bottom_${feat.name}.jscad`,
     path.join(dir, "bottom_left_raw.stl")
   );
-  const h = bottomH(feat.cover_h);
+  const h = bottomH(feat.high_wall_h);
   const tilt = feat.tilt_degrees;
   const range = tilt ? dxfXRange("case_outer") : { xmin: 0, xmax: 0 };
   for (const side of feat.sides) {
@@ -826,6 +895,7 @@ function buildBottom(feat) {
         trrs: feat.trrs,
         utility_buttons: feat.utility_buttons,
         bottom_h: h,
+        wall_fillet: WALL_FILLET,
         omit_high_walls: feat.omit_high_walls,
         power_walls: feat.omit_high_walls && powerHousing(feat),
         magnetic: !!feat.magnetic_case,
@@ -961,7 +1031,7 @@ function buildCloser(feat) {
   const dir = feat.dir;
   fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
   const cut =
-    Math.round((bottomH(feat.cover_h) - THUMB_KEEP_H) * 1000) / 1000;
+    Math.round((bottomH(feat.high_wall_h) - THUMB_KEEP_H) * 1000) / 1000;
   const dest = path.join(dir, "magnetic_case_closer.stl");
   const ok = scad(
     "scripts/openscad/closer.scad",
