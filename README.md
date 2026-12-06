@@ -57,7 +57,7 @@ Not a sleek beauty, but a functional beast.
 - Optional: wrist rests from `models/wrist_rest/`
 - Optional: magnetic case closer, `magnetic_case_closer.stl` in `models/cases/wireless_magnetic_case/` or `models/cases/wired_magnetic_case/` (the same part)
 
-The case is generated from `config.yaml`, so you can change it and make your own.
+The case is generated from `config.yaml`, so you can change it and make your own. Each folder in `models/cases/` is one case, set up by its `config.json`. [Case settings](models/cases/README.md) explains every setting.
 
 ### Requirements
 
