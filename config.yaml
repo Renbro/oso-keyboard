@@ -524,7 +524,7 @@ points:
     magnet_low_nw:
       anchor:
         ref: matrix_outer_num
-        shift: [-14.5, 16.5]
+        shift: [-14.87, 16.64]
       columns:
         c1:
           key:
@@ -533,7 +533,7 @@ points:
     magnet_low_west:
       anchor:
         ref: matrix_outer_bottom
-        shift: [-13, -11.75]
+        shift: [-13.28, -12.04]
       columns:
         c1:
           key:
@@ -542,34 +542,45 @@ points:
     magnet_high_north:
       anchor:
         ref: matrix_index_num
-        shift: [-7.5, 13.75]
+        shift: [-7.5, 14.15]
       columns:
         c1:
           key:
             name: magnet_high_north
 
-    magnet_high_inner:
+    # In the bend where the north wall slopes down to the MCU cover.
+    magnet_high_mcu:
       anchor:
         ref: matrix_inner_num
-        shift: [-3.5, 13.75]
+        shift: [11.35, 13.15]
       columns:
         c1:
           key:
-            name: magnet_high_inner
+            name: magnet_high_mcu
 
     magnet_low_east:
       anchor:
         ref: mcu_board
-        shift: [12.25, -47.75]
+        shift: [12.65, -47.75]
       columns:
         c1:
           key:
             name: magnet_low_east
 
+    # Just south of the MCU cover, its boss 1 mm clear of the cover's block.
+    magnet_low_mcu:
+      anchor:
+        ref: mcu_board
+        shift: [12.65, -27.8]
+      columns:
+        c1:
+          key:
+            name: magnet_low_mcu
+
     magnet_low_t1:
       anchor:
         ref: thumb_t1
-        shift: [-15.5, 1]
+        shift: [-15.9, 1]
       columns:
         c1:
           key:
@@ -578,7 +589,7 @@ points:
     magnet_low_t5:
       anchor:
         ref: thumb_t5
-        shift: [14.5, -11.5]
+        shift: [14.78, -11.78]
       columns:
         c1:
           key:
@@ -1396,21 +1407,16 @@ outlines:
       name: case_outer_raw
       fillet: 2
 
-  # The magnet bosses stand 0.1 mm proud of the inner wall face, so at least
-  # 1 mm of wall stays between a magnet hole and the PCB cavity. The PCB
-  # still has 0.6 mm there.
-  magnet_boss_clear:
-    - what: outline
-      name: pcb_smooth
-      expand: 0.6
-      fillet: 1.5
-
+  # Each magnet sits at least 2.95 mm out from the inner wall face, so its
+  # boss stays in the wall, at least 1.35 mm between the hole and the PCB
+  # cavity, and bulges out of the outer face. Cutting at the inner face makes
+  # sure no boss reaches into the case.
   magnet_boss_high:
     - what: circle
       where: /^magnet_high_/
       radius: magnet_outer_r
     - what: outline
-      name: magnet_boss_clear
+      name: case_inner
       operation: subtract
 
   magnet_boss_low:
@@ -1418,13 +1424,41 @@ outlines:
       where: /^magnet_low_/
       radius: magnet_outer_r
     - what: outline
-      name: magnet_boss_clear
+      name: case_inner
       operation: subtract
 
   magnet_hole_high:
     - what: circle
       where: /^magnet_high_/
       radius: magnet_r
+
+  # The magnetic case closer ends in the last magnet's boss on each side,
+  # short of the battery section and the MCU cover. Each of these cuts the
+  # wall off across that magnet's centre, from there toward the block; the
+  # boss then rounds the end. Local +y runs along the wall toward the block.
+  closer_end_battery:
+    - what: rectangle
+      where: magnet_low_nw
+      size: [16, 12]
+      adjust:
+        shift: [0, 6]
+
+  closer_end_mcu_south:
+    - what: rectangle
+      where: magnet_low_mcu
+      size: [16, 12]
+      adjust:
+        shift: [0, 6]
+
+  # Only without a battery section, when the closer also runs along the north
+  # wall. The magnet sits in a bend, so the cut is square to its bisector.
+  closer_end_mcu_north:
+    - what: rectangle
+      where: magnet_high_mcu
+      size: [16, 12]
+      adjust:
+        orient: -120
+        shift: [0, 6]
 
   magnet_hole_low:
     - what: circle
@@ -1762,11 +1796,12 @@ outlines:
       adjust:
         shift: [-35.5, 13]
 
-  # With omit_high_walls, a power switch and no battery section, the wall
-  # beside the power switch stays up, level with the switch's housing on the
-  # plate. Local x is the lever, north. The span is the housing's 6.15 mm
-  # each side plus the 3 mm rounding (wall_fillet in bottom.scad), so the
-  # wall is full height across the housing and rounds down after it.
+  # Without a battery section, so without high walls, and with a power switch,
+  # the wall beside the power switch stays up, level with the switch's
+  # housing on the plate. Local x is the lever, north. The span is the
+  # housing's 6.15 mm each side plus the 3 mm rounding (wall_fillet in
+  # bottom.scad), so the wall is full height across the housing and rounds
+  # down after it.
   power_wall_keep:
     - what: rectangle
       where: power_switch
@@ -1866,8 +1901,8 @@ outlines:
       name: m2_battery_pillar_outer
       operation: add
 
-  # The walls that stay low, up to the plate. Only the north walls between
-  # the battery section and the MCU cover rise higher.
+  # With a battery section, the walls that stay low, up to the plate. Only the
+  # north walls between the battery section and the MCU cover rise higher.
   thumb_south_walls:
     - what: outline
       name: case_outer

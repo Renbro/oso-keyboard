@@ -24,7 +24,6 @@ This is the `wireless` case's `config.json`:
   "trrs_diameter": null,
   "fiveway": true,
   "utility_buttons": true,
-  "omit_high_walls": false,
   "high_wall_height": 6,
   "magnetic_case": null,
   "tilt_degrees": 0,
@@ -52,8 +51,11 @@ All sizes are in mm.
 **`battery_section`** (`true` / `false`)
 A walled box for the 802030 battery on the north side of the bottom, with a
 screwed-on battery cover (`battery_cover_left.stl`, `battery_cover_right.stl`)
-that also covers the JST socket. Without it, the JST socket's screw goes down
-through the switch plate instead.
+that also covers the JST socket. It also decides the walls: with it, the
+north walls between the battery section and the MCU cover are high walls
+(see below). Without it, every wall stops at the top of the switch plate,
+except around the MCU cover, and the JST socket's screw goes down through the
+switch plate instead.
 
 **`power_switch`** (`true` / `false`)
 An opening in the north wall to reach the power switch. Without a battery
@@ -103,31 +105,34 @@ The right half's window is mirrored for you.
 
 ## Walls
 
-**`omit_high_walls`** (`true` / `false`)
-The bottom's walls along the north side normally rise above the switch plate,
-as high as the MCU cover. With `true`, every wall stops at the top of the
-switch plate, except around the MCU cover. This can't be combined with
-`battery_section` or `magnetic_case`, which are built into those walls.
+Only a case with a battery section has high walls: the north walls between
+the battery section and the MCU cover, which rise above the switch plate.
+All other walls stop at the top of the switch plate.
 
 **`high_wall_height`** (`null` or a number)
 Lowers the high walls, measured like `mcu_height`. The battery section
 follows them. `null` keeps them at `mcu_height`. The build tells you the
-allowed range when you go outside it. It has no effect with
-`omit_high_walls` or `magnetic_case`. With a battery section, going too low
-gives a warning: the battery cover no longer clears the JST plug, so only do
-this with the battery soldered straight to the PCB.
+allowed range when you go outside it. It has no effect without a battery
+section or with `magnetic_case`. Going too low gives a warning: the battery
+cover no longer clears the JST plug, so only do this with the battery
+soldered straight to the PCB.
 
 ## Extras
 
 **`magnetic_case`** (`null` or an object)
 Magnets in the tops of the walls, so the two halves close onto each other,
-face to face, for carrying. The thumb walls are lower, so the build also makes
-`magnetic_case_closer.stl`, which fills the gap there. It needs the high
-walls. The values are the depths of the magnet holes, for 4 mm magnets plus
-room for glue:
+face to face, for carrying. The low walls leave a gap, so the build also
+makes `magnetic_case_closer.stl`, which fills it. The closer runs from magnet
+to magnet and ends in the last one on each side, leaving a short gap before
+the battery section and the MCU cover. With a battery section, the high walls
+meet and the closer only runs along the low walls. Without one, the closer
+goes all the way round, from the magnet north-west of the MCU cover to the
+one south of it, and the magnets that would sit in the high walls are in the
+low walls instead. The values are
+the depths of the magnet holes, for 4 mm magnets plus room for glue:
 
-- `depth_high_wall`: holes in the high walls
-- `depth_low_wall`: holes in the thumb walls
+- `depth_high_wall`: holes in the high walls (only with a battery section)
+- `depth_low_wall`: holes in the low walls
 - `depth_closer`: holes in the closer
 
 **`tilt_degrees`** (number)

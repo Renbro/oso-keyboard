@@ -4,7 +4,6 @@
   "trrs_diameter": null,
   "fiveway": true,
   "utility_buttons": true,
-  "omit_high_walls": false,
   "high_wall_height": 6,
   "magnetic_case": null,
   "tilt_degrees": 8,

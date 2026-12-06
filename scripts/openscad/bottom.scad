@@ -13,13 +13,19 @@ utility_buttons = true;
 cover_names = battery_section ? ["n", "s", "jst"] : ["n", "s"];
 bottom_h = 14;
 thumb_keep_h = 6.4;
-omit_high_walls = false;
-// With omit_high_walls and the power switch's housing on the plate, the wall
-// beside the switch stays up to the housing's top (power_wall_h).
+// The high walls come with the battery section. Without them, every wall
+// stops at the top of the switch plate, except at the MCU cover.
+high_walls = true;
+// Without high walls and with the power switch's housing on the plate, the
+// wall beside the switch stays up to the housing's top (power_wall_h).
 power_walls = false;
 magnetic = false;
 magnet_h_high = 4.2;
 magnet_h_low = 4.2;
+// The magnets in the high walls. Without high walls they sit in the low walls
+// instead, like the others.
+magnet_high_top = high_walls ? bottom_h : thumb_keep_h;
+magnet_high_depth = high_walls ? magnet_h_high : magnet_h_low;
 wall_fillet = 3;  // WALL_FILLET in case.js
 mcu_port_keep_h = 7.6;
 tilt = 0;
@@ -67,8 +73,8 @@ module thumb_low_xy() {
     }
 }
 
-// With omit_high_walls: every wall above the switch plate goes, except at
-// the MCU cover, which keeps the same walls as the high-wall case.
+// Without high walls: every wall above the switch plate goes, except at the
+// MCU cover, which keeps the same walls as with them.
 module low_walls_xy() {
     difference() {
         offset(delta = 1) o("case_outer");
@@ -217,11 +223,11 @@ module part() {
                 raw_bottom();
                 translate([0, 0, thumb_keep_h])
                     linear_extrude(bottom_h - thumb_keep_h + 0.05)
-                        if (omit_high_walls) low_walls_xy();
-                        else thumb_low_xy();
+                        if (high_walls) thumb_low_xy();
+                        else low_walls_xy();
                 // Nothing stands above the MCU walls without the high walls.
                 // A sliver at the cover's south edge was left otherwise.
-                if (omit_high_walls) {
+                if (!high_walls) {
                     translate([0, 0, mcu_port_keep_h])
                         linear_extrude(bottom_h - mcu_port_keep_h + 0.05)
                             difference() {
@@ -246,7 +252,7 @@ module part() {
                 side_pockets();
             }
             if (magnetic) {
-                magnet_boss("magnet_boss_high", bottom_h);
+                magnet_boss("magnet_boss_high", magnet_high_top);
                 magnet_boss("magnet_boss_low", thumb_keep_h);
             }
             if (tilt) tilt_wedge();
@@ -256,13 +262,13 @@ module part() {
         if (magnetic) {
             if (!tilt)
                 linear_extrude(1) o("feet");
-            translate([0, 0, bottom_h - magnet_h_high])
-                linear_extrude(magnet_h_high + 0.2)
+            translate([0, 0, magnet_high_top - magnet_high_depth])
+                linear_extrude(magnet_high_depth + 0.2)
                     o("magnet_hole_high");
             translate([0, 0, thumb_keep_h - magnet_h_low])
                 linear_extrude(magnet_h_low + 0.2)
                     o("magnet_hole_low");
-            translate([0, 0, bottom_h]) magnet_mouths("magnet_hole_high");
+            translate([0, 0, magnet_high_top]) magnet_mouths("magnet_hole_high");
             translate([0, 0, thumb_keep_h]) magnet_mouths("magnet_hole_low");
         }
         wrist_mouths(-1);

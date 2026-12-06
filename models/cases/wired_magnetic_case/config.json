@@ -4,7 +4,6 @@
   "trrs_diameter": 8,
   "fiveway": true,
   "utility_buttons": true,
-  "omit_high_walls": false,
   "high_wall_height": null,
   "magnetic_case": {
     "depth_high_wall": 4.4,

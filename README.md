@@ -48,7 +48,7 @@ Not a sleek beauty, but a functional beast.
 
 ### Magnetic case
 
-- 22× 3×4 mm N52 magnet disks
+- 3×4 mm N52 magnet disks: 28× with the battery section, 32× without
 
 ## 3D printing
 
