@@ -1,7 +1,7 @@
 {
   "battery_section": false,
   "power_switch": false,
-  "trrs": true,
+  "trrs_diameter": 8,
   "fiveway": true,
   "utility_buttons": true,
   "omit_high_walls": false,

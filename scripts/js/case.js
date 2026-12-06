@@ -15,7 +15,7 @@ const SCAD = "flatpak run --env=QT_QPA_PLATFORM=xcb org.openscad.OpenSCAD//beta"
 const REQUIRED = [
   "battery_section",
   "power_switch",
-  "trrs",
+  "trrs_diameter",
   "fiveway",
   "utility_buttons",
   "mcu_height",
@@ -87,13 +87,11 @@ const WIRED_NAMES = {
 
 // Port openings. Each is centred on its part, measured from the top of the
 // PCB, with the same room above and below. cut_h is the full opening height.
+// The TRRS opening is sized by TRRS_OPENING instead.
 const PORT_R = 2;
 const PORTS = {
   // Its centre comes from usb_cutout_height in the case config.
   usb: { cut_h: 8 },
-  // PJ-320A body is 5 mm tall on the PCB. The top edge sits 0.5 mm above an
-  // even fit.
-  trrs: { above_pcb: 2.75, cut_h: 7.5 },
   // Bottom edge 2.5 mm below the PCB top on the outside. The taper lifts it
   // clear of the floor inside.
   reset: { above_pcb: 2.5, cut_h: 10 },
@@ -173,6 +171,25 @@ const TRRS_SHAPE = {
 // Inner and outer wall faces, out from the trrs point along its axis.
 const TRRS_WALL = { inside: 0.9, outside: 4.5 };
 
+// The TRRS opening on the outside of the wall, where the plug goes in. Its
+// width is trrs_diameter from the case config, and it is `shorter` less tall.
+// Its centre stays `above_pcb` over the PCB top, so a larger diameter grows it
+// by the same amount on every side, for plugs with a thicker body. At 8 mm it
+// clears the PJ-320A body (6 mm wide, 5 mm tall on the PCB) by 1 mm all
+// round, with the top edge 0.5 mm higher still. The round hole around the
+// jack's nose (TRRS_SHAPE) keeps its size, and the opening has to be at least
+// `min_over_hole` wider than it.
+const TRRS_OPENING = { above_pcb: 2.75, shorter: 0.5, min_over_hole: 1 };
+
+// Diameter of the round hole around the jack's nose.
+function trrsHoleD() {
+  return mm(TRRS_SHAPE.nose_d + 2 * TRRS_SHAPE.clearance);
+}
+
+function trrsMinDiameter() {
+  return mm(trrsHoleD() + TRRS_OPENING.min_over_hole);
+}
+
 // The battery's JST socket sits under the hood of the battery cover. JST PH
 // datasheet, side entry: 4.8 mm above the PCB with the plug in. The hood's
 // ceiling stays `clearance` above that.
@@ -235,12 +252,10 @@ function resetDefines() {
       trrs_x: mm(t.x),
       trrs_y: mm(t.y),
       trrs_rot: mm(t.r),
-      trrs_left: mm(units.trrs_cut / 2),
-      trrs_right: mm(units.trrs_cut / 2),
       trrs_face_in: TRRS_WALL.inside,
       trrs_face_out: TRRS_WALL.outside,
       trrs_hug: TRRS_SHAPE.hug,
-      trrs_hole_r: mm(TRRS_SHAPE.nose_d / 2 + TRRS_SHAPE.clearance),
+      trrs_hole_r: mm(trrsHoleD() / 2),
       trrs_hole_z: mm(pcbTopZ() + TRRS_SHAPE.nose_above_pcb),
     });
   }
@@ -255,7 +270,20 @@ function portDefines(feat) {
     out[`${name}_center_z`] = mm(pcbTop + above);
     out[`${name}_cut_h`] = port.cut_h;
   }
-  return { ...out, ...resetDefines() };
+  return { ...out, ...resetDefines(), ...trrsDefines(feat) };
+}
+
+// Height and width of the TRRS opening (TRRS_OPENING). Without a jack,
+// ports.scad keeps its defaults and cuts nothing.
+function trrsDefines(feat) {
+  const d = feat.trrs_diameter;
+  if (d === null) return {};
+  return {
+    trrs_center_z: mm(pcbTopZ() + TRRS_OPENING.above_pcb),
+    trrs_cut_h: mm(d - TRRS_OPENING.shorter),
+    trrs_left: mm(d / 2),
+    trrs_right: mm(d / 2),
+  };
 }
 
 const MCU_CUT_KEYS = ["dimensions", "offset", "depth", "pocket"];
@@ -266,7 +294,7 @@ const MCU_CEILING_H = 2.5;
 const DEFAULTS = {
   battery_section: true,
   power_switch: true,
-  trrs: true,
+  trrs_diameter: 8,
   fiveway: true,
   utility_buttons: true,
   mcu_height: 7.2,
@@ -601,6 +629,20 @@ function parseUsbCutoutHeight(raw) {
   return c;
 }
 
+// null leaves out the TRRS jack's opening. Otherwise it is the width of the
+// opening in mm (TRRS_OPENING).
+function parseTrrsDiameter(raw) {
+  const d = raw.trrs_diameter;
+  if (d === null) return null;
+  const min = trrsMinDiameter();
+  if (typeof d !== "number" || !Number.isFinite(d) || d < min) {
+    die(
+      `trrs_diameter must be null (no TRRS jack) or the width of the TRRS opening in mm, at least ${min}: the ${trrsHoleD()} mm hole around the jack's nose plus ${TRRS_OPENING.min_over_hole} mm`
+    );
+  }
+  return d;
+}
+
 function parseTiltDegrees(raw) {
   const tilt = raw.tilt_degrees;
   if (typeof tilt !== "number" || !Number.isFinite(tilt) || tilt < 0) {
@@ -654,7 +696,7 @@ function parseConfig(raw) {
   return {
     battery_section: !!raw.battery_section,
     power_switch: !!raw.power_switch,
-    trrs: !!raw.trrs,
+    trrs_diameter: parseTrrsDiameter(raw),
     fiveway: !!raw.fiveway,
     utility_buttons: !!raw.utility_buttons,
     cover_h: Number(raw.mcu_height),
@@ -732,7 +774,7 @@ function filterOps(ops, feat) {
   if (!feat.utility_buttons) UTILITY.forEach((n) => skip.add(n));
   if (!feat.battery_section) BATTERY_SECTION.forEach((n) => skip.add(n));
   if (wiredJst(feat)) skip.add("m2_cover_jst_hole");
-  if (!feat.trrs) TRRS.forEach((n) => skip.add(n));
+  if (feat.trrs_diameter === null) TRRS.forEach((n) => skip.add(n));
   if (feat.tilt_degrees) FEET.forEach((n) => skip.add(n));
   if (!feat.wrist_rest) WRIST.forEach((n) => skip.add(n));
   MAGNETIC.forEach((n) => skip.add(n));
@@ -780,6 +822,9 @@ function applyUnits(data, feat) {
   }
   if (feat.wrist_rest) {
     data.units.wrist_anchor_len = feat.wrist_rest;
+  }
+  if (feat.trrs_diameter !== null) {
+    data.units.trrs_cut = feat.trrs_diameter;
   }
 }
 
@@ -883,7 +928,7 @@ function buildTop(feat) {
         side,
         battery_section: feat.battery_section,
         power_switch: feat.power_switch,
-        trrs: feat.trrs,
+        trrs: feat.trrs_diameter !== null,
         plate_h: feat.plate_h,
         cover_h: feat.cover_h,
         mcu_port_stub_h: MCU_PORT_STUB_H,
@@ -917,7 +962,7 @@ function buildBottom(feat) {
         side,
         battery_section: feat.battery_section,
         power_switch: feat.power_switch,
-        trrs: feat.trrs,
+        trrs: feat.trrs_diameter !== null,
         utility_buttons: feat.utility_buttons,
         bottom_h: h,
         wall_fillet: WALL_FILLET,

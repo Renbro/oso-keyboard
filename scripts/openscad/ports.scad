@@ -5,7 +5,8 @@
 // its own side of the wall seam. The plan shape (width and how far the cut
 // reaches in and out) comes from the <name>.dxf outline.
 //
-// Defaults match PORTS in scripts/js/case.js, which passes them in.
+// Defaults match PORTS and TRRS_OPENING (an 8 mm trrs_diameter) in
+// scripts/js/case.js, which passes them in.
 port_r = 2;              // corner rounding as seen from outside
 port_in = 1;             // how far a cut reaches into the case
 usb_center_z = 7.6;      // centre of the USB-C receptacle
