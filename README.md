@@ -55,7 +55,7 @@ Not a sleek beauty, but a functional beast.
 - Case STLs in `models/cases/`
 - 2× any JS-5208 cap from `models/knob/`
 - Optional: wrist rests from `models/wrist_rest/`
-- Optional: magnetic case closer, `models/cases/wireless_magnetic_case/magnetic_case_closer.stl`
+- Optional: magnetic case closer, `magnetic_case_closer.stl` in `models/cases/wireless_magnetic_case/` or `models/cases/wired_magnetic_case/` (the same part)
 
 The case is generated from `config.yaml`, so you can change it and make your own.
 

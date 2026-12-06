@@ -1,0 +1,29 @@
+{
+  "battery_section": false,
+  "power_switch": false,
+  "trrs_diameter": 8,
+  "fiveway": true,
+  "utility_buttons": true,
+  "omit_high_walls": false,
+  "high_wall_height": null,
+  "magnetic_case": {
+    "depth_high_wall": 4.4,
+    "depth_low_wall": 4.4,
+    "depth_closer": 4.4
+  },
+  "tilt_degrees": 0,
+  "wrist_rest": 37,
+  "mcu_height": 10,
+  "usb_cutout_height": 3,
+  "mcu_cut": {
+    "dimensions": [26.5, 12],
+    "offset": [0.25, -1],
+    "depth": 1.4,
+    "pocket": [6.5, 1, 7, 0]
+  },
+  "sides": ["left", "right"],
+  "test": {
+    "crop": null,
+    "switch_testing_top_plate": false
+  }
+}
