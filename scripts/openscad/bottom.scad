@@ -40,8 +40,31 @@ module mcu_wall_xy() {
     }
 }
 
+module raw_bottom() import(str("../../", modeldir, "/bottom_left_raw.stl"), convexity = 12);
+
+// The battery section as the case's mesh has it. Its outline there is rounded
+// a little differently from battery_block.dxf, so a cut along the DXF leaves
+// steps, stripes or a fin on its faces. Above the battery cover's ledge only
+// the walls around it are left, so they give its outline exactly; 0.001 mm
+// less, so the cut doesn't run along the mesh's own faces.
+module battery_block_xy() {
+    difference() {
+        offset(delta = 0.1) o("battery_block");
+        offset(delta = 0.001)
+            projection(cut = true)
+                translate([0, 0, 0.5 - bottom_h])
+                    raw_bottom();
+    }
+}
+
+// Grown 0.2 mm so no skin of wall is left on its faces, but not into the
+// battery section or the MCU cover.
 module thumb_low_xy() {
-    offset(delta = 0.2) o("thumb_south_walls");
+    difference() {
+        offset(delta = 0.2) o("thumb_south_walls");
+        battery_block_xy();
+        o("mcu_cover_block");
+    }
 }
 
 // With omit_high_walls: every wall above the switch plate goes, except at
@@ -191,7 +214,7 @@ module part() {
     difference() {
         union() {
             difference() {
-                import(str("../../", modeldir, "/bottom_left_raw.stl"), convexity = 12);
+                raw_bottom();
                 translate([0, 0, thumb_keep_h])
                     linear_extrude(bottom_h - thumb_keep_h + 0.05)
                         if (omit_high_walls) low_walls_xy();
