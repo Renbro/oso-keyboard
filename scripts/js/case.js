@@ -872,7 +872,7 @@ function bottomH(wallH) {
 const THUMB_KEEP_H = 3 + 1.6 + 1.8;
 // Without a battery section, the magnetic case closer runs over the wall
 // beside the power switch's housing, which stands higher than the other low
-// walls. It gets a notch that clears that wall by this much.
+// walls. It gets a cutout of that wall's shape, grown by this much.
 const CLOSER_POWER_CLEAR = 0.2;
 // Radius of the rounded steps at the ends of the power switch walls.
 const WALL_FILLET = 3;
@@ -1098,9 +1098,11 @@ function buildCloser(feat) {
       thumb_cut_h: cut,
       magnet_h_closer: feat.magnetic_case.depth_closer,
       high_walls: highWalls(feat),
-      power_notch_h: powerHousing(feat)
-        ? mm(powerHousingDefines().power_wall_h - THUMB_KEEP_H + CLOSER_POWER_CLEAR)
+      power_wall_rise: powerHousing(feat)
+        ? mm(powerHousingDefines().power_wall_h - THUMB_KEEP_H)
         : 0,
+      power_clear: CLOSER_POWER_CLEAR,
+      wall_fillet: WALL_FILLET,
       ...scadCrop(feat),
     },
     dest,

@@ -12,9 +12,12 @@ magnet_h_closer = 4.2;
 // cover and goes all the way round, and the magnets that would sit in the
 // high walls are in it too.
 high_walls = true;
-// Above 0, a notch this deep over the wall beside the power switch's housing,
-// which stands higher than the other low walls.
-power_notch_h = 0;
+// Above 0, how far the wall beside the power switch's housing stands above the
+// other low walls. Its ends round down with radius wall_fillet (fillet_cut in
+// bottom.scad). The closer gets a cutout of its shape, grown by power_clear.
+power_wall_rise = 0;
+power_clear = 0.2;
+wall_fillet = 3;  // WALL_FILLET in case.js
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 
@@ -35,6 +38,30 @@ module walls_xy() {
     }
 }
 
+// The power switch wall's flat top, from where its ends start to round down.
+// In bottom.scad, fillet_keep rounds them around a 0.02 mm slab from 0.03
+// short of wall_fillet from the lower walls; power_wall_cutout does the same.
+module power_flat_xy() {
+    difference() {
+        o("case_outer");
+        o("case_inner");
+        offset(delta = wall_fillet - 0.03) o("power_wall_cut");
+    }
+}
+
+module power_wall_cutout() {
+    r = wall_fillet + power_clear;
+    z0 = power_wall_rise - wall_fillet;  // where the rounding starts
+    translate([0, 0, -0.1])
+        linear_extrude(max(z0, 0) + 0.1)
+            offset(delta = r) power_flat_xy();
+    translate([0, 0, z0])
+        minkowski() {
+            linear_extrude(0.02) power_flat_xy();
+            sphere(r = r);
+        }
+}
+
 module holes_xy() {
     o("magnet_hole_low");
     if (!high_walls) o("magnet_hole_high");
@@ -52,10 +79,7 @@ module half() {
                 holes_xy();
         mirror([0, 0, 1]) magnet_mouths("magnet_hole_low");
         if (!high_walls) mirror([0, 0, 1]) magnet_mouths("magnet_hole_high");
-        if (power_notch_h > 0)
-            translate([0, 0, -0.1])
-                linear_extrude(power_notch_h + 0.1)
-                    o("power_wall_keep");
+        if (power_wall_rise > 0) power_wall_cutout();
     }
 }
 

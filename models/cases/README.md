@@ -128,8 +128,9 @@ the battery section and the MCU cover. With a battery section, the high walls
 meet and the closer only runs along the low walls. Without one, the closer
 goes all the way round, from the magnet north-west of the MCU cover to the
 one south of it, and the magnets that would sit in the high walls are in the
-low walls instead. The values are
-the depths of the magnet holes, for 4 mm magnets plus room for glue:
+low walls instead. With a power switch, the wall beside its housing stands
+higher, and the closer has a cutout of its shape. The values are the depths
+of the magnet holes, for 4 mm magnets plus room for glue:
 
 - `depth_high_wall`: holes in the high walls (only with a battery section)
 - `depth_low_wall`: holes in the low walls
