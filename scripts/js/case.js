@@ -7,6 +7,8 @@ const path = require("path");
 const YAML = require("yaml");
 
 const ROOT = path.resolve(__dirname, "../..");
+// Ergogen comes from `npm install`, so it doesn't have to be on your PATH.
+process.env.PATH = path.join(ROOT, "node_modules", ".bin") + path.delimiter + process.env.PATH;
 const CONFIG = path.join(ROOT, "config.yaml");
 const GENERATED = path.join(ROOT, "config.generated.yaml");
 const CASES_DIR = path.join(ROOT, "models", "cases");

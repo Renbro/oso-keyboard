@@ -61,8 +61,7 @@ The case is generated from `config.yaml`, so you can change it and make your own
 
 ### Requirements
 
-- [Ergogen](https://github.com/ergogen/ergogen) 4.2.1, installed globally so `ergogen` is on your PATH.
-- [Node.js](https://nodejs.org/), then `npm install` in this folder. The first build also downloads the JSCAD CLI through `npx`.
+- [Node.js](https://nodejs.org/), then `npm install` in this folder. That installs [Ergogen](https://github.com/ergogen/ergogen) 4.2.1. The first build also downloads the JSCAD CLI through `npx`.
 - The [OpenSCAD](https://openscad.org/) development snapshot, for its Manifold backend. The scripts run the Flatpak from Flathub's beta channel:
 
   ```

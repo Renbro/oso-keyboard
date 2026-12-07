@@ -6,6 +6,7 @@
     "case": "node scripts/js/case.js"
   },
   "dependencies": {
+    "ergogen": "4.2.1",
     "yaml": "^2.7.1"
   }
 }
