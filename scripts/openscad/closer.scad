@@ -3,7 +3,7 @@ include <crop.scad>
 include <magnet.scad>
 dxf = "../../output/outlines";
 thumb_cut_h = 7.6;
-magnet_h_closer = 4.2;
+magnet_h = 4.4;  // MAGNET_HOLE_H in case.js
 // The closer runs from magnet to magnet and ends in the last one's boss on
 // each side, leaving a short gap in the wall before the blocks. With a
 // battery section it runs along the low walls, from the magnet below the
@@ -75,7 +75,7 @@ module half() {
             if (!high_walls) linear_extrude(thumb_cut_h) o("magnet_boss_high");
         }
         translate([0, 0, -0.1])
-            linear_extrude(magnet_h_closer + 0.2)
+            linear_extrude(magnet_h + 0.2)
                 holes_xy();
         mirror([0, 0, 1]) magnet_mouths("magnet_hole_low");
         if (!high_walls) mirror([0, 0, 1]) magnet_mouths("magnet_hole_high");

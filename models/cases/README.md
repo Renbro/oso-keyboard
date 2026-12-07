@@ -25,7 +25,7 @@ This is the `wireless` case's `config.json`:
   "fiveway": true,
   "utility_buttons": true,
   "high_wall_height": 6,
-  "magnetic_case": null,
+  "magnetic_case": false,
   "tilt_degrees": 0,
   "wrist_rest": null,
   "mcu_height": 10,
@@ -119,7 +119,7 @@ soldered straight to the PCB.
 
 ## Extras
 
-**`magnetic_case`** (`null` or an object)
+**`magnetic_case`** (`true` / `false`)
 Magnets in the tops of the walls, so the two halves close onto each other,
 face to face, for carrying. The low walls leave a gap, so the build also
 makes `magnetic_case_closer.stl`, which fills it. The closer runs from magnet
@@ -129,12 +129,8 @@ meet and the closer only runs along the low walls. Without one, the closer
 goes all the way round, from the magnet north-west of the MCU cover to the
 one south of it, and the magnets that would sit in the high walls are in the
 low walls instead. With a power switch, the wall beside its housing stands
-higher, and the closer has a cutout of its shape. The values are the depths
-of the magnet holes, for 4 mm magnets plus room for glue:
-
-- `depth_high_wall`: holes in the high walls (only with a battery section)
-- `depth_low_wall`: holes in the low walls
-- `depth_closer`: holes in the closer
+higher, and the closer has a cutout of its shape. Every magnet hole is 4.4 mm
+deep, for 3×4 mm magnets plus room for glue.
 
 **`tilt_degrees`** (number)
 `0` is flat. Otherwise the bottom gets a solid wedge underneath that raises

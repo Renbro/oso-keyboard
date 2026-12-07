@@ -5,7 +5,7 @@
   "fiveway": true,
   "utility_buttons": true,
   "high_wall_height": 6,
-  "magnetic_case": null,
+  "magnetic_case": false,
   "tilt_degrees": 0,
   "wrist_rest": null,
   "mcu_height": 10,

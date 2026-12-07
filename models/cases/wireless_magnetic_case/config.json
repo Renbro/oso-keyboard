@@ -5,11 +5,7 @@
   "fiveway": true,
   "utility_buttons": true,
   "high_wall_height": null,
-  "magnetic_case": {
-    "depth_high_wall": 4.4,
-    "depth_low_wall": 4.4,
-    "depth_closer": 4.4
-  },
+  "magnetic_case": true,
   "tilt_degrees": 0,
   "wrist_rest": 37,
   "mcu_height": 10,

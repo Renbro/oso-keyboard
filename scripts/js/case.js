@@ -305,11 +305,7 @@ const DEFAULTS = {
     pocket: null,
   },
   high_wall_height: null,
-  magnetic_case: {
-    depth_high_wall: 4.4,
-    depth_low_wall: 4.4,
-    depth_closer: 4.4,
-  },
+  magnetic_case: true,
   tilt_degrees: 0,
   wrist_rest: null,
   sides: ["left", "right"],
@@ -392,11 +388,9 @@ function testObjectError() {
   die(`test object error\n${JSON.stringify(DEFAULTS.test, null, 2)}`);
 }
 
-const MAGNETIC_CASE_KEYS = [
-  "depth_high_wall",
-  "depth_low_wall",
-  "depth_closer",
-];
+// Depth of every magnet hole of the magnetic case: 4 mm magnets plus 0.4 mm
+// for glue.
+const MAGNET_HOLE_H = 4.4;
 
 // Bare tubes for this far from the north face, then the honeycomb.
 const WRIST_BRACE_GAP = 6;
@@ -404,31 +398,6 @@ const WRIST_REST_MIN = 20;
 // Distance between hex centers. The opening across the flats is pitch - wall.
 const WRIST_BRACE_PITCH = 6.5;
 const WRIST_BRACE_WALL = 1.5;
-
-function magneticCaseObjectError() {
-  die(
-    `magnetic_case object error\n${JSON.stringify(DEFAULTS.magnetic_case, null, 2)}`
-  );
-}
-
-function parseMagneticCase(raw) {
-  if (!Object.prototype.hasOwnProperty.call(raw, "magnetic_case")) return null;
-  const mag = raw.magnetic_case;
-  if (mag === null) return null;
-  if (typeof mag !== "object" || Array.isArray(mag)) magneticCaseObjectError();
-  const keys = Object.keys(mag);
-  if (keys.length !== MAGNETIC_CASE_KEYS.length) magneticCaseObjectError();
-  const out = {};
-  for (const key of MAGNETIC_CASE_KEYS) {
-    if (!Object.prototype.hasOwnProperty.call(mag, key))
-      magneticCaseObjectError();
-    const value = mag[key];
-    if (typeof value !== "number" || !Number.isFinite(value))
-      magneticCaseObjectError();
-    out[key] = value;
-  }
-  return out;
-}
 
 function parseWristRest(raw) {
   if (!Object.prototype.hasOwnProperty.call(raw, "wrist_rest")) return null;
@@ -563,7 +532,7 @@ function parseHighWallHeight(raw, coverH) {
   }
   const ignored = !raw.battery_section
     ? "without a battery section, which leaves no high walls"
-    : raw.magnetic_case !== null
+    : raw.magnetic_case
       ? "with magnetic_case; the walls use mcu_height"
       : null;
   if (h === null || ignored) {
@@ -685,7 +654,7 @@ function parseConfig(raw) {
     mcu_cut_offset_w: cut ? cut.offset_w : 0,
     mcu_cut_depth: cut ? cut.depth : MCU_CEILING_H,
     mcu_pocket: cut ? cut.pocket : null,
-    magnetic_case: parseMagneticCase(raw),
+    magnetic_case: !!raw.magnetic_case,
     high_wall_h: parseHighWallHeight(raw, Number(raw.mcu_height)),
     tilt_degrees: parseTiltDegrees(raw),
     wrist_rest: parseWristRest(raw),
@@ -956,13 +925,8 @@ function buildBottom(feat) {
         wall_fillet: WALL_FILLET,
         high_walls: highWalls(feat),
         power_walls: powerHousing(feat),
-        magnetic: !!feat.magnetic_case,
-        magnet_h_high: feat.magnetic_case
-          ? feat.magnetic_case.depth_high_wall
-          : 4.2,
-        magnet_h_low: feat.magnetic_case
-          ? feat.magnetic_case.depth_low_wall
-          : 4.2,
+        magnetic: feat.magnetic_case,
+        magnet_h: MAGNET_HOLE_H,
         tilt,
         tilt_xmin: range.xmin,
         tilt_xmax: range.xmax,
@@ -1096,7 +1060,7 @@ function buildCloser(feat) {
     "scripts/openscad/closer.scad",
     {
       thumb_cut_h: cut,
-      magnet_h_closer: feat.magnetic_case.depth_closer,
+      magnet_h: MAGNET_HOLE_H,
       high_walls: highWalls(feat),
       power_wall_rise: powerHousing(feat)
         ? mm(powerHousingDefines().power_wall_h - THUMB_KEEP_H)

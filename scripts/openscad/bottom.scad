@@ -20,12 +20,10 @@ high_walls = true;
 // wall beside the switch stays up to the housing's top (power_wall_h).
 power_walls = false;
 magnetic = false;
-magnet_h_high = 4.2;
-magnet_h_low = 4.2;
+magnet_h = 4.4;  // MAGNET_HOLE_H in case.js
 // The magnets in the high walls. Without high walls they sit in the low walls
 // instead, like the others.
 magnet_high_top = high_walls ? bottom_h : thumb_keep_h;
-magnet_high_depth = high_walls ? magnet_h_high : magnet_h_low;
 wall_fillet = 3;  // WALL_FILLET in case.js
 mcu_port_keep_h = 7.6;
 tilt = 0;
@@ -262,11 +260,11 @@ module part() {
         if (magnetic) {
             if (!tilt)
                 linear_extrude(1) o("feet");
-            translate([0, 0, magnet_high_top - magnet_high_depth])
-                linear_extrude(magnet_high_depth + 0.2)
+            translate([0, 0, magnet_high_top - magnet_h])
+                linear_extrude(magnet_h + 0.2)
                     o("magnet_hole_high");
-            translate([0, 0, thumb_keep_h - magnet_h_low])
-                linear_extrude(magnet_h_low + 0.2)
+            translate([0, 0, thumb_keep_h - magnet_h])
+                linear_extrude(magnet_h + 0.2)
                     o("magnet_hole_low");
             translate([0, 0, magnet_high_top]) magnet_mouths("magnet_hole_high");
             translate([0, 0, thumb_keep_h]) magnet_mouths("magnet_hole_low");
