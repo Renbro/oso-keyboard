@@ -8,6 +8,8 @@ modeldir = "models/cases/unsafe_combined";
 battery_section = true;
 power_switch = true;
 trrs = true;
+// The 5-way switch on this half.
+fiveway = true;
 utility_buttons = true;
 // Without a battery section the JST screw comes from the top instead.
 cover_names = battery_section ? ["n", "s", "jst"] : ["n", "s"];
@@ -212,6 +214,10 @@ module side_pockets() {
     translate([0, 0, 1]) linear_extrude(2) side_xy("socket_pockets");
     if (utility_buttons)
         translate([0, 0, 1.5]) linear_extrude(1.5) side_xy("diode_pockets_utility");
+    if (fiveway) {
+        translate([0, 0, 1]) linear_extrude(2) o("fiveway_pocket");
+        translate([0, 0, 1.5]) linear_extrude(1.5) o("diode_pockets_fiveway");
+    }
 }
 
 module part() {

@@ -2,7 +2,7 @@
   "battery_section": true,
   "power_switch": true,
   "trrs_diameter": null,
-  "fiveway": true,
+  "fiveway": ["left", "right"],
   "utility_buttons": true,
   "high_wall_height": null,
   "magnetic_case": true,

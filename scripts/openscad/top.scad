@@ -10,6 +10,9 @@ modeldir = "models/cases/unsafe_combined";
 battery_section = true;
 power_switch = true;
 trrs = true;
+// The 5-way switch on this half.
+fiveway = true;
+fiveway_pad_rebate_h = 1.2;  // in config.yaml
 mcu_port_stub_h = 3;
 mcu_port_top_h = plate_h + cover_h - mcu_port_stub_h;
 // Wall seam, from the desk. The bottom keeps its walls up to here.
@@ -87,6 +90,11 @@ module part() {
             if (power_housing) power_housing_solid();
         }
         if (power_housing) power_housing_cavity();
+        if (fiveway) {
+            translate([0, 0, -1]) linear_extrude(15) o("fiveway_hole");
+            translate([0, 0, -1])
+                linear_extrude(fiveway_pad_rebate_h + 1) o("fiveway_pad_rebates");
+        }
         for (n = plate_names) cone(n);
         // The part of each port opening above the seam.
         translate([0, 0, -top_base_z])

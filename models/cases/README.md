@@ -22,7 +22,7 @@ This is the `wireless` case's `config.json`:
   "battery_section": true,
   "power_switch": true,
   "trrs_diameter": null,
-  "fiveway": true,
+  "fiveway": ["left", "right"],
   "utility_buttons": true,
   "high_wall_height": 6,
   "magnetic_case": false,
@@ -67,8 +67,9 @@ the outside of the wall. 8 fits a normal plug. Larger values grow the opening
 by the same amount on every side, for plugs with a thicker body. The round
 hole around the jack itself stays the same. The minimum is 6.6.
 
-**`fiveway`** (`true` / `false`)
-The hole and pocket for the JS-5208 five-way switch.
+**`fiveway`** (list)
+The halves with a JS-5208 five-way switch, which get its hole and pocket:
+`["left", "right"]`, `["left"]`, `["right"]` or `[]`.
 
 **`utility_buttons`** (`true` / `false`)
 The holes and pin pockets for the four B3F buttons.

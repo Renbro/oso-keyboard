@@ -31,6 +31,8 @@ const REQUIRED = [
   "test",
 ];
 
+// The 5-way switch can be on one half only, so top.scad and bottom.scad cut
+// these per side instead.
 const FIVEWAY = new Set([
   "fiveway_pocket",
   "fiveway_hole",
@@ -296,7 +298,7 @@ const DEFAULTS = {
   battery_section: true,
   power_switch: true,
   trrs_diameter: 8,
-  fiveway: true,
+  fiveway: ["left", "right"],
   utility_buttons: true,
   mcu_height: 7.2,
   usb_cutout_height: 3,
@@ -635,6 +637,14 @@ function parseTest(raw) {
   };
 }
 
+function parseFiveway(raw) {
+  const sides = raw.fiveway;
+  if (!Array.isArray(sides) || !sides.every((s) => s === "left" || s === "right")) {
+    die('fiveway must be a list of sides: ["left", "right"], ["left"], ["right"] or []');
+  }
+  return sides;
+}
+
 function parseConfig(raw) {
   const cut = parseMcuCut(raw);
   const test = parseTest(raw);
@@ -645,7 +655,7 @@ function parseConfig(raw) {
     battery_section: !!raw.battery_section,
     power_switch: !!raw.power_switch,
     trrs_diameter: parseTrrsDiameter(raw),
-    fiveway: !!raw.fiveway,
+    fiveway: parseFiveway(raw),
     utility_buttons: !!raw.utility_buttons,
     cover_h: Number(raw.mcu_height),
     usb_cutout_height: parseUsbCutoutHeight(raw),
@@ -725,13 +735,13 @@ function highWalls(feat) {
 
 function filterOps(ops, feat) {
   const skip = new Set();
-  if (!feat.fiveway) FIVEWAY.forEach((n) => skip.add(n));
   if (!feat.utility_buttons) UTILITY.forEach((n) => skip.add(n));
   if (!feat.battery_section) BATTERY_SECTION.forEach((n) => skip.add(n));
   if (wiredJst(feat)) skip.add("m2_cover_jst_hole");
   if (feat.trrs_diameter === null) TRRS.forEach((n) => skip.add(n));
   if (feat.tilt_degrees) FEET.forEach((n) => skip.add(n));
   if (!feat.wrist_rest) WRIST.forEach((n) => skip.add(n));
+  FIVEWAY.forEach((n) => skip.add(n));
   MAGNETIC.forEach((n) => skip.add(n));
 
   const out = [];
@@ -888,6 +898,7 @@ function buildTop(feat) {
         battery_section: feat.battery_section,
         power_switch: feat.power_switch,
         trrs: feat.trrs_diameter !== null,
+        fiveway: feat.fiveway.includes(side),
         plate_h: feat.plate_h,
         cover_h: feat.cover_h,
         mcu_port_stub_h: MCU_PORT_STUB_H,
@@ -922,6 +933,7 @@ function buildBottom(feat) {
         battery_section: feat.battery_section,
         power_switch: feat.power_switch,
         trrs: feat.trrs_diameter !== null,
+        fiveway: feat.fiveway.includes(side),
         utility_buttons: feat.utility_buttons,
         bottom_h: h,
         wall_fillet: WALL_FILLET,
