@@ -9,9 +9,9 @@ units:
   # leaves room for a generous solder joint. 0.6 mm of plate stays on top.
   fiveway_pad_rebate_h: 1.2
   cover_h: 7.2
-  # The high walls and the battery section, measured like cover_h. case.js
-  # sets it from high_wall_height in the case config.
-  high_wall_h: cover_h
+  # The battery section, measured like cover_h. case.js sets it from
+  # battery_section_height in the case config.
+  battery_section_h: cover_h
   bottom_floor: 3
   pcb_pocket: 2
   pcb_h: 1.6
@@ -42,7 +42,7 @@ units:
   mcu_pocket_shift_x: mcu_cut_offset_w + (mcu_pocket_east - mcu_pocket_west) / 2
   mcu_pocket_shift_x_right: 0 - mcu_pocket_shift_x
   mcu_pocket_shift_y: mcu_cut_shift_y + (mcu_pocket_north - mcu_pocket_south) / 2
-  bottom_h: bottom_floor + pcb_pocket + plate_h + high_wall_h
+  bottom_h: bottom_floor + pcb_pocket + plate_h + battery_section_h
   cavity_h: pcb_pocket + plate_h + cover_h
   thumb_keep_h: bottom_floor + pcb_h + plate_h
   thumb_cut_h: bottom_h - thumb_keep_h
@@ -79,8 +79,8 @@ units:
   battery_jst_cut_z: bottom_floor + pcb_h
   battery_jst_cut_h: bottom_h - battery_jst_cut_z
   # The JST hood hangs from the battery cover down to the plate.
-  battery_jst_h: high_wall_h
-  battery_jst_z: battery_roof - high_wall_h
+  battery_jst_h: battery_section_h
+  battery_jst_z: battery_roof - battery_section_h
   jst_cover_h: 4
   magnet_r: 1.6
   # Wrist rest tube holes: a 4 mm magnet plus 0.4 mm for glue. The cut runs
@@ -521,79 +521,79 @@ points:
             height: 4
             name: m2_battery_ne
 
-    magnet_low_nw:
+    magnet_nw:
       anchor:
         ref: matrix_outer_num
         shift: [-14.87, 16.64]
       columns:
         c1:
           key:
-            name: magnet_low_nw
+            name: magnet_nw
 
-    magnet_low_west:
+    magnet_west:
       anchor:
         ref: matrix_outer_bottom
         shift: [-13.28, -12.04]
       columns:
         c1:
           key:
-            name: magnet_low_west
+            name: magnet_west
 
-    magnet_high_north:
+    magnet_north:
       anchor:
         ref: matrix_index_num
         shift: [-7.5, 14.15]
       columns:
         c1:
           key:
-            name: magnet_high_north
+            name: magnet_north
 
     # In the bend where the north wall slopes down to the MCU cover.
-    magnet_high_mcu:
+    magnet_mcu_north:
       anchor:
         ref: matrix_inner_num
         shift: [11.35, 13.15]
       columns:
         c1:
           key:
-            name: magnet_high_mcu
+            name: magnet_mcu_north
 
-    magnet_low_east:
+    magnet_east:
       anchor:
         ref: mcu_board
         shift: [12.65, -47.75]
       columns:
         c1:
           key:
-            name: magnet_low_east
+            name: magnet_east
 
     # Just south of the MCU cover, its boss 1 mm clear of the cover's block.
-    magnet_low_mcu:
+    magnet_mcu_south:
       anchor:
         ref: mcu_board
         shift: [12.65, -27.8]
       columns:
         c1:
           key:
-            name: magnet_low_mcu
+            name: magnet_mcu_south
 
-    magnet_low_t1:
+    magnet_t1:
       anchor:
         ref: thumb_t1
         shift: [-15.9, 1]
       columns:
         c1:
           key:
-            name: magnet_low_t1
+            name: magnet_t1
 
-    magnet_low_t5:
+    magnet_t5:
       anchor:
         ref: thumb_t5
         shift: [14.78, -11.78]
       columns:
         c1:
           key:
-            name: magnet_low_t5
+            name: magnet_t5
 
     wrist_w0:
       anchor:
@@ -1411,59 +1411,46 @@ outlines:
   # boss stays in the wall, at least 1.35 mm between the hole and the PCB
   # cavity, and bulges out of the outer face. Cutting at the inner face makes
   # sure no boss reaches into the case.
-  magnet_boss_high:
+  magnet_boss:
     - what: circle
-      where: /^magnet_high_/
+      where: /^magnet_/
       radius: magnet_outer_r
     - what: outline
       name: case_inner
       operation: subtract
 
-  magnet_boss_low:
+  magnet_hole:
     - what: circle
-      where: /^magnet_low_/
-      radius: magnet_outer_r
-    - what: outline
-      name: case_inner
-      operation: subtract
-
-  magnet_hole_high:
-    - what: circle
-      where: /^magnet_high_/
+      where: /^magnet_/
       radius: magnet_r
 
-  # The magnetic case closer ends in the last magnet's boss on each side,
-  # short of the battery section and the MCU cover. Each of these cuts the
-  # wall off across that magnet's centre, from there toward the block; the
-  # boss then rounds the end. Local +y runs along the wall toward the block.
+  # The full height of the magnetic case closer ends in the last magnet's boss
+  # on each side of the MCU cover, and south-west of the battery section. Each
+  # of these cuts the wall off across that magnet's centre, from there toward
+  # the block; the boss then rounds the end. Local +y runs along the wall
+  # toward the block.
   closer_end_battery:
     - what: rectangle
-      where: magnet_low_nw
+      where: magnet_nw
       size: [16, 12]
       adjust:
         shift: [0, 6]
 
   closer_end_mcu_south:
     - what: rectangle
-      where: magnet_low_mcu
+      where: magnet_mcu_south
       size: [16, 12]
       adjust:
         shift: [0, 6]
 
-  # Only without a battery section, when the closer also runs along the north
-  # wall. The magnet sits in a bend, so the cut is square to its bisector.
+  # The magnet sits in a bend, so the cut is square to its bisector.
   closer_end_mcu_north:
     - what: rectangle
-      where: magnet_high_mcu
+      where: magnet_mcu_north
       size: [16, 12]
       adjust:
         orient: -120
         shift: [0, 6]
-
-  magnet_hole_low:
-    - what: circle
-      where: /^magnet_low_/
-      radius: magnet_r
 
   # Case tubes rotate -90 around X, so +Y here is down. The rectangle
   # fills that lower half out to a flat face. The upper half stays round.
@@ -1613,59 +1600,6 @@ outlines:
       where: wrist_e2
       radius: magnet_r
 
-  thumb_mid_arc:
-    - what: polygon
-      points:
-        - ref: thumb_t1
-          shift: [8, -20]
-        - ref: thumb_t1
-          shift: [-22, -20]
-        - ref: matrix_outer_bottom
-          shift: [-20, -20]
-        - ref: battery_sw
-          shift: [-16, -8]
-        - ref: battery_sw
-          shift: [8, -8]
-        - ref: thumb_t1
-          shift: [8, 12]
-
-  thumb_south_arc:
-    - what: rectangle
-      where: /^thumb_/
-      size: [23, 18]
-      adjust:
-        shift: [0, -14]
-    - what: rectangle
-      where: thumb_t5
-      size: [16, 26]
-      adjust:
-        shift: [11, -9]
-    - what: rectangle
-      where: mcu_board
-      size: [44, 72]
-      adjust:
-        shift: [20, -68]
-    - what: rectangle
-      where: thumb_t1
-      size: [16, 16]
-      adjust:
-        shift: [-11, -14]
-    - what: outline
-      name: thumb_mid_arc
-      operation: add
-    # The west wall up to the battery section and the east wall up to the
-    # MCU cover. thumb_south_walls stops at both blocks.
-    - what: rectangle
-      where: battery_sw
-      size: [20, 20]
-      adjust:
-        shift: [-6, -4]
-    - what: rectangle
-      where: mcu_board
-      size: [18, 24]
-      adjust:
-        shift: [11.3, -22]
-
   mcu_cover_shape:
     - what: polygon
       points:
@@ -1796,12 +1730,11 @@ outlines:
       adjust:
         shift: [-35.5, 13]
 
-  # Without a battery section, so without high walls, and with a power switch,
-  # the wall beside the power switch stays up, level with the switch's
-  # housing on the plate. Local x is the lever, north. The span is the
-  # housing's 6.15 mm each side plus the 3 mm rounding (wall_fillet in
-  # bottom.scad), so the wall is full height across the housing and rounds
-  # down after it.
+  # Without a battery section and with a power switch, the wall beside the
+  # power switch stays up, level with the switch's housing on the plate. Local
+  # x is the lever, north. The span is the housing's 6.15 mm each side plus
+  # the 3 mm rounding (wall_fillet in bottom.scad), so the wall is full height
+  # across the housing and rounds down after it.
   power_wall_keep:
     - what: rectangle
       where: power_switch
@@ -1901,24 +1834,6 @@ outlines:
       name: m2_battery_pillar_outer
       operation: add
 
-  # With a battery section, the walls that stay low, up to the plate. Only the
-  # north walls between the battery section and the MCU cover rise higher.
-  thumb_south_walls:
-    - what: outline
-      name: case_outer
-    - what: outline
-      name: case_inner
-      operation: subtract
-    - what: outline
-      name: thumb_south_arc
-      operation: intersect
-    - what: outline
-      name: battery_block
-      operation: subtract
-    - what: outline
-      name: mcu_cover_block
-      operation: subtract
-
   jst_cover_lid:
     - what: outline
       name: jst_cover_block
@@ -1936,6 +1851,17 @@ outlines:
   battery_walls:
     - what: outline
       name: battery_block
+    - what: outline
+      name: battery_shape
+      operation: subtract
+
+  # The battery section's walls without the screw pillars. The magnetic case
+  # closer runs along them.
+  battery_ring:
+    - what: outline
+      name: battery_shape
+      expand: 2.5
+      fillet: 2
     - what: outline
       name: battery_shape
       operation: subtract
@@ -2089,11 +2015,7 @@ cases:
       shift: [0, 0, battery_floor]
       operation: subtract
     - what: outline
-      name: magnet_boss_high
-      extrude: bottom_h
-      operation: add
-    - what: outline
-      name: magnet_boss_low
+      name: magnet_boss
       extrude: thumb_keep_h
       operation: add
     - what: outline
@@ -2115,12 +2037,7 @@ cases:
       extrude: bottom_h
       operation: subtract
     - what: outline
-      name: magnet_hole_high
-      extrude: magnet_cut_h
-      shift: [0, 0, bottom_h - magnet_h]
-      operation: subtract
-    - what: outline
-      name: magnet_hole_low
+      name: magnet_hole
       extrude: magnet_cut_h
       shift: [0, 0, thumb_keep_h - magnet_h]
       operation: subtract

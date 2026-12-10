@@ -48,14 +48,14 @@ Not a sleek beauty, but a functional beast.
 
 ### Magnetic case
 
-- 3×4 mm N52 magnet disks: 28× with the battery section, 32× without
+- 32× 3×4 mm N52 magnet disks
 
 ## 3D printing
 
 - Case STLs in `models/cases/`
 - 2× any JS-5208 cap from `models/knob/`
 - Optional: wrist rests from `models/wrist_rest/`
-- Optional: magnetic case closer, `magnetic_case_closer.stl` in `models/cases/wireless_magnetic_case/` or `models/cases/wired_magnetic_case/` (the same part)
+- Optional: magnetic case closer, `magnetic_case_closer.stl` in `models/cases/wireless_magnetic_case/` or `models/cases/wired_magnetic_case/` (the wireless one also runs over the battery section)
 
 The case is generated from `config.yaml`, so you can change it and make your own. Each folder in `models/cases/` is one case, set up by its `config.json`. [Case settings](models/cases/README.md) explains every setting.
 

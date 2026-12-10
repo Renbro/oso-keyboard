@@ -4,7 +4,7 @@
   "trrs_diameter": null,
   "fiveway": ["left", "right"],
   "utility_buttons": true,
-  "high_wall_height": null,
+  "battery_section_height": null,
   "magnetic_case": false,
   "tilt_degrees": 0,
   "wrist_rest": null,

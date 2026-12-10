@@ -23,7 +23,7 @@ const REQUIRED = [
   "mcu_height",
   "usb_cutout_height",
   "mcu_cut",
-  "high_wall_height",
+  "battery_section_height",
   "magnetic_case",
   "tilt_degrees",
   "wrist_rest",
@@ -62,12 +62,7 @@ const BATTERY_SECTION = new Set([
 ]);
 const FEET = new Set(["feet"]);
 const TRRS = new Set(["trrs_port_cut"]);
-const MAGNETIC = new Set([
-  "magnet_boss_high",
-  "magnet_boss_low",
-  "magnet_hole_high",
-  "magnet_hole_low",
-]);
+const MAGNETIC = new Set(["magnet_boss", "magnet_hole"]);
 const WRIST = new Set([
   "wrist_boss_w0",
   "wrist_boss_w1",
@@ -308,7 +303,7 @@ const DEFAULTS = {
     depth: MCU_CEILING_H,
     pocket: null,
   },
-  high_wall_height: null,
+  battery_section_height: null,
   magnetic_case: true,
   tilt_degrees: 0,
   wrist_rest: null,
@@ -395,6 +390,9 @@ function testObjectError() {
 // Depth of every magnet hole of the magnetic case: 4 mm magnets plus 0.4 mm
 // for glue.
 const MAGNET_HOLE_H = 4.4;
+// The least the magnetic case closer is thick over the battery section, in
+// each half (see parseBatterySectionHeight).
+const CLOSER_BATTERY_MIN = 2;
 
 // Bare tubes for this far from the north face, then the honeycomb.
 const WRIST_BRACE_GAP = 6;
@@ -483,40 +481,68 @@ function parseMcuCut(raw) {
   };
 }
 
-// The high walls are the north walls between the battery section and the MCU
-// cover, which rise above the switch plate. high_wall_height sets how far,
-// measured like mcu_height, and the battery section follows them. null, or the
-// same value as mcu_height, keeps them level with the MCU cover. The MCU cover
-// keeps mcu_height and steps straight down to lower walls.
+// The battery section's height, measured like mcu_height. null, or the same
+// value as mcu_height, puts its top level with the MCU cover's. It can't stand
+// higher. Every other wall stops at the top of the switch plate.
 //
-// It has no effect without a battery section, which has no high walls (see
-// highWalls), or with a magnetic case, whose walls stay at mcu_height.
+// The battery cover's hood over the JST socket hangs from the cover down to
+// the plate, so the battery section has to stand higher than the cover is
+// thick to leave room inside the hood. With a power switch, whose opening is
+// in the hood's north wall, as much wall stays over the opening as beside the
+// switch's housing without a battery section (POWER_HOUSING.above_port).
 //
-// At its lowest, the high walls still reach the MCU cover's walls, and with a
-// power switch, whose opening is in the north wall, they keep as much wall
-// over it as beside the switch's housing without a battery section
-// (POWER_HOUSING.above_port). At its highest, the walls are level with the
-// MCU cover.
-function highWallMin(raw) {
-  const limits = [
-    [
-      mm(pcbTopZ() + MCU_PORT_STUB_H - bottomH(0)),
-      "the high walls are lower than the bottom of the MCU cover's walls",
-    ],
-  ];
-  if (raw.power_switch) {
-    limits.push([
-      mm(powerPortTop() + POWER_HOUSING.above_port - bottomH(0)),
-      `less than ${POWER_HOUSING.above_port} mm of wall stays over the power switch opening`,
-    ]);
+// With a magnetic case, the closer runs over the battery section, mcu_height
+// minus battery_section_height thick in each half. Less than
+// CLOSER_BATTERY_MIN only warns and uses mcu_height, so the closer leaves the
+// battery section out.
+function parseBatterySectionHeight(raw, coverH) {
+  const h = raw.battery_section_height;
+  if (h !== null && (typeof h !== "number" || !Number.isFinite(h))) {
+    die("battery_section_height must be null or a number of mm, measured like mcu_height");
   }
-  return limits.reduce((a, b) => (b[0] > a[0] ? b : a));
+  if (!raw.battery_section) {
+    if (h !== null) console.log("battery_section_height is ignored without a battery section");
+    return coverH;
+  }
+  if (h === null) return coverH;
+  if (h > coverH) {
+    die(
+      `battery_section_height can't be more than mcu_height (${coverH}): the battery section would stand above the MCU cover`
+    );
+  }
+  const roof = loadErgogen().units.battery_roof;
+  if (h <= roof) {
+    die(
+      `battery_section_height must be more than ${roof}, the battery cover's thickness, or its hood over the JST socket has no room inside`
+    );
+  }
+  if (raw.power_switch) {
+    const lo = mm(powerPortTop() + POWER_HOUSING.above_port - bottomH(0));
+    if (h < lo) {
+      die(
+        `battery_section_height must be at least ${lo} with a power switch, so ${POWER_HOUSING.above_port} mm of wall stays over its opening`
+      );
+    }
+  }
+  const step = mm(coverH - h);
+  if (raw.magnetic_case && step > 0 && step < CLOSER_BATTERY_MIN) {
+    console.warn(
+      `Warning: battery_section_height ${h} is less than ${CLOSER_BATTERY_MIN} mm below mcu_height (${coverH}), so the magnetic case closer would be only ${mm(2 * step)} mm thick over the battery section. Using mcu_height instead, so the closer leaves the battery section out.`
+    );
+    return coverH;
+  }
+  if (h < batteryJstMin()) {
+    console.warn(
+      `Warning: battery_section_height ${h} is below ${batteryJstMin()}, so the battery cover's hood no longer clears the ${JST_PLUG.part} with its plug in (${JST_PLUG.mated_h} mm above the PCB) plus ${JST_PLUG.clearance} mm. Only use this with the battery soldered straight to the PCB. The battery's space is ${batteryPocketH(h)} mm tall.`
+    );
+  }
+  return h;
 }
 
-// With a battery section, the battery cover's hood clears the JST plug
-// (JST_PLUG) down to this height. Lower only warns: a battery soldered
-// straight to the PCB has no plug.
-function highWallJstMin() {
+// The battery cover's hood clears the JST plug (JST_PLUG) down to this
+// battery_section_height. Lower only warns: a battery soldered straight to the
+// PCB has no plug.
+function batteryJstMin() {
   // The hood's ceiling is the underside of the battery cover.
   const ceiling = pcbTopZ() + JST_PLUG.mated_h + JST_PLUG.clearance;
   return mm(ceiling + loadErgogen().units.battery_roof - bottomH(0));
@@ -524,37 +550,9 @@ function highWallJstMin() {
 
 // Height of the battery's space, from the battery section's floor to the
 // underside of its cover.
-function batteryPocketH(wallH) {
+function batteryPocketH(sectionH) {
   const u = loadErgogen().units;
-  return mm(bottomH(wallH) - u.battery_roof - u.battery_floor);
-}
-
-function parseHighWallHeight(raw, coverH) {
-  const h = raw.high_wall_height;
-  if (h !== null && (typeof h !== "number" || !Number.isFinite(h))) {
-    die("high_wall_height must be null or a number of mm, measured like mcu_height");
-  }
-  const ignored = !raw.battery_section
-    ? "without a battery section, which leaves no high walls"
-    : raw.magnetic_case
-      ? "with magnetic_case; the walls use mcu_height"
-      : null;
-  if (h === null || ignored) {
-    if (h !== null) console.log(`high_wall_height is ignored ${ignored}`);
-    return coverH;
-  }
-  const [lo, why] = highWallMin(raw);
-  if (h < lo || h > coverH) {
-    die(
-      `high_wall_height must be between ${lo} and mcu_height (${coverH}). Lower, ${why}. Higher, the walls stand above the MCU cover`
-    );
-  }
-  if (h < highWallJstMin()) {
-    console.warn(
-      `Warning: high_wall_height ${h} is below ${highWallJstMin()}, so the battery cover's hood no longer clears the ${JST_PLUG.part} with its plug in (${JST_PLUG.mated_h} mm above the PCB) plus ${JST_PLUG.clearance} mm. Only use this with the battery soldered straight to the PCB. The battery's space is ${batteryPocketH(h)} mm tall.`
-    );
-  }
-  return h;
+  return mm(bottomH(sectionH) - u.battery_roof - u.battery_floor);
 }
 
 // Centre of the USB cutout, in mm above the PCB top. The MCU-face-down
@@ -667,7 +665,7 @@ function parseConfig(raw) {
     mcu_cut_depth: cut ? cut.depth : MCU_CEILING_H,
     mcu_pocket: cut ? cut.pocket : null,
     magnetic_case: !!raw.magnetic_case,
-    high_wall_h: parseHighWallHeight(raw, Number(raw.mcu_height)),
+    battery_section_h: parseBatterySectionHeight(raw, Number(raw.mcu_height)),
     tilt_degrees: parseTiltDegrees(raw),
     wrist_rest: parseWristRest(raw),
     sides: raw.sides,
@@ -725,14 +723,6 @@ function powerHousing(feat) {
   return !feat.battery_section && feat.power_switch;
 }
 
-// The high walls are only there to close the gap between the battery section
-// and the MCU cover. Without a battery section, every wall stops at the top of
-// the switch plate, except at the MCU cover and, with a power switch, beside
-// its housing.
-function highWalls(feat) {
-  return feat.battery_section;
-}
-
 function filterOps(ops, feat) {
   const skip = new Set();
   if (!feat.utility_buttons) UTILITY.forEach((n) => skip.add(n));
@@ -771,7 +761,7 @@ function writeGenerated(data) {
 
 function applyUnits(data, feat) {
   data.units.cover_h = feat.cover_h;
-  data.units.high_wall_h = feat.high_wall_h;
+  data.units.battery_section_h = feat.battery_section_h;
   data.units.plate_h = feat.plate_h;
   data.units.switch_rebate_h = feat.switch_rebate_h;
   if (feat.mcu_cut) {
@@ -844,17 +834,19 @@ function scad(file, defines, dest, optional = false) {
   return run(`${SCAD} --backend=Manifold ${flags} -o "${dest}" "${file}"`, optional);
 }
 
-// Top of the bottom case's high walls, for a wall height measured like
-// mcu_height.
-function bottomH(wallH) {
-  return 3 + 2 + 1.8 + wallH;
+// Height above the underside of the bottom case for a height measured like
+// mcu_height: the top of the MCU cover, or of the battery section.
+function bottomH(h) {
+  return 3 + 2 + 1.8 + h;
 }
 
+// Top of the low walls, the ones the magnetic case closer sits on.
 const THUMB_KEEP_H = 3 + 1.6 + 1.8;
-// Without a battery section, the magnetic case closer runs over the wall
-// beside the power switch's housing, which stands higher than the other low
-// walls. It gets a cutout of that wall's shape, grown by this much.
-const CLOSER_POWER_CLEAR = 0.2;
+// The magnetic case closer stays this far clear of what stands higher than the
+// low walls it sits on. With a battery section, that is the battery section.
+// Without one, it is the wall beside the power switch's housing, and the
+// closer gets a cutout of that wall's shape, grown by this much.
+const CLOSER_CLEAR = 0.2;
 // Radius of the rounded steps at the ends of the power switch walls.
 const WALL_FILLET = 3;
 
@@ -921,7 +913,7 @@ function buildBottom(feat) {
     `output/cases/bottom_${feat.name}.jscad`,
     path.join(dir, "bottom_left_raw.stl")
   );
-  const h = bottomH(feat.high_wall_h);
+  const h = bottomH(feat.battery_section_h);
   const tilt = feat.tilt_degrees;
   const range = tilt ? dxfXRange("case_outer") : { xmin: 0, xmax: 0 };
   for (const side of feat.sides) {
@@ -937,7 +929,6 @@ function buildBottom(feat) {
         utility_buttons: feat.utility_buttons,
         bottom_h: h,
         wall_fillet: WALL_FILLET,
-        high_walls: highWalls(feat),
         power_walls: powerHousing(feat),
         magnetic: feat.magnetic_case,
         magnet_h: MAGNET_HOLE_H,
@@ -1067,19 +1058,24 @@ function buildCloser(feat) {
   if (!feat.magnetic_case) return;
   const dir = feat.dir;
   fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
-  const cut =
-    Math.round((bottomH(feat.high_wall_h) - THUMB_KEEP_H) * 1000) / 1000;
+  // Each half of the closer runs from the low walls up to the top of the MCU
+  // cover, where the two halves of the case meet. Over the battery section it
+  // starts at the section's top instead.
+  const cut = mm(bottomH(feat.cover_h) - THUMB_KEEP_H);
+  const batteryRise = mm(bottomH(feat.battery_section_h) - THUMB_KEEP_H);
   const dest = path.join(dir, "magnetic_case_closer.stl");
   const ok = scad(
     "scripts/openscad/closer.scad",
     {
       thumb_cut_h: cut,
       magnet_h: MAGNET_HOLE_H,
-      high_walls: highWalls(feat),
+      battery_section: feat.battery_section,
+      battery_rise: batteryRise,
+      battery_cut_h: feat.battery_section ? mm(cut - batteryRise) : 0,
       power_wall_rise: powerHousing(feat)
         ? mm(powerHousingDefines().power_wall_h - THUMB_KEEP_H)
         : 0,
-      power_clear: CLOSER_POWER_CLEAR,
+      clear: CLOSER_CLEAR,
       wall_fillet: WALL_FILLET,
       ...scadCrop(feat),
     },
