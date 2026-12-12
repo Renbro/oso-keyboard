@@ -51,7 +51,9 @@ The PCB also has a JST footprint on the back and four screw holes that nothing
 uses yet. See [Designer notes](README.md#designer-notes).
 
 Socketing the microcontroller is standard too, and so is soldering the
-display's header pins.
+display's header pins. Like in the video, the microcontroller goes upside
+down, with its chip facing the PCB. If it has two extra holes at the USB end,
+like the nice!nano, leave them empty. They're not used.
 
 ## Firmware
 
