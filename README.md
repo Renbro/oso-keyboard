@@ -50,6 +50,10 @@ Not a sleek beauty, but a functional beast.
 
 - 32× 3×4 mm N52 magnet disks
 
+## Build guide
+
+The [build guide](BUILD_GUIDE.md) covers soldering the PCB, flashing, and putting the case together.
+
 ## 3D printing
 
 - Case STLs in `models/cases/`

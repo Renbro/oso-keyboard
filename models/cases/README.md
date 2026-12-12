@@ -174,3 +174,21 @@ Which halves to build: `["left", "right"]`, `["left"]` or `["right"]`.
   box around the MCU, with z from -2 to 20 to keep the full height.
 - `switch_testing_top_plate`: `true` builds only a thicker top plate for
   trying out the key layout. See [switch_test_top](switch_test_top/README.md).
+
+## Checking the fit in Bambu Studio
+
+Before printing, you can put a half's parts together in Bambu Studio to see
+how they fit:
+
+1. Drag all of the half's STLs into Bambu Studio at once. It asks whether to
+   load these files as a single object with multiple parts. Say yes.
+2. In the Objects list on the left, select a part and move it with the Move
+   tool. Only move it up or down: every part is already in the right place
+   along X and Y.
+3. Raise the top 4.6 mm, until it is flush with the bottom's low walls, the
+   ones that stop at the switch plate. The gap left under it is the room for
+   the PCB.
+
+The battery cover goes on top of the battery section's walls, the highest
+point of the bottom, and the magnetic case closer on top of the low walls.
+This doesn't work with `tilt_degrees`, which tilts the bottom.
