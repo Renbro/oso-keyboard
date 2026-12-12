@@ -1789,25 +1789,18 @@ outlines:
       radius: 3.0
       operation: subtract
 
+  # The switch plate's opening under the JST hood: the hood's inside, so it
+  # follows the hood's walls and the boss around the screw, and the hood's
+  # openings to the north and west.
   jst_plate_opening:
     - what: outline
-      name: jst_cover_shape
+      name: jst_cover_cavity
     - what: outline
       name: jst_north_open
       operation: add
     - what: outline
       name: jst_west_open
       operation: add
-    - what: circle
-      where: m2_cover_jst
-      radius: 2.6
-      operation: subtract
-    - what: rectangle
-      where: m2_cover_jst
-      size: [10, 7]
-      adjust:
-        shift: [5, -0.9]
-      operation: subtract
 
   battery_shape:
     - what: polygon
