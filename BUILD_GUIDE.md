@@ -135,19 +135,37 @@ the screen sits flush with the case.
 
 ### Magnets
 
-For the magnetic case and the wrist rests. Glue each magnet in together with
-its partner, so every pair is the right way round:
+For the magnetic case and the wrist rests. They're the trickiest part of the
+build. Each hole has a small cone at its mouth to help the magnet in, but I
+couldn't overdo it. With more room, a magnet doesn't sit tight anymore,
+doesn't line up straight, or goes in too deep. So the holes are tight and only
+just deep enough. A hole can end up too damaged to be happy with, however much
+you clean it. Or a printing error stops a magnet 95% of the way in, and then
+you can't get it out anymore without breaking the part. That's why I'd only go
+for them with a 3D printer of your own and plenty of spare magnets.
+
+What helps:
+
+- Print the wrist rest magnet holes with supports. See
+  [Supports](models/README.md#supports).
+- Start with a friction fit, and only get the glue out if a magnet comes out.
+
+Press each magnet in together with its partner, so every pair is the right
+way round:
 
 1. Stick two magnets together.
-2. Put a small dip of glue in a hole, and press one end of the pair in. The
-   magnetic case's holes are 4.4 mm deep for the 4 mm magnets, so there's
-   only 0.4 mm of room for glue.
-3. Leave the other magnet sticking out. Put a little glue on it, and press
-   the matching hole of the other part onto it.
+2. Press one end of the pair into a hole.
+3. Press the matching hole of the other part onto the magnet sticking out.
 
-Let the glue set, then pull the parts apart. Each magnet stays in its own
-hole. Only the two magnets of a pair have to match. Which way round each pair
-goes doesn't matter.
+Then pull the parts apart. Each magnet stays in its own hole. Only the two
+magnets of a pair have to match. Which way round each pair goes doesn't
+matter.
+
+If a magnet does come out, glue it back in. Put a small dip of glue in its
+hole, stick the magnet onto its partner in the other part, and press the two
+parts together. The holes are 4.4 mm deep for the 4 mm magnets, so there's
+only 0.4 mm of room for glue. Let the glue set before you pull the parts
+apart.
 
 ## Known imperfections
 

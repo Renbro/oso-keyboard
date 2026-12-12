@@ -78,9 +78,14 @@ These are averages added by the connection, from ZMK's docs on [split keyboards]
 - 4× M2 × 8 mm countersunk screws
 - 26× 8mm rubber feet (3M SJ-5076 recommended)
 
-### Magnetic case
+### Magnets
 
-- 32× 3×4 mm N52 magnet disks
+For the magnetic case and the wrist rests, both optional:
+
+- 32× 3×4 mm N52 magnet disks for the magnetic case
+- 24× 3×4 mm N52 magnet disks for the wrist rests
+
+A heads-up: most of the build is pretty easy and hard to get wrong, but the magnets are the trickiest part by far, even though the magnetic wrist rests are one of my favorite features. I'd only recommend them if you have a 3D printer of your own, to reprint a part that doesn't pan out, and get plenty of spare magnets. The [build guide](BUILD_GUIDE.md#magnets) has why, and how to handle them.
 
 ## Build guide
 

@@ -10,6 +10,12 @@ Everything to 3D print for the Oso.
 
 To see how a case's parts fit before printing them, see [Checking the fit in Bambu Studio](cases/README.md#checking-the-fit-in-bambu-studio).
 
+## Supports
+
+- **Top:** only the MCU cover needs supports. The rest, like the clips for the Choc switches, prints fine without.
+- **Bottom:** nothing needs supports. The pockets for the rubber feet print fine without.
+- **Wrist rest magnet holes,** in the bottom's tubes and in the anchor: the one other place I'd add supports. The holes are tight, so any imperfection makes it really hard to get the magnets in. Before you go for the magnets at all, see the heads-up under [Magnets](../README.md#magnets).
+
 ## Generating the cases
 
 The cases are generated entirely by Ergogen and the scripts in `scripts/`, with no manual post-processing. They're pre-built in `cases/`, and with the same tool versions you get the same cases yourself. Everything starts from `config.yaml` in the repo's root, so you can change it and make your own. Each folder in `cases/` is one case, set up by its `config.json`. [Case settings](cases/README.md) explains every setting.
