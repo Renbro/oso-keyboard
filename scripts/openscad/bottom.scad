@@ -22,7 +22,6 @@ thumb_keep_h = 6.4;
 power_walls = false;
 magnetic = false;
 magnet_h = 4.4;  // MAGNET_HOLE_H in case.js
-wall_fillet = 3;  // WALL_FILLET in case.js
 mcu_port_keep_h = 7.6;
 tilt = 0;
 tilt_xmin = 0;
@@ -87,52 +86,15 @@ module mcu_cone(name) {
     }
 }
 
-module taller_xy(cutname) {
+// What stands above the low walls beside the power switch's housing, outside
+// the housing's shape (power_hood_profile): power_wall_keep is a little longer
+// at each end.
+module power_wall_trim() {
     difference() {
-        o("case_outer");
-        o("case_inner");
-        o(cutname);
-    }
-}
-
-module fillet_xy(cutname, clipname) {
-    intersection() {
-        offset(delta = wall_fillet + 0.2) o(cutname);
-        offset(delta = 0.5) taller_xy(cutname);
-        o(clipname);
-    }
-}
-
-module fillet_rabbet(cutname, clipname, z_top) {
-    translate([0, 0, z_top - wall_fillet])
-        linear_extrude(wall_fillet + 0.1)
-            fillet_xy(cutname, clipname);
-}
-
-module fillet_keep(cutname, clipname, z_top) {
-    r = wall_fillet;
-    intersection() {
-        translate([0, 0, z_top - r])
-            minkowski() {
-                linear_extrude(0.02)
-                    intersection() {
-                        difference() {
-                            offset(delta = r + 0.03) o(cutname);
-                            offset(delta = r - 0.03) o(cutname);
-                        }
-                        offset(delta = 0.5) taller_xy(cutname);
-                        o(clipname);
-                    }
-                sphere(r = r, $fn = 64);
-            }
-        fillet_rabbet(cutname, clipname, z_top);
-    }
-}
-
-module fillet_cut(cutname, clipname, z_top) {
-    difference() {
-        fillet_rabbet(cutname, clipname, z_top);
-        fillet_keep(cutname, clipname, z_top);
+        translate([0, 0, thumb_keep_h])
+            linear_extrude(bottom_h - thumb_keep_h + 0.05)
+                o("power_wall_keep");
+        power_hood(-1, 11);
     }
 }
 
@@ -234,8 +196,7 @@ module part() {
                     translate([0, 0, power_wall_h])
                         linear_extrude(bottom_h - power_wall_h + 0.05)
                             offset(delta = 1) o("case_outer");
-                    // Rounded steps down at both ends.
-                    fillet_cut("power_wall_cut", "power_wall_keep", power_wall_h);
+                    power_wall_trim();
                 }
                 for (n = cover_names) mcu_cone(n);
                 translate([0, 0, mcu_port_keep_h])

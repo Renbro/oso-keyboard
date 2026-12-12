@@ -57,8 +57,16 @@ plate, except around the MCU cover. Without a battery section, the JST
 socket's screw goes down through the switch plate instead.
 
 **`power_switch`** (`true` / `false`)
-An opening in the north wall to reach the power switch. Without a battery
-section, the plate also gets a small housing over the switch.
+An opening in the north wall to reach the power switch: 19.8 mm wide on the
+outside, narrowing to 10.8 by 7.1 mm at the switch. On the outside it runs
+from 0.6 mm above the bottom of the case to 0.6 mm under the top of the
+battery section's wall, where the battery cover sits, so a lower
+`battery_section_height` brings its top down. Without a battery section it is
+as tall as with a 6 mm one, and the plate gets a small housing over the
+switch. It and the raised wall beside it follow the opening 1 mm out, over
+its top and around its corners, with straight sides. Toward the south, both
+of the housing's sides slant in, so it stays clear of the middle column's top
+key.
 
 **`trrs_diameter`** (`null` or a number)
 `null` means no TRRS jack. Otherwise it is the width of the jack's opening on

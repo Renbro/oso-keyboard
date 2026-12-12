@@ -111,45 +111,96 @@ const RESET_CONE_STOP = 0.5;
 // case. Only the lever of the Alps SSSS811101 reaches into the wall: 1.3 mm
 // wide, sliding 1.5 mm, so it sweeps 2.8 mm. It is 1.1 mm thick, from 0.1 to
 // 1.2 mm above the PCB. At the inside face the opening clears that by `side`
-// on each side and `vertical` above and below. Toward the outside every edge
-// moves out by the tapers, so a finger reaches the lever through the 3.6 mm
-// wall. Like the reset opening, the last RESET_CONE_STOP before the inside
-// face is straight.
+// on each side and `vertical` above and below, 10.8 by 7.1 mm. Toward the
+// outside both sides move out by the side taper and the bottom by the bottom
+// taper, so a finger reaches the lever through the 3.6 mm wall. The top goes
+// as high as the battery section allows (powerHeights). Like the reset
+// opening, the last RESET_CONE_STOP before the inside face is straight. With
+// a low battery section the inside's top comes down too, to `min_top` over
+// the lever at the least.
+//
+// With a battery section, the JST hood's north-east corner is 9.5 mm east of
+// the switch (jst_cover_shape in config.yaml), and the outside of the opening
+// clips just the tip of its rounded corner, so it stays in the battery
+// section's wall.
 const POWER_LEVER = { sweep: 2.8, bottom: 0.1, top: 1.2 };
-const POWER_CLEAR = { side: 2, vertical: 1 };
-const POWER_TAPER = { side: 2.5, vertical: 2.1 };
+const POWER_CLEAR = { side: 4, vertical: 3, min_top: 1 };
+const POWER_TAPER = { side: 4.5, bottom: 1.1 };
+// Without a battery section, the opening is as tall as with a battery section
+// this high, the wireless cases'.
+const POWER_PLAIN_SECTION_H = 6;
 // The housing over the switch on the plate, when there is no battery section.
 // From the footprint: the tab pads reach 4.15 mm each side of the switch
 // point, the terminal pads 2.485 mm behind it, and the body is 1.4 mm tall.
-// The cavity clears those by `clear`, its walls are `wall` thick, and its top
-// sits `above_port` over the outside of the power port. The wall beside it
-// matches that height.
+// The cavity clears those by `clear`, and its back wall is `wall` thick.
+// Seen along the lever, the housing and the wall beside it in the bottom have
+// one shape: the outside of the opening grown by `around_port`, over its top
+// and rounded corners, with the sides straight down (power_hood_profile in
+// ports.scad). From the switch's middle to its back, both of the housing's
+// sides come in by `slant`, so the south end reaches at most `left_max` east
+// of the switch, 1.1 mm short of the middle column's top key.
 const POWER_HOUSING = {
   half_len: 4.15,
   back: 2.485,
   body_h: 1.4,
   clear: 0.5,
   wall: 1.5,
-  above_port: 0.5,
+  around_port: 1,
+  slant: 2,
+  left_max: 9.15,
 };
 
-// Top of the power switch opening on the outside of the wall, above the
-// underside of the bottom case.
-function powerPortTop() {
-  return pcbTopZ() + POWER_LEVER.top + POWER_CLEAR.vertical + POWER_TAPER.vertical;
+// Heights of the power switch opening above the underside of the bottom case,
+// on the inside face and the outside. The outside reaches up to as far under
+// the top of the bottom case's wall around the battery section, where the
+// battery cover sits, as the bottom of the outside is over the underside;
+// without a battery section, as with POWER_PLAIN_SECTION_H. Is that lower than
+// the inside's top, the inside's top comes down with it.
+function powerHeights(feat) {
+  const z0 = pcbTopZ() + POWER_LEVER.bottom - POWER_CLEAR.vertical;
+  const outZ0 = z0 - POWER_TAPER.bottom;
+  const sectionH = feat.battery_section ? feat.battery_section_h : POWER_PLAIN_SECTION_H;
+  const outZ1 = batteryWallTop(sectionH) - outZ0;
+  const z1 = Math.min(pcbTopZ() + POWER_LEVER.top + POWER_CLEAR.vertical, outZ1);
+  return {
+    power_z0: mm(z0),
+    power_z1: mm(z1),
+    power_out_z0: mm(outZ0),
+    power_out_z1: mm(outZ1),
+  };
+}
+
+// Half the width of the power switch opening on the inside face.
+function powerInnerHalfW() {
+  return POWER_LEVER.sweep / 2 + POWER_CLEAR.side;
+}
+
+// How far each side of the switch the housing on the plate and the wall
+// beside it in the bottom reach, without a battery section: the outside of
+// the opening plus POWER_HOUSING.around_port.
+function powerHoodSide() {
+  const h = POWER_HOUSING;
+  const side = mm(powerInnerHalfW() + POWER_TAPER.side + h.around_port);
+  if (side - h.slant > h.left_max) {
+    die("The south end of the power switch's housing reaches past POWER_HOUSING.left_max, into the middle column's top key");
+  }
+  if (side - h.slant < h.half_len + h.clear + h.wall) {
+    die("The power switch's housing is narrower than its cavity and walls");
+  }
+  return side;
 }
 
 function powerHousingDefines() {
   const h = POWER_HOUSING;
   const pcbTop = pcbTopZ();
-  const portTop = powerPortTop();
+  const portTop = powerHeights({ battery_section: false }).power_out_z1;
   return {
     power_cavity_half_w: mm(h.half_len + h.clear),
     power_cavity_back: mm(h.back + h.clear),
     power_cavity_top: mm(pcbTop + h.body_h + h.clear),
-    power_housing_half_w: mm(h.half_len + h.clear + h.wall),
     power_housing_back: mm(h.back + h.clear + h.wall),
-    power_wall_h: mm(portTop + h.above_port),
+    power_housing_slant: h.slant,
+    power_wall_h: mm(portTop + h.around_port),
   };
 }
 
@@ -235,14 +286,12 @@ function resetDefines() {
       power_x: mm(s.x),
       power_y: mm(s.y),
       power_rot: mm(s.r - 90),
-      power_half_w: mm(POWER_LEVER.sweep / 2 + POWER_CLEAR.side),
-      power_z0: mm(pcbTopZ() + POWER_LEVER.bottom - POWER_CLEAR.vertical),
-      power_z1: mm(pcbTopZ() + POWER_LEVER.top + POWER_CLEAR.vertical),
+      power_half_w: mm(powerInnerHalfW()),
+      power_taper_side: POWER_TAPER.side,
       power_face_in: POWER_WALL.inside,
       power_face_out: POWER_WALL.outside,
-      power_taper_side: POWER_TAPER.side,
-      power_taper_vertical: POWER_TAPER.vertical,
       ...powerHousingDefines(),
+      power_hood_wall: POWER_HOUSING.around_port,
     });
     const t = points.trrs;
     if (!t) die("trrs point is missing");
@@ -268,7 +317,12 @@ function portDefines(feat) {
     out[`${name}_center_z`] = mm(pcbTop + port.above);
     out[`${name}_cut_h`] = mm(port.cut_h);
   }
-  return { ...out, ...resetDefines(), ...trrsDefines(feat) };
+  return {
+    ...out,
+    ...resetDefines(),
+    ...powerHeights(feat),
+    ...trrsDefines(feat),
+  };
 }
 
 // Height and width of the TRRS opening (TRRS_OPENING). Without a jack,
@@ -488,8 +542,9 @@ function parseMcuCut(raw) {
 // The battery cover's hood over the JST socket hangs from the cover down to
 // the plate, so the battery section has to stand higher than the cover is
 // thick to leave room inside the hood. With a power switch, whose opening is
-// in the hood's north wall, as much wall stays over the opening as beside the
-// switch's housing without a battery section (POWER_HOUSING.above_port).
+// in the hood's north wall, the opening's top comes down with the battery
+// section (powerHeights), until it is only POWER_CLEAR.min_top over the
+// switch's lever.
 //
 // With a magnetic case, the closer runs over the battery section, mcu_height
 // minus battery_section_height thick in each half. Less than
@@ -517,10 +572,12 @@ function parseBatterySectionHeight(raw, coverH) {
     );
   }
   if (raw.power_switch) {
-    const lo = mm(powerPortTop() + POWER_HOUSING.above_port - bottomH(0));
+    const { power_out_z0: outZ0 } = powerHeights({ battery_section: false });
+    const top = pcbTopZ() + POWER_LEVER.top + POWER_CLEAR.min_top;
+    const lo = mm(top + outZ0 + roof - bottomH(0));
     if (h < lo) {
       die(
-        `battery_section_height must be at least ${lo} with a power switch, so ${POWER_HOUSING.above_port} mm of wall stays over its opening`
+        `battery_section_height must be at least ${lo} with a power switch, so its opening still reaches ${POWER_CLEAR.min_top} mm over the switch's lever`
       );
     }
   }
@@ -546,6 +603,12 @@ function batteryJstMin() {
   // The hood's ceiling is the underside of the battery cover.
   const ceiling = pcbTopZ() + JST_PLUG.mated_h + JST_PLUG.clearance;
   return mm(ceiling + loadErgogen().units.battery_roof - bottomH(0));
+}
+
+// Top of the bottom case's walls around the battery section, where the
+// battery cover sits, above the underside of the bottom case.
+function batteryWallTop(sectionH) {
+  return mm(bottomH(sectionH) - loadErgogen().units.battery_roof);
 }
 
 // Height of the battery's space, from the battery section's floor to the
@@ -780,6 +843,7 @@ function writeGenerated(data) {
 function applyUnits(data, feat) {
   data.units.cover_h = feat.cover_h;
   data.units.battery_section_h = feat.battery_section_h;
+  data.units.power_wall_span = powerWallSpan();
   data.units.plate_h = feat.plate_h;
   data.units.switch_rebate_h = feat.switch_rebate_h;
   if (feat.mcu_cut) {
@@ -865,8 +929,14 @@ const THUMB_KEEP_H = 3 + 1.6 + 1.8;
 // Without one, it is the wall beside the power switch's housing, and the
 // closer gets a cutout of that wall's shape, grown by this much.
 const CLOSER_CLEAR = 0.2;
-// Radius of the rounded steps at the ends of the power switch walls.
-const WALL_FILLET = 3;
+// Length along the case of the stretch of wall beside the power switch's
+// housing that stays up (power_wall_keep in config.yaml). It is
+// POWER_WALL_KEEP_MARGIN longer at each end than powerHoodSide(), and
+// bottom.scad trims it to power_hood_profile.
+const POWER_WALL_KEEP_MARGIN = 1;
+function powerWallSpan() {
+  return mm(2 * (powerHoodSide() + POWER_WALL_KEEP_MARGIN));
+}
 
 function generate(feat) {
   const name = feat.name;
@@ -946,7 +1016,6 @@ function buildBottom(feat) {
         fiveway: feat.fiveway.includes(side),
         utility_buttons: feat.utility_buttons,
         bottom_h: h,
-        wall_fillet: WALL_FILLET,
         power_walls: powerHousing(feat),
         magnetic: feat.magnetic_case,
         magnet_h: MAGNET_HOLE_H,
@@ -1090,11 +1159,10 @@ function buildCloser(feat) {
       battery_section: feat.battery_section,
       battery_rise: batteryRise,
       battery_cut_h: feat.battery_section ? mm(cut - batteryRise) : 0,
-      power_wall_rise: powerHousing(feat)
-        ? mm(powerHousingDefines().power_wall_h - THUMB_KEEP_H)
-        : 0,
+      power_walls: powerHousing(feat),
+      low_wall_h: THUMB_KEEP_H,
       clear: CLOSER_CLEAR,
-      wall_fillet: WALL_FILLET,
+      ...portDefines(feat),
       ...scadCrop(feat),
     },
     dest,

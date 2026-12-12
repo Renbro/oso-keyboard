@@ -1,6 +1,7 @@
 $fn = 64;
 include <crop.scad>
 include <magnet.scad>
+include <ports.scad>
 dxf = "../../output/outlines";
 // Each half of the closer, from the top of the low walls up to the top of the
 // MCU cover, where the two halves of the case meet.
@@ -19,14 +20,16 @@ battery_section = true;
 // leaves the battery section out, so the closer is in two parts.
 battery_rise = 6.4;
 battery_cut_h = 4;
-// Above 0, how far the wall beside the power switch's housing stands above the
-// other low walls. Its ends round down with radius wall_fillet (fillet_cut in
-// bottom.scad). The closer gets a cutout of its shape, grown by clear.
-power_wall_rise = 0;
+// Without a battery section and with a power switch, the wall beside the
+// switch's housing stands above the other low walls (power_hood_profile in
+// ports.scad). The closer gets a cutout of its shape, grown by clear.
+power_walls = false;
+// Top of the low walls above the underside of the bottom case, where the
+// closer's z = 0 is (THUMB_KEEP_H in case.js).
+low_wall_h = 6.4;
 // How far the closer stays clear of the battery section and the power switch
 // wall (CLOSER_CLEAR in case.js).
 clear = 0.2;
-wall_fillet = 3;  // WALL_FILLET in case.js
 
 module o(name) import(str(dxf, "/", name, ".dxf"));
 
@@ -77,28 +80,8 @@ module battery_xy() {
     }
 }
 
-// The power switch wall's flat top, from where its ends start to round down.
-// In bottom.scad, fillet_keep rounds them around a 0.02 mm slab from 0.03
-// short of wall_fillet from the lower walls; power_wall_cutout does the same.
-module power_flat_xy() {
-    difference() {
-        o("case_outer");
-        o("case_inner");
-        offset(delta = wall_fillet - 0.03) o("power_wall_cut");
-    }
-}
-
 module power_wall_cutout() {
-    r = wall_fillet + clear;
-    z0 = power_wall_rise - wall_fillet;  // where the rounding starts
-    translate([0, 0, -0.1])
-        linear_extrude(max(z0, 0) + 0.1)
-            offset(delta = r) power_flat_xy();
-    translate([0, 0, z0])
-        minkowski() {
-            linear_extrude(0.02) power_flat_xy();
-            sphere(r = r);
-        }
+    translate([0, 0, -low_wall_h]) power_hood(-1, 11, clear);
 }
 
 module half() {
@@ -115,7 +98,7 @@ module half() {
             linear_extrude(magnet_h + 0.2)
                 o("magnet_hole");
         mirror([0, 0, 1]) magnet_mouths("magnet_hole");
-        if (power_wall_rise > 0) power_wall_cutout();
+        if (power_walls) power_wall_cutout();
     }
 }
 

@@ -49,27 +49,24 @@ module cone(name) {
     }
 }
 
-// A raised housing over the power switch, with both ends rounded down to the
-// plate. Its north side stops at the plate's edge, next to the wall that is
-// raised to the same height in the bottom.
+// A raised housing over the power switch, from power_housing_back behind it
+// to the plate's edge, shaped like the wall beside it in the bottom
+// (power_hood_profile), so the two line up. From the switch's middle back,
+// both sides, rounded top edges and all, slant in by power_housing_slant, so
+// the left one stays clear of the middle column's top key.
 module power_housing_solid() {
-    w = power_housing_half_w;
-    r = power_fillet;
     h = power_wall_h - top_base_z;
     len = 20;
+    b = power_housing_back;
     intersection() {
-        translate([power_x, power_y, 0]) rotate([0, 0, power_rot])
-            translate([0, len - power_housing_back, 0]) rotate([90, 0, 0])
-                linear_extrude(len)
-                    union() {
-                        translate([-w, 0]) square([2 * w, h]);
-                        for (s = [-1, 1])
-                            intersection() {
-                                translate([s * w, plate_h]) circle(r = r);
-                                translate([s > 0 ? w : -w - r, 0]) square([r, h]);
-                            }
-                    }
-        translate([0, 0, -1]) linear_extrude(h + 2) o("plate_outline");
+        translate([0, 0, -top_base_z]) {
+            power_hood(0, len - b);
+            hull() {
+                power_hood(-0.01, 0);
+                power_hood(-b, -b + 0.01, 0, power_housing_slant);
+            }
+        }
+        linear_extrude(h + 1) o("plate_outline");
     }
 }
 

@@ -30,27 +30,33 @@ reset_taper_top = 4.5;
 reset_taper_left = 2;
 reset_taper_bottom = 1.5;
 // Power switch opening, in the power_switch point's frame turned so local
-// +y points out through the wall. Inside-face size; the outside is larger
-// by the tapers on every edge.
+// +y points out through the wall. Its half width and heights on the inside
+// face; the outside is wider by power_taper_side on each side and spans
+// power_out_z0 to power_out_z1.
 power_x = 90.971;
 power_y = -79.717;
 power_rot = 0;
-power_half_w = 3.4;
-power_z0 = 3.7;
-power_z1 = 6.8;
+power_half_w = 5.4;
+power_z0 = 1.7;
+power_z1 = 8.8;
+power_out_z0 = 0.6;
+power_out_z1 = 10.7;
 power_face_in = 2.55;
 power_face_out = 6.15;
-power_taper_side = 2.5;
-power_taper_vertical = 2.1;
+power_taper_side = 4.5;
 // Housing over the power switch on the plate, without a battery section. In
 // the same frame; heights from the underside of the bottom case.
 power_cavity_half_w = 4.65;
 power_cavity_back = 2.985;
 power_cavity_top = 6.5;
-power_housing_half_w = 6.15;
 power_housing_back = 4.485;
-power_wall_h = 9.4;
-power_fillet = 3;          // the rounding at both ends, as wall_fillet
+// From the switch's middle to its back, the housing's left (+x) side comes
+// in by this much.
+power_housing_slant = 2;
+power_wall_h = 11.7;
+// How far the housing and the wall beside it reach past the outside of the
+// opening, over it and at its sides (power_hood_profile).
+power_hood_wall = 1;
 // TRRS opening, in the trrs point's frame (same axes as the reset one).
 trrs_x = 191.009;
 trrs_y = -106.136;
@@ -111,23 +117,46 @@ module reset_cutter() {
     }
 }
 
-// Like the reset opening, but the same on every side and all in the bottom
-// case: full size on the outside face, narrowing to the inside size
-// reset_cone_stop before the inside face, then straight through it.
+// Like the reset opening, but all in the bottom case: full size on the
+// outside face, narrowing to the inside size reset_cone_stop before the inside
+// face, then straight through it.
 module power_cutter() {
-    w = power_half_w + power_taper_side;
-    z0 = power_z0 - power_taper_vertical;
-    z1 = power_z1 + power_taper_vertical;
+    right = power_half_w + power_taper_side;
+    left = right;
     translate([power_x, power_y, 0]) rotate([0, 0, power_rot]) {
         hull() {
             reset_profile(power_face_in + reset_cone_stop, 0.01,
                           power_half_w, power_half_w, power_z0, power_z1);
-            reset_profile(power_face_out, 0.01, w, w, z0, z1);
+            reset_profile(power_face_out, 0.01, right, left, power_out_z0, power_out_z1);
         }
         reset_profile(power_face_in - port_in, port_in + reset_cone_stop + 0.01,
                       power_half_w, power_half_w, power_z0, power_z1);
-        reset_profile(power_face_out, 2, w, w, z0, z1);
+        reset_profile(power_face_out, 2, right, left, power_out_z0, power_out_z1);
     }
+}
+
+// Without a battery section, the housing over the power switch on the plate
+// and the wall beside it in the bottom, seen from outside: the opening's
+// outside grown by power_hood_wall, so its top is power_hood_wall over the
+// opening and its corners round with port_r + power_hood_wall around the
+// opening's, then the sides go straight down. x across, y up, in the opening's
+// frame; grow adds clearance all round, and inset brings both sides in.
+module power_hood_profile(grow = 0, inset = 0) {
+    w = power_hood_wall + grow;
+    side = power_half_w + power_taper_side + w - inset;
+    top = power_out_z1 + w;
+    r = port_r + w;
+    hull() {
+        for (x = [-side + r, side - r]) translate([x, top - r]) circle(r = r);
+        translate([-side, -1]) square([2 * side, 1]);
+    }
+}
+
+// That shape from y0 to y1 out from the power switch point, along the lever.
+module power_hood(y0, y1, grow = 0, inset = 0) {
+    translate([power_x, power_y, 0]) rotate([0, 0, power_rot])
+        translate([0, y1, 0]) rotate([90, 0, 0])
+            linear_extrude(y1 - y0) power_hood_profile(grow, inset);
 }
 
 // Full opening from the outside face in to trrs_hug short of the inside

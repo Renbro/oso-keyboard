@@ -12,6 +12,9 @@ units:
   # The battery section, measured like cover_h. case.js sets it from
   # battery_section_height in the case config.
   battery_section_h: cover_h
+  # Length of the wall beside the power switch's housing, without a battery
+  # section. case.js sets it to match the housing.
+  power_wall_span: 23.8
   bottom_floor: 3
   pcb_pocket: 2
   pcb_h: 1.6
@@ -1705,15 +1708,20 @@ outlines:
       name: m2_cover_pillar_outer
       operation: subtract
 
+  # Inside of the JST hood, which the battery cover's lid and hood are grown
+  # from. Its north-east corner reaches 9.5 mm east of the power switch, so
+  # the switch's opening in the north wall stays in the battery section's
+  # wall (POWER_TAPER in case.js). Its east side slants back west toward the
+  # south, away from the middle column's top key.
   jst_cover_shape:
     - what: polygon
       points:
         - ref: matrix_middle_num
           shift: [-36, 16.3]
         - ref: matrix_middle_num
-          shift: [-13.5, 16.3]
+          shift: [-9.5, 16.3]
         - ref: matrix_middle_num
-          shift: [-13.5, 5]
+          shift: [-17, 5]
         - ref: matrix_middle_num
           shift: [-36, 2.55]
 
@@ -1731,27 +1739,17 @@ outlines:
         shift: [-35.5, 13]
 
   # Without a battery section and with a power switch, the wall beside the
-  # power switch stays up, level with the switch's housing on the plate. Local
-  # x is the lever, north. The span is the housing's 6.15 mm each side plus
-  # the 3 mm rounding (wall_fillet in bottom.scad), so the wall is full height
-  # across the housing and rounds down after it.
+  # power switch stays up, level with the switch's housing on the plate, so
+  # there is wall over the switch's opening. Local x is the lever, north. Its
+  # length along the case comes from case.js: a little longer than the housing
+  # at each end, and bottom.scad trims it to the housing's shape
+  # (power_hood_profile in ports.scad).
   power_wall_keep:
     - what: rectangle
       where: power_switch
-      size: [10, 18.3]
+      size: [10, power_wall_span]
       adjust:
         shift: [5, 0]
-
-  # The rest of the walls, which drop to the plate.
-  power_wall_cut:
-    - what: outline
-      name: case_outer
-    - what: outline
-      name: case_inner
-      operation: subtract
-    - what: outline
-      name: power_wall_keep
-      operation: subtract
 
   jst_north_open:
     - what: rectangle
