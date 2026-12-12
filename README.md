@@ -98,9 +98,6 @@ The [build guide](BUILD_GUIDE.md) covers soldering the PCB, flashing, and puttin
 
 TODO
 
-- **Spare JST footprint.** The PCB has a second JST footprint on the back, near the thumb cluster. It's unused for now. A tilted case might one day leave room for a bigger battery section at the bottom, and then I might want it.
-- **Extra screw holes.** There are four extra M2 screw holes around the MCU island and the 5-way switch, which the case doesn't use. I don't have anything specific in mind for them. I just added them to keep my options open for the future.
-
 ## Credits
 
 - [Ergogen](https://github.com/ergogen/ergogen) 4.2.1

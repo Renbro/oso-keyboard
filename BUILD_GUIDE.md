@@ -48,7 +48,7 @@ Check the battery's polarity against the + and − on the silkscreen. Not every
 battery's plug is wired the same way.
 
 The PCB also has a JST footprint on the back and four screw holes that nothing
-uses yet. See [Designer notes](README.md#designer-notes).
+uses yet. See [Extra info](#extra-info).
 
 Socketing the microcontroller is standard too, and so is soldering the
 display's header pins. Like in the video, the microcontroller goes upside
@@ -160,3 +160,14 @@ neither gets in the way:
 - The case keeps 1 mm between the hotswap socket pockets and everything else,
   except at one rubber foot's recess. A small nick is open there, and the
   rubber foot covers it.
+
+## Extra info
+
+- **Spare JST footprint.** The PCB has a second JST footprint on the back,
+  near the thumb cluster. It's unused for now. A tilted case might one day
+  leave room for a bigger battery section at the bottom, and then I might
+  want it.
+- **Extra screw holes.** There are four extra M2 screw holes around the MCU
+  island and the 5-way switch, which the case doesn't use. I don't have
+  anything specific in mind for them. I just added them to keep my options
+  open for the future.
