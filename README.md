@@ -94,6 +94,13 @@ The [build guide](BUILD_GUIDE.md) covers soldering the PCB, flashing, and puttin
 
 [Models](models/README.md) has what to print, and how the cases are generated so you can make your own.
 
+## Designer notes
+
+TODO
+
+- **Spare JST footprint.** The PCB has a second JST footprint on the back, near the thumb cluster. It's unused for now. A tilted case might one day leave room for a bigger battery section at the bottom, and then I might want it.
+- **Extra screw holes.** There are four extra M2 screw holes around the MCU island and the 5-way switch, which the case doesn't use. I don't have anything specific in mind for them. I just added them to keep my options open for the future.
+
 ## Credits
 
 - [Ergogen](https://github.com/ergogen/ergogen) 4.2.1
@@ -101,6 +108,10 @@ The [build guide](BUILD_GUIDE.md) covers soldering the PCB, flashing, and puttin
 - [ceoloide Ergogen footprints](https://github.com/ceoloide/ergogen-footprints)
 - [TOTEM](https://github.com/GEIGEIGEIST/TOTEM)
 - Lots of LLMs
+
+## Questions
+
+For any questions, send me a message on Discord. You can find me in [Absolem Club](http://discord.ergogen.xyz), the Ergogen Discord server. I'm quiet there, but feel free to message me directly.
 
 ## License
 

@@ -35,26 +35,20 @@ These go on the front:
 Each only fits one way, except the utility buttons. They fit either way round,
 and both work.
 
-### Battery spots and extra holes
+### Battery (wireless)
 
-Some spots on the PCB are for options, or for later.
-
-There are three places to connect the battery (wireless):
+There are two places to connect the battery:
 
 - **The JST socket on the front**, by the battery section. This is the main
   one.
 - **Two solder holes near the microcontroller**, for soldering the battery's
   wires straight on, if you don't want to use the battery section.
-- **A second JST footprint on the back, near the thumb cluster.** It's unused
-  for now. It's there in case I ever make a case with a big battery section
-  at the bottom, like a tilted one.
 
 Check the battery's polarity against the + and − on the silkscreen. Not every
 battery's plug is wired the same way.
 
-There are also four extra M2 screw holes around the MCU island and the 5-way
-switch, which the case doesn't use. I don't have anything specific in mind for
-them. I just added them to keep my options open for the future.
+The PCB also has a JST footprint on the back and four screw holes that nothing
+uses yet. See [Designer notes](README.md#designer-notes).
 
 Socketing the microcontroller is standard too, and so is soldering the
 display's header pins.
