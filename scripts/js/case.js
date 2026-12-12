@@ -263,10 +263,10 @@ function resetDefines() {
 function portDefines(feat) {
   const out = { port_r: PORT_R };
   const pcbTop = pcbTopZ();
-  for (const [name, port] of Object.entries(PORTS)) {
-    const above = name === "usb" ? feat.usb_cutout_height : port.above_pcb;
-    out[`${name}_center_z`] = mm(pcbTop + above);
-    out[`${name}_cut_h`] = port.cut_h;
+  for (const [name, p] of Object.entries(PORTS)) {
+    const port = name === "usb" ? usbCut(feat) : { above: p.above_pcb, cut_h: p.cut_h };
+    out[`${name}_center_z`] = mm(pcbTop + port.above);
+    out[`${name}_cut_h`] = mm(port.cut_h);
   }
   return { ...out, ...resetDefines(), ...trrsDefines(feat) };
 }
@@ -558,23 +558,41 @@ function batteryPocketH(sectionH) {
 // Centre of the USB cutout, in mm above the PCB top. The MCU-face-down
 // receptacle's middle is 3 mm up, which is also the split between the bottom
 // and the top at the MCU walls. Raise it when the MCU sits higher. The
-// cutout keeps its size, so part of it must stay on each side of the split.
+// cutout has to cross the split by USB_SPLIT_MIN, so the top's wall doesn't
+// end in a thin strip under it (see usbCut), and stay USB_ROOF_MIN under the
+// MCU cover's top.
 const USB_SPLIT_MIN = 0.5;
+const USB_ROOF_MIN = 1;
 
-function parseUsbCutoutHeight(raw) {
+function parseUsbCutoutHeight(raw, plateH) {
   const c = raw.usb_cutout_height;
   if (typeof c !== "number" || !Number.isFinite(c)) {
     die("usb_cutout_height must be a number of mm above the PCB");
   }
   const half = PORTS.usb.cut_h / 2;
   const lo = mm(MCU_PORT_STUB_H - half + USB_SPLIT_MIN);
-  const hi = mm(MCU_PORT_STUB_H + half - USB_SPLIT_MIN);
-  if (c < lo || c > hi) {
+  if (c < lo) {
     die(
-      `usb_cutout_height must be between ${lo} and ${hi}. The ${PORTS.usb.cut_h} mm USB cutout has to cross the split between the bottom and the top, ${MCU_PORT_STUB_H} mm above the PCB, by at least ${USB_SPLIT_MIN} mm on each side`
+      `usb_cutout_height must be at least ${lo}. The ${PORTS.usb.cut_h} mm USB cutout has to reach ${USB_SPLIT_MIN} mm over the split between the bottom and the top, ${MCU_PORT_STUB_H} mm above the PCB`
+    );
+  }
+  const hi = mm(plateH + Number(raw.mcu_height) - USB_ROOF_MIN - half);
+  if (c > hi) {
+    die(
+      `usb_cutout_height can be at most ${hi} with mcu_height ${raw.mcu_height}. The ${PORTS.usb.cut_h} mm USB cutout has to stay ${USB_ROOF_MIN} mm under the MCU cover's top`
     );
   }
   return c;
+}
+
+// The USB cutout, centre above the PCB top and height: PORTS.usb.cut_h tall
+// around usb_cutout_height, but its bottom never sits higher than
+// USB_SPLIT_MIN under the split. A higher USB port makes it taller downward.
+function usbCut(feat) {
+  const half = PORTS.usb.cut_h / 2;
+  const top = feat.usb_cutout_height + half;
+  const bottom = Math.min(feat.usb_cutout_height - half, MCU_PORT_STUB_H - USB_SPLIT_MIN);
+  return { above: (top + bottom) / 2, cut_h: top - bottom };
 }
 
 // null leaves out the TRRS jack's opening. Otherwise it is the width of the
@@ -656,7 +674,7 @@ function parseConfig(raw) {
     fiveway: parseFiveway(raw),
     utility_buttons: !!raw.utility_buttons,
     cover_h: Number(raw.mcu_height),
-    usb_cutout_height: parseUsbCutoutHeight(raw),
+    usb_cutout_height: parseUsbCutoutHeight(raw, plateH),
     mcu_cut: !!cut,
     mcu_cut_l: cut ? cut.l : 0,
     mcu_cut_w: cut ? cut.w : 0,

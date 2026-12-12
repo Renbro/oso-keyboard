@@ -28,8 +28,8 @@ This is the `wireless` case's `config.json`:
   "magnetic_case": false,
   "tilt_degrees": 0,
   "wrist_rest": null,
-  "mcu_height": 10,
-  "usb_cutout_height": 3,
+  "mcu_height": 9,
+  "usb_cutout_height": 4.5,
   "mcu_cut": {
     "dimensions": [26.5, 12],
     "offset": [-1.5, 0],
@@ -82,10 +82,13 @@ it. The battery section uses the same height unless `battery_section_height`
 says otherwise.
 
 **`usb_cutout_height`** (number)
-The centre of the USB opening, above the top of the PCB. 3 fits a MCU
-mounted face down. Raise it along with `mcu_height`. It has to stay between
--0.5 and 6.5, so the opening still crosses the seam between the top and the
-bottom.
+The centre of the USB opening, above the top of the PCB. For a MCU mounted
+face down, 3 fits a KB2040 and 4.5 a nice!nano, whose USB port sits closer
+to its own board. Raise it along with `mcu_height`. The opening is 8 mm
+tall and crosses the seam between the top and the bottom, 3 mm above the
+PCB. Above 6.5 it would no longer reach under the seam, so its bottom edge
+stays at 2.5 and it grows taller downward instead. It has to be at least
+-0.5, and the opening's top has to stay 1 mm under the top of the MCU cover.
 
 **`mcu_cut`** (`null` or an object)
 The window in the MCU cover for the display. `null` leaves the cover closed.
