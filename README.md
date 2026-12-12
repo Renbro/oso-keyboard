@@ -1,4 +1,4 @@
-# oso-keyboard
+# Oso keyboard
 
 Not a sleek beauty, but a functional beast.
 
