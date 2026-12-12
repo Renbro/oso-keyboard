@@ -12,6 +12,38 @@ Not a sleek beauty, but a functional beast.
 - Aggressive splay on every finger
 - Aggressive stagger on every column
 
+## Wired versus wireless
+
+There are three ways to build the Oso: wired, wireless, and wireless with a dongle.
+
+### Wired
+
+The cheapest build. It leaves out the battery, its socket and the power switch, and the parts it does use are cheaper: a KB2040 and an OLED instead of a nice!nano and a nice!view. It's a plain USB keyboard, with no latency to speak of. The downside is obvious: wires, one to the computer and one between the halves.
+
+### Wireless
+
+Wireless is a bit more complex. In the standard wireless build, both halves use Bluetooth. The left half is the central: it talks to the computer. The right half is a peripheral: it only talks to the left half.
+
+- **Battery:** the central uses a lot more power than the peripheral, because its radio keeps waking up to listen. The left half runs out first.
+- **Latency:** every Bluetooth hop adds about 3.75 ms on average. The left half has one hop to the computer, and the right half has two.
+
+**With a dongle**, a third small board plugs into the computer by USB and becomes the central. Both halves are then peripherals, and to the computer the keyboard is just a USB keyboard. The halves can also leave out their screens (see the `wireless_no_display` case), with one screen on the dongle instead.
+
+- **Battery:** both halves use as little power as a peripheral, so the left half lasts as long as the right.
+- **Latency:** each half has one Bluetooth hop to the dongle, plus about 1 ms for USB.
+- The keyboard doesn't work without the dongle.
+
+**I still prefer no dongle.** You can plug a USB cable into the left half, and that half is then a regular USB keyboard, with effectively no latency. It charges while you use it, too. The left half is usually the one used for gaming, where latency might matter. On the right half it never really does. So you get the best of both worlds, almost.
+
+| Build | Left half | Right half |
+| --- | --- | --- |
+| Wired | about 1 ms | about 1 ms |
+| Wireless, over Bluetooth | about 3.75 ms | about 7.5 ms |
+| Wireless with a dongle | about 5 ms | about 5 ms |
+| Wireless, left half plugged in | about 1 ms | about 5 ms |
+
+These are averages added by the connection, from ZMK's docs on [split keyboards](https://zmk.dev/docs/features/split-keyboards) and [dongles](https://zmk.dev/docs/hardware-integration/dongle): about 3.75 ms per Bluetooth hop (7.5 ms at worst) and about 1 ms per USB hop. Some computers pick a slower Bluetooth connection, which makes the hop to the computer up to twice as slow. That only matters without USB.
+
 ## Parts
 
 - 4× BBL-112-T-E Samtec
