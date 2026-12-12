@@ -47,7 +47,6 @@ These are averages added by the connection, from ZMK's docs on [split keyboards]
 ## Parts
 
 - 4× BBL-112-T-E Samtec
-- 2× CES-105-01-L-S Samtec (display header socket)
 - 4× 315-43-112-41-003000 Mill-Max
 - 58× Hotswap sockets (CPG135001S30)
 - 58× 1N4148W SOD-123
@@ -72,6 +71,7 @@ These are averages added by the connection, from ZMK's docs on [split keyboards]
 
 - 2× Pro Micro (I use KB2040)
 - 2× 0.91" 128×32 SSD1306 OLED
+- 2× CES-105-01-L-S Samtec (display header socket)
 - 2× PJ-320A
 - 14× M2×3×3.5 heat-set inserts (3 mm height, 3.5 mm width)
 - 10× M2 × 6 mm countersunk screws
