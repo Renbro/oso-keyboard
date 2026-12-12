@@ -96,7 +96,7 @@ That's the whole PCB.
 
 ## Case
 
-[3D printing](README.md#3d-printing) lists what to print. To see how the parts
+[Models](models/README.md) lists what to print. To see how the parts
 fit before you print them, see
 [Checking the fit in Bambu Studio](models/cases/README.md#checking-the-fit-in-bambu-studio).
 

@@ -157,7 +157,9 @@ recesses for the rubber feet move to its underside.
 south side, and the build makes `wrist_rest_anchor.stl`, which runs from the
 case to the wrist rest. The number is the length of that anchor, so how far
 the wrist rest sits from the case. 37 fits the wrist rests in
-`models/wrist_rest/`. The minimum is 20.
+`models/wrist_rest/`. The minimum is 20. See
+[Wrist rests](../wrist_rest/README.md) for the anchor and making your own
+holder.
 
 ## Output and testing
 

@@ -86,47 +86,13 @@ These are averages added by the connection, from ZMK's docs on [split keyboards]
 
 The [build guide](BUILD_GUIDE.md) covers soldering the PCB, flashing, and putting the case together.
 
-## 3D printing
+## Printed parts
 
-- Case STLs in `models/cases/`
-- 2× any JS-5208 cap from `models/knob/`
-- Optional: wrist rests from `models/wrist_rest/`
-- Optional: magnetic case closer, `magnetic_case_closer.stl` in `models/cases/wireless_magnetic_case/` or `models/cases/wired_magnetic_case/` (the wireless one also runs over the battery section)
+- The case
+- 2× a 5-way switch cap
+- Optional: wrist rests
 
-The case is generated from `config.yaml`, so you can change it and make your own. Each folder in `models/cases/` is one case, set up by its `config.json`. [Case settings](models/cases/README.md) explains every setting.
-
-### Requirements
-
-- [Node.js](https://nodejs.org/), then `npm install` in this folder. That installs [Ergogen](https://github.com/ergogen/ergogen) 4.2.1. The first build also downloads the JSCAD CLI through `npx`.
-- The [OpenSCAD](https://openscad.org/) development snapshot, for its Manifold backend. The scripts run the Flatpak from Flathub's beta channel:
-
-  ```
-  flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-  flatpak remote-add --user --if-not-exists flathub-beta https://flathub.org/beta-repo/flathub-beta.flatpakrepo
-  flatpak install --user flathub-beta org.openscad.OpenSCAD//beta
-  ```
-
-- `inotifywait`, from inotify-tools, only for watch.
-
-[KiCad](https://github.com/kicad) 8 is only needed to change the PCB itself.
-
-### Build and watch
-
-- **build** writes the STLs into `models/cases/`, for all case folders or just one.
-- **watch** is for designing. It regenerates the PCB, and optionally a case from a `watch/` folder, every time you save `config.yaml`, so you can keep a viewer open and see changes right away.
-
-```
-./models/build.sh                      # all folders
-./models/build.sh wired                # one folder
-./models/cases/wired/build.sh          # that folder
-
-./watch/watch.sh                       # PCB only
-./watch/watch.sh default               # PCB + both cases
-./watch/watch.sh default top           # PCB + top
-./watch/default/watch.sh               # that folder
-./watch/cropped/watch.sh               # that folder
-./watch/default/watch.sh top           # that folder, top only
-```
+[Models](models/README.md) has what to print, and how the cases are generated so you can make your own.
 
 ## Credits
 
