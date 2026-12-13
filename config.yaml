@@ -81,9 +81,11 @@ units:
   battery_wall_h: bottom_h - battery_roof
   battery_jst_cut_z: bottom_floor + pcb_h
   battery_jst_cut_h: bottom_h - battery_jst_cut_z
-  # The JST hood hangs from the battery cover down to the plate.
-  battery_jst_h: battery_section_h
-  battery_jst_z: battery_roof - battery_section_h
+  # The JST hood hangs from the battery cover down to the plate. The pocket is
+  # deeper than the PCB is thick, and the plate rests on the PCB, so the hood
+  # reaches that much further down than the battery section is tall.
+  battery_jst_h: battery_section_h + pcb_pocket - pcb_h
+  battery_jst_z: battery_roof - battery_jst_h
   jst_cover_h: 4
   magnet_r: 1.6
   # Wrist rest tube holes: a 4 mm magnet plus 0.4 mm for glue. The cut runs
