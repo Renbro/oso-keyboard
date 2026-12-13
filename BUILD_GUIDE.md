@@ -102,32 +102,20 @@ The case uses M2 heat-set inserts in two kinds of places:
 
 - **Holes in the bottom's floor.** The inserts go straight in. They're exactly
   as tall as the floor is thick.
-- **Cylinders.** The insert goes into the cylinder's end.
+- **Cylinders.** The insert goes into the cylinder's end. They're at the MCU
+  cover in the top, and with a battery section, at two of its corners in the
+  bottom and at the JST socket in the battery cover.
 
-Pressing an insert in can push up a small ring of plastic around the hole.
-Sand it flush, so it doesn't lift the PCB or the part on top.
-
-Every hole with a cone gets a countersunk M2 screw, from the side of the cone.
-Per half:
-
-| Insert in | Wired | Wireless | Screwed in from | Screw |
-| --- | --- | --- | --- | --- |
-| Holes in the bottom's floor | 5 | 4 | the top, through the switch plate | M2 × 6 mm |
-| Cylinders in the top, at the MCU cover | 2 | 2 | below, through the bottom | M2 × 8 mm |
-| Cylinders in the bottom, at the battery section's north-east and south-west corners | | 2 | the top, through the battery cover | M2 × 8 mm |
-| Cylinder in the battery cover, at the JST socket | | 1 | below, through the bottom | M2 × 8 mm |
-
-On the wired build, the fifth hole in the floor is at the JST socket. With no
-battery cover, its screw comes through the switch plate instead. Cases without
-a battery section, like `wireless_no_battery_section`, follow the wired
-column.
+Every screw is a countersunk M2, and goes in from the side of the hole's
+cone. Through the switch plate it's 6 mm, everywhere else 8 mm.
 
 ### Putting it together
 
 The PCB rests directly on the bottom's floor, completely flat. With the top
 on, the top of the switch plate is flush with the low walls. If it isn't,
 something is pushing it up. Usually that's a small print imperfection, for
-example under the MCU cover, or an insert's ring. Sand it down.
+example under the MCU cover, or the ring of plastic an insert can push up
+around its hole. Sand it down.
 
 On the wired build, the OLED leaves a small gap under its north side (less so
 on the wireless build). I put a bit of double-sided tape under it there, so
