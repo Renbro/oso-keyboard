@@ -141,8 +141,10 @@ What helps:
   especially is clean. At that point, you'd rather have it a little too wide,
   and resort to glue if the friction fit isn't good enough.
 
-Start with a friction fit, without glue. Press each magnet in together with
-its partner, so every pair is the right way round:
+Start with a friction fit, without glue. A tight hole holds its magnet on its
+own, and getting a magnet into one takes some time, which glue doesn't give
+you. Glue in a tight hole also gets messy quickly. Press each magnet in
+together with its partner, so every pair is the right way round:
 
 1. Stick two magnets together.
 2. Press one end of the pair into a hole.
@@ -152,10 +154,10 @@ Then pull the parts apart. Each magnet stays in its own hole. Only the two
 magnets of a pair have to match. Which way round each pair goes doesn't
 matter.
 
-If a magnet comes out, put it back the same way, with a minuscule bit of glue
-in its hole. Together with the friction fit, that holds it just fine. The
-holes are 4.4 mm deep for the 4 mm magnets, so there's only 0.4 mm of room
-for glue.
+If a magnet comes out, its hole is usually a looser one, so it goes back in
+easily, even with glue. Put it back the same way, with a minuscule bit of glue in its hole.
+Together with the friction fit, that holds it just fine. The holes are 4.4 mm
+deep for the 4 mm magnets, so there's only 0.4 mm of room for glue.
 
 ## Known imperfections
 
