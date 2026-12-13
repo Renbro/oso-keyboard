@@ -155,9 +155,10 @@ magnets of a pair have to match. Which way round each pair goes doesn't
 matter.
 
 If a magnet comes out, its hole is usually a looser one, so it goes back in
-easily, even with glue. Put it back the same way, with a minuscule bit of glue in its hole.
-Together with the friction fit, that holds it just fine. The holes are 4.4 mm
-deep for the 4 mm magnets, so there's only 0.4 mm of room for glue.
+easily, even with glue. Put it back the same way, with a minuscule bit of glue
+in its hole. Together with the friction fit, that holds it just fine. The
+holes are 4.4 mm deep for the 4 mm magnets, so there's only 0.4 mm of room for
+glue.
 
 ## Known imperfections
 
