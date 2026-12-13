@@ -37,8 +37,6 @@ The cases are generated entirely by Ergogen and the scripts in `scripts/`, with 
 
 - `inotifywait`, from inotify-tools, only for watch.
 
-[KiCad](https://github.com/kicad) 8 is only needed to change the PCB itself.
-
 ### Build and watch
 
 Run these from the repo's root.
