@@ -95,7 +95,7 @@ A heads-up: most of the build is pretty easy, but the magnets are the exception.
 
 ## Build guide
 
-The [build guide](BUILD_GUIDE.md) covers soldering the PCB, flashing, and putting the case together.
+The [build guide](BUILD_GUIDE.md) covers soldering the PCB, flashing, and putting the case together. Its [Firmware](BUILD_GUIDE.md#firmware) section has the firmware files, and links to their source: my Vial and ZMK repos.
 
 ## Printed parts
 
@@ -120,9 +120,15 @@ I didn't really look at other keyboards. The goal was the most functional keyboa
 ## Credits
 
 - [Ergogen](https://github.com/ergogen/ergogen) 4.2.1
-- [KiCad](https://github.com/kicad) 8
+- [KiCad](https://www.kicad.org/) 8
+- [OpenSCAD](https://openscad.org/)
+- [JSCAD](https://openjscad.xyz/)
 - [ceoloide Ergogen footprints](https://github.com/ceoloide/ergogen-footprints)
+- [SnapEDA](https://www.snapeda.com/), for the B3F-4050 and JS-5208 land patterns
 - [TOTEM](https://github.com/GEIGEIGEIST/TOTEM)
+- [QMK](https://qmk.fm/)
+- [Vial](https://get.vial.today/)
+- [ZMK](https://zmk.dev/)
 - Lots of LLMs
 
 ## Get in touch
