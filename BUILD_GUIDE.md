@@ -69,9 +69,11 @@ file onto it.
   it goes in its socket. Change the keymap with [Vial](https://get.vial.today/).
 - **Wireless (ZMK):** [firmware/ZMK](firmware/ZMK). Flash one of the two left
   files, `oso_left-default.uf2` or `oso_left-renbro.uf2`, to the left half and
-  `oso_right.uf2` to the right half. The
-  [zmk-config README](https://github.com/Renbro/zmk-config) covers the rest:
-  Bluetooth, ZMK Studio, and what to do when the halves don't connect.
+  `oso_right.uf2` to the right half. The [zmk-config
+  README](https://github.com/Renbro/zmk-config) covers the rest: the [System
+  layer](https://github.com/Renbro/zmk-config#bluetooth) for pairing and
+  Bluetooth profiles, ZMK Studio, and what to do when the halves don't
+  connect.
 
 The firmware's source is public:
 [vial-qmk](https://github.com/Renbro/vial-qmk/tree/vial/keyboards/oso)
