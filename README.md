@@ -85,7 +85,7 @@ For the magnetic case and the wrist rests, both optional:
 - 32× 3×4 mm N52 magnet disks for the magnetic case
 - 24× 3×4 mm N52 magnet disks for the wrist rests
 
-A heads-up: most of the build is pretty easy and hard to get wrong, but the magnets are the trickiest part by far, even though the magnetic wrist rests are one of my favorite features. I'd only recommend them if you have a 3D printer of your own, to reprint a part that doesn't pan out, and get plenty of spare magnets. The [build guide](BUILD_GUIDE.md#magnets) has why, and how to handle them.
+A heads-up: most of the build is pretty easy, but the magnets are the exception. They can be tricky. The magnetic wrist rests are one of my favorite features, though. Given how tricky they are, you'll likely mess up a part and need to reprint it, so get plenty of spare magnets too. See the [build guide](BUILD_GUIDE.md#magnets) for how to handle them.
 
 ## Build guide
 
