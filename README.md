@@ -129,7 +129,11 @@ I didn't really look at other keyboards. The goal was the most functional keyboa
 - [QMK](https://qmk.fm/)
 - [Vial](https://get.vial.today/)
 - [ZMK](https://zmk.dev/)
-- Lots of LLMs
+- [Claude](https://claude.ai/)
+- [Claude Code](https://claude.com/claude-code)
+- [Cursor](https://cursor.com/)
+- [Gemini](https://gemini.google.com/)
+- [Grok](https://grok.com/)
 
 ## Get in touch
 
