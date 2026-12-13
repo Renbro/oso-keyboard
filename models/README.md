@@ -10,11 +10,15 @@ Everything to 3D print for the Oso.
 
 To see how a case's parts fit before printing them, see [Checking the fit in Bambu Studio](cases/README.md#checking-the-fit-in-bambu-studio).
 
-## Supports
+## Printing
 
-- **Top:** only the MCU cover needs supports. The rest, like the clips for the Choc switches, prints fine without.
-- **Bottom:** nothing needs supports. The pockets for the rubber feet print fine without.
-- **Wrist rest magnet holes,** in the bottom's tubes and in the anchor: the one other place I'd add supports. The holes are tight, so any imperfection makes it really hard to get the magnets in. Before you go for the magnets at all, see the heads-up under [Magnets](../README.md#magnets).
+Where a part needs supports, use a manual support type and paint them on with the support painting tool. I use Bambu Studio, but any slicer with support painting works. With auto supports, the slicer also fills places that should stay open, like the closer's magnet holes.
+
+- **Top:** only the MCU cover needs supports. The painting tool's fill option works well for it. The rest, like the clips for the Choc switches, prints fine without.
+- **Bottom:** nothing needs supports, apart from the wrist rest magnet holes below. The pockets for the rubber feet print fine without.
+- **Battery cover:** upside down, of course.
+- **Magnetic case closer:** with a battery section, paint supports under the part that runs over it.
+- **Wrist rest magnet holes,** in the bottom's tubes and in the anchor: a little support is probably for the best. Paint the inside of each hole, with "On overhangs only" ticked. The holes are tight, so any imperfection makes it really hard to get the magnets in. Before you go for the magnets at all, see the heads-up under [Magnets](../README.md#magnets).
 
 ## Generating the cases
 

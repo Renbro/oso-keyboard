@@ -147,7 +147,7 @@ for them with a 3D printer of your own and plenty of spare magnets.
 What helps:
 
 - Print the wrist rest magnet holes with supports. See
-  [Supports](models/README.md#supports).
+  [Printing](models/README.md#printing).
 - Start with a friction fit, and only get the glue out if a magnet comes out.
 
 Press each magnet in together with its partner, so every pair is the right
