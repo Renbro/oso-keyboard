@@ -11,6 +11,13 @@ Not a sleek beauty, but a functional beast.
 - 400 mAh battery
 - Aggressive splay on every finger
 - Aggressive stagger on every column
+- [Customizable case](models/cases/README.md):
+  - Magnetic case that closes for carrying
+  - Magnetic wrist rests
+  - Tenting
+  - Battery section, and how tall it stands
+  - MCU cover height and display window
+  - Openings for the parts you use: power switch, TRRS, 5-way, utility buttons
 
 ## Wired versus wireless
 
@@ -37,10 +44,9 @@ Wireless is a bit more complex. In the standard wireless build, both halves use 
 
 | Build | Left half | Right half |
 | --- | --- | --- |
-| Wired | about 1 ms | about 1 ms |
 | Wireless, over Bluetooth | about 3.75 ms | about 7.5 ms |
 | Wireless with a dongle | about 5 ms | about 5 ms |
-| Wireless, left half plugged in | about 1 ms | about 5 ms |
+| Wireless, left half plugged in | instant | about 5 ms |
 
 These are averages added by the connection, from ZMK's docs on [split keyboards](https://zmk.dev/docs/features/split-keyboards) and [dongles](https://zmk.dev/docs/hardware-integration/dongle): about 3.75 ms per Bluetooth hop (7.5 ms at worst) and about 1 ms per USB hop. Some computers pick a slower Bluetooth connection, which makes the hop to the computer up to twice as slow. That only matters without USB.
 
