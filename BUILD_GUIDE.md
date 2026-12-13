@@ -139,19 +139,22 @@ For the magnetic case and the wrist rests. They're the trickiest part of the
 build. Each hole has a small cone at its mouth to help the magnet in, but I
 couldn't overdo it. With more room, a magnet doesn't sit tight anymore,
 doesn't line up straight, or goes in too deep. So the holes are tight and only
-just deep enough. A hole can end up too damaged to be happy with, however much
-you clean it. Or a printing error stops a magnet 95% of the way in, and then
-you can't get it out anymore without breaking the part. That's why I'd only go
-for them with a 3D printer of your own and plenty of spare magnets.
+just deep enough. A printing error can stop a magnet 95% of the way in, and
+then you can't get it out anymore without breaking the part. And a hole can
+end up too damaged to be happy with, however much you clean it.
 
 What helps:
 
 - Print the wrist rest magnet holes with supports. See
   [Printing](models/README.md#printing).
-- Start with a friction fit, and only get the glue out if a magnet comes out.
+- Don't force a magnet in. It takes a little push, but no force, which can
+  damage the case. As soon as one has a hard time going in, stop and widen the
+  hole. Scrape it out with a small Torx bit, and make sure the bottom
+  especially is clean. At that point, you'd rather have it a little too wide,
+  and resort to glue if the friction fit isn't good enough.
 
-Press each magnet in together with its partner, so every pair is the right
-way round:
+Start with a friction fit, without glue. Press each magnet in together with
+its partner, so every pair is the right way round:
 
 1. Stick two magnets together.
 2. Press one end of the pair into a hole.
@@ -161,23 +164,19 @@ Then pull the parts apart. Each magnet stays in its own hole. Only the two
 magnets of a pair have to match. Which way round each pair goes doesn't
 matter.
 
-If a magnet does come out, glue it back in. Put a small dip of glue in its
-hole, stick the magnet onto its partner in the other part, and press the two
-parts together. The holes are 4.4 mm deep for the 4 mm magnets, so there's
-only 0.4 mm of room for glue. Let the glue set before you pull the parts
-apart.
+If a magnet comes out, put it back the same way, with a minuscule bit of glue
+in its hole. Together with the friction fit, that holds it just fine. The
+holes are 4.4 mm deep for the 4 mm magnets, so there's only 0.4 mm of room
+for glue.
 
 ## Known imperfections
 
-So they don't surprise you. Both are small, inside the case or covered, and
-neither gets in the way:
+Two small ones, both in the right half's bottom, hidden and insignificant:
 
-- In the right half's bottom, one heat-set insert sits right next to a
-  hotswap socket's pocket. The two touch and leave a small opening between
-  them, under the PCB.
-- The case keeps 1 mm between the hotswap socket pockets and everything else,
-  except at one rubber foot's recess. A small nick is open there, and the
-  rubber foot covers it.
+- One heat-set insert borders a hotswap socket pocket. The pocket has room to
+  spare, so the insert and the socket don't touch.
+- One rubber foot's recess has a small nick into a hotswap socket pocket. The
+  rubber foot covers it anyway.
 
 ## Extra info
 
