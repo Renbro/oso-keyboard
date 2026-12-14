@@ -1,8 +1,8 @@
 # Case settings
 
 Every folder in `models/cases/` is one case. Its `config.json` decides what
-the case looks like, and the build writes the STLs next to it. To make your
-own, copy a folder, change its `config.json` and build it:
+the case looks like, and the build writes the STLs next to it. A custom case
+is a copied folder with a changed `config.json`, built by its name:
 
 ```
 ./models/build.sh my_case
@@ -13,7 +13,7 @@ Every setting has to be in the file. If one is missing, the build stops and
 names it, with its default. The folders in `watch/` use the same settings.
 
 The settings check that values have the right type and catch a few mistakes,
-but not every combination. Always look at the STLs before printing.
+but not every combination. The STLs are always worth a look before printing.
 
 This is the `wireless` case's `config.json`:
 
@@ -84,15 +84,15 @@ The holes and pin pockets for the four B3F buttons.
 ## MCU cover
 
 **`mcu_height`** (number)
-How far the MCU cover stands above the top of the switch plate. Raise it when
-the MCU sits higher, for example on taller sockets or with a battery under
-it. The battery section uses the same height unless `battery_section_height`
-says otherwise.
+How far the MCU cover stands above the top of the switch plate. It goes up
+when the MCU sits higher, for example on taller sockets or with a battery
+under it. The battery section uses the same height unless
+`battery_section_height` says otherwise.
 
 **`usb_cutout_height`** (number)
 The centre of the USB opening, above the top of the PCB. For a MCU mounted
 face down, 3 fits a KB2040 and 4.5 a nice!nano, whose USB port sits closer
-to its own board. Raise it along with `mcu_height`. The opening is 8 mm
+to its own board. It goes up along with `mcu_height`. The opening is 8 mm
 tall and crosses the seam between the top and the bottom, 3 mm above the
 PCB. Above 6.5 it would no longer reach under the seam, so its bottom edge
 stays at 2.5 and it grows taller downward instead. It has to be at least
@@ -112,17 +112,17 @@ The window in the MCU cover for the display. `null` leaves the cover closed.
   from the bottom of the window all the way down. With a pocket, a `depth`
   below 2.5 leaves a lip around the screen, like the shipped cases (1.4).
 
-The right half's window is mirrored for you.
+The right half's window is mirrored automatically.
 
 ## Battery section
 
 **`battery_section_height`** (`null` or a number)
 How far the battery section stands above the top of the switch plate,
 measured like `mcu_height`. `null` puts it level with the MCU cover, and it
-can't go higher. The build tells you the lowest it allows when you go below
-it. It has no effect without a battery section. Going too low gives a
-warning: the battery cover no longer clears the JST plug, so only do this
-with the battery soldered straight to the PCB.
+can't go higher. Below the lowest it allows, the build stops and names that
+value. It has no effect without a battery section. Going too low gives a
+warning: the battery cover no longer clears the JST plug, so that's only for
+a battery soldered straight to the PCB.
 
 With `magnetic_case`, the closer runs over the battery section, `mcu_height`
 minus `battery_section_height` thick in each half. Less than 2 mm gives a
@@ -158,7 +158,7 @@ south side, and the build makes `wrist_rest_anchor.stl`, which runs from the
 case to the wrist rest. The number is the length of that anchor, so how far
 the wrist rest sits from the case. 37 fits the wrist rests in
 `models/wrist_rest/`. The minimum is 20. See
-[Wrist rests](../wrist_rest/README.md) for the anchor and making your own
+[Wrist rests](../wrist_rest/README.md) for the anchor and making a custom
 holder.
 
 ## Output and testing
@@ -179,15 +179,15 @@ Which halves to build: `["left", "right"]`, `["left"]` or `["right"]`.
 
 ## Checking the fit in Bambu Studio
 
-Before printing, you can put a half's parts together in Bambu Studio to see
-how they fit:
+Before printing, a half's parts can go together in Bambu Studio, to see how
+they fit:
 
-1. Drag all of the half's STLs into Bambu Studio at once. It asks whether to
-   load these files as a single object with multiple parts. Say yes.
-2. In the Objects list on the left, select a part and move it with the Move
-   tool. Only move it up or down: every part is already in the right place
+1. All of the half's STLs go into Bambu Studio at once. It asks whether to
+   load these files as a single object with multiple parts: yes.
+2. In the Objects list on the left, each part can be selected and moved with
+   the Move tool. Only up or down: every part is already in the right place
    along X and Y.
-3. Raise the top 4.6 mm, until it is flush with the bottom's low walls, the
+3. The top goes up 4.6 mm, until it is flush with the bottom's low walls, the
    ones that stop at the switch plate. The gap left under it is the room for
    the PCB.
 

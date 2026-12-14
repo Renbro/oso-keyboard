@@ -1,13 +1,12 @@
 # Build guide
 
-A lot of this is standard keyboard soldering. If you haven't done that before,
-watch [this video](https://www.youtube.com/watch?v=LSkLXStKdT4) first: it
-explains it far better than I can. The board in the video is reversible and
-takes both Choc and MX switches. The Oso takes only Choc, and its PCBs aren't
-reversible: every part has one spot on one side. That's more limiting, but
-also simpler and more straightforward. As long as each part goes on the right
-side, not much can go wrong. The microcontroller, for example, can still end
-up on the wrong side.
+A lot of this is standard keyboard soldering, and [this
+video](https://www.youtube.com/watch?v=LSkLXStKdT4) explains it far better
+than I can. The board in the video is reversible and takes both Choc and MX
+switches. The Oso takes only Choc, and its PCBs aren't reversible: every part
+has one spot on one side. That's more limiting, but also simpler and more
+straightforward. As long as each part goes on the right side, not much can go
+wrong. The microcontroller, for example, can still end up on the wrong side.
 
 The parts are listed in the [README](README.md#parts).
 
@@ -16,11 +15,10 @@ The parts are listed in the [README](README.md#parts).
 ### Back
 
 The diodes and the Choc hotswap sockets go on the back. The silkscreen shows
-each socket's round and square side and which way each diode goes. Line them
-up with it.
+each socket's round and square side and which way each diode goes.
 
-On the right half, take extra care with the diodes of the two utility
-buttons. They point the other way from every other diode on that board.
+On the right half, the diodes of the two utility buttons need extra care.
+They point the other way from every other diode on that board.
 
 ### Front
 
@@ -42,34 +40,35 @@ There are two places to connect the battery:
 - **The JST socket on the front**, by the battery section. This is the main
   one.
 - **Two solder holes near the microcontroller**, for soldering the battery's
-  wires straight on, if you don't want to use the battery section.
+  wires straight on, without the battery section.
 
-Check the battery's polarity against the + and − on the silkscreen. Not every
+The battery's polarity has to match the + and − on the silkscreen. Not every
 battery's plug is wired the same way.
 
 The PCB also has a JST footprint on the back and four screw holes that nothing
-uses yet. See [Extra info](#extra-info).
+uses yet, covered under [Extra info](#extra-info).
 
 Socketing the microcontroller is standard too, and so is soldering the
 display's header pins. Like in the video, the microcontroller goes upside
-down, with its chip facing the PCB. If it has two extra holes at the USB end,
-like the nice!nano, leave them empty. They're not used.
+down, with its chip facing the PCB. Two extra holes at the USB end, like on
+the nice!nano, stay empty. They're not used.
 
 ## Firmware
 
-Flash both halves once the PCB is done, so you can check that every key,
-button and 5-way direction works before you trim anything. This is standard
-too: double-tap the reset button, a drive appears, and you copy the `.uf2`
-file onto it.
+Both halves get flashed once the PCB is done, so every key, button and 5-way
+direction can be checked before anything gets trimmed. This is standard too:
+a double-tap on the reset button makes a drive appear, and the `.uf2` file
+goes onto it.
 
 - **Wired (Vial):** [firmware/VIAL](firmware/VIAL). `default` has the default
   keymap and `renbro` has mine, each with a file for the left and the right
   half. A new KB2040 doesn't know the double-tap yet. For its first flash,
-  hold its BOOT button while you plug in the USB cable. That's easiest before
-  it goes in its socket. Change the keymap with [Vial](https://get.vial.today/).
-- **Wireless (ZMK):** [firmware/ZMK](firmware/ZMK). Flash one of the two left
-  files, `oso_left-default.uf2` or `oso_left-renbro.uf2`, to the left half and
-  `oso_right.uf2` to the right half. The [zmk-config
+  its BOOT button has to be held while the USB cable goes in. That's easiest
+  before it goes in its socket. The keymap changes with
+  [Vial](https://get.vial.today/).
+- **Wireless (ZMK):** [firmware/ZMK](firmware/ZMK). One of the two left
+  files, `oso_left-default.uf2` or `oso_left-renbro.uf2`, goes on the left
+  half and `oso_right.uf2` on the right half. The [zmk-config
   README](https://github.com/Renbro/zmk-config) covers the rest: the [System
   layer](https://github.com/Renbro/zmk-config#bluetooth) for pairing and
   Bluetooth profiles, ZMK Studio, and what to do when the halves don't
@@ -82,21 +81,21 @@ and [zmk-config](https://github.com/Renbro/zmk-config).
 
 ## Trimming
 
-Once everything works, trim what sticks out:
+Once everything works, what sticks out gets trimmed:
 
 - **On the back:** the legs of the utility buttons, the JST socket and the
-  TRRS jack. Unplug the battery before you trim the JST socket's legs, or the
-  cutters can short it.
-- **On top of the display:** its header pins, as close as you can. They must
+  TRRS jack. The battery has to be unplugged before trimming the JST socket's
+  legs, or the cutters can short it.
+- **On top of the display:** its header pins, as close as possible. They must
   not stick out above the screen.
 
 That's the whole PCB.
 
 ## Case
 
-[Models](models/README.md) lists what to print. To see how the parts
-fit before you print them, see
-[Checking the fit in Bambu Studio](models/cases/README.md#checking-the-fit-in-bambu-studio).
+[Models](models/README.md) lists what to print.
+[Checking the fit in Bambu Studio](models/cases/README.md#checking-the-fit-in-bambu-studio)
+shows how the parts fit before printing them.
 
 ### Heat-set inserts and screws
 
@@ -117,7 +116,7 @@ The PCB rests directly on the bottom's floor, completely flat. With the top
 on, the top of the switch plate is flush with the low walls. If it isn't,
 something is pushing it up. Usually that's a small print imperfection, for
 example under the MCU cover, or the ring of plastic an insert can push up
-around its hole. Sand it down.
+around its hole. Sanding it down fixes that.
 
 On the wired build, the OLED leaves a small gap under its north side (less so
 on the wireless build). I put a bit of double-sided tape under it there, so
@@ -130,35 +129,35 @@ build. Each hole has a small cone at its mouth to help the magnet in, but I
 couldn't overdo it. With more room, a magnet doesn't sit tight anymore,
 doesn't line up straight, or goes in too deep. So the holes are tight and only
 just deep enough. A printing error can stop a magnet 95% of the way in, and
-then you can't get it out anymore without breaking the part. And a hole can
-end up too damaged to be happy with, however much you clean it.
+then it can't come out anymore without breaking the part. And a hole can end
+up too damaged to be happy with, however much it gets cleaned.
 
 What helps:
 
-- Print the wrist rest magnet holes with supports. See
+- Supports in the wrist rest magnet holes, as described under
   [Printing](models/README.md#printing).
-- Don't force a magnet in. It takes a little push, but no force, which can
-  damage the case. As soon as one has a hard time going in, stop and widen the
-  hole. Scrape it out with a small Torx bit, and make sure the bottom
-  especially is clean. At that point, you'd rather have it a little too wide,
-  and resort to glue if the friction fit isn't good enough.
+- No force. A magnet takes a little push, but force can damage the case. As
+  soon as one has a hard time going in, it's time to stop and widen the hole:
+  scraping it out with a small Torx bit, and especially cleaning the bottom.
+  At that point, a little too wide is better, with glue to fall back on if
+  the friction fit isn't good enough.
 
-Start with a friction fit, without glue. A tight hole holds its magnet on its
-own, and getting a magnet into one takes some time, which glue doesn't give
-you. Glue in a tight hole also gets messy quickly. Press each magnet in
+A friction fit, without glue, comes first. A tight hole holds its magnet on
+its own, and getting a magnet into one takes some time, which glue doesn't
+allow. Glue in a tight hole also gets messy quickly. Each magnet goes in
 together with its partner, so every pair is the right way round:
 
-1. Stick two magnets together.
-2. Press one end of the pair into a hole.
-3. Press the matching hole of the other part onto the magnet sticking out.
+1. Two magnets stick together.
+2. One end of the pair goes into a hole.
+3. The matching hole of the other part goes onto the magnet sticking out.
 
-Then pull the parts apart. Each magnet stays in its own hole. Only the two
+Pulling the parts apart then leaves each magnet in its own hole. Only the two
 magnets of a pair have to match. Which way round each pair goes doesn't
 matter.
 
 If a magnet comes out, its hole is usually a looser one, so it goes back in
-easily, even with glue. Put it back the same way, with a minuscule bit of glue
-in its hole. Together with the friction fit, that holds it just fine. The
+easily, even with glue. It goes back the same way, with a minuscule bit of
+glue in its hole. Together with the friction fit, that holds it just fine. The
 holes are 4.4 mm deep for the 4 mm magnets, so there's only 0.4 mm of room for
 glue.
 

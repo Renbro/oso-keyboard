@@ -7,8 +7,8 @@ case. This specific case is untested.
 
 - The MCU cover and the USB cutout are a guess, for a 301230 battery: both
   sit 3 mm higher than in the other wireless cases.
-- Choose the nice!nano sockets and headers yourself, so the battery fits
-  under it. Then set `mcu_height` and `usb_cutout_height` in `config.json`
-  to match.
-- To test print only the MCU section first, use the crop feature
-  (`test.crop` in `config.json`). `watch/cropped/config.json` has an example.
+- The nice!nano's sockets and headers are up to the builder, as long as the
+  battery fits under it. `mcu_height` and `usb_cutout_height` in
+  `config.json` then have to match.
+- The crop feature (`test.crop` in `config.json`) test-prints only the MCU
+  section first. `watch/cropped/config.json` has an example.
