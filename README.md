@@ -107,15 +107,15 @@ The [build guide](BUILD_GUIDE.md) covers soldering the PCB, flashing, and puttin
 
 ## Designer notes
 
-I used a [TOTEM](https://github.com/GEIGEIGEIST/TOTEM) for about two years, with Miryoku and Colemak-DH. I loved it and got pretty good on it, but it still caused too much friction. At work I kept hunting for special keys, and in games I missed a bunch of buttons. I built complex layers to make up for that, and a display would have been nice, to give me some feedback on what was actually going on.
+I used a [TOTEM](https://github.com/GEIGEIGEIST/TOTEM) for about two years, with Miryoku and Colemak-DH. I loved it and got pretty good on it, but it still caused too much friction. At work I kept hunting for special keys, and in games I missed a bunch of buttons. I built complex layers to make up for that. A display would have been nice to give feedback on what was actually going on.
 
-So I wanted a split keyboard with more keys, for a more standard layout. The way I see it, extra keys don't hurt much: a mostly 5×3-style layout always works on a 6×4 board, but not the other way round. I also wanted aggressive column stagger and finger splay, and I couldn't find that. A short stint with the Calico came closest, but it has no case and no display. So I decided to just make my own.
+So I wanted a split keyboard with more keys, so it would surely cover all my needs. The way I see it, extra keys don't hurt much: a mostly 5×3-style layout always works on a 6×4 board, but not the other way round. I also wanted aggressive column stagger and finger splay, and I couldn't find that. A short stint with the Calico came closest, but it has no case and no display. So I decided to just make my own.
 
-I considered dropping the fifth thumb key, but it turned out surprisingly useful, and in the end I stayed true to function over form and kept the full arc of five. There was a gap left, and I didn't want regular keys there. So I added a 5-way switch, which works like the D-pad on a game controller: directions, but also five keys in one, comfortably reached past the thumb keys. Two utility buttons fill the rest of the space.
+I didn't really look at other keyboards. The goal was the ideal functional keyboard for me, one that hits the sweet spot on the keys and ergonomics I want. I chose that over a minimal, sleek design. I also considered things like trackpads, but in the end I decided to just keep it a keyboard.
+
+I considered dropping the fifth thumb key, but it turned out surprisingly useful. So I stayed true to function over form and kept the full arc of five. Between the MCU and the thumb cluster there was still some space, and I weighed what to put there. I settled on a 5-way switch. It's compact and low profile, and works as five extra keys at worst, or as a D-pad for directional input. Two utility buttons fill the rest of the space.
 
 I went a bit bananas on how much of the case is configurable. Partly for myself, but also to give back to the community, since that's how I got to use the TOTEM and the Calico.
-
-I didn't really look at other keyboards. The goal was the most functional keyboard I could make, not a minimal or sleek one: a strong, traditional keyboard, more or less.
 
 ## Credits
 
