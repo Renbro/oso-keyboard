@@ -24,24 +24,21 @@ zip twice gives two of the same half.
 
 ### Back
 
-The diodes and the Choc hotswap sockets go on the back. The silkscreen shows
-each socket's round and square side and which way each diode goes.
+Only the diodes and the Choc hotswap sockets go on the back. The silkscreen
+shows each socket's round and square side and which way each diode goes.
 
 On the right half, the diodes of the two utility buttons need extra care.
 They point the other way from every other diode on that board.
 
 ### Front
 
-These go on the front:
+Everything else goes on the front. Each part only fits one way, except the
+utility buttons. They fit either way round, and both work.
 
-- the JST socket and the power switch (wireless)
-- the two utility buttons
-- the 5-way switch
-- the reset button
-- the TRRS jack (wired)
-
-Each only fits one way, except the utility buttons. They fit either way round,
-and both work.
+Socketing the microcontroller is standard, and so is soldering the display's
+header pins. Like in the video, the microcontroller goes upside
+down, with its chip facing the PCB. Two extra holes at the USB end, like on
+the nice!nano, stay empty. They're not used.
 
 ### Battery (wireless)
 
@@ -54,14 +51,6 @@ There are two places to connect the battery:
 
 The battery's polarity has to match the + and − on the silkscreen. Not every
 battery's plug is wired the same way.
-
-The PCB also has a JST footprint on the back and four screw holes that nothing
-uses yet, covered under [Extra info](#extra-info).
-
-Socketing the microcontroller is standard too, and so is soldering the
-display's header pins. Like in the video, the microcontroller goes upside
-down, with its chip facing the PCB. Two extra holes at the USB end, like on
-the nice!nano, stay empty. They're not used.
 
 ## Firmware
 
@@ -144,30 +133,28 @@ couldn't overdo it. With more room, a magnet doesn't sit tight anymore,
 doesn't line up straight, or goes in too deep. So the holes are tight and only
 just deep enough. A printing error can stop a magnet 95% of the way in, and
 then it can't come out anymore without breaking the part. And a hole can end
-up too damaged to be happy with, however much it gets cleaned.
+up too damaged to be happy with, however much it gets cleaned. Supports in
+the wrist rest magnet holes help, as described under
+[Printing](models#printing).
 
-What helps:
+Most holes will probably work just fine with a friction fit, without glue.
+Glue in a tight hole gets messy quickly, so it's best kept for later. I find
+this a good way to do it, since it keeps every pair the right way round:
 
-- Supports in the wrist rest magnet holes, as described under
-  [Printing](models#printing).
-- No force. A magnet takes a little push, but force can damage the case. As
-  soon as one has a hard time going in, it's time to stop and widen the hole:
-  scraping it out with a small Torx bit, and especially cleaning the bottom.
-  At that point, a little too wide is better, with glue to fall back on if
-  the friction fit isn't good enough.
-
-A friction fit, without glue, comes first. A tight hole holds its magnet on
-its own, and getting a magnet into one takes some time, which glue doesn't
-allow. Glue in a tight hole also gets messy quickly. Each magnet goes in
-together with its partner, so every pair is the right way round:
-
-1. Two magnets stick together.
-2. One end of the pair goes into a hole.
-3. The matching hole of the other part goes onto the magnet sticking out.
+1. Get two magnets to stick together.
+2. Push one of them into a hole.
+3. Use that part, with the other magnet still sticking out, to push it into
+   the matching hole of the other part.
 
 Pulling the parts apart then leaves each magnet in its own hole. Only the two
 magnets of a pair have to match. Which way round each pair goes doesn't
 matter.
+
+A magnet takes a little push, but no force, which can damage the case. As
+soon as one has a hard time going in, it's time to stop and widen the hole,
+by scraping it out with a small Torx bit and especially cleaning the bottom.
+At that point, a little too wide is better, with glue to fall back on if the
+friction fit isn't good enough.
 
 If a magnet comes out, its hole is usually a looser one, so it goes back in
 easily, even with glue. It goes back the same way, with a minuscule bit of
