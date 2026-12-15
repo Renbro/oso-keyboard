@@ -7,11 +7,12 @@
 - 4×6 with 5-key thumb cluster
 - Extra low profile due to hotswap and bumper cutouts
 - 5-way navigation switch
+- 2 utility buttons per half
 - nice!view / OLED
 - 400 mAh battery
 - Aggressive splay on every finger
 - Aggressive stagger on every column
-- [Customizable case](models/cases):
+- [Customizable Ergogen case](models/cases):
   - Magnetic case that closes for carrying
   - Magnetic wrist rests
   - Tenting
@@ -67,8 +68,8 @@ The [switch test top](models/cases/switch_test_top) is there to try out the layo
 - 58× Hotswap sockets (CPG135001S30)
 - 58× 1N4148W SOD-123
 - 2× Panasonic EVQ-PUC02K (reset)
-- 2× E-Switch JS-5208
-- 4× [Standard: B3F-4000 Series](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf) (without ground terminal) — 4050 recommended
+- 2× E-Switch JS-5208 (5-way switch)
+- 4× [Standard: B3F-4000 Series](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf) (utility buttons, without ground terminal) — 4050 recommended
 - 4× 12×12 [B3F-4000 Series cap](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b32.pdf)
 
 ### Wireless
