@@ -146,6 +146,9 @@ with a power switch, the wall beside the switch's housing stands higher, and
 the closer has a cutout of its shape. Every magnet hole is 4.4 mm deep, for
 3×4 mm magnets plus room for glue.
 
+To close the case, the 5-way switch cap comes off. It fits inside, beside the
+5-way switch or above the battery section.
+
 **`tilt_degrees`** (number)
 `0` is flat. Otherwise the bottom gets a solid wedge underneath that raises
 the inner side of each half by that many degrees. The top and battery cover
