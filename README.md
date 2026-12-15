@@ -11,7 +11,7 @@
 - 400 mAh battery
 - Aggressive splay on every finger
 - Aggressive stagger on every column
-- [Customizable case](models/cases/README.md):
+- [Customizable case](models/cases):
   - Magnetic case that closes for carrying
   - Magnetic wrist rests
   - Tenting
@@ -58,7 +58,7 @@ These are averages added by the connection, from ZMK's docs on [split keyboards]
 
 ## Trying the layout first
 
-The [switch test top](models/cases/switch_test_top/README.md) is there to try out the layout: just the top plate, made thicker. Printed on its own, with Choc switches pushed in, it's ready to type on, before ordering PCBs or printing a whole case.
+The [switch test top](models/cases/switch_test_top) is there to try out the layout: just the top plate, made thicker. Printed on its own, with Choc switches pushed in, it's ready to type on, before ordering PCBs or printing a whole case.
 
 ## Parts
 
@@ -114,7 +114,7 @@ The [build guide](BUILD_GUIDE.md) covers soldering the PCB, flashing, and puttin
 - 2× a 5-way switch cap
 - Optional: wrist rests
 
-[Models](models/README.md) has what to print, and how the cases are generated, for making a custom one.
+[Models](models) has what to print, and how the cases are generated, for making a custom one.
 
 ## Designer notes
 

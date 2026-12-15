@@ -13,7 +13,7 @@ half. So whatever gets joined to it only has to be mirrored for the other
 side.
 
 `wrist_rest` sets the anchor's length, so how far the wrist rest sits from the
-case. See [Case settings](../cases/README.md#extras). The minimum is 20.
+case. See [Case settings](../cases#extras). The minimum is 20.
 
 ## Kensington holders
 

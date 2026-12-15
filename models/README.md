@@ -5,10 +5,10 @@ Everything to 3D print for the Oso.
 ## What to print
 
 - **The case:** the STLs from one folder in `cases/`, one folder per case. A magnetic case also has its `magnetic_case_closer.stl` (the wireless one also runs over the battery section).
-- **2× a 5-way switch cap** from `knob/`. [5-way switch caps](knob/README.md) says which one I use, and how to make a custom one.
-- **Optional: wrist rests** from `wrist_rest/`. [Wrist rests](wrist_rest/README.md) explains the anchor and how to make a holder for another wrist rest.
+- **2× a 5-way switch cap** from `knob/`. [5-way switch caps](knob) says which one I use, and how to make a custom one.
+- **Optional: wrist rests** from `wrist_rest/`. [Wrist rests](wrist_rest) explains the anchor and how to make a holder for another wrist rest.
 
-[Checking the fit in Bambu Studio](cases/README.md#checking-the-fit-in-bambu-studio) shows how a case's parts fit before printing them.
+[Checking the fit in Bambu Studio](cases#checking-the-fit-in-bambu-studio) shows how a case's parts fit before printing them.
 
 ## Printing
 
@@ -22,7 +22,7 @@ Where a part needs supports, they're painted on with the support painting tool, 
 
 ## Generating the cases
 
-The cases are generated entirely by Ergogen and the scripts in `scripts/`, with no manual post-processing. They're pre-built in `cases/`, and the same tool versions give the same cases. Everything starts from `config.yaml` in the repo's root. Each folder in `cases/` is one case, set up by its `config.json`. [Case settings](cases/README.md) explains every setting, and how to make a custom case.
+The cases are generated entirely by Ergogen and the scripts in `scripts/`, with no manual post-processing. They're pre-built in `cases/`, and the same tool versions give the same cases. Everything starts from `config.yaml` in the repo's root. Each folder in `cases/` is one case, set up by its `config.json`. [Case settings](cases) explains every setting, and how to make a custom case.
 
 ### Requirements
 

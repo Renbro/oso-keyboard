@@ -93,8 +93,8 @@ That's the whole PCB.
 
 ## Case
 
-[Models](models/README.md) lists what to print.
-[Checking the fit in Bambu Studio](models/cases/README.md#checking-the-fit-in-bambu-studio)
+[Models](models) lists what to print.
+[Checking the fit in Bambu Studio](models/cases#checking-the-fit-in-bambu-studio)
 shows how the parts fit before printing them.
 
 ### Heat-set inserts and screws
@@ -139,7 +139,7 @@ up too damaged to be happy with, however much it gets cleaned.
 What helps:
 
 - Supports in the wrist rest magnet holes, as described under
-  [Printing](models/README.md#printing).
+  [Printing](models#printing).
 - No force. A magnet takes a little push, but force can damage the case. As
   soon as one has a hard time going in, it's time to stop and widen the hole:
   scraping it out with a small Torx bit, and especially cleaning the bottom.

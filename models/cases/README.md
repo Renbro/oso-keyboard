@@ -158,7 +158,7 @@ south side, and the build makes `wrist_rest_anchor.stl`, which runs from the
 case to the wrist rest. The number is the length of that anchor, so how far
 the wrist rest sits from the case. 37 fits the wrist rests in
 `models/wrist_rest/`. The minimum is 20. See
-[Wrist rests](../wrist_rest/README.md) for the anchor and making a custom
+[Wrist rests](../wrist_rest) for the anchor and making a custom
 holder.
 
 ## Output and testing
@@ -175,7 +175,7 @@ Which halves to build: `["left", "right"]`, `["left"]` or `["right"]`.
   the right half gets the mirrored piece. `watch/cropped/config.json` has a
   box around the MCU, with z from -2 to 20 to keep the full height.
 - `switch_testing_top_plate`: `true` builds only a thicker top plate for
-  trying out the key layout. See [switch_test_top](switch_test_top/README.md).
+  trying out the key layout. See [switch_test_top](switch_test_top).
 
 ## Checking the fit in Bambu Studio
 
