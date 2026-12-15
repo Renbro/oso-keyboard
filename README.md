@@ -23,6 +23,8 @@
 <img src="images/wireless-left.jpg" width="49%" alt="The wireless left half, with the nice!view, the 5-way switch and the battery cover"> <img src="images/wired-pair.jpg" width="49%" alt="Both halves of the wired Oso, with a TRRS cable between them">
 <img src="images/wired-left.jpg" width="49%" alt="The wired left half, with the OLED and the 5-way switch"> <img src="images/wrist-rests.jpg" width="49%" alt="The wired Oso with Kensington wrist rests on magnetic anchors">
 <img src="images/side-profile.jpg" width="49%" alt="The right half from the side, low profile, with the battery section"> <img src="images/underside.jpg" width="49%" alt="The underside, with rubber feet in their recesses and the wrist rest magnets">
+<img src="images/ports-wired.jpg" width="49%" alt="The wired left half from the back, with the TRRS jack and the USB-C port"> <img src="images/ports-wireless.jpg" width="49%" alt="The wireless left half from the back, with the USB-C port and the power switch in the battery section">
+<img src="images/reset-opening.jpg" width="49%" alt="The wireless left half from the inner side, with the reset button's opening and the 5-way switch"> <img src="images/pcbs.jpg" width="49%" alt="The left and right PCBs, before soldering">
 <img src="images/magnetic-case-closer.jpg" width="49%" alt="The magnetic case closer, with its magnets"> <img src="images/battery-section.jpg" width="49%" alt="The 400 mAh battery in the battery section, next to the JST socket and the power switch">
 
 ## Wired versus wireless
