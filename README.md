@@ -44,6 +44,7 @@ Wireless is a bit more complex. In the standard wireless build, both halves use 
 - **Battery:** both halves use as little power as a peripheral, so the left half lasts as long as the right.
 - **Latency:** each half has one Bluetooth hop, to the dongle.
 - The keyboard doesn't work without the dongle.
+- I don't have firmware for a dongle setup, but any ZMK dongle works. Its firmware build has both halves as peripherals.
 
 **I still prefer no dongle.** With a USB cable plugged into the left half, that half is a regular USB keyboard, with effectively no latency, and it charges while in use. The left half is usually the one used for gaming, where latency might matter. On the right half it never really does. So it's the best of both worlds, almost.
 
