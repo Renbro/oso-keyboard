@@ -55,6 +55,10 @@ Wireless is a bit more complex. In the standard wireless build, both halves use 
 
 These are averages added by the connection, from ZMK's docs on [split keyboards](https://zmk.dev/docs/features/split-keyboards) and [dongles](https://zmk.dev/docs/hardware-integration/dongle): 3.75 ms per Bluetooth hop, and 7.5 ms at worst. USB counts as instant. Some computers pick a slower Bluetooth connection, which makes the hop to the computer up to twice as slow. That only matters without USB.
 
+## Trying the layout first
+
+The [switch test top](models/cases/switch_test_top/README.md) is there to try out the layout: just the top plate, made thicker. Printed on its own, with Choc switches pushed in, it's ready to type on, before ordering PCBs or printing a whole case.
+
 ## Parts
 
 - 4× BBL-112-T-E Samtec
