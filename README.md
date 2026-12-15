@@ -80,7 +80,8 @@ The [switch test top](models/cases/switch_test_top/README.md) is there to try ou
 - 2× Alps Alpine SSSS811101 (power switch)
 - 18× M2×3×3.5 heat-set inserts (3 mm height, 3.5 mm width)
 - 8× M2 × 6 mm countersunk screws
-- 10× M2 × 8 mm countersunk screws
+- 8× M2 × 8 mm countersunk screws
+- 2× M2 × 10 mm countersunk screws (for the battery cover at the JST socket)
 - 26× 8mm rubber feet (3M SJ-5076 recommended)
 
 ### Wired

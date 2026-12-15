@@ -110,7 +110,9 @@ The case uses M2 heat-set inserts in two kinds of places:
 <img src="images/inserts-bottom.jpg" width="32%" alt="The bottom with its inserts in the floor and in the battery section's corners"> <img src="images/inserts-top.jpg" width="32%" alt="The top with its two inserts at the MCU cover"> <img src="images/inserts-battery-cover.jpg" width="32%" alt="The battery cover with its insert at the JST socket">
 
 Every screw is a countersunk M2, and goes in from the side of the hole's
-cone. Through the switch plate it's 6 mm, everywhere else 8 mm.
+cone. Through the switch plate it's 6 mm, everywhere else 8 mm. The one
+exception is the screw from below into the battery cover, at the JST socket:
+8 mm probably works, but 10 mm is better.
 
 ### Putting it together
 
