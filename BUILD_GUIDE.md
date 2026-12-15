@@ -10,6 +10,16 @@ wrong. The microcontroller, for example, can still end up on the wrong side.
 
 The parts are listed in the [README](README.md#parts).
 
+## Ordering the PCBs
+
+I got mine from [JLCPCB](https://jlcpcb.com/), and I can recommend them. The
+Gerbers are in [gerbers](gerbers), one zip per half. Uploading a zip on
+JLCPCB's site is all it takes. I left every setting at its default.
+
+**The left and the right half are different PCBs.** That's two uploads:
+`oso_left-v1.0.1-gerbers.zip` and `oso_right-v1.0.1-gerbers.zip`. The same
+zip twice gives two of the same half.
+
 ## PCB
 
 ### Back
