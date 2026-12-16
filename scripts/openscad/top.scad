@@ -22,6 +22,9 @@ top_base_z = mcu_port_keep_h - mcu_port_stub_h;
 mcu_cut = true;
 mcu_cut_depth = 2.5;
 mcu_pocket = false;
+// The switch test top: no MCU cover, and none of the plate under it or east
+// of it, where the PCB reaches past the cover.
+switch_test = false;
 // Without a battery section the JST screw comes down through the plate.
 plate_names = !battery_section
     ? ["nw", "s", "se", "sw", "jst"]
@@ -81,11 +84,17 @@ module part() {
     difference() {
         union() {
             import(str("../../", modeldir, "/top_left_raw.stl"), convexity = 16);
-            translate([0, 0, mcu_port_stub_h])
-                linear_extrude(mcu_port_top_h)
-                    mcu_wall_xy();
+            if (!switch_test)
+                translate([0, 0, mcu_port_stub_h])
+                    linear_extrude(mcu_port_top_h)
+                        mcu_wall_xy();
             if (power_housing) power_housing_solid();
         }
+        if (switch_test)
+            translate([0, 0, -1]) linear_extrude(100) hull() {
+                o("mcu_cover_block");
+                translate([50, 0]) o("mcu_cover_block");
+            }
         if (power_housing) power_housing_cavity();
         if (fiveway) {
             translate([0, 0, -1]) linear_extrude(15) o("fiveway_hole");

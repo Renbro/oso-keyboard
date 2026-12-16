@@ -61,7 +61,7 @@ These are averages added by the connection, from ZMK's docs on [split keyboards]
 
 ## Trying the layout first
 
-The [switch test top](models/cases/switch_test_top) is there to try out the layout: just the top plate, made thicker. Printed on its own, with Choc switches pushed in, it's ready to type on, before ordering PCBs or printing a whole case.
+The [switch test top](models/cases/switch_test_top) is there to try out the layout: just the top plate, made thicker and without the MCU cover. Printed on its own, with Choc switches pushed in, it's ready to type on, before ordering PCBs or printing a whole case.
 
 ## Parts
 

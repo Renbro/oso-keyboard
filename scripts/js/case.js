@@ -63,6 +63,14 @@ const BATTERY_SECTION = new Set([
 const FEET = new Set(["feet"]);
 const TRRS = new Set(["trrs_port_cut"]);
 const MAGNETIC = new Set(["magnet_boss", "magnet_hole"]);
+// Left out of the switch test top, along with the plate under the cover
+// (top.scad).
+const MCU_COVER = new Set([
+  "mcu_cover_solid",
+  "mcu_cover_cavity",
+  "mcu_port_bridge",
+  "m2_cover_mcu_pillar_insert",
+]);
 const WRIST = new Set([
   "wrist_boss_w0",
   "wrist_boss_w1",
@@ -812,6 +820,7 @@ function filterOps(ops, feat) {
   if (feat.trrs_diameter === null) TRRS.forEach((n) => skip.add(n));
   if (feat.tilt_degrees) FEET.forEach((n) => skip.add(n));
   if (!feat.wrist_rest) WRIST.forEach((n) => skip.add(n));
+  if (feat.switch_testing_top_plate) MCU_COVER.forEach((n) => skip.add(n));
   FIVEWAY.forEach((n) => skip.add(n));
   MAGNETIC.forEach((n) => skip.add(n));
 
@@ -987,6 +996,7 @@ function buildTop(feat) {
         mcu_cut: feat.mcu_cut,
         mcu_cut_depth: feat.mcu_cut_depth,
         mcu_pocket: !!feat.mcu_pocket,
+        switch_test: feat.switch_testing_top_plate,
         ...scadCrop(feat),
       },
       path.join(dir, `top_${side}.stl`)

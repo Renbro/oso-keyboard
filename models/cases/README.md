@@ -177,8 +177,9 @@ Which halves to build: `["left", "right"]`, `["left"]` or `["right"]`.
   is inside. x and y are the left half's coordinates;
   the right half gets the mirrored piece. `watch/cropped/config.json` has a
   box around the MCU, with z from -2 to 20 to keep the full height.
-- `switch_testing_top_plate`: `true` builds only a thicker top plate for
-  trying out the key layout. See [switch_test_top](switch_test_top).
+- `switch_testing_top_plate`: `true` builds only the top plate, thicker and
+  without the MCU cover, for trying out the key layout. See
+  [switch_test_top](switch_test_top).
 
 ## Checking the fit in Bambu Studio
 
