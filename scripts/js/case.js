@@ -450,7 +450,7 @@ const CLOSER_BATTERY_MIN = 2;
 
 // Bare tubes for this far from the north face, then the honeycomb.
 const WRIST_BRACE_GAP = 6;
-const WRIST_REST_MIN = 20;
+const WRIST_REST_MIN = 8;
 // Distance between hex centers. The opening across the flats is pitch - wall.
 const WRIST_BRACE_PITCH = 6.5;
 const WRIST_BRACE_WALL = 1.5;
