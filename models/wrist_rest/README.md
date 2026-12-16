@@ -17,17 +17,17 @@ case. See [Case settings](../cases#extras). The minimum is 8.
 
 ## Kensington holders
 
-The holders I use are for the Kensington ErgoSoft wrist rest, with a 37 mm
-anchor already joined on. Both are Bambu Studio projects:
+The holders I use are for the Kensington ErgoSoft wrist rest, with the anchor
+already joined on. [kensington](kensington) has them as Bambu Studio projects,
+in different anchor lengths:
 
-- [kensington_ergo_straight_37mm.3mf](kensington_ergo_straight_37mm.3mf): the
-  anchor in the middle of the holder. It's the same for both halves, so it
-  prints twice.
-- [kensington_ergo_offset_37mm.3mf](kensington_ergo_offset_37mm.3mf): the
-  anchor 20 mm off the middle. The other half is its mirror image.
+- **Straight:** the anchor in the middle of the holder. It's the same for both
+  halves, so it prints twice.
+- **Offset:** the anchor 20 mm off the middle. The other half is its mirror
+  image.
 
 The holder's source is
-[base/kensington_ergo_wrist_rest.scad](base/kensington_ergo_wrist_rest.scad).
+[kensington_ergo_wrist_rest.scad](kensington/base/kensington_ergo_wrist_rest.scad).
 Its sizes are at the top of the file, to adjust it for a similar wrist rest.
 
 ## A custom holder
