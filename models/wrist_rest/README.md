@@ -7,10 +7,9 @@ joined to its other end.
 
 ## The anchor
 
-The anchor is the same for both halves. Its magnet tubes sit symmetrically on
-either side of the middle column, in the same place on the left and the right
-half. So whatever gets joined to it only has to be mirrored for the other
-side.
+The anchor is symmetrical around the middle column, so mirroring it along X
+gives exactly the same anchor. That's why a holder joined to it only needs
+mirroring along X for the other half.
 
 `wrist_rest` sets the anchor's length, so how far the wrist rest sits from the
 case. See [Case settings](../cases#extras). The minimum is 8.
@@ -32,20 +31,13 @@ Its sizes are at the top of the file, to adjust it for a similar wrist rest.
 
 ## A custom holder
 
-A holder for any other wrist rest doesn't take much design skill. I'd have an
-LLM write it in OpenSCAD, like the Kensington one. With Claude Code and Opus
-that's easily done. What it needs:
+I recommend having an LLM write a holder in OpenSCAD. A couple of photos of the
+wrist rest probably give a good result. What it needs:
 
 - the outline of the wrist rest's base, with a little clearance and a low
   wall around it
 - a 3 mm floor, like the bottom case
-- pockets for the rubber feet: 9 mm across and 1 mm deep, for 8 mm feet, the
-  same as in the case
+- pockets for the rubber feet: 9 mm across and 1 mm deep, for 8 mm feet
 
-Then it gets joined to the anchor in the slicer:
-
-1. The holder and `wrist_rest_anchor.stl` go into Bambu Studio at once, loaded
-   as a single object with multiple parts.
-2. The anchor moves until its end overlaps the holder's edge a little. They
-   print as one piece.
-3. The other half is a mirror image, left to right (along X in Bambu Studio).
+Then the holder and `wrist_rest_anchor.stl` get merged in a slicer, with the
+anchor's end overlapping the holder's edge a little.
