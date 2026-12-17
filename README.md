@@ -151,7 +151,7 @@ I went a bit bananas on how much of the case is configurable. Partly for myself,
 
 ## Get in touch
 
-For questions, or just to talk about the Oso, I'm on Discord, in [Absolem Club](http://discord.ergogen.xyz), the Ergogen Discord server. I'm quiet there, but direct messages are welcome.
+For questions, or just to talk about the Oso, there's a [project thread](https://discord.com/channels/714176584269168732/1582423549069758749) for it on [Absolem Club](http://discord.ergogen.xyz), the Ergogen Discord server.
 
 ## License
 
