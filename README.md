@@ -65,45 +65,51 @@ The [switch test top](models/cases/switch_test_top) is there to try out the layo
 
 ## Parts
 
-- 4× BBL-112-T-E Samtec
-- 4× 315-43-112-41-003000 Mill-Max
-- 58× Hotswap sockets (CPG135001S30)
-- 58× 1N4148W SOD-123
-- 2× Panasonic EVQ-PUC02K (reset)
-- 2× E-Switch JS-5208 (5-way switch)
-- 4× [Standard: B3F-4000 Series](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf) (utility buttons, without ground terminal) — 4050 recommended
-- 4× 12×12 [B3F-4000 Series cap](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b32.pdf)
+| Name | Count | Notes |
+| --- | --- | --- |
+| Samtec BBL-112-T-E | 4 | For socketing the microcontroller |
+| Mill-Max 315-43-112-41-003000 | 4 | For socketing the microcontroller |
+| Kailh CPG135001S30 | 58 | Choc v1 hotswap sockets |
+| 1N4148W | 58 | SOD-123 diodes |
+| Panasonic EVQ-PUC02K | 2 | Reset buttons |
+| E-Switch JS-5208 | 2 | 5-way switches |
+| [Omron B3F-4000 series](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b3f.pdf) | 4 | Utility buttons, without ground terminal. B3F-4050 recommended. |
+| [Omron B32 cap](https://omronfs.omron.com/en_US/ecb/products/pdf/en-b32.pdf) | 4 | 12×12, for the utility buttons |
 
 ### Wireless
 
-- 2× nice!nano
-- 2× nice!view
-- 2× 802030 LiPo with JST 2.0 Plug
-- 2× S2B-PH-K-S
-- 2× Alps Alpine SSSS811101 (power switch)
-- 18× M2×3×3.5 heat-set inserts (3 mm height, 3.5 mm width)
-- 8× M2 × 6 mm countersunk screws
-- 8× M2 × 8 mm countersunk screws
-- 2× M2 × 10 mm countersunk screws (for the battery cover at the JST socket)
-- 26× 8mm rubber feet (3M SJ-5076 recommended)
+| Name | Count | Notes |
+| --- | --- | --- |
+| nice!nano | 2 | |
+| nice!view | 2 | |
+| 802030 LiPo battery | 2 | With a JST 2.0 plug |
+| JST S2B-PH-K-S | 2 | Battery sockets |
+| Alps Alpine SSSS811101 | 2 | Power switches |
+| M2×3×3.5 heat-set insert | 18 | 3 mm tall, 3.5 mm wide |
+| M2×6 countersunk screw | 8 | |
+| M2×8 countersunk screw | 8 | |
+| M2×10 countersunk screw | 2 | For the battery cover at the JST socket |
+| 8 mm rubber feet | 26 | 3M SJ-5076 recommended |
 
 ### Wired
 
-- 2× Pro Micro (I use KB2040)
-- 2× 0.91" 128×32 SSD1306 OLED
-- 2× CES-105-01-L-S Samtec (display header socket)
-- 2× PJ-320A
-- 14× M2×3×3.5 heat-set inserts (3 mm height, 3.5 mm width)
-- 10× M2 × 6 mm countersunk screws
-- 4× M2 × 8 mm countersunk screws
-- 26× 8mm rubber feet (3M SJ-5076 recommended)
+| Name | Count | Notes |
+| --- | --- | --- |
+| Pro Micro | 2 | I use the KB2040 |
+| 0.91" 128×32 SSD1306 OLED | 2 | |
+| Samtec CES-105-01-L-S | 2 | Display header sockets |
+| PJ-320A | 2 | TRRS jacks |
+| M2×3×3.5 heat-set insert | 14 | 3 mm tall, 3.5 mm wide |
+| M2×6 countersunk screw | 10 | |
+| M2×8 countersunk screw | 4 | |
+| 8 mm rubber feet | 26 | 3M SJ-5076 recommended |
 
 ### Magnets
 
-For the magnetic case and the wrist rests, both optional:
-
-- 32× 3×4 mm N52 magnet disks for the magnetic case
-- 24× 3×4 mm N52 magnet disks for the wrist rests
+| Name | Count | Notes |
+| --- | --- | --- |
+| 3×4 mm N52 magnet disk | 32 | For the magnetic case (optional) |
+| 3×4 mm N52 magnet disk | 24 | For the wrist rests (optional) |
 
 A heads-up: most of the build is pretty easy, but the magnets are the exception. They can be tricky. The magnetic wrist rests are one of my favorite features, though. Given how tricky they are, a part will likely need a reprint, and plenty of spare magnets come in handy too. The [build guide](BUILD_GUIDE.md#magnets) covers how to handle them.
 
