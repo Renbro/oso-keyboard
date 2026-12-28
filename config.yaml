@@ -1866,6 +1866,133 @@ outlines:
       adjust:
         shift: [-36.25, 7.75]
 
+  # The FR-4 switch plate, for a build with only the PCB and this plate, no
+  # case. It has the PCB's own outline, without the 0.4 mm the printed plate
+  # adds. Everything goes straight through and nothing is off-centre in its
+  # thickness, so it can be flipped: the same plate fits both halves.
+  # Milled inside corners come out round, so the corners here already are.
+  #
+  # Open over the MCU, out to the edge. The plate stays where the case has the
+  # cover's west and south walls and its south-west cylinder, whose screw
+  # holds the plate there. The south edge bends down at its east end, square to
+  # the PCB's edge, so the plate has no sharp tip there.
+  fr4_mcu_opening:
+    - what: polygon
+      points:
+        - ref: mcu_board
+          shift: [-12, 18.5]
+        - ref: mcu_board
+          shift: [20.3, 18.5]
+        - ref: mcu_board
+          shift: [20.3, -26.25]
+        - ref: mcu_board
+          shift: [12.5, -26.25]
+        - ref: mcu_board
+          shift: [8.5, -21.5]
+        - ref: mcu_board
+          shift: [-12, -21.5]
+    - what: circle
+      where: m2_cover_s
+      radius: 3
+      operation: subtract
+
+  # Around the power switch, out to the edge: 0.5 mm past its pads, like the
+  # inside of the printed plate's housing. Local x is the lever, north.
+  fr4_power_opening:
+    - what: rectangle
+      where: power_switch
+      size: [12, 9.3]
+      corner: 0.5
+      adjust:
+        shift: [3, 0]
+
+  fr4_switch_holes:
+    - what: rectangle
+      where: [/^matrix_/, /^thumb_/]
+      size: [13.8, 13.8]
+      corner: 0.5
+
+  fr4_fiveway_hole:
+    - what: rectangle
+      where: fiveway
+      size: [12.8, 12.8]
+      corner: 0.5
+
+  fr4_utility_holes:
+    - what: rectangle
+      where: /^utility_button_/
+      size: [12.6, 12.6]
+      corner: 0.5
+
+  # Six screws. Larger than the PCB's 2.2 mm holes, so the cone of a
+  # countersunk M2 sinks in partway and centres itself, from either side.
+  fr4_screw_holes:
+    - what: circle
+      where: [/^m2_plate_/, m2_cover_jst, m2_cover_s]
+      radius: 1.5
+
+  # The eight versions, without the screw holes, which the PCB files drill. The
+  # wired ones cover the power switch's spot, and the ones without utility
+  # buttons or without the 5-way switch cover theirs.
+  fr4_plate_wired_no_utility_buttons_no_fiveway:
+    - what: outline
+      name: pcb_smooth
+    - what: outline
+      name: fr4_mcu_opening
+      operation: subtract
+    - what: outline
+      name: fr4_switch_holes
+      operation: subtract
+
+  fr4_plate_wired_no_utility_buttons:
+    - what: outline
+      name: fr4_plate_wired_no_utility_buttons_no_fiveway
+    - what: outline
+      name: fr4_fiveway_hole
+      operation: subtract
+
+  fr4_plate_wired_no_fiveway:
+    - what: outline
+      name: fr4_plate_wired_no_utility_buttons_no_fiveway
+    - what: outline
+      name: fr4_utility_holes
+      operation: subtract
+
+  fr4_plate_wired:
+    - what: outline
+      name: fr4_plate_wired_no_utility_buttons
+    - what: outline
+      name: fr4_utility_holes
+      operation: subtract
+
+  fr4_plate_wireless:
+    - what: outline
+      name: fr4_plate_wired
+    - what: outline
+      name: fr4_power_opening
+      operation: subtract
+
+  fr4_plate_wireless_no_utility_buttons:
+    - what: outline
+      name: fr4_plate_wired_no_utility_buttons
+    - what: outline
+      name: fr4_power_opening
+      operation: subtract
+
+  fr4_plate_wireless_no_fiveway:
+    - what: outline
+      name: fr4_plate_wired_no_fiveway
+    - what: outline
+      name: fr4_power_opening
+      operation: subtract
+
+  fr4_plate_wireless_no_utility_buttons_no_fiveway:
+    - what: outline
+      name: fr4_plate_wired_no_utility_buttons_no_fiveway
+    - what: outline
+      name: fr4_power_opening
+      operation: subtract
+
 cases:
   bottom:
     - what: outline
@@ -2568,3 +2695,60 @@ pcbs:
         params:
           hole_size: 2.2
           hole_drill: 2.2
+
+  # The FR-4 switch plates: only an outline and holes, no copper. Each fits
+  # both halves, so there are no right versions. Ordered 1.2 mm thick.
+  oso_switch_plate_wireless:
+    template: kicad8
+    outlines:
+      main:
+        outline: fr4_plate_wireless
+    footprints:
+      screws:
+        what: ceoloide/mounting_hole_npth
+        where: [/^m2_plate_/, m2_cover_jst, m2_cover_s]
+        params:
+          hole_size: 3
+          hole_drill: 3
+
+  oso_switch_plate_wireless_no_utility_buttons:
+    $extends: pcbs.oso_switch_plate_wireless
+    outlines:
+      main:
+        outline: fr4_plate_wireless_no_utility_buttons
+
+  oso_switch_plate_wireless_no_fiveway:
+    $extends: pcbs.oso_switch_plate_wireless
+    outlines:
+      main:
+        outline: fr4_plate_wireless_no_fiveway
+
+  oso_switch_plate_wireless_no_utility_buttons_no_fiveway:
+    $extends: pcbs.oso_switch_plate_wireless
+    outlines:
+      main:
+        outline: fr4_plate_wireless_no_utility_buttons_no_fiveway
+
+  oso_switch_plate_wired:
+    $extends: pcbs.oso_switch_plate_wireless
+    outlines:
+      main:
+        outline: fr4_plate_wired
+
+  oso_switch_plate_wired_no_utility_buttons:
+    $extends: pcbs.oso_switch_plate_wireless
+    outlines:
+      main:
+        outline: fr4_plate_wired_no_utility_buttons
+
+  oso_switch_plate_wired_no_fiveway:
+    $extends: pcbs.oso_switch_plate_wireless
+    outlines:
+      main:
+        outline: fr4_plate_wired_no_fiveway
+
+  oso_switch_plate_wired_no_utility_buttons_no_fiveway:
+    $extends: pcbs.oso_switch_plate_wireless
+    outlines:
+      main:
+        outline: fr4_plate_wired_no_utility_buttons_no_fiveway

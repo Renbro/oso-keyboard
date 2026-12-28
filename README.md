@@ -19,6 +19,7 @@
   - Battery section, and how tall it stands
   - MCU cover height and display window
   - Openings only for the parts fitted: power switch, TRRS, 5-way, utility buttons
+- Alternative FR-4 switch plate
 
 <img src="images/wireless-left.jpg" width="49%" alt="The wireless left half, with the nice!view, the 5-way switch and the battery cover"> <img src="images/wired-pair.jpg" width="49%" alt="Both halves of the wired Oso, with a TRRS cable between them">
 <img src="images/wired-left.jpg" width="49%" alt="The wired left half, with the OLED and the 5-way switch"> <img src="images/wrist-rests.jpg" width="49%" alt="The wired Oso with Kensington wrist rests on magnetic anchors">
@@ -26,6 +27,7 @@
 <img src="images/ports-wireless.jpg" width="49%" alt="The wireless left half from the back, with the USB-C port and the power switch in the battery section"> <img src="images/reset-opening.jpg" width="49%" alt="The wireless left half from the inner side, with the reset button's opening and the 5-way switch">
 <img src="images/pcbs.jpg" width="49%" alt="The left and right PCBs, before soldering"> <img src="images/battery-section.jpg" width="49%" alt="The 400 mAh battery in the battery section, next to the JST socket and the power switch">
 <img src="images/magnetic-case-closed.jpg" width="49%" alt="The magnetic case closed, with both halves face to face"> <img src="images/magnetic-case-closer.jpg" width="49%" alt="The magnetic case closer, with its magnets">
+<img src="images/fr4-switch-plate.jpg" width="49%" alt="A 3D-printed test of the FR-4 switch plate on the left PCB, without parts">
 
 ## Wired versus wireless
 
@@ -124,6 +126,8 @@ The [build guide](BUILD_GUIDE.md) covers soldering the PCB, flashing, and puttin
 - Optional: wrist rests
 
 [Models](models) has what to print, and how the cases are generated, for making a custom one.
+
+There's also an extra option for those who specifically don't want to 3D print a case: only the PCB with an [FR-4 switch plate](gerbers/FR4SwitchPlate) on top. I haven't built it myself, and with a 3D printer, the normal case is the one to go for.
 
 ## Designer notes
 
