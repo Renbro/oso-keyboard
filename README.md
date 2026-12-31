@@ -51,15 +51,18 @@ Wireless is a bit more complex. In the standard wireless build, both halves use 
 - The keyboard doesn't work without the dongle.
 - I don't have firmware for a dongle setup, but any ZMK dongle works. Its firmware build has both halves as peripherals.
 
-**I still prefer no dongle.** With a USB cable plugged into the left half, that half is a regular USB keyboard, with effectively no latency, and it charges while in use. The left half is usually the one used for gaming, where latency might matter. On the right half it never really does. So it's the best of both worlds, almost.
+**The standard wireless build, without a dongle, can also use USB.** Plug a USB cable into the left half, and that half is a regular USB keyboard with effectively no latency. The left half is the one used for competitive gaming, so that's where latency matters. The right half stays wireless, and there it never really does.
+
+I prefer this, because to me it's the best of both worlds: Bluetooth wireless, and USB with no latency as an option.
 
 | Build | Left half | Right half |
 | --- | --- | --- |
+| Wired | instant | instant |
 | Wireless, over Bluetooth | 3.75 ms | 7.5 ms |
 | Wireless with a dongle | 3.75 ms | 3.75 ms |
 | Wireless, left half plugged in | instant | 3.75 ms |
 
-These are averages added by the connection, from ZMK's docs on [split keyboards](https://zmk.dev/docs/features/split-keyboards) and [dongles](https://zmk.dev/docs/hardware-integration/dongle): 3.75 ms per Bluetooth hop, and 7.5 ms at worst. USB counts as instant. Some computers pick a slower Bluetooth connection, which makes the hop to the computer up to twice as slow. That only matters without USB.
+This is the average delay each connection adds compared with a wired keyboard, not the total time from key press to screen. The numbers come from ZMK's docs on [split keyboards](https://zmk.dev/docs/features/split-keyboards) and [dongles](https://zmk.dev/docs/hardware-integration/dongle): 3.75 ms per Bluetooth hop, and 7.5 ms at worst. USB counts as instant. Some computers pick a slower Bluetooth connection, which makes the hop to the computer up to twice as slow. That only matters without USB.
 
 ## Trying the layout first
 
